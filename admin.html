@@ -3,77 +3,257 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Admin Portal — DP.FILMS</title>
-  <meta name="description" content="Protected administration portal for DP.FILMS submissions, mail templates, and production collaboration.">
+  <title>CMS Portal — DP FILMS</title>
+  <meta name="description" content="Protected CMS and administration portal for DP FILMS filmography, projects, editorial profile, and submissions.">
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" type="image/svg+xml" href="/assets/dp-films-logo.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="/style.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
 </head>
-<body data-root="">
+<body class="theme-light">
   <header class="site-header">
     <div class="wrap header-inner">
-      <a href="/en" class="brand-link" aria-label="DP FILMS — Admin">
-        <img src="/assets/dp-films-logo.svg" alt="DP FILMS" class="brand-svg" style="height:18px;">
+      <a href="/en" class="brand-link" aria-label="DP FILMS — Home">
+        <svg class="brand-svg" viewBox="0 0 138 24" fill="none" aria-hidden="true">
+          <path d="M2 3H10.6C16.1 3 19.6 6.4 19.6 12C19.6 17.6 16.1 21 10.6 21H2V3ZM6.5 6.7V17.3H10.3C13.4 17.3 15.1 15.3 15.1 12C15.1 8.7 13.4 6.7 10.3 6.7H6.5Z" fill="currentColor"/>
+          <path d="M23.5 3H32.5C37.1 3 39.8 5.4 39.8 9.2C39.8 13 37.1 15.4 32.5 15.4H28V21H23.5V3ZM28 6.6V11.8H32.1C34.2 11.8 35.3 10.8 35.3 9.2C35.3 7.6 34.2 6.6 32.1 6.6H28Z" fill="currentColor"/>
+          <path d="M51 3H65.5V6.8H55.5V10.4H64V14.1H55.5V21H51V3Z" fill="currentColor"/>
+          <path d="M69.5 3H74V21H69.5V3Z" fill="currentColor"/>
+          <path d="M79.5 3H84V17.1H93.2V21H79.5V3Z" fill="currentColor"/>
+          <path d="M97 3H102.3L106.7 14.3L111.1 3H116.4V21H112.2V9.8L108 20.6H105.4L101.2 9.8V21H97V3Z" fill="currentColor"/>
+          <path d="M120.2 15.5H124.5C124.7 17.1 126 17.9 128.1 17.9C130 17.9 131.2 17.1 131.2 15.8C131.2 14.4 130.1 13.9 127.4 13.3C123.7 12.5 120.9 11.3 120.9 7.9C120.9 4.7 123.6 2.7 127.7 2.7C131.9 2.7 134.7 4.7 135 8.1H130.7C130.4 6.7 129.3 6 127.6 6C125.9 6 125 6.7 125 7.7C125 8.9 126.1 9.4 128.8 10C132.7 10.8 135.4 12 135.4 15.5C135.4 19 132.5 21.3 128 21.3C123.3 21.3 120.5 19.1 120.2 15.5Z" fill="currentColor"/>
+        </svg>
       </a>
-      <nav class="desktop-nav" aria-label="Admin navigation">
+      <nav class="desktop-nav" aria-label="CMS navigation">
         <a href="/en" class="nav-item-link">Home</a>
         <a href="/en/filmography" class="nav-item-link">Filmography</a>
+        <a href="/en/projects" class="nav-item-link">Projects</a>
         <a href="/en/contact" class="nav-item-link">Contact</a>
       </nav>
       <div class="header-actions">
-        <span class="t-mono">ADMIN</span>
+        <span class="t-mono" style="color: var(--accent); font-weight: 500;">CMS STUDIO</span>
       </div>
     </div>
   </header>
 
-  <main class="page-main" style="padding-block: 40px;">
+  <main style="padding-block: 44px; min-height: calc(100vh - 140px);">
     <div class="container">
-      <section id="admin-auth-gate" class="container-narrow card-surface" style="margin-block: var(--sp-6); text-align: center;">
-        <span class="feature-kicker">Administrator Access</span>
-        <h1 style="margin-bottom: var(--sp-3);">DP.FILMS Admin</h1>
-        <p id="auth-gate-message" style="margin-bottom: var(--sp-4);">
-          Verifying administrator session. Access is strictly restricted to <strong>dominikphotofficial.lt@gmail.com</strong>.
+      <!-- Google OAuth Gate -->
+      <section id="admin-auth-gate" class="container-narrow card-surface" style="margin-block: 48px; text-align: center;">
+        <span class="feature-kicker">Protected Google OAuth Gate</span>
+        <h1 class="t-h2" style="margin: 12px 0 14px;">DP FILMS CMS</h1>
+        <p id="auth-gate-message" style="max-width: 54ch; margin: 0 auto 24px;">
+          Verifying administrator session. Access is restricted to verified <strong>@dominikphotofficial.lt</strong> Google Workspace accounts and the studio owner account.
         </p>
-        <div id="auth-gate-actions" style="display: none; justify-content: center; gap: var(--sp-3); flex-wrap: wrap;">
+        <div id="auth-gate-actions" style="display: none; justify-content: center; gap: 12px; flex-wrap: wrap;">
           <button type="button" id="btn-google-signin" class="btn-primary">Sign In with Google</button>
-          <a href="index.html" class="btn-secondary">Return Home</a>
+          <a href="/en" class="btn-secondary">Return to Site</a>
         </div>
       </section>
 
+      <!-- Authenticated CMS Workspace -->
       <section id="admin-workspace" style="display: none;">
         <div class="admin-topbar">
           <div>
-            <span class="feature-kicker">Administration</span>
-            <h1>Submissions &amp; Collaborations</h1>
+            <span class="feature-kicker">Structured Content Management System</span>
+            <h1>DP FILMS Studio</h1>
           </div>
-          <div style="display: flex; align-items: center; gap: var(--sp-3); flex-wrap: wrap;">
-            <span id="admin-user-email" style="font-size: var(--fs-sm); color: var(--text-muted);"></span>
-            <button type="button" id="btn-export-csv" class="btn-secondary btn-sm">Export CSV</button>
+          <div style="display: flex; align-items: center; gap: 12px; flex-wrap: wrap;">
+            <span id="admin-user-email" class="t-mono" style="color: var(--accent);"></span>
+            <a href="/en" target="_blank" rel="noopener noreferrer" class="btn-secondary btn-sm">View Live Site</a>
             <button type="button" id="btn-admin-signout" class="btn-secondary btn-sm">Sign Out</button>
           </div>
         </div>
 
         <div class="admin-tabs" role="tablist">
-          <button type="button" class="admin-tab active" data-view="submissions">Submissions</button>
+          <button type="button" class="admin-tab active" data-view="films">Filmography CMS</button>
+          <button type="button" class="admin-tab" data-view="projects">Creative Projects</button>
+          <button type="button" class="admin-tab" data-view="editorial">About &amp; Collaborators</button>
+          <button type="button" class="admin-tab" data-view="submissions">Submissions</button>
           <button type="button" class="admin-tab" data-view="templates">Email Templates</button>
-          <button type="button" class="admin-tab" data-view="team">Profile &amp; Collaborators</button>
         </div>
 
-        <div id="view-submissions">
-          <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: var(--sp-3); margin-bottom: var(--sp-4);">
-            <input type="text" id="admin-search" class="form-input" placeholder="Search name, country, role, message...">
-            <select id="admin-status-filter" class="form-input">
-              <option value="all">All Statuses</option>
-              <option value="new">New</option>
-              <option value="reviewing">Reviewing</option>
-              <option value="shortlisted">Shortlisted</option>
-              <option value="accepted">Accepted</option>
-              <option value="rejected">Rejected</option>
-            </select>
+        <!-- 1. FILMOGRAPHY CMS -->
+        <div id="view-films">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px;">
+            <p style="margin: 0; max-width: 62ch; font-size: 0.92rem;">
+              Structured film records synced to Firestore and live SSR pages. Strictly typed fields preserve the Swiss editorial layout.
+            </p>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <button type="button" id="btn-seed-films" class="btn-secondary btn-sm">Sync Verified Catalog (11)</button>
+              <button type="button" id="btn-new-film" class="btn-primary btn-sm">+ Add Film</button>
+            </div>
+          </div>
+
+          <div class="table-scroll-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Index</th>
+                  <th>Film Title &amp; Slug</th>
+                  <th>Role (EN)</th>
+                  <th>Year</th>
+                  <th>Video ID</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="cms-films-tbody">
+                <tr><td colspan="7" style="text-align:center;">Loading filmography...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 2. CREATIVE PROJECTS CMS -->
+        <div id="view-projects" style="display: none;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px;">
+            <p style="margin: 0; max-width: 62ch; font-size: 0.92rem;">
+              Curated asymmetric frames displayed in the Creative Projects band (respecting 2.39:1, 4:5, 16:9, and 16:5 aspect ratios).
+            </p>
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+              <button type="button" id="btn-seed-projects" class="btn-secondary btn-sm">Sync Verified Projects (3)</button>
+              <button type="button" id="btn-new-project" class="btn-primary btn-sm">+ Add Frame</button>
+            </div>
+          </div>
+
+          <div class="table-scroll-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Index</th>
+                  <th>Ratio</th>
+                  <th>Title (EN)</th>
+                  <th>Linked Film</th>
+                  <th>Status</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="cms-projects-tbody">
+                <tr><td colspan="6" style="text-align:center;">Loading creative projects...</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- 3. EDITORIAL PROFILE, ABOUT & COLLABORATORS -->
+        <div id="view-editorial" style="display: none;">
+          <div class="two-col-split">
+            <div class="card-surface">
+              <span class="feature-kicker">Firestore · siteContent/about</span>
+              <h2 class="t-h3" style="margin: 6px 0 18px;">Editorial Profile &amp; About</h2>
+              <form id="admin-profile-form" class="form-stack">
+                <div class="form-grid-2">
+                  <div>
+                    <label class="form-label" for="prof-name">Director Name *</label>
+                    <input type="text" id="prof-name" class="form-input" value="Dominik Šuškevič" maxlength="120" required>
+                  </div>
+                  <div>
+                    <label class="form-label" for="prof-contact">Public Contact Email *</label>
+                    <input type="email" id="prof-contact" class="form-input" value="info@dominikphotofficial.lt" maxlength="160" required>
+                  </div>
+                </div>
+                <div class="form-grid-2">
+                  <div>
+                    <label class="form-label" for="prof-title-en">Credentials (EN)</label>
+                    <input type="text" id="prof-title-en" class="form-input" value="Filmmaker &amp; Photographer" maxlength="160">
+                  </div>
+                  <div>
+                    <label class="form-label" for="prof-title-lt">Credentials (LT)</label>
+                    <input type="text" id="prof-title-lt" class="form-input" value="Kino kūrėjas ir fotografas" maxlength="160">
+                  </div>
+                </div>
+                <div>
+                  <label class="form-label" for="prof-portrait">Portrait URL / Upload</label>
+                  <div class="cms-upload-row">
+                    <input type="text" id="prof-portrait" class="form-input" value="/assets/media/portrait-1200.webp" maxlength="2000">
+                    <input type="file" id="prof-portrait-file" accept="image/*" style="display:none;">
+                    <button type="button" id="btn-upload-portrait" class="btn-secondary btn-sm">Upload Portrait</button>
+                  </div>
+                </div>
+                <div class="form-grid-2">
+                  <div>
+                    <label class="form-label" for="prof-hero-en">Hero Headline (EN)</label>
+                    <input type="text" id="prof-hero-en" class="form-input" value="Stillness framed with precision." maxlength="160">
+                  </div>
+                  <div>
+                    <label class="form-label" for="prof-hero-lt">Hero Headline (LT)</label>
+                    <input type="text" id="prof-hero-lt" class="form-input" value="Tyla, įrėminta tikslumu." maxlength="160">
+                  </div>
+                </div>
+                <div>
+                  <label class="form-label" for="prof-quote-en">Newsreader Italic Quote (EN)</label>
+                  <textarea id="prof-quote-en" class="form-input" rows="2" maxlength="600">“What matters most is not what you see, but what you feel when time stands still.”</textarea>
+                </div>
+                <div>
+                  <label class="form-label" for="prof-quote-lt">Newsreader Italic Quote (LT)</label>
+                  <textarea id="prof-quote-lt" class="form-input" rows="2" maxlength="600">„Svarbiausia ne tai, ką matai, o tai, ką jauti, kai laikas sustoja.“</textarea>
+                </div>
+                <div>
+                  <label class="form-label" for="prof-bio-en">Creator Bio (EN)</label>
+                  <textarea id="prof-bio-en" class="form-input" rows="3" maxlength="2000"></textarea>
+                </div>
+                <div>
+                  <label class="form-label" for="prof-bio-lt">Creator Bio (LT)</label>
+                  <textarea id="prof-bio-lt" class="form-input" rows="3" maxlength="2000"></textarea>
+                </div>
+                <div style="display: flex; align-items: center; gap: 14px;">
+                  <button type="submit" class="btn-primary btn-sm">Save Editorial Content</button>
+                  <span id="prof-status" class="t-mono" style="color: var(--accent);"></span>
+                </div>
+              </form>
+            </div>
+
+            <div class="card-surface">
+              <span class="feature-kicker">Admin-Only Directory · team</span>
+              <h2 class="t-h3" style="margin: 6px 0 18px;">Production Collaborators</h2>
+              <form id="form-add-collaborator" class="form-stack" style="margin-bottom: 20px;">
+                <div class="form-grid-2">
+                  <input type="text" id="collab-name" class="form-input" placeholder="Full Name" maxlength="120" required>
+                  <input type="email" id="collab-email" class="form-input" placeholder="Email Address" maxlength="180" required>
+                </div>
+                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                  <select id="collab-role" class="form-input" style="flex: 1;">
+                    <option value="Screenwriter">Screenwriter</option>
+                    <option value="Actor">Actor / Performer</option>
+                    <option value="Co-Director">Co-Director</option>
+                    <option value="Sound Designer">Sound Designer</option>
+                    <option value="Crew / Producer">Crew / Producer</option>
+                  </select>
+                  <button type="submit" class="btn-primary btn-sm">Add Member</button>
+                </div>
+              </form>
+              <div class="table-scroll-wrap">
+                <table class="admin-table">
+                  <thead>
+                    <tr>
+                      <th>Name &amp; Email</th>
+                      <th>Role</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody id="team-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- 4. SUBMISSIONS INBOX -->
+        <div id="view-submissions" style="display: none;">
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px;">
+            <div style="display: flex; gap: 10px; flex: 1; flex-wrap: wrap;">
+              <input type="text" id="admin-search" class="form-input" style="max-width: 320px;" placeholder="Search name, country, role, message...">
+              <select id="admin-status-filter" class="form-input" style="max-width: 200px;">
+                <option value="all">All Statuses</option>
+                <option value="new">New</option>
+                <option value="reviewing">Reviewing</option>
+                <option value="shortlisted">Shortlisted</option>
+                <option value="accepted">Accepted</option>
+                <option value="rejected">Rejected</option>
+              </select>
+            </div>
+            <button type="button" id="btn-export-csv" class="btn-secondary btn-sm">Export CSV</button>
           </div>
 
           <div class="admin-tabs" id="category-tabs">
@@ -98,25 +278,26 @@
                   </tr>
                 </thead>
                 <tbody id="submissions-tbody">
-                  <tr><td colspan="5" style="text-align:center;color:var(--text-muted);">Loading submissions...</td></tr>
+                  <tr><td colspan="5" style="text-align:center;">Loading submissions...</td></tr>
                 </tbody>
               </table>
             </div>
 
             <div class="card-surface" id="submission-detail-panel">
-              <p style="color: var(--text-muted);">Select an application row from the table to view details, edit notes, send a templated email, or export a collaboration deal memo.</p>
+              <p style="margin: 0;">Select an application row to view details, edit notes, send a templated email, or export a Deal Memo PDF.</p>
             </div>
           </div>
         </div>
 
+        <!-- 5. EMAIL TEMPLATES -->
         <div id="view-templates" style="display: none;">
-          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--sp-3); margin-bottom: var(--sp-4);">
-            <p style="font-size: var(--fs-sm); max-width: 680px;">
-              Reusable templates stored in <code>mailTemplates</code> for the Firebase Trigger Email extension. Supported placeholders: <code>{{name}}</code>, <code>{{role}}</code>, <code>{{country}}</code>, <code>{{proposalType}}</code>.
+          <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px;">
+            <p style="margin: 0; max-width: 66ch; font-size: 0.92rem;">
+              Reusable templates stored in <code>mailTemplates</code>. Placeholders: <code>{{name}}</code>, <code>{{role}}</code>, <code>{{country}}</code>, <code>{{proposalType}}</code>.
             </p>
-            <div style="display: flex; gap: var(--sp-2); flex-wrap: wrap;">
+            <div style="display: flex; gap: 10px; flex-wrap: wrap;">
               <button type="button" id="btn-seed-templates" class="btn-secondary btn-sm">Install Default Templates</button>
-              <button type="button" id="btn-new-template" class="btn-primary btn-sm">New Template</button>
+              <button type="button" id="btn-new-template" class="btn-primary btn-sm">+ New Template</button>
             </div>
           </div>
 
@@ -135,120 +316,304 @@
             </table>
           </div>
         </div>
-
-        <div id="view-team" style="display: none;">
-          <div class="two-col-split">
-            <div class="card-surface">
-              <h2 style="font-size: var(--fs-lg); margin-bottom: var(--sp-3);">Director Profile</h2>
-              <form id="admin-profile-form" class="form-stack">
-                <div class="form-group">
-                  <label class="form-label" for="prof-name">Director Name</label>
-                  <input type="text" id="prof-name" class="form-input" value="Dominik Šuškevič" required>
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="prof-title">Credentials</label>
-                  <input type="text" id="prof-title" class="form-input" value="Filmmaker &amp; Photographer">
-                </div>
-                <div class="form-group">
-                  <label class="form-label" for="prof-contact">Public Email</label>
-                  <input type="email" id="prof-contact" class="form-input" value="info@dominikphotofficial.lt">
-                </div>
-                <div style="display: flex; align-items: center; gap: var(--sp-3);">
-                  <button type="submit" class="btn-primary btn-sm">Save Profile</button>
-                  <span id="prof-status" style="font-size: var(--fs-sm); color: var(--accent);"></span>
-                </div>
-              </form>
-            </div>
-
-            <div class="card-surface">
-              <div style="display: flex; justify-content: space-between; align-items: center; gap: var(--sp-3); margin-bottom: var(--sp-3); flex-wrap: wrap;">
-                <h2 style="font-size: var(--fs-lg);">Production Collaborators</h2>
-              </div>
-              <form id="form-add-collaborator" class="form-stack" style="margin-bottom: var(--sp-4);">
-                <div class="form-grid-2">
-                  <input type="text" id="collab-name" class="form-input" placeholder="Full Name" required>
-                  <input type="email" id="collab-email" class="form-input" placeholder="Email Address" required>
-                </div>
-                <div style="display: flex; gap: var(--sp-2); flex-wrap: wrap;">
-                  <select id="collab-role" class="form-input" style="flex: 1;">
-                    <option value="Screenwriter">Screenwriter</option>
-                    <option value="Actor">Actor / Performer</option>
-                    <option value="Co-Director">Co-Director</option>
-                    <option value="Sound Designer">Sound Designer</option>
-                    <option value="Crew / Producer">Crew / Producer</option>
-                  </select>
-                  <button type="submit" class="btn-primary btn-sm">Add Member</button>
-                </div>
-              </form>
-              <div class="table-scroll-wrap">
-                <table class="admin-table">
-                  <thead>
-                    <tr>
-                      <th>Name</th>
-                      <th>Role</th>
-                      <th>Action</th>
-                    </tr>
-                  </thead>
-                  <tbody id="team-tbody"></tbody>
-                </table>
-              </div>
-            </div>
-          </div>
-        </div>
       </section>
     </div>
   </main>
 
-  <div class="admin-modal-backdrop" id="modal-send-email" role="dialog" aria-modal="true" aria-label="Send Email">
-    <div class="admin-modal-dialog">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--sp-4);">
-        <h2 style="font-size: var(--fs-lg);">Send Email via Trigger Email</h2>
-        <button type="button" class="nav-close" data-close-modal="modal-send-email" aria-label="Close">&times;</button>
+  <!-- MODAL: FILM EDITOR + STILLS UPLOADER -->
+  <div class="admin-modal-backdrop" id="modal-edit-film" role="dialog" aria-modal="true" aria-label="Edit Film Entry">
+    <div class="admin-modal-dialog" style="max-width: 860px;">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid var(--bg-dark); padding-bottom: 12px;">
+        <div>
+          <span class="feature-kicker">Structured Filmography Record</span>
+          <h2 class="t-h3" id="film-modal-title" style="margin-top: 4px;">Edit Film</h2>
+        </div>
+        <button type="button" class="nav-close" data-close-modal="modal-edit-film" aria-label="Close">&times;</button>
       </div>
-      <form id="form-send-email" class="form-stack">
+      <form id="form-save-film" class="form-stack">
         <div class="form-grid-2">
-          <div class="form-group">
-            <label class="form-label" for="send-email-to">Recipient</label>
-            <input type="text" id="send-email-to" class="form-input" readonly>
+          <div>
+            <label class="form-label" for="film-index">Display Index *</label>
+            <input type="text" id="film-index" class="form-input" placeholder="01" maxlength="10" required>
           </div>
-          <div class="form-group">
-            <label class="form-label" for="send-email-template">Template</label>
-            <select id="send-email-template" class="form-input"></select>
-          </div>
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="send-email-subject">Subject</label>
-          <input type="text" id="send-email-subject" class="form-input" required>
-        </div>
-        <div class="form-group">
-          <label class="form-label" for="send-email-text">Plain Text Body</label>
-          <textarea id="send-email-text" class="form-input" rows="7" required></textarea>
-        </div>
-        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: var(--sp-2);">
-          <button type="button" id="btn-test-self-email" class="btn-secondary btn-sm">Test Send to Self</button>
-          <div style="display: flex; gap: var(--sp-2);">
-            <button type="button" class="btn-secondary btn-sm" data-close-modal="modal-send-email">Cancel</button>
-            <button type="submit" id="btn-confirm-send" class="btn-primary btn-sm">Queue Email</button>
+          <div>
+            <label class="form-label" for="film-slug">URL Slug (lowercase, hyphens) *</label>
+            <input type="text" id="film-slug" class="form-input" placeholder="frozen-time-what-if" pattern="^[a-z0-9\-]+$" maxlength="120" required>
           </div>
         </div>
-        <div id="send-email-feedback" style="font-size: var(--fs-sm); color: var(--accent);"></div>
+
+        <div class="form-grid-2">
+          <div>
+            <label class="form-label" for="film-title">Film Title *</label>
+            <input type="text" id="film-title" class="form-input" maxlength="160" required>
+          </div>
+          <div class="form-grid-2">
+            <div>
+              <label class="form-label" for="film-year">Year *</label>
+              <input type="text" id="film-year" class="form-input" placeholder="2026" maxlength="20" required>
+            </div>
+            <div>
+              <label class="form-label" for="film-date">Release Date</label>
+              <input type="text" id="film-date" class="form-input" placeholder="2026.04.30" maxlength="30">
+            </div>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div>
+            <label class="form-label" for="film-role-en">Primary Role (EN) *</label>
+            <input type="text" id="film-role-en" class="form-input" placeholder="Director · DOP · Editor" maxlength="160" required>
+          </div>
+          <div>
+            <label class="form-label" for="film-role-lt">Primary Role (LT) *</label>
+            <input type="text" id="film-role-lt" class="form-input" placeholder="Režisierius · Operatorius" maxlength="160" required>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div>
+            <label class="form-label" for="film-loc-en">Location (EN)</label>
+            <input type="text" id="film-loc-en" class="form-input" placeholder="Cirkliškis Manor, LT" maxlength="120">
+          </div>
+          <div>
+            <label class="form-label" for="film-loc-lt">Location (LT)</label>
+            <input type="text" id="film-loc-lt" class="form-input" placeholder="Cirkliškio dvaras, LT" maxlength="120">
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div>
+            <label class="form-label" for="film-youtube">YouTube Video ID</label>
+            <input type="text" id="film-youtube" class="form-input" placeholder="bcLq-VXBpzI" maxlength="64">
+          </div>
+          <div>
+            <label class="form-label" for="film-vimeo">Vimeo Video ID</label>
+            <input type="text" id="film-vimeo" class="form-input" placeholder="Optional Vimeo numeric ID" maxlength="64">
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div>
+            <label class="form-label" for="film-imdb">IMDb ID</label>
+            <input type="text" id="film-imdb" class="form-input" placeholder="tt42315532" maxlength="32">
+          </div>
+          <div>
+            <label class="form-label" for="film-music">Music / Sound Credit</label>
+            <input type="text" id="film-music" class="form-input" maxlength="160">
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div>
+            <label class="form-label" for="film-award-en">Festival Award (EN)</label>
+            <input type="text" id="film-award-en" class="form-input" maxlength="240">
+          </div>
+          <div>
+            <label class="form-label" for="film-award-lt">Festival Award (LT)</label>
+            <input type="text" id="film-award-lt" class="form-input" maxlength="240">
+          </div>
+        </div>
+
+        <div>
+          <span class="form-label">Disciplines</span>
+          <div class="cms-disc-grid" id="film-disciplines-box">
+            <label class="cms-disc-chip"><input type="checkbox" value="directing"> Directing</label>
+            <label class="cms-disc-chip"><input type="checkbox" value="cinematography"> Cinematography</label>
+            <label class="cms-disc-chip"><input type="checkbox" value="editing"> Editing &amp; Color</label>
+            <label class="cms-disc-chip"><input type="checkbox" value="commercial"> Commercial</label>
+            <label class="cms-disc-chip"><input type="checkbox" value="photography"> Photography</label>
+            <label class="cms-disc-chip"><input type="checkbox" value="audiovisual"> Audiovisual</label>
+          </div>
+        </div>
+
+        <div>
+          <label class="form-label" for="film-poster-url">Primary Poster / Still URL &amp; Stills Uploader</label>
+          <div class="cms-upload-row">
+            <input type="text" id="film-poster-url" class="form-input" placeholder="/assets/media/frozen-time-01-1200.webp or Storage URL" maxlength="2000">
+            <input type="file" id="film-poster-file" accept="image/*" style="display:none;">
+            <button type="button" id="btn-upload-poster" class="btn-secondary btn-sm">Upload Poster Still</button>
+          </div>
+          <span id="film-poster-upload-status" class="t-mono" style="display:block; margin-top:6px; color:var(--accent);"></span>
+        </div>
+
+        <div class="form-grid-2">
+          <div>
+            <label class="form-label" for="film-logline-en">Logline (EN)</label>
+            <textarea id="film-logline-en" class="form-input" rows="2" maxlength="600"></textarea>
+          </div>
+          <div>
+            <label class="form-label" for="film-logline-lt">Logline (LT)</label>
+            <textarea id="film-logline-lt" class="form-input" rows="2" maxlength="600"></textarea>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div>
+            <label class="form-label" for="film-note-en">Director Note (EN)</label>
+            <textarea id="film-note-en" class="form-input" rows="3" maxlength="2500"></textarea>
+          </div>
+          <div>
+            <label class="form-label" for="film-note-lt">Director Note (LT)</label>
+            <textarea id="film-note-lt" class="form-input" rows="3" maxlength="2500"></textarea>
+          </div>
+        </div>
+
+        <div>
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+            <span class="form-label" style="margin:0;">Selected Stills Gallery (up to 12 frames)</span>
+            <button type="button" id="btn-add-still-row" class="btn-secondary btn-sm">+ Add Still Frame</button>
+          </div>
+          <div id="film-stills-container" class="cms-stills-list"></div>
+        </div>
+
+        <div style="display:flex; gap:20px; flex-wrap:wrap; padding-top:8px; border-top:1px solid var(--line-light);">
+          <label style="display:flex; align-items:center; gap:8px; font-family:var(--font-mono); font-size:0.78rem;">
+            <input type="checkbox" id="film-published" checked style="accent-color:var(--accent);"> Published on Live Site
+          </label>
+          <label style="display:flex; align-items:center; gap:8px; font-family:var(--font-mono); font-size:0.78rem;">
+            <input type="checkbox" id="film-featured" style="accent-color:var(--accent);"> Featured in Selected Filmography
+          </label>
+        </div>
+
+        <div style="display: flex; justify-content: space-between; align-items: center; gap: 12px; flex-wrap: wrap;">
+          <span id="film-save-feedback" class="t-mono" style="color: var(--accent);"></span>
+          <div style="display: flex; gap: 10px;">
+            <button type="button" class="btn-secondary btn-sm" data-close-modal="modal-edit-film">Cancel</button>
+            <button type="submit" class="btn-primary btn-sm">Save Film</button>
+          </div>
+        </div>
       </form>
     </div>
   </div>
 
+  <!-- MODAL: PROJECT EDITOR -->
+  <div class="admin-modal-backdrop" id="modal-edit-project" role="dialog" aria-modal="true" aria-label="Edit Creative Project">
+    <div class="admin-modal-dialog">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid var(--bg-dark); padding-bottom: 12px;">
+        <h2 class="t-h3">Edit Creative Project Frame</h2>
+        <button type="button" class="nav-close" data-close-modal="modal-edit-project" aria-label="Close">&times;</button>
+      </div>
+      <form id="form-save-project" class="form-stack">
+        <div class="form-grid-2">
+          <div>
+            <label class="form-label" for="proj-id">Project ID *</label>
+            <input type="text" id="proj-id" class="form-input" placeholder="proj-frozen-manor" pattern="^[a-zA-Z0-9_\-]+$" maxlength="120" required>
+          </div>
+          <div class="form-grid-2">
+            <div>
+              <label class="form-label" for="proj-index">Index *</label>
+              <input type="text" id="proj-index" class="form-input" placeholder="01" maxlength="10" required>
+            </div>
+            <div>
+              <label class="form-label" for="proj-ratio">Aspect Ratio *</label>
+              <select id="proj-ratio" class="form-input" required>
+                <option value="2.39:1">2.39:1 Scope</option>
+                <option value="4:5">4:5 Portrait</option>
+                <option value="16:9">16:9 Wide</option>
+                <option value="16:5">16:5 Panoramic</option>
+              </select>
+            </div>
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div>
+            <label class="form-label" for="proj-title-en">Title (EN) *</label>
+            <input type="text" id="proj-title-en" class="form-input" maxlength="180" required>
+          </div>
+          <div>
+            <label class="form-label" for="proj-title-lt">Title (LT) *</label>
+            <input type="text" id="proj-title-lt" class="form-input" maxlength="180" required>
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div>
+            <label class="form-label" for="proj-meta-en">Caption Meta (EN)</label>
+            <input type="text" id="proj-meta-en" class="form-input" maxlength="180">
+          </div>
+          <div>
+            <label class="form-label" for="proj-meta-lt">Caption Meta (LT)</label>
+            <input type="text" id="proj-meta-lt" class="form-input" maxlength="180">
+          </div>
+        </div>
+        <div>
+          <label class="form-label" for="proj-image-url">Frame Image URL &amp; Uploader *</label>
+          <div class="cms-upload-row">
+            <input type="text" id="proj-image-url" class="form-input" maxlength="2000" required>
+            <input type="file" id="proj-image-file" accept="image/*" style="display:none;">
+            <button type="button" id="btn-upload-proj-img" class="btn-secondary btn-sm">Upload Still</button>
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div>
+            <label class="form-label" for="proj-film-slug">Linked Film Slug</label>
+            <input type="text" id="proj-film-slug" class="form-input" placeholder="frozen-time-what-if" maxlength="120">
+          </div>
+          <div style="display:flex; align-items:flex-end;">
+            <label style="display:flex; align-items:center; gap:8px; font-family:var(--font-mono); font-size:0.78rem; padding-bottom:10px;">
+              <input type="checkbox" id="proj-published" checked style="accent-color:var(--accent);"> Published
+            </label>
+          </div>
+        </div>
+        <div style="display: flex; justify-content: flex-end; gap: 10px;">
+          <button type="button" class="btn-secondary btn-sm" data-close-modal="modal-edit-project">Cancel</button>
+          <button type="submit" class="btn-primary btn-sm">Save Project</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: SEND EMAIL -->
+  <div class="admin-modal-backdrop" id="modal-send-email" role="dialog" aria-modal="true" aria-label="Send Email">
+    <div class="admin-modal-dialog">
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px;">
+        <h2 class="t-h3">Send Email via Trigger Email</h2>
+        <button type="button" class="nav-close" data-close-modal="modal-send-email" aria-label="Close">&times;</button>
+      </div>
+      <form id="form-send-email" class="form-stack">
+        <div class="form-grid-2">
+          <div>
+            <label class="form-label" for="send-email-to">Recipient</label>
+            <input type="text" id="send-email-to" class="form-input" readonly>
+          </div>
+          <div>
+            <label class="form-label" for="send-email-template">Template</label>
+            <select id="send-email-template" class="form-input"></select>
+          </div>
+        </div>
+        <div>
+          <label class="form-label" for="send-email-subject">Subject</label>
+          <input type="text" id="send-email-subject" class="form-input" required>
+        </div>
+        <div>
+          <label class="form-label" for="send-email-text">Plain Text Body</label>
+          <textarea id="send-email-text" class="form-input" rows="7" required></textarea>
+        </div>
+        <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px;">
+          <button type="button" id="btn-test-self-email" class="btn-secondary btn-sm">Test Send to Self</button>
+          <div style="display: flex; gap: 10px;">
+            <button type="button" class="btn-secondary btn-sm" data-close-modal="modal-send-email">Cancel</button>
+            <button type="submit" id="btn-confirm-send" class="btn-primary btn-sm">Queue Email</button>
+          </div>
+        </div>
+        <div id="send-email-feedback" class="t-mono" style="color: var(--accent);"></div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: EDIT EMAIL TEMPLATE -->
   <div class="admin-modal-backdrop" id="modal-edit-template" role="dialog" aria-modal="true" aria-label="Edit Template">
     <div class="admin-modal-dialog">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--sp-4);">
-        <h2 style="font-size: var(--fs-lg);">Edit Email Template</h2>
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px;">
+        <h2 class="t-h3">Edit Email Template</h2>
         <button type="button" class="nav-close" data-close-modal="modal-edit-template" aria-label="Close">&times;</button>
       </div>
       <form id="form-save-template" class="form-stack">
         <div class="form-grid-2">
-          <div class="form-group">
+          <div>
             <label class="form-label" for="tmpl-id">Template ID (Slug)</label>
             <input type="text" id="tmpl-id" class="form-input" required placeholder="e.g. accepted_writer">
           </div>
-          <div class="form-group">
+          <div>
             <label class="form-label" for="tmpl-category">Category</label>
             <select id="tmpl-category" class="form-input">
               <option value="General">General</option>
@@ -259,23 +624,23 @@
             </select>
           </div>
         </div>
-        <div class="form-group">
+        <div>
           <label class="form-label" for="tmpl-name">Template Name</label>
           <input type="text" id="tmpl-name" class="form-input" required>
         </div>
-        <div class="form-group">
+        <div>
           <label class="form-label" for="tmpl-subject">Subject</label>
           <input type="text" id="tmpl-subject" class="form-input" required>
         </div>
-        <div class="form-group">
+        <div>
           <label class="form-label" for="tmpl-text">Plain Text</label>
           <textarea id="tmpl-text" class="form-input" rows="5" required></textarea>
         </div>
-        <div class="form-group">
+        <div>
           <label class="form-label" for="tmpl-html">HTML Body</label>
           <textarea id="tmpl-html" class="form-input" rows="5" required></textarea>
         </div>
-        <div style="display: flex; justify-content: flex-end; gap: var(--sp-2);">
+        <div style="display: flex; justify-content: flex-end; gap: 10px;">
           <button type="button" class="btn-secondary btn-sm" data-close-modal="modal-edit-template">Cancel</button>
           <button type="submit" class="btn-primary btn-sm">Save Template</button>
         </div>
@@ -283,14 +648,15 @@
     </div>
   </div>
 
+  <!-- MODAL: DEAL MEMO PDF -->
   <div class="admin-modal-backdrop" id="modal-agreement" role="dialog" aria-modal="true" aria-label="Collaboration Deal Memo">
     <div class="admin-modal-dialog">
-      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: var(--sp-4);">
-        <h2 style="font-size: var(--fs-lg);">Collaboration Deal Memo</h2>
+      <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px;">
+        <h2 class="t-h3">Collaboration Deal Memo</h2>
         <button type="button" class="nav-close" data-close-modal="modal-agreement" aria-label="Close">&times;</button>
       </div>
-      <div id="agreement-printable" class="card-surface" style="margin-bottom: var(--sp-4);"></div>
-      <div style="display: flex; justify-content: flex-end; gap: var(--sp-2); flex-wrap: wrap;">
+      <div id="agreement-printable" class="card-surface" style="margin-bottom: 18px;"></div>
+      <div style="display: flex; justify-content: flex-end; gap: 10px; flex-wrap: wrap;">
         <button type="button" id="btn-copy-agreement" class="btn-secondary btn-sm">Copy Text</button>
         <button type="button" id="btn-download-pdf" class="btn-primary btn-sm">Download PDF</button>
       </div>
@@ -299,14 +665,13 @@
 
   <footer class="footer-minimal">
     <div class="container">
-      <div class="footer-min-bottom" style="padding-top: 0;">
-        <div>&copy; 2026 Dominik Šuškevič · DP.FILMS Admin</div>
-        <div>Restricted Access · dominikphotofficial.lt@gmail.com</div>
+      <div class="footer-min-bottom">
+        <div>&copy; 2026 Dominik Šuškevič · DP FILMS CMS</div>
+        <div>Google Workspace OAuth Protected · @dominikphotofficial.lt</div>
       </div>
     </div>
   </footer>
 
-  <script type="module" src="script.js"></script>
   <script type="module">
     import { initializeApp, getApps, getApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
     import {
@@ -314,8 +679,11 @@
       collection,
       query,
       orderBy,
+      limit,
       onSnapshot,
       doc,
+      getDoc,
+      getDocFromServer,
       setDoc,
       addDoc,
       getDocs,
@@ -334,16 +702,42 @@
     import {
       getStorage,
       ref as storageRefFn,
+      uploadBytesResumable,
       getDownloadURL
     } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-storage.js';
-    import { firebaseConfig, FIRESTORE_COLLECTION, ADMIN_EMAIL, NOTIFICATION_EMAIL, TRIGGER_EMAIL_FROM } from './firebase-config.js';
+    import {
+      firebaseConfig,
+      FIRESTORE_COLLECTION,
+      CMS_STILLS_FOLDER,
+      ADMIN_EMAIL,
+      NOTIFICATION_EMAIL,
+      TRIGGER_EMAIL_FROM,
+      isAuthorizedAdminEmail,
+      OperationType,
+      handleFirestoreError
+    } from './firebase-config.js';
+    import { FILMS, CREATIVE_PROJECTS, SELECTED_SLUGS } from './src/catalog.js';
     import { defaultMailTemplates, renderHandlebars } from './mail-templates.js';
 
     const fbApp = getApps().length ? getApp() : initializeApp(firebaseConfig);
-    const db = getFirestore(fbApp);
+    const db = getFirestore(fbApp, firebaseConfig.firestoreDatabaseId);
     const auth = getAuth(fbApp);
     const storage = getStorage(fbApp);
 
+    // Startup Firestore connection check
+    async function testConnection() {
+      try {
+        await getDocFromServer(doc(db, 'test', 'connection'));
+      } catch (error) {
+        if (error instanceof Error && error.message.includes('the client is offline')) {
+          console.error('Please check your Firebase configuration.');
+        }
+      }
+    }
+    testConnection();
+
+    let cmsFilms = [];
+    let cmsProjects = [];
     let submissions = [];
     let selectedId = null;
     let currentCategory = 'all';
@@ -352,6 +746,9 @@
     let templatesCache = [...defaultMailTemplates];
     let currentEmailItem = null;
     let teamMembers = [];
+    let editingFilmSlug = null;
+    let editingProjectId = null;
+    let unsubscribeSubmissions = null;
 
     const authGate = document.getElementById('admin-auth-gate');
     const authMsg = document.getElementById('auth-gate-message');
@@ -365,40 +762,62 @@
       .replace(/"/g, '&quot;')
       .replace(/'/g, '&#039;');
 
-    const normalizeCategory = (item) => {
-      if (item.category) return item.category;
-      const role = String(item.role || '').toLowerCase();
-      if (role.includes('writer') || role.includes('scenar')) return 'Screenwriters';
-      if (role.includes('actor') || role.includes('actress') || role.includes('aktori')) return 'Actors';
-      if (role.includes('director') || role.includes('režisier')) return 'Directors';
-      if (role.includes('sound') || role.includes('composer') || role.includes('gars')) return 'Sound';
-      return 'Crew';
-    };
-
-    const formatDate = (item) => {
-      if (item.createdAt?.seconds) {
-        return new Date(item.createdAt.seconds * 1000).toLocaleDateString();
+    async function revalidateServerCache() {
+      try {
+        const user = auth.currentUser;
+        const token = user ? await user.getIdToken() : '';
+        await fetch('/api/cms/revalidate', {
+          method: 'POST',
+          headers: {
+            'Content-Type': 'application/json',
+            ...(token ? { Authorization: `Bearer ${token}` } : {})
+          }
+        });
+      } catch (err) {
+        console.warn('[DP FILMS CMS] Server revalidate notice:', err);
       }
-      if (item.createdAtIso) {
-        return new Date(item.createdAtIso).toLocaleDateString();
-      }
-      return 'Recent';
-    };
+    }
 
-    // Strict Google Auth Guard — No Passcode Bypass
+    async function uploadStillFile(file, onProgress) {
+      if (!file) throw new Error('No file selected');
+      if (!file.type.startsWith('image/')) throw new Error('Only image files are allowed');
+      if (file.size > 15 * 1024 * 1024) throw new Error('Image must be under 15 MB');
+      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_').slice(0, 140);
+      const path = `${CMS_STILLS_FOLDER}/${Date.now()}_${safeName}`;
+      const sRef = storageRefFn(storage, path);
+      return new Promise((resolve, reject) => {
+        const task = uploadBytesResumable(sRef, file, { contentType: file.type });
+        task.on(
+          'state_changed',
+          (snap) => {
+            if (snap.totalBytes > 0 && onProgress) {
+              onProgress(Math.round((snap.bytesTransferred / snap.totalBytes) * 100));
+            }
+          },
+          (err) => reject(err),
+          async () => {
+            const url = await getDownloadURL(sRef);
+            resolve(url);
+          }
+        );
+      });
+    }
+
+    // Strict Google OAuth Guard (@dominikphotofficial.lt or owner email)
     onAuthStateChanged(auth, (user) => {
-      if (user && user.email && user.email.toLowerCase() === ADMIN_EMAIL.toLowerCase()) {
+      if (user && user.email && user.emailVerified && isAuthorizedAdminEmail(user.email)) {
         authGate.style.display = 'none';
         workspace.style.display = 'block';
         document.getElementById('admin-user-email').textContent = user.email;
         bootDashboard();
       } else if (user && user.email) {
-        authMsg.textContent = 'Access denied for this Google account. Redirecting to DP.FILMS home...';
-        authActions.style.display = 'none';
-        setTimeout(() => { window.location.replace('index.html'); }, 900);
-      } else {
-        authMsg.textContent = 'Sign in with the authorized Google account (dominikphotofficial.lt@gmail.com) to manage submissions, email templates, and agreements.';
+        authMsg.textContent = `Access denied for ${user.email}. Only verified @dominikphotofficial.lt Google Workspace accounts or the studio owner account are permitted.`;
         authActions.style.display = 'flex';
+        workspace.style.display = 'none';
+      } else {
+        authMsg.textContent = 'Sign in with an authorized @dominikphotofficial.lt Google Workspace account to manage filmography, projects, stills, and collaboration inquiries.';
+        authActions.style.display = 'flex';
+        workspace.style.display = 'none';
       }
     });
 
@@ -413,25 +832,28 @@
     });
 
     document.getElementById('btn-admin-signout')?.addEventListener('click', async () => {
+      if (unsubscribeSubmissions) unsubscribeSubmissions();
       await signOut(auth);
-      window.location.replace('index.html');
+      window.location.replace('/en');
     });
 
-    // Primary Tab Switching
+    // Tab Switching
     document.querySelectorAll('.admin-tabs [data-view]').forEach((btn) => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('.admin-tabs [data-view]').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
         const target = btn.getAttribute('data-view');
-        document.getElementById('view-submissions').style.display = target === 'submissions' ? 'block' : 'none';
-        document.getElementById('view-templates').style.display = target === 'templates' ? 'block' : 'none';
-        document.getElementById('view-team').style.display = target === 'team' ? 'block' : 'none';
+        ['films', 'projects', 'editorial', 'submissions', 'templates'].forEach((v) => {
+          document.getElementById(`view-${v}`).style.display = v === target ? 'block' : 'none';
+        });
+        if (target === 'films') loadCmsFilms();
+        if (target === 'projects') loadCmsProjects();
+        if (target === 'editorial') loadEditorialAndTeam();
         if (target === 'templates') loadTemplates();
-        if (target === 'team') loadTeamAndProfile();
       });
     });
 
-    // Modal Helpers
+    // Modal close handlers
     document.querySelectorAll('[data-close-modal]').forEach((btn) => {
       btn.addEventListener('click', () => {
         const id = btn.getAttribute('data-close-modal');
@@ -440,15 +862,589 @@
     });
 
     function bootDashboard() {
-      const q = query(collection(db, FIRESTORE_COLLECTION), orderBy('createdAt', 'desc'));
-      onSnapshot(q, (snap) => {
-        submissions = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
-        updateCounters();
-        renderSubmissionsTable();
-      }, (err) => {
-        console.warn('[DP.FILMS Admin] Firestore listener notice:', err);
+      loadCmsFilms();
+      if (!unsubscribeSubmissions) {
+        const q = query(collection(db, FIRESTORE_COLLECTION), orderBy('createdAt', 'desc'), limit(100));
+        unsubscribeSubmissions = onSnapshot(q, (snap) => {
+          submissions = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+          updateCounters();
+          renderSubmissionsTable();
+        }, (err) => {
+          handleFirestoreError(auth, err, OperationType.LIST, FIRESTORE_COLLECTION);
+        });
+      }
+    }
+
+    // ----------------------------------------------------------------------
+    // 1. FILMOGRAPHY CMS
+    // ----------------------------------------------------------------------
+    async function loadCmsFilms() {
+      const tbody = document.getElementById('cms-films-tbody');
+      try {
+        const snap = await getDocs(query(collection(db, 'films'), limit(100)));
+        const docs = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        if (docs.length) {
+          cmsFilms = docs.sort((a, b) => String(a.index || '').localeCompare(String(b.index || ''), undefined, { numeric: true }));
+        } else {
+          cmsFilms = FILMS.map((f) => ({
+            slug: f.slug,
+            index: f.index,
+            title: f.title,
+            year: f.year,
+            date: f.date,
+            locationEn: f.location?.en || '',
+            locationLt: f.location?.lt || '',
+            roleEn: f.primaryRole?.en || '',
+            roleLt: f.primaryRole?.lt || '',
+            youtubeId: f.youtubeId || '',
+            vimeoId: f.vimeoId || '',
+            imdbId: f.imdbId || '',
+            music: f.music || '',
+            disciplines: f.disciplines || [],
+            awardEn: f.award?.en || '',
+            awardLt: f.award?.lt || '',
+            posterUrl: f.poster?.primary || '',
+            loglineEn: f.logline?.en || '',
+            loglineLt: f.logline?.lt || '',
+            noteEn: f.editorialNote?.en || '',
+            noteLt: f.editorialNote?.lt || '',
+            stills: (f.stills || []).map((s) => ({
+              url: s.primary,
+              ratio: s.ratio === 'ratio-scope' ? '2.39:1' : (s.ratio === 'ratio-portrait' ? '4:5' : '16:9'),
+              captionEn: s.caption?.en || '',
+              captionLt: s.caption?.lt || ''
+            })),
+            published: true,
+            featuredOnHome: SELECTED_SLUGS.includes(f.slug),
+            _fromStaticFallback: true
+          }));
+        }
+        renderFilmsTable();
+      } catch (err) {
+        if (tbody) tbody.innerHTML = `<tr><td colspan="7">Error loading films: ${escapeHtml(err.message)}</td></tr>`;
+        handleFirestoreError(auth, err, OperationType.LIST, 'films');
+      }
+    }
+
+    function renderFilmsTable() {
+      const tbody = document.getElementById('cms-films-tbody');
+      if (!tbody) return;
+      if (!cmsFilms.length) {
+        tbody.innerHTML = '<tr><td colspan="7" style="text-align:center;">No films yet. Click "Sync Verified Catalog" or "+ Add Film".</td></tr>';
+        return;
+      }
+      tbody.innerHTML = cmsFilms.map((f) => `
+        <tr>
+          <td class="t-mono tabular">${escapeHtml(f.index)}</td>
+          <td>
+            <strong>${escapeHtml(f.title)}</strong><br>
+            <span class="t-mono" style="opacity:0.7;">/${escapeHtml(f.slug)}</span>
+          </td>
+          <td>${escapeHtml(f.roleEn)}</td>
+          <td class="t-mono tabular">${escapeHtml(f.year)}</td>
+          <td class="t-mono">${escapeHtml(f.youtubeId || f.vimeoId || '—')}</td>
+          <td>
+            <span class="cms-status-tag ${f.published ? '' : 'is-draft'}">${f.published ? 'Published' : 'Draft'}</span>
+            ${f.featuredOnHome ? '<br><span class="t-mono">Home Featured</span>' : ''}
+          </td>
+          <td style="white-space:nowrap;">
+            <button type="button" class="btn-secondary btn-sm btn-edit-film" data-slug="${escapeHtml(f.slug)}">Edit</button>
+            ${!f._fromStaticFallback ? `<button type="button" class="btn-secondary btn-sm btn-del-film" data-slug="${escapeHtml(f.slug)}">Delete</button>` : ''}
+          </td>
+        </tr>
+      `).join('');
+
+      tbody.querySelectorAll('.btn-edit-film').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const film = cmsFilms.find((x) => x.slug === btn.dataset.slug);
+          if (film) openFilmModal(film);
+        });
+      });
+
+      tbody.querySelectorAll('.btn-del-film').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const slug = btn.dataset.slug;
+          if (!confirm(`Delete film "${slug}" from Firestore CMS?`)) return;
+          try {
+            await deleteDoc(doc(db, 'films', slug));
+            await revalidateServerCache();
+            await loadCmsFilms();
+          } catch (err) {
+            handleFirestoreError(auth, err, OperationType.DELETE, `films/${slug}`);
+          }
+        });
       });
     }
+
+    document.getElementById('btn-seed-films')?.addEventListener('click', async () => {
+      try {
+        for (const f of FILMS) {
+          const payload = {
+            slug: f.slug,
+            index: f.index,
+            title: f.title,
+            year: f.year,
+            date: f.date || f.year,
+            locationEn: f.location?.en || '',
+            locationLt: f.location?.lt || '',
+            roleEn: f.primaryRole?.en || '',
+            roleLt: f.primaryRole?.lt || '',
+            youtubeId: f.youtubeId || '',
+            vimeoId: f.vimeoId || '',
+            imdbId: f.imdbId || '',
+            music: f.music || '',
+            disciplines: f.disciplines || [],
+            awardEn: f.award?.en || '',
+            awardLt: f.award?.lt || '',
+            posterUrl: f.poster?.primary || '',
+            loglineEn: f.logline?.en || '',
+            loglineLt: f.logline?.lt || '',
+            noteEn: f.editorialNote?.en || '',
+            noteLt: f.editorialNote?.lt || '',
+            stills: (f.stills || []).slice(0, 12).map((s) => ({
+              url: s.primary,
+              ratio: s.ratio === 'ratio-scope' ? '2.39:1' : (s.ratio === 'ratio-portrait' ? '4:5' : '16:9'),
+              captionEn: s.caption?.en || '',
+              captionLt: s.caption?.lt || ''
+            })),
+            published: true,
+            featuredOnHome: SELECTED_SLUGS.includes(f.slug),
+            updatedAt: serverTimestamp()
+          };
+          await setDoc(doc(db, 'films', f.slug), payload);
+        }
+        await revalidateServerCache();
+        await loadCmsFilms();
+      } catch (err) {
+        handleFirestoreError(auth, err, OperationType.WRITE, 'films');
+      }
+    });
+
+    function addStillRowToEditor(still = { url: '', ratio: '16:9', captionEn: '', captionLt: '' }) {
+      const container = document.getElementById('film-stills-container');
+      if (!container) return;
+      if (container.children.length >= 12) return;
+      const row = document.createElement('div');
+      row.className = 'cms-still-row';
+      row.innerHTML = `
+        <div class="cms-upload-row">
+          <input type="text" class="form-input still-url" placeholder="Still Image URL" value="${escapeHtml(still.url || '')}" maxlength="2000">
+          <select class="form-input still-ratio" style="max-width:140px;">
+            <option value="16:9" ${still.ratio === '16:9' ? 'selected' : ''}>16:9 Wide</option>
+            <option value="2.39:1" ${still.ratio === '2.39:1' ? 'selected' : ''}>2.39:1 Scope</option>
+            <option value="4:5" ${still.ratio === '4:5' ? 'selected' : ''}>4:5 Portrait</option>
+          </select>
+          <input type="file" class="still-file-input" accept="image/*" style="display:none;">
+          <button type="button" class="btn-secondary btn-sm btn-upload-still">Upload</button>
+          <button type="button" class="btn-secondary btn-sm btn-remove-still">Remove</button>
+        </div>
+        <div class="form-grid-2">
+          <input type="text" class="form-input still-cap-en" placeholder="Caption (EN)" value="${escapeHtml(still.captionEn || '')}" maxlength="200">
+          <input type="text" class="form-input still-cap-lt" placeholder="Caption (LT)" value="${escapeHtml(still.captionLt || '')}" maxlength="200">
+        </div>
+      `;
+      const fileInp = row.querySelector('.still-file-input');
+      const uploadBtn = row.querySelector('.btn-upload-still');
+      const urlInp = row.querySelector('.still-url');
+      uploadBtn?.addEventListener('click', () => fileInp?.click());
+      fileInp?.addEventListener('change', async () => {
+        if (!fileInp.files?.length) return;
+        uploadBtn.textContent = 'Uploading...';
+        try {
+          const url = await uploadStillFile(fileInp.files[0]);
+          urlInp.value = url;
+          uploadBtn.textContent = 'Uploaded';
+        } catch (err) {
+          uploadBtn.textContent = 'Error';
+          alert(err.message);
+        }
+      });
+      row.querySelector('.btn-remove-still')?.addEventListener('click', () => row.remove());
+      container.appendChild(row);
+    }
+
+    function openFilmModal(film = null) {
+      editingFilmSlug = film && !film._fromStaticFallback ? film.slug : null;
+      document.getElementById('film-modal-title').textContent = film ? `Edit Film — ${film.title}` : 'Add New Film';
+      const slugEl = document.getElementById('film-slug');
+      slugEl.value = film?.slug || '';
+      slugEl.readOnly = Boolean(editingFilmSlug);
+      document.getElementById('film-index').value = film?.index || String(cmsFilms.length + 1).padStart(2, '0');
+      document.getElementById('film-title').value = film?.title || '';
+      document.getElementById('film-year').value = film?.year || '2026';
+      document.getElementById('film-date').value = film?.date || '2026';
+      document.getElementById('film-role-en').value = film?.roleEn || '';
+      document.getElementById('film-role-lt').value = film?.roleLt || '';
+      document.getElementById('film-loc-en').value = film?.locationEn || 'Lithuania';
+      document.getElementById('film-loc-lt').value = film?.locationLt || 'Lietuva';
+      document.getElementById('film-youtube').value = film?.youtubeId || '';
+      document.getElementById('film-vimeo').value = film?.vimeoId || '';
+      document.getElementById('film-imdb').value = film?.imdbId || '';
+      document.getElementById('film-music').value = film?.music || '';
+      document.getElementById('film-award-en').value = film?.awardEn || '';
+      document.getElementById('film-award-lt').value = film?.awardLt || '';
+      document.getElementById('film-poster-url').value = film?.posterUrl || '';
+      document.getElementById('film-logline-en').value = film?.loglineEn || '';
+      document.getElementById('film-logline-lt').value = film?.loglineLt || '';
+      document.getElementById('film-note-en').value = film?.noteEn || '';
+      document.getElementById('film-note-lt').value = film?.noteLt || '';
+      document.getElementById('film-published').checked = film ? film.published !== false : true;
+      document.getElementById('film-featured').checked = Boolean(film?.featuredOnHome);
+      document.getElementById('film-save-feedback').textContent = '';
+
+      const discSet = new Set(film?.disciplines || ['cinematography']);
+      document.querySelectorAll('#film-disciplines-box input[type="checkbox"]').forEach((cb) => {
+        cb.checked = discSet.has(cb.value);
+      });
+
+      const container = document.getElementById('film-stills-container');
+      container.innerHTML = '';
+      (film?.stills || []).forEach((s) => addStillRowToEditor(s));
+
+      document.getElementById('modal-edit-film').classList.add('open');
+    }
+
+    document.getElementById('btn-new-film')?.addEventListener('click', () => openFilmModal(null));
+    document.getElementById('btn-add-still-row')?.addEventListener('click', () => addStillRowToEditor());
+
+    document.getElementById('btn-upload-poster')?.addEventListener('click', () => {
+      document.getElementById('film-poster-file')?.click();
+    });
+
+    document.getElementById('film-poster-file')?.addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const status = document.getElementById('film-poster-upload-status');
+      try {
+        const url = await uploadStillFile(file, (pct) => {
+          if (status) status.textContent = `Uploading poster: ${pct}%`;
+        });
+        document.getElementById('film-poster-url').value = url;
+        if (status) status.textContent = 'Poster uploaded to Firebase Storage.';
+      } catch (err) {
+        if (status) status.textContent = `Upload failed: ${err.message}`;
+      }
+    });
+
+    document.getElementById('form-save-film')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const slug = document.getElementById('film-slug').value.trim().toLowerCase();
+      const fb = document.getElementById('film-save-feedback');
+      const disciplines = Array.from(document.querySelectorAll('#film-disciplines-box input:checked')).map((c) => c.value).slice(0, 6);
+      const stills = Array.from(document.querySelectorAll('#film-stills-container .cms-still-row'))
+        .map((row) => ({
+          url: row.querySelector('.still-url')?.value.trim() || '',
+          ratio: row.querySelector('.still-ratio')?.value || '16:9',
+          captionEn: row.querySelector('.still-cap-en')?.value.trim() || '',
+          captionLt: row.querySelector('.still-cap-lt')?.value.trim() || ''
+        }))
+        .filter((s) => s.url)
+        .slice(0, 12);
+
+      const payload = {
+        slug,
+        index: document.getElementById('film-index').value.trim().slice(0, 10),
+        title: document.getElementById('film-title').value.trim().slice(0, 160),
+        year: document.getElementById('film-year').value.trim().slice(0, 20),
+        date: document.getElementById('film-date').value.trim().slice(0, 30),
+        locationEn: document.getElementById('film-loc-en').value.trim().slice(0, 120),
+        locationLt: document.getElementById('film-loc-lt').value.trim().slice(0, 120),
+        roleEn: document.getElementById('film-role-en').value.trim().slice(0, 160),
+        roleLt: document.getElementById('film-role-lt').value.trim().slice(0, 160),
+        youtubeId: document.getElementById('film-youtube').value.trim().slice(0, 64),
+        vimeoId: document.getElementById('film-vimeo').value.trim().slice(0, 64),
+        imdbId: document.getElementById('film-imdb').value.trim().slice(0, 32),
+        music: document.getElementById('film-music').value.trim().slice(0, 160),
+        disciplines,
+        awardEn: document.getElementById('film-award-en').value.trim().slice(0, 240),
+        awardLt: document.getElementById('film-award-lt').value.trim().slice(0, 240),
+        posterUrl: document.getElementById('film-poster-url').value.trim().slice(0, 2000),
+        loglineEn: document.getElementById('film-logline-en').value.trim().slice(0, 600),
+        loglineLt: document.getElementById('film-logline-lt').value.trim().slice(0, 600),
+        noteEn: document.getElementById('film-note-en').value.trim().slice(0, 2500),
+        noteLt: document.getElementById('film-note-lt').value.trim().slice(0, 2500),
+        stills,
+        published: document.getElementById('film-published').checked,
+        featuredOnHome: document.getElementById('film-featured').checked,
+        updatedAt: serverTimestamp()
+      };
+
+      try {
+        await setDoc(doc(db, 'films', slug), payload);
+        await revalidateServerCache();
+        if (fb) fb.textContent = 'Saved.';
+        document.getElementById('modal-edit-film').classList.remove('open');
+        await loadCmsFilms();
+      } catch (err) {
+        if (fb) fb.textContent = err.message;
+        handleFirestoreError(auth, err, OperationType.WRITE, `films/${slug}`);
+      }
+    });
+
+    // ----------------------------------------------------------------------
+    // 2. CREATIVE PROJECTS CMS
+    // ----------------------------------------------------------------------
+    async function loadCmsProjects() {
+      try {
+        const snap = await getDocs(query(collection(db, 'projects'), limit(50)));
+        const docs = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        if (docs.length) {
+          cmsProjects = docs.sort((a, b) => String(a.index || '').localeCompare(String(b.index || ''), undefined, { numeric: true }));
+        } else {
+          cmsProjects = CREATIVE_PROJECTS.map((p) => ({
+            id: p.id,
+            index: p.index,
+            ratioLabel: p.ratioLabel,
+            titleEn: p.title.en,
+            titleLt: p.title.lt,
+            metaEn: p.meta.en,
+            metaLt: p.meta.lt,
+            imageUrl: p.image.primary,
+            filmSlug: p.slug,
+            published: true,
+            _fromStaticFallback: true
+          }));
+        }
+        renderProjectsTable();
+      } catch (err) {
+        handleFirestoreError(auth, err, OperationType.LIST, 'projects');
+      }
+    }
+
+    function renderProjectsTable() {
+      const tbody = document.getElementById('cms-projects-tbody');
+      if (!tbody) return;
+      tbody.innerHTML = cmsProjects.map((p) => `
+        <tr>
+          <td class="t-mono tabular">${escapeHtml(p.index)}</td>
+          <td class="t-mono">${escapeHtml(p.ratioLabel)}</td>
+          <td><strong>${escapeHtml(p.titleEn)}</strong></td>
+          <td class="t-mono">${escapeHtml(p.filmSlug || '—')}</td>
+          <td><span class="cms-status-tag ${p.published ? '' : 'is-draft'}">${p.published ? 'Published' : 'Draft'}</span></td>
+          <td style="white-space:nowrap;">
+            <button type="button" class="btn-secondary btn-sm btn-edit-proj" data-id="${escapeHtml(p.id)}">Edit</button>
+            ${!p._fromStaticFallback ? `<button type="button" class="btn-secondary btn-sm btn-del-proj" data-id="${escapeHtml(p.id)}">Delete</button>` : ''}
+          </td>
+        </tr>
+      `).join('');
+
+      tbody.querySelectorAll('.btn-edit-proj').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          const p = cmsProjects.find((x) => x.id === btn.dataset.id);
+          if (p) openProjectModal(p);
+        });
+      });
+      tbody.querySelectorAll('.btn-del-proj').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const id = btn.dataset.id;
+          if (!confirm(`Delete project "${id}"?`)) return;
+          await deleteDoc(doc(db, 'projects', id));
+          await revalidateServerCache();
+          await loadCmsProjects();
+        });
+      });
+    }
+
+    document.getElementById('btn-seed-projects')?.addEventListener('click', async () => {
+      for (const p of CREATIVE_PROJECTS) {
+        await setDoc(doc(db, 'projects', p.id), {
+          id: p.id,
+          index: p.index,
+          ratioLabel: p.ratioLabel,
+          titleEn: p.title.en,
+          titleLt: p.title.lt,
+          metaEn: p.meta.en,
+          metaLt: p.meta.lt,
+          imageUrl: p.image.primary,
+          filmSlug: p.slug,
+          published: true,
+          updatedAt: serverTimestamp()
+        });
+      }
+      await revalidateServerCache();
+      await loadCmsProjects();
+    });
+
+    function openProjectModal(proj = null) {
+      editingProjectId = proj && !proj._fromStaticFallback ? proj.id : null;
+      const idEl = document.getElementById('proj-id');
+      idEl.value = proj?.id || `proj-${Date.now()}`;
+      idEl.readOnly = Boolean(editingProjectId);
+      document.getElementById('proj-index').value = proj?.index || String(cmsProjects.length + 1).padStart(2, '0');
+      document.getElementById('proj-ratio').value = proj?.ratioLabel || '2.39:1';
+      document.getElementById('proj-title-en').value = proj?.titleEn || '';
+      document.getElementById('proj-title-lt').value = proj?.titleLt || '';
+      document.getElementById('proj-meta-en').value = proj?.metaEn || '';
+      document.getElementById('proj-meta-lt').value = proj?.metaLt || '';
+      document.getElementById('proj-image-url').value = proj?.imageUrl || '';
+      document.getElementById('proj-film-slug').value = proj?.filmSlug || '';
+      document.getElementById('proj-published').checked = proj ? proj.published !== false : true;
+      document.getElementById('modal-edit-project').classList.add('open');
+    }
+
+    document.getElementById('btn-new-project')?.addEventListener('click', () => openProjectModal(null));
+    document.getElementById('btn-upload-proj-img')?.addEventListener('click', () => document.getElementById('proj-image-file')?.click());
+    document.getElementById('proj-image-file')?.addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const url = await uploadStillFile(file);
+        document.getElementById('proj-image-url').value = url;
+      } catch (err) {
+        alert(err.message);
+      }
+    });
+
+    document.getElementById('form-save-project')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const id = document.getElementById('proj-id').value.trim();
+      await setDoc(doc(db, 'projects', id), {
+        id,
+        index: document.getElementById('proj-index').value.trim().slice(0, 10),
+        ratioLabel: document.getElementById('proj-ratio').value,
+        titleEn: document.getElementById('proj-title-en').value.trim().slice(0, 180),
+        titleLt: document.getElementById('proj-title-lt').value.trim().slice(0, 180),
+        metaEn: document.getElementById('proj-meta-en').value.trim().slice(0, 180),
+        metaLt: document.getElementById('proj-meta-lt').value.trim().slice(0, 180),
+        imageUrl: document.getElementById('proj-image-url').value.trim().slice(0, 2000),
+        filmSlug: document.getElementById('proj-film-slug').value.trim().slice(0, 120),
+        published: document.getElementById('proj-published').checked,
+        updatedAt: serverTimestamp()
+      });
+      await revalidateServerCache();
+      document.getElementById('modal-edit-project').classList.remove('open');
+      await loadCmsProjects();
+    });
+
+    // ----------------------------------------------------------------------
+    // 3. EDITORIAL PROFILE & TEAM (Firestore siteContent/about & team)
+    // ----------------------------------------------------------------------
+    async function loadEditorialAndTeam() {
+      try {
+        const snap = await getDoc(doc(db, 'siteContent', 'about'));
+        if (snap.exists()) {
+          const d = snap.data();
+          if (d.name) document.getElementById('prof-name').value = d.name;
+          if (d.publicContactEmail) document.getElementById('prof-contact').value = d.publicContactEmail;
+          if (d.titleEn) document.getElementById('prof-title-en').value = d.titleEn;
+          if (d.titleLt) document.getElementById('prof-title-lt').value = d.titleLt;
+          if (d.portraitUrl) document.getElementById('prof-portrait').value = d.portraitUrl;
+          if (d.heroHeadlineEn) document.getElementById('prof-hero-en').value = d.heroHeadlineEn;
+          if (d.heroHeadlineLt) document.getElementById('prof-hero-lt').value = d.heroHeadlineLt;
+          if (d.quoteEn) document.getElementById('prof-quote-en').value = d.quoteEn;
+          if (d.quoteLt) document.getElementById('prof-quote-lt').value = d.quoteLt;
+          if (d.bioEn) document.getElementById('prof-bio-en').value = d.bioEn;
+          if (d.bioLt) document.getElementById('prof-bio-lt').value = d.bioLt;
+        }
+      } catch (err) {
+        console.warn('[DP FILMS CMS] siteContent read notice:', err);
+      }
+
+      try {
+        const snap = await getDocs(query(collection(db, 'team'), limit(50)));
+        teamMembers = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+      } catch (err) {
+        handleFirestoreError(auth, err, OperationType.LIST, 'team');
+      }
+      renderTeamTable();
+    }
+
+    document.getElementById('btn-upload-portrait')?.addEventListener('click', () => document.getElementById('prof-portrait-file')?.click());
+    document.getElementById('prof-portrait-file')?.addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      try {
+        const url = await uploadStillFile(file);
+        document.getElementById('prof-portrait').value = url;
+      } catch (err) {
+        alert(err.message);
+      }
+    });
+
+    document.getElementById('admin-profile-form')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const statusEl = document.getElementById('prof-status');
+      try {
+        await setDoc(doc(db, 'siteContent', 'about'), {
+          name: document.getElementById('prof-name').value.trim().slice(0, 120),
+          publicContactEmail: document.getElementById('prof-contact').value.trim().slice(0, 160),
+          titleEn: document.getElementById('prof-title-en').value.trim().slice(0, 160),
+          titleLt: document.getElementById('prof-title-lt').value.trim().slice(0, 160),
+          portraitUrl: document.getElementById('prof-portrait').value.trim().slice(0, 2000),
+          heroHeadlineEn: document.getElementById('prof-hero-en').value.trim().slice(0, 160),
+          heroHeadlineLt: document.getElementById('prof-hero-lt').value.trim().slice(0, 160),
+          quoteEn: document.getElementById('prof-quote-en').value.trim().slice(0, 600),
+          quoteLt: document.getElementById('prof-quote-lt').value.trim().slice(0, 600),
+          bioEn: document.getElementById('prof-bio-en').value.trim().slice(0, 2000),
+          bioLt: document.getElementById('prof-bio-lt').value.trim().slice(0, 2000),
+          updatedAt: serverTimestamp()
+        });
+        await revalidateServerCache();
+        if (statusEl) {
+          statusEl.textContent = 'Saved & Synced';
+          setTimeout(() => { statusEl.textContent = ''; }, 2500);
+        }
+      } catch (err) {
+        handleFirestoreError(auth, err, OperationType.WRITE, 'siteContent/about');
+      }
+    });
+
+    function renderTeamTable() {
+      const tbody = document.getElementById('team-tbody');
+      if (!tbody) return;
+      if (!teamMembers.length) {
+        tbody.innerHTML = '<tr><td colspan="3" style="text-align:center;">No collaborators recorded in Firestore yet.</td></tr>';
+        return;
+      }
+      tbody.innerHTML = teamMembers.map((m) => `
+        <tr>
+          <td><strong>${escapeHtml(m.name)}</strong><br><span class="t-mono" style="opacity:0.7;">${escapeHtml(m.email)}</span></td>
+          <td>${escapeHtml(m.role)}</td>
+          <td><button type="button" class="btn-secondary btn-sm btn-del-collab" data-id="${escapeHtml(m.id)}">Remove</button></td>
+        </tr>
+      `).join('');
+
+      tbody.querySelectorAll('.btn-del-collab').forEach((btn) => {
+        btn.addEventListener('click', async () => {
+          const id = btn.dataset.id;
+          await deleteDoc(doc(db, 'team', id));
+          teamMembers = teamMembers.filter((m) => m.id !== id);
+          renderTeamTable();
+        });
+      });
+    }
+
+    document.getElementById('form-add-collaborator')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const name = document.getElementById('collab-name').value.trim().slice(0, 120);
+      const email = document.getElementById('collab-email').value.trim().toLowerCase().slice(0, 180);
+      const role = document.getElementById('collab-role').value.slice(0, 80);
+      const id = `member_${Date.now()}`;
+      const member = { name, email, role, permission: 'Collaborator', status: 'Active', updatedAt: serverTimestamp() };
+      await setDoc(doc(db, 'team', id), member);
+      teamMembers.push({ id, ...member });
+      e.target.reset();
+      renderTeamTable();
+    });
+
+    // ----------------------------------------------------------------------
+    // 4. SUBMISSIONS INBOX
+    // ----------------------------------------------------------------------
+    const normalizeCategory = (item) => {
+      if (item.category) return item.category;
+      const role = String(item.role || '').toLowerCase();
+      if (role.includes('writer') || role.includes('scenar')) return 'Screenwriters';
+      if (role.includes('actor') || role.includes('actress') || role.includes('aktori')) return 'Actors';
+      if (role.includes('director') || role.includes('režisier')) return 'Directors';
+      if (role.includes('sound') || role.includes('composer') || role.includes('gars')) return 'Sound';
+      return 'Crew';
+    };
+
+    const formatDate = (item) => {
+      if (item.createdAt?.seconds) return new Date(item.createdAt.seconds * 1000).toLocaleDateString();
+      if (item.createdAtIso) return new Date(item.createdAtIso).toLocaleDateString();
+      return 'Recent';
+    };
 
     function updateCounters() {
       const counts = { all: submissions.length, Screenwriters: 0, Actors: 0, Directors: 0, Sound: 0, Crew: 0 };
@@ -479,24 +1475,22 @@
       const tbody = document.getElementById('submissions-tbody');
       const rows = getFilteredSubmissions();
       if (!rows.length) {
-        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;color:var(--text-muted);">No matching submissions found.</td></tr>';
+        tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;">No matching submissions found.</td></tr>';
         return;
       }
-
       tbody.innerHTML = rows.map((s) => `
-        <tr data-id="${escapeHtml(s.id)}" class="${s.id === selectedId ? 'selected' : ''}">
+        <tr data-id="${escapeHtml(s.id)}" class="${s.id === selectedId ? 'selected-row' : ''}">
           <td><strong>${escapeHtml(s.name)}</strong></td>
-          <td>${escapeHtml(s.role || '')}<br><span style="font-size:var(--fs-xs);color:var(--text-faint);">${escapeHtml(normalizeCategory(s))}</span></td>
+          <td>${escapeHtml(s.role || '')}<br><span class="t-mono" style="opacity:0.7;">${escapeHtml(normalizeCategory(s))}</span></td>
           <td>${escapeHtml(s.country || '—')}</td>
-          <td style="text-transform:uppercase;font-size:var(--fs-xs);font-weight:600;color:var(--accent);">${escapeHtml(s.status || 'new')}</td>
-          <td style="white-space:nowrap;font-variant-numeric:tabular-nums;">${escapeHtml(formatDate(s))}</td>
+          <td class="t-mono" style="color:var(--accent); text-transform:uppercase;">${escapeHtml(s.status || 'new')}</td>
+          <td class="t-mono tabular">${escapeHtml(formatDate(s))}</td>
         </tr>
       `).join('');
 
       tbody.querySelectorAll('tr[data-id]').forEach((tr) => {
         tr.addEventListener('click', () => {
-          const id = tr.getAttribute('data-id');
-          const item = submissions.find((s) => s.id === id);
+          const item = submissions.find((s) => s.id === tr.dataset.id);
           if (item) selectSubmission(item);
         });
       });
@@ -513,10 +1507,10 @@
       const panel = document.getElementById('submission-detail-panel');
       const status = item.status || 'new';
       panel.innerHTML = `
-        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:var(--sp-3);">
+        <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
           <div>
             <span class="feature-kicker">${escapeHtml(normalizeCategory(item))}</span>
-            <h2 style="font-size:var(--fs-lg);">${escapeHtml(item.name)}</h2>
+            <h2 class="t-h3" style="margin-top:4px;">${escapeHtml(item.name)}</h2>
           </div>
           <select id="detail-status-select" class="form-input" style="width:auto;min-width:150px;">
             <option value="new" ${status === 'new' ? 'selected' : ''}>New</option>
@@ -527,37 +1521,37 @@
           </select>
         </div>
 
-        <div class="meta-rows" style="margin-bottom:var(--sp-4);">
+        <div class="meta-rows" style="margin-bottom:18px;">
           <div class="meta-row"><span class="meta-label">Role</span><span class="meta-value">${escapeHtml(item.role)}</span></div>
           <div class="meta-row"><span class="meta-label">Country</span><span class="meta-value">${escapeHtml(item.country)}</span></div>
           <div class="meta-row"><span class="meta-label">Proposal</span><span class="meta-value">${escapeHtml(item.type)}</span></div>
           <div class="meta-row"><span class="meta-label">Contact</span><span class="meta-value">${escapeHtml(item.contactType || '')}: ${escapeHtml(item.handle || item.contact)}</span></div>
-          ${item.fileName ? `<div class="meta-row"><span class="meta-label">Attachment</span><span class="meta-value" id="admin-attachment-slot">${item.fileUrl ? `<a href="${escapeHtml(item.fileUrl)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline;">${escapeHtml(item.fileName)} ↗</a>` : escapeHtml(item.fileName)}</span></div>` : ''}
+          ${item.fileName ? `<div class="meta-row"><span class="meta-label">Attachment</span><span class="meta-value" id="admin-attachment-slot">${escapeHtml(item.fileName)}</span></div>` : ''}
         </div>
 
-        <div style="margin-bottom:var(--sp-4);">
-          <div class="form-label" style="margin-bottom:6px;">Pitch / Message</div>
-          <div class="notice-box" style="white-space:pre-wrap;font-size:var(--fs-sm);">${escapeHtml(item.message)}</div>
+        <div style="margin-bottom:18px;">
+          <div class="form-label">Pitch / Message</div>
+          <div class="notice-box" style="white-space:pre-wrap;">${escapeHtml(item.message)}</div>
         </div>
 
-        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:var(--sp-4);">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:18px;">
           <button type="button" id="btn-reply-email" class="btn-primary btn-sm">Reply via Template</button>
           <button type="button" id="btn-deal-memo" class="btn-secondary btn-sm">Deal Memo PDF</button>
           <button type="button" id="btn-delete-sub" class="btn-secondary btn-sm">Delete</button>
         </div>
 
-        <div class="form-group" style="margin-bottom:var(--sp-4);">
+        <div style="margin-bottom:18px;">
           <label class="form-label" for="detail-notes">Internal Notes</label>
           <textarea id="detail-notes" class="form-input" rows="3">${escapeHtml(item.notes || '')}</textarea>
-          <div style="display:flex;align-items:center;gap:10px;margin-top:6px;">
+          <div style="display:flex;align-items:center;gap:10px;margin-top:8px;">
             <button type="button" id="btn-save-notes" class="btn-secondary btn-sm">Save Notes</button>
-            <span id="notes-feedback" style="font-size:var(--fs-xs);color:var(--accent);"></span>
+            <span id="notes-feedback" class="t-mono" style="color:var(--accent);"></span>
           </div>
         </div>
 
         <div>
-          <div class="form-label" style="margin-bottom:6px;">Email Delivery Status</div>
-          <div id="delivery-log" style="font-size:var(--fs-xs);color:var(--text-muted);">Checking mail queue...</div>
+          <div class="form-label">Email Delivery Status</div>
+          <div id="delivery-log" class="t-mono" style="opacity:0.8;">Checking mail queue...</div>
         </div>
       `;
 
@@ -568,7 +1562,7 @@
       });
 
       document.getElementById('btn-save-notes')?.addEventListener('click', async () => {
-        const val = document.getElementById('detail-notes').value;
+        const val = document.getElementById('detail-notes').value.slice(0, 5000);
         item.notes = val;
         await updateDoc(doc(db, FIRESTORE_COLLECTION, item.id), { notes: val });
         const fb = document.getElementById('notes-feedback');
@@ -582,30 +1576,23 @@
         if (!confirm('Delete this submission permanently?')) return;
         await deleteDoc(doc(db, FIRESTORE_COLLECTION, item.id));
         selectedId = null;
-        panel.innerHTML = '<p style="color:var(--text-muted);">Submission deleted.</p>';
+        panel.innerHTML = '<p style="margin:0;">Submission deleted.</p>';
       });
 
       document.getElementById('btn-reply-email')?.addEventListener('click', () => openSendEmailModal(item));
       document.getElementById('btn-deal-memo')?.addEventListener('click', () => openAgreementModal(item));
 
-      if (item.fileName && !item.fileUrl && item.storagePath) {
+      if (item.fileName && item.storagePath) {
         const slot = document.getElementById('admin-attachment-slot');
         if (slot) {
-          slot.textContent = `${item.fileName} (loading download link...)`;
           getDownloadURL(storageRefFn(storage, item.storagePath))
             .then((url) => {
               if (selectedId !== item.id) return;
-              item.fileUrl = url;
-              slot.innerHTML = `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline;">${escapeHtml(item.fileName)} ↗</a>`;
+              slot.innerHTML = `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline;">${escapeHtml(item.fileName)} -></a>`;
             })
-            .catch((err) => {
-              if (selectedId !== item.id) return;
-              console.error('[DP.FILMS Admin] Attachment download URL error:', err);
-              slot.textContent = `${item.fileName} (${err?.code || 'download unavailable'})`;
-            });
+            .catch(() => {});
         }
       }
-
       loadDeliveryLog(item.id);
     }
 
@@ -613,7 +1600,7 @@
       const box = document.getElementById('delivery-log');
       if (!box) return;
       try {
-        const q = query(collection(db, 'mail'), where('submissionId', '==', submissionId));
+        const q = query(collection(db, 'mail'), where('submissionId', '==', submissionId), limit(20));
         const snap = await getDocs(q);
         if (snap.empty) {
           box.textContent = 'No messages queued yet.';
@@ -622,22 +1609,18 @@
         box.innerHTML = snap.docs.map((d) => {
           const data = d.data();
           const state = data.delivery?.state || 'QUEUED';
-          const errDetail = data.delivery?.error ? `<div style="color:#8b2635;margin-top:4px;">Error: ${escapeHtml(data.delivery.error)}</div>` : '';
-          const fromLine = data.from ? `<div style="color:var(--text-faint);">From: ${escapeHtml(data.from)}</div>` : '';
-          return `<div style="padding:8px 0;border-bottom:1px solid var(--border);"><strong>${escapeHtml(data.message?.subject || 'Email')}</strong> → ${escapeHtml((data.to || []).join(', '))} (<strong>${escapeHtml(state)}</strong>)${fromLine}${errDetail}</div>`;
+          return `<div style="padding:8px 0;border-bottom:1px solid var(--line-light);"><strong>${escapeHtml(data.message?.subject || 'Email')}</strong> -> ${escapeHtml((data.to || []).join(', '))} (<strong>${escapeHtml(state)}</strong>)</div>`;
         }).join('');
       } catch (err) {
-        console.error('[DP.FILMS Admin] Failed loading mail delivery log:', err);
-        box.textContent = `Unable to load mail delivery status: ${err?.message || 'Permission or query error'}`;
+        box.textContent = `Unable to load delivery status: ${err.message}`;
       }
     }
 
-    // Category tabs & search/status filters
     document.querySelectorAll('#category-tabs [data-cat]').forEach((btn) => {
       btn.addEventListener('click', () => {
         document.querySelectorAll('#category-tabs [data-cat]').forEach((b) => b.classList.remove('active'));
         btn.classList.add('active');
-        currentCategory = btn.getAttribute('data-cat') || 'all';
+        currentCategory = btn.dataset.cat || 'all';
         renderSubmissionsTable();
       });
     });
@@ -652,19 +1635,13 @@
       renderSubmissionsTable();
     });
 
-    // Export CSV
     document.getElementById('btn-export-csv')?.addEventListener('click', () => {
       const rows = getFilteredSubmissions();
       const csvLines = [['Name', 'Country', 'Role', 'Category', 'Type', 'Contact', 'Status', 'Message']];
       rows.forEach((s) => {
         csvLines.push([
-          s.name || '',
-          s.country || '',
-          s.role || '',
-          normalizeCategory(s),
-          s.type || '',
-          s.handle || s.contact || '',
-          s.status || 'new',
+          s.name || '', s.country || '', s.role || '', normalizeCategory(s),
+          s.type || '', s.handle || s.contact || '', s.status || 'new',
           (s.message || '').replace(/\r?\n/g, ' ')
         ].map((v) => `"${String(v).replace(/"/g, '""')}"`).join(','));
       });
@@ -677,22 +1654,23 @@
       URL.revokeObjectURL(url);
     });
 
-    // Email Templates Management
+    // ----------------------------------------------------------------------
+    // 5. EMAIL TEMPLATES & MODAL
+    // ----------------------------------------------------------------------
     async function loadTemplates() {
       try {
-        const snap = await getDocs(collection(db, 'mailTemplates'));
+        const snap = await getDocs(query(collection(db, 'mailTemplates'), limit(50)));
         const list = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
         templatesCache = list.length ? list : [...defaultMailTemplates];
       } catch {
         templatesCache = [...defaultMailTemplates];
       }
-
       const tbody = document.getElementById('templates-tbody');
       if (!tbody) return;
       tbody.innerHTML = templatesCache.map((t) => `
         <tr>
           <td><code>${escapeHtml(t.id)}</code></td>
-          <td><strong>${escapeHtml(t.name || t.title || t.id)}</strong></td>
+          <td><strong>${escapeHtml(t.name || t.id)}</strong></td>
           <td>${escapeHtml(t.category || 'General')}</td>
           <td>${escapeHtml(t.subject || '')}</td>
           <td style="white-space:nowrap;">
@@ -703,7 +1681,7 @@
 
       tbody.querySelectorAll('.btn-edit-tmpl').forEach((btn) => {
         btn.addEventListener('click', () => {
-          const tmpl = templatesCache.find((x) => x.id === btn.getAttribute('data-id'));
+          const tmpl = templatesCache.find((x) => x.id === btn.dataset.id);
           if (tmpl) openEditTemplateModal(tmpl);
         });
       });
@@ -711,7 +1689,7 @@
 
     document.getElementById('btn-seed-templates')?.addEventListener('click', async () => {
       for (const tmpl of defaultMailTemplates) {
-        await setDoc(doc(db, 'mailTemplates', tmpl.id), tmpl);
+        await setDoc(doc(db, 'mailTemplates', tmpl.id), { ...tmpl, updatedAt: new Date().toISOString() });
       }
       await loadTemplates();
     });
@@ -720,7 +1698,7 @@
       document.getElementById('tmpl-id').value = tmpl?.id || '';
       document.getElementById('tmpl-id').readOnly = Boolean(tmpl?.id);
       document.getElementById('tmpl-category').value = tmpl?.category || 'General';
-      document.getElementById('tmpl-name').value = tmpl?.name || tmpl?.title || '';
+      document.getElementById('tmpl-name').value = tmpl?.name || '';
       document.getElementById('tmpl-subject').value = tmpl?.subject || '';
       document.getElementById('tmpl-text').value = tmpl?.text || '';
       document.getElementById('tmpl-html').value = tmpl?.html || '';
@@ -732,21 +1710,19 @@
     document.getElementById('form-save-template')?.addEventListener('submit', async (e) => {
       e.preventDefault();
       const id = document.getElementById('tmpl-id').value.trim();
-      const obj = {
+      await setDoc(doc(db, 'mailTemplates', id), {
         id,
         category: document.getElementById('tmpl-category').value,
-        name: document.getElementById('tmpl-name').value.trim(),
-        subject: document.getElementById('tmpl-subject').value.trim(),
-        text: document.getElementById('tmpl-text').value,
-        html: document.getElementById('tmpl-html').value,
+        name: document.getElementById('tmpl-name').value.trim().slice(0, 100),
+        subject: document.getElementById('tmpl-subject').value.trim().slice(0, 250),
+        text: document.getElementById('tmpl-text').value.slice(0, 15000),
+        html: document.getElementById('tmpl-html').value.slice(0, 30000),
         updatedAt: new Date().toISOString()
-      };
-      await setDoc(doc(db, 'mailTemplates', id), obj);
+      });
       document.getElementById('modal-edit-template').classList.remove('open');
       await loadTemplates();
     });
 
-    // Send Email Modal
     async function openSendEmailModal(item) {
       currentEmailItem = item;
       if (templatesCache.length === defaultMailTemplates.length) {
@@ -756,7 +1732,7 @@
       document.getElementById('send-email-feedback').textContent = '';
 
       const sel = document.getElementById('send-email-template');
-      sel.innerHTML = templatesCache.map((t) => `<option value="${escapeHtml(t.id)}">${escapeHtml(t.name || t.title || t.id)} (${escapeHtml(t.category || 'General')})</option>`).join('');
+      sel.innerHTML = templatesCache.map((t) => `<option value="${escapeHtml(t.id)}">${escapeHtml(t.name || t.id)} (${escapeHtml(t.category || 'General')})</option>`).join('');
 
       const applyTemplate = () => {
         const tmpl = templatesCache.find((t) => t.id === sel.value) || templatesCache[0];
@@ -781,7 +1757,7 @@
       const fb = document.getElementById('send-email-feedback');
       const subject = document.getElementById('send-email-subject').value.trim();
       const text = document.getElementById('send-email-text').value;
-      const html = `<div style="font-family:Montserrat,Arial,sans-serif;padding:24px;white-space:pre-wrap;">${escapeHtml(text)}</div>`;
+      const html = `<div style="font-family:Archivo,Arial,sans-serif;padding:24px;white-space:pre-wrap;">${escapeHtml(text)}</div>`;
       try {
         await addDoc(collection(db, 'mail'), {
           from: TRIGGER_EMAIL_FROM,
@@ -790,16 +1766,9 @@
           message: { subject: `[TEST] ${subject}`, text, html },
           createdAt: serverTimestamp()
         });
-        if (fb) {
-          fb.style.color = 'var(--accent)';
-          fb.textContent = `Test copy queued to ${ADMIN_EMAIL} from ${TRIGGER_EMAIL_FROM}.`;
-        }
+        if (fb) fb.textContent = `Test copy queued to ${ADMIN_EMAIL}.`;
       } catch (err) {
-        console.error('[DP.FILMS Admin] Test email queue error:', err);
-        if (fb) {
-          fb.style.color = '#8b2635';
-          fb.textContent = `Firestore queue error: ${err?.message || err}`;
-        }
+        if (fb) fb.textContent = `Queue error: ${err.message}`;
       }
     });
 
@@ -809,57 +1778,42 @@
       const fb = document.getElementById('send-email-feedback');
       const toAddr = document.getElementById('send-email-to').value.trim();
       if (!toAddr.includes('@')) {
-        if (fb) {
-          fb.style.color = '#8b2635';
-          fb.textContent = 'Recipient must be a valid email address.';
-        }
+        if (fb) fb.textContent = 'Recipient must be a valid email address.';
         return;
       }
       const subject = document.getElementById('send-email-subject').value.trim();
       const text = document.getElementById('send-email-text').value;
-      const html = `<div style="font-family:Montserrat,Arial,sans-serif;max-width:600px;margin:0 auto;padding:24px;border:1px solid #e8e8e8;line-height:1.65;white-space:pre-wrap;">${escapeHtml(text)}</div>`;
-      try {
-        await addDoc(collection(db, 'mail'), {
-          from: TRIGGER_EMAIL_FROM,
-          to: [toAddr],
-          replyTo: NOTIFICATION_EMAIL,
-          message: { subject, text, html },
-          submissionId: currentEmailItem.id,
-          createdAt: serverTimestamp()
-        });
-        if (fb) {
-          fb.style.color = 'var(--accent)';
-          fb.textContent = `Queued to ${toAddr} from ${TRIGGER_EMAIL_FROM}.`;
-        }
-        setTimeout(() => {
-          document.getElementById('modal-send-email').classList.remove('open');
-          loadDeliveryLog(currentEmailItem.id);
-        }, 900);
-      } catch (err) {
-        console.error('[DP.FILMS Admin] Send email queue error:', err);
-        if (fb) {
-          fb.style.color = '#8b2635';
-          fb.textContent = `Firestore queue error: ${err?.message || err}`;
-        }
-      }
+      const html = `<div style="font-family:Archivo,Arial,sans-serif;max-width:600px;margin:0 auto;padding:24px;border:1px solid #111313;line-height:1.65;white-space:pre-wrap;">${escapeHtml(text)}</div>`;
+      await addDoc(collection(db, 'mail'), {
+        from: TRIGGER_EMAIL_FROM,
+        to: [toAddr],
+        replyTo: NOTIFICATION_EMAIL,
+        message: { subject, text, html },
+        submissionId: currentEmailItem.id,
+        createdAt: serverTimestamp()
+      });
+      if (fb) fb.textContent = `Queued to ${toAddr}.`;
+      setTimeout(() => {
+        document.getElementById('modal-send-email').classList.remove('open');
+        loadDeliveryLog(currentEmailItem.id);
+      }, 800);
     });
 
-    // Deal Memo PDF Modal
     function openAgreementModal(item) {
       const box = document.getElementById('agreement-printable');
       const dateStr = new Date().toISOString().slice(0, 10);
       box.innerHTML = `
         <div style="border-bottom:2px solid #113939;padding-bottom:12px;margin-bottom:16px;">
-          <div style="font-size:11px;letter-spacing:0.25em;text-transform:uppercase;color:#113939;font-weight:600;">DP.FILMS · Collaboration Deal Memo</div>
+          <div style="font-size:11px;letter-spacing:0.2em;text-transform:uppercase;color:#113939;font-weight:700;">DP FILMS · Collaboration Deal Memo</div>
           <h3 style="margin-top:6px;">Short Film Production &amp; Screen Credit Agreement</h3>
-          <div style="font-size:12px;color:#6b6b6b;">Date: ${dateStr} · Reference: DP-${escapeHtml(item.id.slice(0, 8).toUpperCase())}</div>
+          <div style="font-size:12px;color:#113939;">Date: ${dateStr} · Reference: DP-${escapeHtml(item.id.slice(0, 8).toUpperCase())}</div>
         </div>
-        <p style="margin-bottom:12px;font-size:14px;"><strong>Producer / Director:</strong> Dominik Šuškevič (DP.FILMS) · Lithuania · info@dominikphotofficial.lt</p>
+        <p style="margin-bottom:12px;font-size:14px;"><strong>Producer / Director:</strong> Dominik Šuškevič (DP FILMS) · Lithuania · info@dominikphotofficial.lt</p>
         <p style="margin-bottom:16px;font-size:14px;"><strong>Collaborator:</strong> ${escapeHtml(item.name)} · Role: ${escapeHtml(item.role)} · Country: ${escapeHtml(item.country)}</p>
         <p style="margin-bottom:12px;font-size:14px;"><strong>1. Guaranteed Screen Credit:</strong> Collaborator shall receive official opening and/or closing title credit as "${escapeHtml(item.name)} — ${escapeHtml(item.role)}" across all festival screenings and digital releases.</p>
-        <p style="margin-bottom:12px;font-size:14px;"><strong>2. Intellectual Property:</strong> Author retains 100% moral copyright over original writing/compositions and grants DP.FILMS a non-exclusive production license for this film.</p>
+        <p style="margin-bottom:12px;font-size:14px;"><strong>2. Intellectual Property:</strong> Author retains 100% moral copyright over original writing/compositions and grants DP FILMS a non-exclusive production license for this film.</p>
         <p style="margin-bottom:24px;font-size:14px;"><strong>3. Deliverables:</strong> Both parties commit to respectful communication and delivery of agreed creative elements. Master video files and stills will be shared for showreel use.</p>
-        <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;font-size:13px;padding-top:16px;border-top:1px solid #e8e8e8;">
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:24px;font-size:13px;padding-top:16px;border-top:1px solid #111313;">
           <div><strong>Dominik Šuškevič</strong><br><br>__________________________</div>
           <div><strong>${escapeHtml(item.name)}</strong><br><br>__________________________</div>
         </div>
@@ -879,97 +1833,6 @@
       } else {
         window.print();
       }
-    });
-
-    // Team & Profile API
-    async function loadTeamAndProfile() {
-      try {
-        const resProf = await fetch('/api/admin/profile');
-        if (resProf.ok) {
-          const data = await resProf.json();
-          if (data.profile) {
-            document.getElementById('prof-name').value = data.profile.name || 'Dominik Šuškevič';
-            document.getElementById('prof-title').value = data.profile.title || '';
-            document.getElementById('prof-contact').value = data.profile.publicContactEmail || 'info@dominikphotofficial.lt';
-          }
-        }
-      } catch {}
-
-      try {
-        const resTeam = await fetch('/api/admin/team');
-        if (resTeam.ok) {
-          const data = await resTeam.json();
-          teamMembers = data.team || [];
-        }
-      } catch {}
-      renderTeamTable();
-    }
-
-    function renderTeamTable() {
-      const tbody = document.getElementById('team-tbody');
-      if (!tbody) return;
-      if (!teamMembers.length) {
-        tbody.innerHTML = '<tr><td colspan="3" style="text-align:center;color:var(--text-muted);">No additional collaborators listed.</td></tr>';
-        return;
-      }
-      tbody.innerHTML = teamMembers.map((m) => `
-        <tr>
-          <td><strong>${escapeHtml(m.name)}</strong><br><span style="font-size:var(--fs-xs);color:var(--text-muted);">${escapeHtml(m.email)}</span></td>
-          <td>${escapeHtml(m.role)}</td>
-          <td>${m.id !== 'team_owner' ? `<button type="button" class="btn-secondary btn-sm btn-del-collab" data-id="${escapeHtml(m.id)}">Remove</button>` : 'Owner'}</td>
-        </tr>
-      `).join('');
-
-      tbody.querySelectorAll('.btn-del-collab').forEach((btn) => {
-        btn.addEventListener('click', async () => {
-          const id = btn.getAttribute('data-id');
-          await fetch(`/api/admin/team/${id}`, { method: 'DELETE' }).catch(() => {});
-          teamMembers = teamMembers.filter((m) => m.id !== id);
-          renderTeamTable();
-        });
-      });
-    }
-
-    document.getElementById('admin-profile-form')?.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      await fetch('/api/admin/profile', {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({
-          name: document.getElementById('prof-name').value.trim(),
-          title: document.getElementById('prof-title').value.trim(),
-          publicContactEmail: document.getElementById('prof-contact').value.trim()
-        })
-      }).catch(() => {});
-      const statusEl = document.getElementById('prof-status');
-      if (statusEl) {
-        statusEl.textContent = 'Saved';
-        setTimeout(() => { statusEl.textContent = ''; }, 2000);
-      }
-    });
-
-    document.getElementById('form-add-collaborator')?.addEventListener('submit', async (e) => {
-      e.preventDefault();
-      const name = document.getElementById('collab-name').value.trim();
-      const email = document.getElementById('collab-email').value.trim();
-      const role = document.getElementById('collab-role').value;
-      try {
-        const res = await fetch('/api/admin/team', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({ name, email, role })
-        });
-        if (res.ok) {
-          const data = await res.json();
-          if (data.member) teamMembers.push(data.member);
-        } else {
-          teamMembers.push({ id: `local_${Date.now()}`, name, email, role });
-        }
-      } catch {
-        teamMembers.push({ id: `local_${Date.now()}`, name, email, role });
-      }
-      e.target.reset();
-      renderTeamTable();
     });
   </script>
 </body>

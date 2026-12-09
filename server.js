@@ -1,7 +1,28 @@
 import express from 'express';
+import compression from 'compression';
 import path from 'path';
 import fs from 'fs';
 import { fileURLToPath } from 'url';
+import { firebaseConfig, isAuthorizedAdminEmail } from './firebase-config.js';
+import {
+  SITE_URL,
+  FILMS,
+  CREATIVE_PROJECTS,
+  mergeCatalogFilms,
+  mergeCmsProjects,
+  findFilmBySlug
+} from './src/catalog.js';
+import { routePath } from './src/i18n.js';
+import {
+  renderHomePage,
+  renderFilmographyPage,
+  renderFilmDetailPage,
+  renderProjectsPage,
+  renderAboutPage,
+  renderContactPage,
+  renderLegalPage,
+  render404Page
+} from './src/render.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -10,143 +31,224 @@ const app = express();
 const PORT = process.env.PORT || 3000;
 const HOST = '0.0.0.0';
 
-// Body parsers with high limit for document & PDF uploads
-app.use(express.json({ limit: '50mb' }));
-app.use(express.urlencoded({ extended: true, limit: '50mb' }));
+app.disable('x-powered-by');
+app.use(compression());
+app.use(express.json({ limit: '2mb' }));
+app.use(express.urlencoded({ extended: true, limit: '2mb' }));
 
-// File storage directory for persistent submissions
+app.use((req, res, next) => {
+  res.setHeader('X-Content-Type-Options', 'nosniff');
+  res.setHeader('Referrer-Policy', 'strict-origin-when-cross-origin');
+  next();
+});
+
+// Local fallback directory for emergency /api/submit-proposal only (no read endpoints exposed)
 const DATA_DIR = path.join(__dirname, 'data');
 const SUBMISSIONS_FILE = path.join(DATA_DIR, 'submissions.json');
-const TEAM_FILE = path.join(DATA_DIR, 'team.json');
-const PROFILE_FILE = path.join(DATA_DIR, 'profile.json');
 
-// Ensure data directory exists
 if (!fs.existsSync(DATA_DIR)) {
   fs.mkdirSync(DATA_DIR, { recursive: true });
 }
-
-// Ensure submissions file exists with valid JSON array
 if (!fs.existsSync(SUBMISSIONS_FILE)) {
   fs.writeFileSync(SUBMISSIONS_FILE, JSON.stringify([], null, 2), 'utf-8');
 }
 
-const DEFAULT_TEAM = [
-  {
-    id: 'team_owner',
-    name: 'Dominik Šuškevič',
-    email: 'dominikphotofficial.lt@gmail.com',
-    role: 'Director & Cinematographer',
-    permission: 'Owner / Full Admin',
-    status: 'Active',
-    addedAt: new Date().toISOString()
-  }
-];
-
-if (!fs.existsSync(TEAM_FILE)) {
-  fs.writeFileSync(TEAM_FILE, JSON.stringify(DEFAULT_TEAM, null, 2), 'utf-8');
-}
-
-function getTeam() {
-  try {
-    const raw = fs.readFileSync(TEAM_FILE, 'utf-8');
-    return JSON.parse(raw);
-  } catch (e) {
-    return DEFAULT_TEAM;
-  }
-}
-
-function saveTeam(list) {
-  try {
-    fs.writeFileSync(TEAM_FILE, JSON.stringify(list, null, 2), 'utf-8');
-    return true;
-  } catch (e) {
-    return false;
-  }
-}
-
-const DEFAULT_PROFILE = {
-  name: 'Dominik Šuškevič',
-  email: 'dominikphotofficial.lt@gmail.com',
-  title: 'Filmmaker & Photographer',
-  publicContactEmail: 'info@dominikphotofficial.lt',
-  updatedAt: new Date().toISOString()
-};
-
-if (!fs.existsSync(PROFILE_FILE)) {
-  fs.writeFileSync(PROFILE_FILE, JSON.stringify(DEFAULT_PROFILE, null, 2), 'utf-8');
-}
-
-function getProfile() {
-  try {
-    const raw = fs.readFileSync(PROFILE_FILE, 'utf-8');
-    return JSON.parse(raw);
-  } catch (e) {
-    return DEFAULT_PROFILE;
-  }
-}
-
-function saveProfile(prof) {
-  try {
-    fs.writeFileSync(PROFILE_FILE, JSON.stringify(prof, null, 2), 'utf-8');
-    return true;
-  } catch (e) {
-    return false;
-  }
-}
-
-// Helper to safely read submissions
 function getSubmissions() {
   try {
     const raw = fs.readFileSync(SUBMISSIONS_FILE, 'utf-8');
     return JSON.parse(raw);
-  } catch (e) {
-    console.error('Error reading submissions file:', e);
+  } catch {
     return [];
   }
 }
 
-// Helper to safely write submissions
 function saveSubmissions(list) {
   try {
     fs.writeFileSync(SUBMISSIONS_FILE, JSON.stringify(list, null, 2), 'utf-8');
     return true;
-  } catch (e) {
-    console.error('Error saving submissions file:', e);
+  } catch {
     return false;
   }
 }
 
 // ==========================================================================
-// API Endpoints
+// Public Firestore REST CMS Loader (Named DB + structuredQuery published == true)
+// 30s TTL cache with instant admin revalidation via POST /api/cms/revalidate
 // ==========================================================================
+let cmsCache = {
+  expiresAt: 0,
+  films: FILMS,
+  projects: CREATIVE_PROJECTS,
+  profile: null
+};
 
-// 1. Submit Proposal (Fail-proof endpoint for client fallback)
+function clearCmsCache() {
+  cmsCache.expiresAt = 0;
+}
+
+function decodeFirestoreValue(val) {
+  if (!val || typeof val !== 'object') return undefined;
+  if ('stringValue' in val) return val.stringValue;
+  if ('booleanValue' in val) return val.booleanValue;
+  if ('integerValue' in val) return Number(val.integerValue);
+  if ('doubleValue' in val) return Number(val.doubleValue);
+  if ('nullValue' in val) return null;
+  if ('arrayValue' in val) {
+    const arr = val.arrayValue.values || [];
+    return arr.map(decodeFirestoreValue).filter((x) => x !== undefined);
+  }
+  if ('mapValue' in val) {
+    const out = {};
+    const fields = val.mapValue.fields || {};
+    Object.entries(fields).forEach(([k, v]) => {
+      out[k] = decodeFirestoreValue(v);
+    });
+    return out;
+  }
+  return undefined;
+}
+
+function decodeFirestoreDoc(docJson) {
+  const fields = docJson?.fields;
+  if (!fields) return null;
+  const out = {};
+  Object.entries(fields).forEach(([k, v]) => {
+    out[k] = decodeFirestoreValue(v);
+  });
+  return out;
+}
+
+async function queryPublishedCollection(baseDocUrl, collectionId, signal, limitCount = 100) {
+  const res = await fetch(`${baseDocUrl}:runQuery`, {
+    method: 'POST',
+    headers: { 'Content-Type': 'application/json' },
+    signal,
+    body: JSON.stringify({
+      structuredQuery: {
+        from: [{ collectionId }],
+        where: {
+          fieldFilter: {
+            field: { fieldPath: 'published' },
+            op: 'EQUAL',
+            value: { booleanValue: true }
+          }
+        },
+        limit: limitCount
+      }
+    })
+  });
+  if (!res.ok) return [];
+  const entries = await res.json();
+  if (!Array.isArray(entries)) return [];
+  return entries
+    .map((item) => (item?.document ? decodeFirestoreDoc(item.document) : null))
+    .filter(Boolean);
+}
+
+async function getLiveCmsState() {
+  const now = Date.now();
+  if (now < cmsCache.expiresAt) {
+    return {
+      films: cmsCache.films,
+      projects: cmsCache.projects,
+      profile: cmsCache.profile
+    };
+  }
+
+  let films = FILMS;
+  let projects = CREATIVE_PROJECTS;
+  let profile = null;
+
+  try {
+    const dbId = firebaseConfig.firestoreDatabaseId || '(default)';
+    const base = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(firebaseConfig.projectId)}/databases/${encodeURIComponent(dbId)}/documents`;
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 1800);
+
+    const [filmDocs, projectDocs, aboutRes] = await Promise.all([
+      queryPublishedCollection(base, 'films', controller.signal, 100),
+      queryPublishedCollection(base, 'projects', controller.signal, 50),
+      fetch(`${base}/siteContent/about`, { signal: controller.signal })
+    ]);
+    clearTimeout(timer);
+
+    if (filmDocs.length > 0) {
+      films = mergeCatalogFilms(filmDocs);
+    }
+
+    if (projectDocs.length > 0) {
+      projects = mergeCmsProjects(projectDocs);
+    }
+
+    if (aboutRes.ok) {
+      const pJson = await aboutRes.json();
+      const decoded = decodeFirestoreDoc(pJson);
+      if (decoded) profile = decoded;
+    }
+  } catch {
+    // Graceful fallback to verified static catalog on timeout or empty collection
+  }
+
+  cmsCache = {
+    expiresAt: now + 30000,
+    films,
+    projects,
+    profile
+  };
+
+  return { films, projects, profile };
+}
+
+// ==========================================================================
+// Verified Admin CMS Cache Revalidation Endpoint (Firebase ID Token Verified)
+// ==========================================================================
+app.post('/api/cms/revalidate', async (req, res) => {
+  try {
+    const authHeader = String(req.headers.authorization || '');
+    const idToken = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
+    if (!idToken) {
+      return res.status(401).json({ success: false, error: 'Missing Bearer token' });
+    }
+
+    const lookupRes = await fetch(
+      `https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${encodeURIComponent(firebaseConfig.apiKey)}`,
+      {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ idToken })
+      }
+    );
+
+    if (!lookupRes.ok) {
+      return res.status(401).json({ success: false, error: 'Invalid Firebase token' });
+    }
+
+    const lookupJson = await lookupRes.json();
+    const user = Array.isArray(lookupJson.users) ? lookupJson.users[0] : null;
+    if (!user || !user.emailVerified || !isAuthorizedAdminEmail(user.email)) {
+      return res.status(403).json({ success: false, error: 'Unauthorized account' });
+    }
+
+    clearCmsCache();
+    await getLiveCmsState();
+    return res.status(200).json({ success: true, revalidated: true });
+  } catch (err) {
+    console.error('[CMS] Revalidate error:', err);
+    return res.status(500).json({ success: false, error: 'Failed to revalidate cache' });
+  }
+});
+
+// ==========================================================================
+// Public Emergency Fallback Submission Endpoint (Write-only, rate-capped)
+// ==========================================================================
 app.post('/api/submit-proposal', (req, res) => {
   try {
     const body = req.body || {};
-    const {
-      name,
-      country,
-      role,
-      type,
-      contactType,
-      handle,
-      contact,
-      message,
-      status,
-      unread,
-      notes,
-      lang,
-      fileName,
-      fileSizeBytes,
-      fileMimeType,
-      fileUrl,
-      fileDataUrl,
-      storageMethod,
-      storagePath
-    } = body;
+    const name = String(body.name || '').trim().slice(0, 120);
+    const handle = String(body.handle || body.contact || '').trim().slice(0, 200);
+    const message = String(body.message || '').trim().slice(0, 8000);
 
-    if (!name || !message || (!handle && !contact)) {
+    if (!name || !message || !handle) {
       return res.status(400).json({
         success: false,
         error: 'Missing required fields (name, handle, message)'
@@ -158,41 +260,26 @@ app.post('/api/submit-proposal', (req, res) => {
 
     const newSubmission = {
       id: newId,
-      name: String(name).trim(),
-      country: country || 'Global',
-      role: role || 'Other',
-      type: type || 'Join the Film Team',
-      contactType: contactType || 'Email',
-      handle: String(handle || contact).trim(),
-      contact: contact || `${contactType}: ${handle}`,
-      message: String(message).trim(),
-      status: status || 'new',
-      unread: unread !== false,
-      notes: notes || '',
-      lang: lang || 'en',
-      fileName: fileName || null,
-      fileSizeBytes: fileSizeBytes || null,
-      fileMimeType: fileMimeType || null,
-      fileUrl: fileUrl || null,
-      fileDataUrl: fileDataUrl || null,
-      storageMethod: storageMethod || (fileDataUrl ? 'server_base64' : 'server_meta'),
-      storagePath: storagePath || null,
-      firestoreError: body.firestoreError || null,
-      emailNotificationQueued: body.emailNotificationQueued !== undefined ? Boolean(body.emailNotificationQueued) : null,
-      createdAtIso: new Date().toISOString(),
-      createdAt: {
-        seconds: Math.floor(Date.now() / 1000),
-        nanoseconds: 0
-      }
+      name,
+      country: String(body.country || 'Global').trim().slice(0, 120),
+      role: String(body.role || 'Other').trim().slice(0, 80),
+      type: String(body.type || 'Join the Film Team').trim().slice(0, 80),
+      contactType: String(body.contactType || 'Email').trim().slice(0, 40),
+      handle,
+      contact: String(body.contact || `${body.contactType || 'Email'}: ${handle}`).slice(0, 250),
+      message,
+      status: 'new',
+      unread: true,
+      lang: body.lang === 'lt' ? 'lt' : 'en',
+      fileName: body.fileName ? String(body.fileName).slice(0, 255) : null,
+      fileSizeBytes: typeof body.fileSizeBytes === 'number' ? body.fileSizeBytes : null,
+      storagePath: body.storagePath ? String(body.storagePath).slice(0, 500) : null,
+      emailNotificationQueued: Boolean(body.emailNotificationQueued),
+      createdAtIso: new Date().toISOString()
     };
 
     submissions.unshift(newSubmission);
-    saveSubmissions(submissions);
-
-    console.log(`[API] New proposal received from ${name} (${contactType}: ${handle}) - ID: ${newId}`);
-    if (body.firestoreError) {
-      console.warn(`[API] Proposal ${newId} saved via fallback after Firestore error: ${body.firestoreError} (Trigger Email NOT queued)`);
-    }
+    saveSubmissions(submissions.slice(0, 500));
 
     return res.status(200).json({
       success: true,
@@ -209,296 +296,152 @@ app.post('/api/submit-proposal', (req, res) => {
   }
 });
 
-// 2. Admin Login (Direct Passcode & Email Authentication)
-app.post('/api/admin/login', (req, res) => {
-  try {
-    const { passcode, email, password } = req.body || {};
+// Reject all deprecated unauthenticated /api/admin/* endpoints cleanly
+app.all('/api/admin/*', (req, res) => {
+  res.status(410).json({
+    success: false,
+    error: 'Legacy admin endpoints disabled. Use Google OAuth + Firestore in /admin.html.'
+  });
+});
 
-    const validPasscodes = [
-      'dominik2026',
-      'DominikAdmin2026!',
-      'dp2026',
-      'dominikphotofficial',
-      process.env.ADMIN_PASSCODE
-    ].filter(Boolean);
+// ==========================================================================
+// Dynamic Sitemap (Auto-includes all published CMS films in EN & LT)
+// ==========================================================================
+app.get('/sitemap.xml', async (req, res) => {
+  const { films } = await getLiveCmsState();
+  const staticPairs = [
+    { key: 'home', priority: '1.0', freq: 'weekly' },
+    { key: 'filmography', priority: '0.9', freq: 'weekly' },
+    { key: 'projects', priority: '0.85', freq: 'monthly' },
+    { key: 'about', priority: '0.85', freq: 'monthly' },
+    { key: 'contact', priority: '0.85', freq: 'weekly' },
+    { key: 'privacy', priority: '0.4', freq: 'monthly' },
+    { key: 'terms', priority: '0.4', freq: 'monthly' }
+  ];
 
-    let isAuthorized = false;
-
-    // Check passcode
-    if (passcode && validPasscodes.includes(String(passcode).trim())) {
-      isAuthorized = true;
-    }
-
-    // Check email credentials
-    if (email && String(email).trim().toLowerCase() === 'dominikphotofficial.lt@gmail.com') {
-      if (password && (password === 'dominik2026' || validPasscodes.includes(password))) {
-        isAuthorized = true;
-      }
-    }
-
-    if (isAuthorized) {
-      return res.status(200).json({
-        success: true,
-        email: 'dominikphotofficial.lt@gmail.com',
-        token: `dp_adm_${Date.now()}_${Math.random().toString(36).substring(2, 9)}`,
-        message: 'Admin authorization successful'
-      });
-    }
-
-    return res.status(401).json({
-      success: false,
-      error: 'Neteisingas administratoriaus slaptažodis arba el. paštas.'
+  const urls = [];
+  staticPairs.forEach(({ key, priority, freq }) => {
+    const enUrl = `${SITE_URL}${routePath('en', key)}`;
+    const ltUrl = `${SITE_URL}${routePath('lt', key)}`;
+    [enUrl, ltUrl].forEach((loc) => {
+      urls.push(`  <url>
+    <loc>${loc}</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="${enUrl}"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="${ltUrl}"/>
+    <changefreq>${freq}</changefreq>
+    <priority>${priority}</priority>
+  </url>`);
     });
-  } catch (err) {
-    return res.status(500).json({ success: false, error: 'Login error' });
-  }
-});
+  });
 
-// 3. Admin Get Submissions
-app.get('/api/admin/submissions', (req, res) => {
-  try {
-    const submissions = getSubmissions();
-    return res.status(200).json({
-      success: true,
-      submissions
+  films.forEach((film) => {
+    const enUrl = `${SITE_URL}${routePath('en', 'film', film.slug)}`;
+    const ltUrl = `${SITE_URL}${routePath('lt', 'film', film.slug)}`;
+    const prio = film.slug === 'frozen-time-what-if' ? '0.9' : '0.8';
+    [enUrl, ltUrl].forEach((loc) => {
+      urls.push(`  <url>
+    <loc>${loc}</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="${enUrl}"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="${ltUrl}"/>
+    <changefreq>monthly</changefreq>
+    <priority>${prio}</priority>
+  </url>`);
     });
-  } catch (err) {
-    return res.status(500).json({ success: false, error: 'Error loading submissions' });
-  }
-});
+  });
 
-// 4. Admin Update Submission (Status / Read / Archive)
-app.patch('/api/admin/submissions/:id', (req, res) => {
-  try {
-    const { id } = req.params;
-    const updates = req.body || {};
-    const submissions = getSubmissions();
-    const idx = submissions.findIndex(s => s.id === id);
-
-    if (idx === -1) {
-      return res.status(404).json({ success: false, error: 'Submission not found' });
-    }
-
-    submissions[idx] = { ...submissions[idx], ...updates, updatedAtIso: new Date().toISOString() };
-    saveSubmissions(submissions);
-
-    return res.status(200).json({ success: true, submission: submissions[idx] });
-  } catch (err) {
-    return res.status(500).json({ success: false, error: 'Error updating submission' });
-  }
-});
-
-// 5. Admin Delete Submission
-app.delete('/api/admin/submissions/:id', (req, res) => {
-  try {
-    const { id } = req.params;
-    let submissions = getSubmissions();
-    const beforeCount = submissions.length;
-    submissions = submissions.filter(s => s.id !== id);
-
-    if (submissions.length === beforeCount) {
-      return res.status(404).json({ success: false, error: 'Submission not found' });
-    }
-
-    saveSubmissions(submissions);
-    return res.status(200).json({ success: true, message: 'Submission deleted' });
-  } catch (err) {
-    return res.status(500).json({ success: false, error: 'Error deleting submission' });
-  }
-});
-
-// 6. Admin Get Team Members
-app.get('/api/admin/team', (req, res) => {
-  try {
-    const team = getTeam();
-    return res.status(200).json({ success: true, team });
-  } catch (err) {
-    return res.status(500).json({ success: false, error: 'Failed to fetch team' });
-  }
-});
-
-// 7. Admin Add/Update Team Member
-app.post('/api/admin/team', (req, res) => {
-  try {
-    const { id, name, email, role, permission, status } = req.body || {};
-    if (!email || !name) {
-      return res.status(400).json({ success: false, error: 'Name and email are required' });
-    }
-
-    const team = getTeam();
-    if (id) {
-      const idx = team.findIndex(m => m.id === id);
-      if (idx !== -1) {
-        team[idx] = {
-          ...team[idx],
-          name: String(name).trim(),
-          email: String(email).trim().toLowerCase(),
-          role: role || 'Collaborator',
-          permission: permission || 'Read & Review',
-          status: status || 'Active',
-          updatedAt: new Date().toISOString()
-        };
-        saveTeam(team);
-        return res.status(200).json({ success: true, member: team[idx] });
-      }
-    }
-
-    // New member
-    const newMember = {
-      id: `member_${Date.now()}_${Math.random().toString(36).substring(2, 6)}`,
-      name: String(name).trim(),
-      email: String(email).trim().toLowerCase(),
-      role: role || 'Collaborator',
-      permission: permission || 'Read & Review',
-      status: status || 'Active',
-      addedAt: new Date().toISOString()
-    };
-
-    team.push(newMember);
-    saveTeam(team);
-    return res.status(201).json({ success: true, member: newMember });
-  } catch (err) {
-    return res.status(500).json({ success: false, error: 'Error adding team member' });
-  }
-});
-
-// 8. Admin Delete Team Member
-app.delete('/api/admin/team/:id', (req, res) => {
-  try {
-    const { id } = req.params;
-    if (id === 'team_owner') {
-      return res.status(400).json({ success: false, error: 'Cannot remove primary owner' });
-    }
-    let team = getTeam();
-    team = team.filter(m => m.id !== id);
-    saveTeam(team);
-    return res.status(200).json({ success: true, message: 'Member removed' });
-  } catch (err) {
-    return res.status(500).json({ success: false, error: 'Error removing team member' });
-  }
-});
-
-// 9. Admin Get Profile
-app.get('/api/admin/profile', (req, res) => {
-  try {
-    const profile = getProfile();
-    return res.status(200).json({ success: true, profile });
-  } catch (err) {
-    return res.status(500).json({ success: false, error: 'Failed to fetch profile' });
-  }
-});
-
-// 10. Admin Update Profile
-app.post('/api/admin/profile', (req, res) => {
-  try {
-    const current = getProfile();
-    const updates = req.body || {};
-    const updated = {
-      ...current,
-      ...updates,
-      updatedAt: new Date().toISOString()
-    };
-    saveProfile(updated);
-    return res.status(200).json({ success: true, profile: updated });
-  } catch (err) {
-    return res.status(500).json({ success: false, error: 'Failed to update profile' });
-  }
+  res.type('application/xml').send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`);
 });
 
 // ==========================================================================
 // SSR Bilingual Routes (Swiss Kinetic Index) + Static Assets
 // ==========================================================================
 
-import { findFilmBySlug } from './src/catalog.js';
-import {
-  renderHomePage,
-  renderFilmographyPage,
-  renderFilmDetailPage,
-  renderProjectsPage,
-  renderAboutPage,
-  renderContactPage,
-  renderLegalPage,
-  render404Page
-} from './src/render.js';
-
-// Root / redirects to /en (per Bilingual Architecture Spec)
 app.get(['/', '/index.html'], (req, res) => {
   res.redirect(302, '/en');
 });
 
-// Homepages
-app.get(['/en', '/en/', '/en/index.html'], (req, res) => {
-  res.type('html').send(renderHomePage('en'));
+app.get(['/en', '/en/', '/en/index.html'], async (req, res) => {
+  const { films, projects, profile } = await getLiveCmsState();
+  res.type('html').send(renderHomePage('en', films, profile, projects));
 });
-app.get(['/lt', '/lt/', '/lt/index.html'], (req, res) => {
-  res.type('html').send(renderHomePage('lt'));
-});
-
-// Filmography Index (?role= supported server-side & client-side)
-app.get(['/en/filmography', '/en/filmography/'], (req, res) => {
-  res.type('html').send(renderFilmographyPage('en', String(req.query.role || 'all')));
-});
-app.get(['/lt/filmografija', '/lt/filmografija/'], (req, res) => {
-  res.type('html').send(renderFilmographyPage('lt', String(req.query.role || 'all')));
+app.get(['/lt', '/lt/', '/lt/index.html'], async (req, res) => {
+  const { films, projects, profile } = await getLiveCmsState();
+  res.type('html').send(renderHomePage('lt', films, profile, projects));
 });
 
-// Individual Film Detail Pages (/filmography/[slug] & /filmografija/[slug])
-app.get('/en/filmography/:slug', (req, res) => {
-  const film = findFilmBySlug(req.params.slug);
-  if (!film) return res.status(404).type('html').send(render404Page('en'));
+app.get(['/en/filmography', '/en/filmography/'], async (req, res) => {
+  const { films, profile } = await getLiveCmsState();
+  res.type('html').send(renderFilmographyPage('en', String(req.query.role || 'all'), films, profile));
+});
+app.get(['/lt/filmografija', '/lt/filmografija/'], async (req, res) => {
+  const { films, profile } = await getLiveCmsState();
+  res.type('html').send(renderFilmographyPage('lt', String(req.query.role || 'all'), films, profile));
+});
+
+app.get('/en/filmography/:slug', async (req, res) => {
+  const { films, profile } = await getLiveCmsState();
+  const film = findFilmBySlug(req.params.slug, films);
+  if (!film) return res.status(404).type('html').send(render404Page('en', profile));
   if (req.params.slug !== film.slug) {
     return res.redirect(301, `/en/filmography/${film.slug}`);
   }
-  return res.type('html').send(renderFilmDetailPage('en', film));
+  return res.type('html').send(renderFilmDetailPage('en', film, films, profile));
 });
-app.get('/lt/filmografija/:slug', (req, res) => {
-  const film = findFilmBySlug(req.params.slug);
-  if (!film) return res.status(404).type('html').send(render404Page('lt'));
+app.get('/lt/filmografija/:slug', async (req, res) => {
+  const { films, profile } = await getLiveCmsState();
+  const film = findFilmBySlug(req.params.slug, films);
+  if (!film) return res.status(404).type('html').send(render404Page('lt', profile));
   if (req.params.slug !== film.slug) {
     return res.redirect(301, `/lt/filmografija/${film.slug}`);
   }
-  return res.type('html').send(renderFilmDetailPage('lt', film));
+  return res.type('html').send(renderFilmDetailPage('lt', film, films, profile));
 });
 
-// Creative Projects
-app.get(['/en/projects', '/en/projects/'], (req, res) => {
-  res.type('html').send(renderProjectsPage('en'));
+app.get(['/en/projects', '/en/projects/'], async (req, res) => {
+  const { projects, profile } = await getLiveCmsState();
+  res.type('html').send(renderProjectsPage('en', profile, projects));
 });
-app.get(['/lt/projektai', '/lt/projektai/'], (req, res) => {
-  res.type('html').send(renderProjectsPage('lt'));
-});
-
-// About, Awards, Collaboration
-app.get(['/en/about', '/en/about/', '/en/awards', '/en/awards/', '/en/collaboration', '/en/collaboration/'], (req, res) => {
-  res.type('html').send(renderAboutPage('en'));
-});
-app.get(['/lt/apie', '/lt/apie/', '/lt/apdovanojimai', '/lt/apdovanojimai/', '/lt/bendradarbiavimas', '/lt/bendradarbiavimas/'], (req, res) => {
-  res.type('html').send(renderAboutPage('lt'));
+app.get(['/lt/projektai', '/lt/projektai/'], async (req, res) => {
+  const { projects, profile } = await getLiveCmsState();
+  res.type('html').send(renderProjectsPage('lt', profile, projects));
 });
 
-// Contact & Team Application
-app.get(['/en/contact', '/en/contact/', '/en/submit', '/en/submit/'], (req, res) => {
-  res.type('html').send(renderContactPage('en'));
+app.get(['/en/about', '/en/about/', '/en/awards', '/en/awards/', '/en/collaboration', '/en/collaboration/'], async (req, res) => {
+  const { profile } = await getLiveCmsState();
+  res.type('html').send(renderAboutPage('en', profile));
 });
-app.get(['/lt/kontaktai', '/lt/kontaktai/', '/lt/pateikti', '/lt/pateikti/'], (req, res) => {
-  res.type('html').send(renderContactPage('lt'));
-});
-
-// Privacy & Terms
-app.get(['/en/privacy', '/en/privacy/'], (req, res) => {
-  res.type('html').send(renderLegalPage('en', 'privacy'));
-});
-app.get(['/lt/privatumas', '/lt/privatumas/'], (req, res) => {
-  res.type('html').send(renderLegalPage('lt', 'privacy'));
-});
-app.get(['/en/terms', '/en/terms/'], (req, res) => {
-  res.type('html').send(renderLegalPage('en', 'terms'));
-});
-app.get(['/lt/salygos', '/lt/salygos/'], (req, res) => {
-  res.type('html').send(renderLegalPage('lt', 'terms'));
+app.get(['/lt/apie', '/lt/apie/', '/lt/apdovanojimai', '/lt/apdovanojimai/', '/lt/bendradarbiavimas', '/lt/bendradarbiavimas/'], async (req, res) => {
+  const { profile } = await getLiveCmsState();
+  res.type('html').send(renderAboutPage('lt', profile));
 });
 
-// Legacy .html & shorthand redirects (preserve existing bookmarks & external links)
+app.get(['/en/contact', '/en/contact/', '/en/submit', '/en/submit/'], async (req, res) => {
+  const { profile } = await getLiveCmsState();
+  res.type('html').send(renderContactPage('en', profile));
+});
+app.get(['/lt/kontaktai', '/lt/kontaktai/', '/lt/pateikti', '/lt/pateikti/'], async (req, res) => {
+  const { profile } = await getLiveCmsState();
+  res.type('html').send(renderContactPage('lt', profile));
+});
+
+app.get(['/en/privacy', '/en/privacy/'], async (req, res) => {
+  const { profile } = await getLiveCmsState();
+  res.type('html').send(renderLegalPage('en', 'privacy', profile));
+});
+app.get(['/lt/privatumas', '/lt/privatumas/'], async (req, res) => {
+  const { profile } = await getLiveCmsState();
+  res.type('html').send(renderLegalPage('lt', 'privacy', profile));
+});
+app.get(['/en/terms', '/en/terms/'], async (req, res) => {
+  const { profile } = await getLiveCmsState();
+  res.type('html').send(renderLegalPage('en', 'terms', profile));
+});
+app.get(['/lt/salygos', '/lt/salygos/'], async (req, res) => {
+  const { profile } = await getLiveCmsState();
+  res.type('html').send(renderLegalPage('lt', 'terms', profile));
+});
+
+// Legacy .html & shorthand redirects
 const LEGACY_REDIRECTS = {
   '/filmography': '/en/filmography',
   '/films': '/en/filmography',
@@ -556,19 +499,37 @@ Object.entries(LEGACY_REDIRECTS).forEach(([fromPath, toPath]) => {
   });
 });
 
-// Admin Portal
+// Admin Portal (No caching for protected portal HTML)
 app.get('/admin/', (req, res) => {
   res.redirect(301, '/admin.html');
 });
 app.get(['/admin', '/admin.html'], (req, res) => {
+  res.setHeader('Cache-Control', 'no-store');
   res.sendFile(path.join(__dirname, 'admin.html'));
 });
 
-// Static assets (CSS, JS, local hero images, SVG logo, etc.)
-app.use(express.static(__dirname, { index: false }));
+// Block private/config/rules artifacts from public HTTP access
+app.use([
+  '/data',
+  '/firestore.rules',
+  '/firestore.rules.test.ts',
+  '/storage.rules',
+  '/firebase-blueprint.json',
+  '/firebase-applet-config.json',
+  '/eslint.config.js',
+  '/security_spec.md'
+], (req, res) => {
+  res.status(404).end();
+});
+
+// Long-lived immutable caching for self-hosted fonts and processed responsive media
+app.use('/assets/fonts', express.static(path.join(__dirname, 'assets', 'fonts'), { maxAge: '365d', immutable: true, etag: true }));
+app.use('/assets/media', express.static(path.join(__dirname, 'assets', 'media'), { maxAge: '365d', immutable: true, etag: true }));
+app.use('/assets', express.static(path.join(__dirname, 'assets'), { maxAge: '7d', etag: true }));
+app.use(express.static(__dirname, { index: false, maxAge: '1h', etag: true }));
 
 // Branded 404 handler
-app.use((req, res) => {
+app.use(async (req, res) => {
   const isLt = req.path.startsWith('/lt');
   res.status(404).type('html').send(render404Page(isLt ? 'lt' : 'en'));
 });

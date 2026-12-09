@@ -1,5 +1,5 @@
 // ==========================================================================
-// DP | FILMS — Default Email Templates for Trigger Email Extension
+// DP FILMS — Default Email Templates for Trigger Email Extension
 // Collection in Firestore: "mailTemplates"
 // Extension target: Trigger Email from Firestore (firebase/firestore-send-email)
 // ==========================================================================
@@ -10,10 +10,10 @@ export const defaultMailTemplates = [
     id: "received",
     name: "Application Received (Confirmation)",
     category: "General",
-    subject: "Application received: {{name}} — DP | FILMS",
+    subject: "Application received: {{name}} — DP FILMS",
     text: `Hi {{name}},
 
-Thank you for reaching out regarding DP | FILMS and submitting your application as {{role}} ({{country}}).
+Thank you for reaching out regarding DP FILMS and submitting your application as {{role}} ({{country}}).
 
 I have received your materials and will personally review your pitch within 48 hours. 
 
@@ -22,12 +22,12 @@ If your vision aligns with the upcoming short film, I will contact you directly 
 Warm regards,
 Dominik Šuškevič
 Filmmaker & Photographer
-DP | FILMS — SPACE. LIGHT. EMOTION.
+DP FILMS — SPACE. LIGHT. EMOTION.
 https://films.dominikphotofficial.lt
 info@dominikphotofficial.lt`,
-    html: `<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; color: #0d1e1e; background: #ffffff; border: 1px solid #d1dedc; border-radius: 8px;">
+    html: `<div style="font-family: Archivo, Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; color: #0d1e1e; background: #ffffff; border: 1px solid #d1dedc; border-radius: 0;">
   <div style="border-bottom: 2px solid #113939; padding-bottom: 12px; margin-bottom: 20px;">
-    <span style="font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #113939; font-weight: 700;">DP | FILMS</span>
+    <span style="font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #113939; font-weight: 700;">DP FILMS</span>
     <h2 style="margin: 6px 0 0; color: #113939; font-size: 20px;">Thank you for your application, {{name}}</h2>
   </div>
   <p style="font-size: 15px; line-height: 1.6; color: #2f4442;">
@@ -36,13 +36,13 @@ info@dominikphotofficial.lt`,
   <p style="font-size: 15px; line-height: 1.6; color: #2f4442;">
     I personally review every script, pitch, and portfolio within 48 hours. If your vision and creative sensibilities align with our upcoming short film production, I will reach back out to arrange our introductory talk.
   </p>
-  <div style="margin: 24px 0; padding: 14px 18px; background: #f4f7f6; border-left: 3px solid #113939; border-radius: 4px; font-size: 13px; color: #5e7673;">
+  <div style="margin: 24px 0; padding: 14px 18px; background: #f4f7f6; border-left: 3px solid #113939; border-radius: 0; font-size: 13px; color: #5e7673;">
     <strong>Next Step:</strong> You will hear back directly via your provided contact channel.
   </div>
   <p style="font-size: 14px; line-height: 1.6; color: #2f4442; margin-top: 24px;">
     Best regards,<br>
     <strong>Dominik Šuškevič</strong><br>
-    <span style="color: #5e7673; font-size: 12px;">Director & Cinematographer &middot; DP | FILMS</span><br>
+    <span style="color: #5e7673; font-size: 12px;">Director & Cinematographer &middot; DP FILMS</span><br>
     <a href="https://films.dominikphotofficial.lt" style="color: #113939; text-decoration: underline; font-size: 13px;">films.dominikphotofficial.lt</a>
   </p>
 </div>`
@@ -53,7 +53,7 @@ info@dominikphotofficial.lt`,
     id: "in_talks",
     name: "Let's Chat / Introductory Call",
     category: "General",
-    subject: "Let's discuss our short film collaboration: {{name}} — DP | FILMS",
+    subject: "Let's discuss our short film collaboration: {{name}} — DP FILMS",
     text: `Hi {{name}},
 
 I reviewed your submission for {{role}} and was genuinely impressed by your background and approach.
@@ -64,11 +64,11 @@ Are you available in the coming days for a 20-minute chat? Let me know your curr
 
 Best regards,
 Dominik Šuškevič
-DP | FILMS
+DP FILMS
 info@dominikphotofficial.lt`,
-    html: `<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; color: #0d1e1e; background: #ffffff; border: 1px solid #d1dedc; border-radius: 8px;">
+    html: `<div style="font-family: Archivo, Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; color: #0d1e1e; background: #ffffff; border: 1px solid #d1dedc; border-radius: 0;">
   <div style="border-bottom: 2px solid #113939; padding-bottom: 12px; margin-bottom: 20px;">
-    <span style="font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #113939; font-weight: 700;">DP | FILMS</span>
+    <span style="font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #113939; font-weight: 700;">DP FILMS</span>
     <h2 style="margin: 6px 0 0; color: #113939; font-size: 20px;">Let's connect, {{name}}</h2>
   </div>
   <p style="font-size: 15px; line-height: 1.6; color: #2f4442;">
@@ -77,13 +77,13 @@ info@dominikphotofficial.lt`,
   <p style="font-size: 15px; line-height: 1.6; color: #2f4442;">
     I'd like to set up a short 20-minute informal video call or message chat to talk about our upcoming short film concept, creative direction, and logistics.
   </p>
-  <div style="margin: 20px 0; padding: 14px 18px; background: #f4f7f6; border-left: 3px solid #113939; border-radius: 4px; font-size: 14px; color: #113939;">
+  <div style="margin: 20px 0; padding: 14px 18px; background: #f4f7f6; border-left: 3px solid #113939; border-radius: 0; font-size: 14px; color: #113939;">
     <strong>Please reply with:</strong> your preferred days, times, and your current time zone.
   </div>
   <p style="font-size: 14px; line-height: 1.6; color: #2f4442;">
     Looking forward to speaking with you,<br>
     <strong>Dominik Šuškevič</strong><br>
-    <span style="color: #5e7673; font-size: 12px;">Director &middot; DP | FILMS</span>
+    <span style="color: #5e7673; font-size: 12px;">Director &middot; DP FILMS</span>
   </p>
 </div>`
   },
@@ -93,7 +93,7 @@ info@dominikphotofficial.lt`,
     id: "need_more_info",
     name: "Need More Information / Portfolio",
     category: "General",
-    subject: "A quick question regarding your submission: {{name}} — DP | FILMS",
+    subject: "A quick question regarding your submission: {{name}} — DP FILMS",
     text: `Hi {{name}},
 
 Thank you for your application as {{role}}. 
@@ -104,10 +104,10 @@ Looking forward to hearing from you.
 
 Best,
 Dominik Šuškevič
-DP | FILMS`,
-    html: `<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; color: #0d1e1e; background: #ffffff; border: 1px solid #d1dedc; border-radius: 8px;">
+DP FILMS`,
+    html: `<div style="font-family: Archivo, Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; color: #0d1e1e; background: #ffffff; border: 1px solid #d1dedc; border-radius: 0;">
   <div style="border-bottom: 2px solid #113939; padding-bottom: 12px; margin-bottom: 20px;">
-    <span style="font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #113939; font-weight: 700;">DP | FILMS</span>
+    <span style="font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #113939; font-weight: 700;">DP FILMS</span>
     <h2 style="margin: 6px 0 0; color: #113939; font-size: 20px;">Question regarding your submission</h2>
   </div>
   <p style="font-size: 15px; line-height: 1.6; color: #2f4442;">
@@ -128,10 +128,10 @@ DP | FILMS`,
     id: "accepted",
     name: "Welcome to the Film Team (Accepted)",
     category: "General",
-    subject: "Welcome to the Team: {{name}} — DP | FILMS",
+    subject: "Welcome to the Team: {{name}} — DP FILMS",
     text: `Hi {{name}},
 
-I am thrilled to officially welcome you to the DP | FILMS short film team as {{role}}!
+I am thrilled to officially welcome you to the DP FILMS short film team as {{role}}!
 
 As agreed, you will receive guaranteed prominent screen credit in the film's opening and closing titles, full accreditation at all festival screenings, and direct collaborative access to production assets.
 
@@ -140,16 +140,16 @@ I am sending over our collaboration deal memo and project timeline shortly. Let'
 Warm regards,
 Dominik Šuškevič
 Director & Cinematographer
-DP | FILMS`,
-    html: `<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; color: #0d1e1e; background: #ffffff; border: 1px solid #d1dedc; border-radius: 8px;">
+DP FILMS`,
+    html: `<div style="font-family: Archivo, Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; color: #0d1e1e; background: #ffffff; border: 1px solid #d1dedc; border-radius: 0;">
   <div style="border-bottom: 2px solid #113939; padding-bottom: 12px; margin-bottom: 20px;">
-    <span style="font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #113939; font-weight: 700;">DP | FILMS &middot; Official Invitation</span>
+    <span style="font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #113939; font-weight: 700;">DP FILMS &middot; Official Invitation</span>
     <h2 style="margin: 6px 0 0; color: #113939; font-size: 20px;">Welcome to the Team, {{name}}!</h2>
   </div>
   <p style="font-size: 15px; line-height: 1.6; color: #2f4442;">
     I am excited to officially invite you to join our short film production as <strong>{{role}}</strong>.
   </p>
-  <div style="background: #f4f7f6; border-left: 3px solid #113939; padding: 16px; border-radius: 4px; margin: 20px 0; font-size: 14px;">
+  <div style="background: #f4f7f6; border-left: 3px solid #113939; padding: 16px; border-radius: 0; margin: 20px 0; font-size: 14px;">
     <strong>Guaranteed Collaboration Terms:</strong>
     <ul style="margin: 8px 0 0 18px; padding: 0; color: #2f4442; line-height: 1.6;">
       <li>Official screen title credits in opening & closing sequences</li>
@@ -174,10 +174,10 @@ DP | FILMS`,
     id: "rejected",
     name: "Polite & Encouraging Decline",
     category: "General",
-    subject: "Update on your DP | FILMS submission: {{name}}",
+    subject: "Update on your DP FILMS submission: {{name}}",
     text: `Hi {{name}},
 
-Thank you so much for taking the time to share your application for {{role}} and for your interest in DP | FILMS.
+Thank you so much for taking the time to share your application for {{role}} and for your interest in DP FILMS.
 
 After careful consideration of the specific creative direction and character profiles for this particular short film, I won't be able to move forward with this project at this time.
 
@@ -187,10 +187,10 @@ I wish you every success with your creative endeavors.
 
 Best regards,
 Dominik Šuškevič
-DP | FILMS`,
-    html: `<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; color: #0d1e1e; background: #ffffff; border: 1px solid #d1dedc; border-radius: 8px;">
+DP FILMS`,
+    html: `<div style="font-family: Archivo, Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; color: #0d1e1e; background: #ffffff; border: 1px solid #d1dedc; border-radius: 0;">
   <div style="border-bottom: 2px solid #113939; padding-bottom: 12px; margin-bottom: 20px;">
-    <span style="font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #113939; font-weight: 700;">DP | FILMS</span>
+    <span style="font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #113939; font-weight: 700;">DP FILMS</span>
     <h2 style="margin: 6px 0 0; color: #113939; font-size: 20px;">Thank you for your submission, {{name}}</h2>
   </div>
   <p style="font-size: 15px; line-height: 1.6; color: #2f4442;">
@@ -214,10 +214,10 @@ DP | FILMS`,
     id: "variant_film_idea",
     name: "Film Idea / Treatment Feedback",
     category: "Film Idea",
-    subject: "Thoughts on your film idea: {{name}} — DP | FILMS",
+    subject: "Thoughts on your film idea: {{name}} — DP FILMS",
     text: `Hi {{name}},
 
-Thank you for pitching your short film concept to DP | FILMS.
+Thank you for pitching your short film concept to DP FILMS.
 
 I read through your treatment with great curiosity. Your visual imagery and core conflict have intriguing potential.
 
@@ -229,16 +229,16 @@ Looking forward to developing this dialogue.
 
 Warmly,
 Dominik Šuškevič
-DP | FILMS`,
-    html: `<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; color: #0d1e1e; background: #ffffff; border: 1px solid #d1dedc; border-radius: 8px;">
+DP FILMS`,
+    html: `<div style="font-family: Archivo, Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; color: #0d1e1e; background: #ffffff; border: 1px solid #d1dedc; border-radius: 0;">
   <div style="border-bottom: 2px solid #113939; padding-bottom: 12px; margin-bottom: 20px;">
-    <span style="font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #113939; font-weight: 700;">DP | FILMS &middot; Film Concept</span>
+    <span style="font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #113939; font-weight: 700;">DP FILMS &middot; Film Concept</span>
     <h2 style="margin: 6px 0 0; color: #113939; font-size: 20px;">Feedback on your film concept, {{name}}</h2>
   </div>
   <p style="font-size: 15px; line-height: 1.6; color: #2f4442;">
     Thank you for sharing your story concept with me. The visual atmosphere and premise show strong cinematic promise.
   </p>
-  <div style="background: #f4f7f6; border-left: 3px solid #113939; padding: 14px 18px; border-radius: 4px; margin: 18px 0; font-size: 14px; color: #2f4442;">
+  <div style="background: #f4f7f6; border-left: 3px solid #113939; padding: 14px 18px; border-radius: 0; margin: 18px 0; font-size: 14px; color: #2f4442;">
     To help me gauge production feasibility:
     <ol style="margin: 6px 0 0 18px; padding: 0; line-height: 1.6;">
       <li>What is your envisioned runtime (minutes)?</li>
@@ -257,7 +257,7 @@ DP | FILMS`,
     id: "variant_screenplay",
     name: "Screenplay / Script Review",
     category: "Screenplay",
-    subject: "Screenplay review: {{name}} — DP | FILMS",
+    subject: "Screenplay review: {{name}} — DP FILMS",
     text: `Hi {{name}},
 
 I received your screenplay and materials. Thank you for trusting me with your written story.
@@ -267,14 +267,14 @@ I am dedicating time to read your pages closely with a focus on visual storytell
 Best regards,
 Dominik Šuškevič
 Director & Cinematographer
-DP | FILMS`,
-    html: `<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; color: #0d1e1e; background: #ffffff; border: 1px solid #d1dedc; border-radius: 8px;">
+DP FILMS`,
+    html: `<div style="font-family: Archivo, Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; color: #0d1e1e; background: #ffffff; border: 1px solid #d1dedc; border-radius: 0;">
   <div style="border-bottom: 2px solid #113939; padding-bottom: 12px; margin-bottom: 20px;">
-    <span style="font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #113939; font-weight: 700;">DP | FILMS &middot; Script Coverage</span>
+    <span style="font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #113939; font-weight: 700;">DP FILMS &middot; Script Coverage</span>
     <h2 style="margin: 6px 0 0; color: #113939; font-size: 20px;">Screenplay Review in Progress, {{name}}</h2>
   </div>
   <p style="font-size: 15px; line-height: 1.6; color: #2f4442;">
-    Thank you for submitting your screenplay to DP | FILMS. Your creative copyright and ownership are strictly protected.
+    Thank you for submitting your screenplay to DP FILMS. Your creative copyright and ownership are strictly protected.
   </p>
   <p style="font-size: 15px; line-height: 1.6; color: #2f4442;">
     I am currently reviewing the script with focus on dialogue authenticity, visual rhythm, and cinematography options. I will follow up with you as soon as I finish reading.
@@ -292,7 +292,7 @@ DP | FILMS`,
     id: "variant_commercial",
     name: "Commercial & Videography Inquiry",
     category: "Commercial/Videography Collaboration",
-    subject: "Videography & Production Collaboration: {{name}} — DP | FILMS",
+    subject: "Videography & Production Collaboration: {{name}} — DP FILMS",
     text: `Hi {{name}},
 
 Thank you for reaching out regarding a videography and production collaboration.
@@ -303,11 +303,11 @@ Let's discuss your timeline, project scope, and creative expectations. When woul
 
 Best regards,
 Dominik Šuškevič
-DP | FILMS
+DP FILMS
 info@dominikphotofficial.lt`,
-    html: `<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; color: #0d1e1e; background: #ffffff; border: 1px solid #d1dedc; border-radius: 8px;">
+    html: `<div style="font-family: Archivo, Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; color: #0d1e1e; background: #ffffff; border: 1px solid #d1dedc; border-radius: 0;">
   <div style="border-bottom: 2px solid #113939; padding-bottom: 12px; margin-bottom: 20px;">
-    <span style="font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #113939; font-weight: 700;">DP | FILMS &middot; Videography</span>
+    <span style="font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #113939; font-weight: 700;">DP FILMS &middot; Videography</span>
     <h2 style="margin: 6px 0 0; color: #113939; font-size: 20px;">Videography Collaboration, {{name}}</h2>
   </div>
   <p style="font-size: 15px; line-height: 1.6; color: #2f4442;">
@@ -329,19 +329,19 @@ info@dominikphotofficial.lt`,
     id: "variant_other",
     name: "Other Creative Inquiry Response",
     category: "Other",
-    subject: "Regarding your inquiry: {{name}} — DP | FILMS",
+    subject: "Regarding your inquiry: {{name}} — DP FILMS",
     text: `Hi {{name}},
 
-Thank you for reaching out to DP | FILMS.
+Thank you for reaching out to DP FILMS.
 
 I have received your message regarding {{proposalType}} and will review your note carefully. I will get back to you with thoughts shortly.
 
 Best regards,
 Dominik Šuškevič
-DP | FILMS`,
-    html: `<div style="font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; color: #0d1e1e; background: #ffffff; border: 1px solid #d1dedc; border-radius: 8px;">
+DP FILMS`,
+    html: `<div style="font-family: Archivo, Arial, sans-serif; max-width: 600px; margin: 0 auto; padding: 24px; color: #0d1e1e; background: #ffffff; border: 1px solid #d1dedc; border-radius: 0;">
   <div style="border-bottom: 2px solid #113939; padding-bottom: 12px; margin-bottom: 20px;">
-    <span style="font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #113939; font-weight: 700;">DP | FILMS</span>
+    <span style="font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: #113939; font-weight: 700;">DP FILMS</span>
     <h2 style="margin: 6px 0 0; color: #113939; font-size: 20px;">Creative Inquiry Received</h2>
   </div>
   <p style="font-size: 15px; line-height: 1.6; color: #2f4442;">

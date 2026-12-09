@@ -2,18 +2,40 @@ rules_version = '2';
 service cloud.firestore {
   match /databases/{database}/documents {
 
+    // Global Safety Net (Default Deny)
     match /{document=**} {
       allow read, write: if false;
     }
 
     function isValidId(id) {
-      return id is string && id.size() > 0 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+      return id is string
+          && id.size() > 0
+          && id.size() <= 128
+          && id.matches('^[a-zA-Z0-9_\\-]+$');
     }
 
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    // Strict Google OAuth Admin Gate:
+    // Requires verified email matching owner account or @dominikphotofficial.lt Google Workspace domain.
     function isAdmin() {
-      return request.auth != null
+      return isSignedIn()
           && request.auth.token.email_verified == true
-          && request.auth.token.email == 'dominikphotofficial.lt@gmail.com';
+          && request.auth.token.email is string
+          && (
+            request.auth.token.email == 'dominikphotofficial.lt@gmail.com'
+            || request.auth.token.email.matches('^[^@]+@dominikphotofficial\\.lt$')
+          );
     }
 
     function isValidSubmission(data) {
@@ -46,6 +68,24 @@ service cloud.firestore {
           && (!('createdAt' in data) || data.createdAt == request.time);
     }
 
+    function isValidSubmissionAdminUpdate(data) {
+      return data.keys().hasAll(['name', 'handle', 'contact', 'message'])
+          && data.keys().hasOnly([
+            'name', 'country', 'role', 'category', 'type',
+            'contactType', 'handle', 'contact', 'message',
+            'status', 'unread', 'notes', 'lang',
+            'fileName', 'fileSizeBytes', 'fileMimeType',
+            'storagePath', 'fileUrl', 'createdAt'
+          ])
+          && data.name is string && data.name.size() > 0 && data.name.size() <= 120
+          && data.handle is string && data.handle.size() > 0 && data.handle.size() <= 200
+          && data.contact is string && data.contact.size() > 0 && data.contact.size() <= 250
+          && data.message is string && data.message.size() > 0 && data.message.size() <= 8000
+          && (!('status' in data) || data.status in ['new', 'reviewing', 'shortlisted', 'accepted', 'rejected'])
+          && (!('unread' in data) || data.unread is bool)
+          && (!('notes' in data) || (data.notes is string && data.notes.size() <= 5000));
+    }
+
     function isValidPublicAdminNotification(data) {
       return data.keys().hasAll(['to', 'message', 'submissionId', 'applicantName', 'applicantContact', 'applicantMessage'])
           && data.keys().hasOnly([
@@ -58,7 +98,7 @@ service cloud.firestore {
           && data.to is list
           && data.to.size() == 1
           && data.to[0] == 'info@dominikphotofficial.lt'
-          && (!('from' in data) || data.from == 'DP.FILMS <films@dominikphotofficial.lt>')
+          && (!('from' in data) || data.from == 'DP FILMS <films@dominikphotofficial.lt>')
           && (!('replyTo' in data) || data.replyTo == 'info@dominikphotofficial.lt')
           && isValidId(data.submissionId)
           && existsAfter(/databases/$(database)/documents/submissions/$(data.submissionId))
@@ -82,24 +122,173 @@ service cloud.firestore {
           && (!('createdAt' in data) || data.createdAt == request.time);
     }
 
-    // Film Team Submissions & Pitch Inquiries
+    function isValidFilm(data) {
+      return data.keys().hasAll(['slug', 'index', 'title', 'year', 'roleEn', 'roleLt', 'published'])
+          && data.keys().hasOnly([
+            'slug', 'index', 'title', 'year', 'date',
+            'locationEn', 'locationLt', 'roleEn', 'roleLt',
+            'youtubeId', 'vimeoId', 'imdbId', 'music',
+            'disciplines', 'awardEn', 'awardLt',
+            'posterUrl', 'loglineEn', 'loglineLt',
+            'noteEn', 'noteLt', 'stills',
+            'published', 'featuredOnHome', 'updatedAt'
+          ])
+          && data.slug is string && data.slug.size() > 0 && data.slug.size() <= 120 && data.slug.matches('^[a-z0-9\\-]+$')
+          && data.index is string && data.index.size() > 0 && data.index.size() <= 10
+          && data.title is string && data.title.size() > 0 && data.title.size() <= 160
+          && data.year is string && data.year.size() >= 4 && data.year.size() <= 20
+          && data.roleEn is string && data.roleEn.size() > 0 && data.roleEn.size() <= 160
+          && data.roleLt is string && data.roleLt.size() > 0 && data.roleLt.size() <= 160
+          && data.published is bool
+          && (!('date' in data) || (data.date is string && data.date.size() <= 30))
+          && (!('locationEn' in data) || (data.locationEn is string && data.locationEn.size() <= 120))
+          && (!('locationLt' in data) || (data.locationLt is string && data.locationLt.size() <= 120))
+          && (!('youtubeId' in data) || (data.youtubeId is string && data.youtubeId.size() <= 64))
+          && (!('vimeoId' in data) || (data.vimeoId is string && data.vimeoId.size() <= 64))
+          && (!('imdbId' in data) || (data.imdbId is string && data.imdbId.size() <= 32))
+          && (!('music' in data) || (data.music is string && data.music.size() <= 160))
+          && (!('disciplines' in data) || (data.disciplines is list && data.disciplines.size() <= 6 && (data.disciplines.size() == 0 || data.disciplines[0] is string)))
+          && (!('awardEn' in data) || (data.awardEn is string && data.awardEn.size() <= 240))
+          && (!('awardLt' in data) || (data.awardLt is string && data.awardLt.size() <= 240))
+          && (!('posterUrl' in data) || (data.posterUrl is string && data.posterUrl.size() <= 2000))
+          && (!('loglineEn' in data) || (data.loglineEn is string && data.loglineEn.size() <= 600))
+          && (!('loglineLt' in data) || (data.loglineLt is string && data.loglineLt.size() <= 600))
+          && (!('noteEn' in data) || (data.noteEn is string && data.noteEn.size() <= 2500))
+          && (!('noteLt' in data) || (data.noteLt is string && data.noteLt.size() <= 2500))
+          && (!('stills' in data) || (data.stills is list && data.stills.size() <= 12 && (data.stills.size() == 0 || data.stills[0] is map)))
+          && (!('featuredOnHome' in data) || data.featuredOnHome is bool)
+          && (!('updatedAt' in data) || data.updatedAt == request.time);
+    }
+
+    function isValidProject(data) {
+      return data.keys().hasAll(['id', 'index', 'ratioLabel', 'titleEn', 'titleLt', 'imageUrl', 'published'])
+          && data.keys().hasOnly([
+            'id', 'index', 'ratioLabel', 'titleEn', 'titleLt',
+            'metaEn', 'metaLt', 'imageUrl', 'filmSlug',
+            'published', 'updatedAt'
+          ])
+          && data.id is string && data.id.size() > 0 && data.id.size() <= 120
+          && data.index is string && data.index.size() > 0 && data.index.size() <= 10
+          && data.ratioLabel in ['2.39:1', '4:5', '16:9', '16:5']
+          && data.titleEn is string && data.titleEn.size() > 0 && data.titleEn.size() <= 180
+          && data.titleLt is string && data.titleLt.size() > 0 && data.titleLt.size() <= 180
+          && data.imageUrl is string && data.imageUrl.size() > 0 && data.imageUrl.size() <= 2000
+          && data.published is bool
+          && (!('metaEn' in data) || (data.metaEn is string && data.metaEn.size() <= 180))
+          && (!('metaLt' in data) || (data.metaLt is string && data.metaLt.size() <= 180))
+          && (!('filmSlug' in data) || (data.filmSlug is string && data.filmSlug.size() <= 120))
+          && (!('updatedAt' in data) || data.updatedAt == request.time);
+    }
+
+    function isValidSiteContent(data) {
+      return data.keys().hasAll(['name', 'publicContactEmail'])
+          && data.keys().hasOnly([
+            'name', 'titleEn', 'titleLt', 'publicContactEmail',
+            'portraitUrl', 'quoteEn', 'quoteLt', 'bioEn', 'bioLt',
+            'heroHeadlineEn', 'heroHeadlineLt', 'heroSubEn', 'heroSubLt',
+            'updatedAt'
+          ])
+          && data.name is string && data.name.size() > 0 && data.name.size() <= 120
+          && data.publicContactEmail is string && data.publicContactEmail.size() > 3 && data.publicContactEmail.size() <= 160
+          && (!('titleEn' in data) || (data.titleEn is string && data.titleEn.size() <= 160))
+          && (!('titleLt' in data) || (data.titleLt is string && data.titleLt.size() <= 160))
+          && (!('portraitUrl' in data) || (data.portraitUrl is string && data.portraitUrl.size() <= 2000))
+          && (!('quoteEn' in data) || (data.quoteEn is string && data.quoteEn.size() <= 600))
+          && (!('quoteLt' in data) || (data.quoteLt is string && data.quoteLt.size() <= 600))
+          && (!('bioEn' in data) || (data.bioEn is string && data.bioEn.size() <= 2000))
+          && (!('bioLt' in data) || (data.bioLt is string && data.bioLt.size() <= 2000))
+          && (!('heroHeadlineEn' in data) || (data.heroHeadlineEn is string && data.heroHeadlineEn.size() <= 160))
+          && (!('heroHeadlineLt' in data) || (data.heroHeadlineLt is string && data.heroHeadlineLt.size() <= 160))
+          && (!('heroSubEn' in data) || (data.heroSubEn is string && data.heroSubEn.size() <= 500))
+          && (!('heroSubLt' in data) || (data.heroSubLt is string && data.heroSubLt.size() <= 500))
+          && (!('updatedAt' in data) || data.updatedAt == request.time);
+    }
+
+    function isValidTeamMember(data) {
+      return data.keys().hasAll(['name', 'email', 'role', 'status'])
+          && data.keys().hasOnly(['name', 'email', 'role', 'permission', 'status', 'updatedAt'])
+          && data.name is string && data.name.size() > 0 && data.name.size() <= 120
+          && data.email is string && data.email.size() >= 3 && data.email.size() <= 180
+          && data.role is string && data.role.size() > 0 && data.role.size() <= 80
+          && data.status in ['Active', 'Archived']
+          && (!('permission' in data) || (data.permission is string && data.permission.size() <= 60))
+          && (!('updatedAt' in data) || data.updatedAt == request.time);
+    }
+
+    function isValidMailTemplate(data) {
+      return data.keys().hasAll(['name', 'subject', 'html'])
+          && data.keys().hasOnly(['id', 'name', 'category', 'subject', 'text', 'html', 'updatedAt'])
+          && data.name is string && data.name.size() > 0 && data.name.size() <= 100
+          && data.subject is string && data.subject.size() > 0 && data.subject.size() <= 250
+          && data.html is string && data.html.size() > 0 && data.html.size() <= 30000
+          && (!('id' in data) || (data.id is string && data.id.size() <= 128))
+          && (!('category' in data) || (data.category is string && data.category.size() <= 100))
+          && (!('text' in data) || (data.text is string && data.text.size() <= 15000))
+          && (!('updatedAt' in data) || data.updatedAt is string);
+    }
+
+    // 1. Film Team Submissions & Pitch Inquiries
     match /submissions/{submissionId} {
-      allow create: if isValidId(submissionId) && isValidSubmission(request.resource.data);
-      allow get, update, delete: if isAdmin() && isValidId(submissionId);
+      allow create: if isValidId(submissionId) && isValidSubmission(incoming());
+      allow get: if isAdmin() && isValidId(submissionId);
       allow list: if isAdmin();
+      allow update: if isAdmin() && isValidId(submissionId) && isValidSubmissionAdminUpdate(incoming())
+          && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'unread', 'notes']);
+      allow delete: if isAdmin() && isValidId(submissionId);
     }
 
-    // Trigger Email Queue (firebase/firestore-send-email)
-    // Automated sender: films@dominikphotofficial.lt · Inbox/Reply-To: info@dominikphotofficial.lt
+    // 2. Trigger Email Queue
     match /mail/{mailId} {
-      allow create: if isValidId(mailId) && (isValidPublicAdminNotification(request.resource.data) || isAdmin());
-      allow get, update, delete: if isAdmin() && isValidId(mailId);
+      allow create: if isValidId(mailId) && (isValidPublicAdminNotification(incoming()) || isAdmin());
+      allow get, delete: if isAdmin() && isValidId(mailId);
       allow list: if isAdmin();
+      allow update: if isAdmin() && isValidId(mailId);
     }
 
-    // Reusable Email Templates
+    // 3. Reusable Email Templates
     match /mailTemplates/{templateId} {
-      allow read, write: if isAdmin();
+      allow get, delete: if isAdmin() && isValidId(templateId);
+      allow list: if isAdmin();
+      allow create, update: if isAdmin() && isValidId(templateId) && isValidMailTemplate(incoming());
+    }
+
+    // 4. CMS Filmography Collection
+    match /films/{filmId} {
+      allow get: if isValidId(filmId) && (existing().published == true || isAdmin());
+      allow list: if resource.data.published == true || isAdmin();
+      allow create: if isAdmin() && isValidId(filmId) && isValidFilm(incoming()) && incoming().slug == filmId;
+      allow update: if isAdmin() && isValidId(filmId) && isValidFilm(incoming()) && incoming().slug == existing().slug;
+      allow delete: if isAdmin() && isValidId(filmId);
+    }
+
+    // 5. CMS Creative Projects Collection
+    match /projects/{projectId} {
+      allow get: if isValidId(projectId) && (existing().published == true || isAdmin());
+      allow list: if resource.data.published == true || isAdmin();
+      allow create: if isAdmin() && isValidId(projectId) && isValidProject(incoming());
+      allow update: if isAdmin() && isValidId(projectId) && isValidProject(incoming()) && incoming().id == existing().id;
+      allow delete: if isAdmin() && isValidId(projectId);
+    }
+
+    // 6. CMS Public Editorial Settings (non-PII)
+    match /siteContent/{docId} {
+      allow get: if isValidId(docId);
+      allow list: if isAdmin();
+      allow create, update: if isAdmin() && isValidId(docId) && isValidSiteContent(incoming());
+      allow delete: if isAdmin() && isValidId(docId);
+    }
+
+    // 7. Production Collaborators Directory (PII Isolated to Admin)
+    match /team/{memberId} {
+      allow get, delete: if isAdmin() && isValidId(memberId);
+      allow list: if isAdmin();
+      allow create, update: if isAdmin() && isValidId(memberId) && isValidTeamMember(incoming());
+    }
+
+    // 8. Startup Connection Check Document
+    match /test/{docId} {
+      allow get: if docId == 'connection';
+      allow list, write: if false;
     }
   }
 }

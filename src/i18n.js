@@ -1,5 +1,5 @@
 // ==========================================================================
-// DP.FILMS — Bilingual Route & Copy System (EN / LT)
+// DP FILMS — Bilingual Route & Copy System (EN / LT)
 // Preserves exact page and slug when switching EN <-> LT
 // ==========================================================================
 
@@ -53,7 +53,7 @@ export const COPY = {
       ],
       ctaPrimary: 'Explore Filmography',
       ctaSecondary: 'Collaborate',
-      figCaption: 'FIG. 01 · DOMINIK ŠUŠKEVIČ · 4:5 PORTRAIT'
+      figCaption: 'WINTER | CIRKLIŠKIS · NATURAL LIGHT STUDY'
     },
     homeSelected: {
       kicker: '02 — Selected Index',
@@ -104,7 +104,7 @@ export const COPY = {
         privacy: 'Privacy Policy',
         terms: 'Terms of Service'
       },
-      copyright: '© 2026 DOMINIK ŠUŠKEVIČ · DP.FILMS'
+      copyright: '© 2026 DOMINIK ŠUŠKEVIČ · DP FILMS'
     },
     filmographyPage: {
       title: 'Filmography Index (11 Works)',
@@ -150,7 +150,7 @@ export const COPY = {
     aboutPage: {
       kicker: 'Biography & Guarantees',
       heading: 'Dominik Šuškevič',
-      lead: 'Independent filmmaker and photographer operating DP.FILMS and registered Individual Activity in Lithuania since 2026.',
+      lead: 'Independent filmmaker and photographer operating DP FILMS and registered Individual Activity in Lithuania since 2026.',
       profileTitle: 'Creative Statement',
       awardsTitle: 'Festival Recognition',
       collabTitle: 'Collaboration Guarantees',
@@ -217,7 +217,7 @@ export const COPY = {
       ],
       ctaPrimary: 'Žiūrėti filmografiją',
       ctaSecondary: 'Bendradarbiauti',
-      figCaption: 'IL. 01 · DOMINIK ŠUŠKEVIČ · 4:5 PORTRETAS'
+      figCaption: 'WINTER | CIRKLIŠKIS · NATŪRALIOS ŠVIESOS STUDIJA'
     },
     homeSelected: {
       kicker: '02 — Atrinktas sąrašas',
@@ -268,7 +268,7 @@ export const COPY = {
         privacy: 'Privatumo politika',
         terms: 'Naudojimo sąlygos'
       },
-      copyright: '© 2026 DOMINIK ŠUŠKEVIČ · DP.FILMS'
+      copyright: '© 2026 DOMINIK ŠUŠKEVIČ · DP FILMS'
     },
     filmographyPage: {
       title: 'Filmografijos archyvas (11 darbų)',

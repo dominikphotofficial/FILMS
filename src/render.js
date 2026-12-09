@@ -1,11 +1,12 @@
 // ==========================================================================
-// DP.FILMS — Swiss Kinetic Index SSR HTML Renderer
-// Renders clean semantic HTML across EN/LT routes & [slug] pages
+// DP FILMS — Swiss Kinetic Index SSR HTML Renderer
+// Semantic HTML + Bilingual EN/LT SEO + Schema.org JSON-LD + CMS Support
 // ==========================================================================
 
 import {
   SITE_URL,
   CREATOR,
+  HERO_STILL,
   FILMS,
   SELECTED_SLUGS,
   CREATIVE_PROJECTS,
@@ -23,29 +24,148 @@ export function escapeHtml(str) {
     .replace(/'/g, '&#39;');
 }
 
+function safeJsonLd(data) {
+  return JSON.stringify(data)
+    .replace(/</g, '\\u003c')
+    .replace(/>/g, '\\u003e')
+    .replace(/&/g, '\\u0026');
+}
+
 const SVG_WORDMARK = `
-<svg class="brand-svg" viewBox="0 0 216 24" fill="none" aria-hidden="true">
-  <path d="M2 3H10.5C15.8 3 19.2 6.4 19.2 12C19.2 17.6 15.8 21 10.5 21H2V3ZM6.4 6.6V17.4H10.2C13.2 17.4 14.8 15.4 14.8 12C14.8 8.6 13.2 6.6 10.2 6.6H6.4Z" fill="currentColor"/>
-  <path d="M23.5 3H32.2C36.6 3 39.2 5.4 39.2 9.1C39.2 12.8 36.6 15.2 32.2 15.2H27.9V21H23.5V3ZM27.9 6.5V11.8H31.8C33.8 11.8 34.9 10.8 34.9 9.1C34.9 7.4 33.8 6.5 31.8 6.5H27.9Z" fill="currentColor"/>
-  <line x1="48" y1="12" x2="128" y2="12" stroke="currentColor" stroke-width="1.25"/>
-  <line x1="88" y1="8.5" x2="88" y2="15.5" stroke="currentColor" stroke-width="1"/>
-  <path d="M138 5H149V7.5H141V10.8H147.8V13.2H141V19H138V5Z" fill="currentColor"/>
-  <path d="M153.5 5H156.5V19H153.5V5Z" fill="currentColor"/>
-  <path d="M162.5 5H165.5V16.4H172.5V19H162.5V5Z" fill="currentColor"/>
-  <path d="M176.8 5H180.6L184.5 14.3L188.4 5H192.2V19H189.4V9.7L185.6 18.6H183.4L179.6 9.7V19H176.8V5Z" fill="currentColor"/>
-  <path d="M197.2 14.8H200.1C200.3 16.2 201.5 16.9 203.2 16.9C204.8 16.9 205.9 16.2 205.9 15C205.9 13.8 204.9 13.4 202.7 12.9C199.6 12.2 197.6 11.2 197.6 8.6C197.6 6.2 199.7 4.6 202.9 4.6C206.1 4.6 208.3 6.2 208.6 8.9H205.7C205.4 7.6 204.4 7 202.9 7C201.4 7 200.5 7.6 200.5 8.5C200.5 9.6 201.4 10 203.7 10.5C206.9 11.2 208.9 12.3 208.9 14.9C208.9 17.6 206.6 19.3 203.1 19.3C199.5 19.3 197.4 17.6 197.2 14.8Z" fill="currentColor"/>
+<svg class="brand-svg" viewBox="0 0 138 24" fill="none" aria-hidden="true">
+  <path d="M2 3H10.6C16.1 3 19.6 6.4 19.6 12C19.6 17.6 16.1 21 10.6 21H2V3ZM6.5 6.7V17.3H10.3C13.4 17.3 15.1 15.3 15.1 12C15.1 8.7 13.4 6.7 10.3 6.7H6.5Z" fill="currentColor"/>
+  <path d="M23.5 3H32.5C37.1 3 39.8 5.4 39.8 9.2C39.8 13 37.1 15.4 32.5 15.4H28V21H23.5V3ZM28 6.6V11.8H32.1C34.2 11.8 35.3 10.8 35.3 9.2C35.3 7.6 34.2 6.6 32.1 6.6H28Z" fill="currentColor"/>
+  <path d="M51 3H65.5V6.8H55.5V10.4H64V14.1H55.5V21H51V3Z" fill="currentColor"/>
+  <path d="M69.5 3H74V21H69.5V3Z" fill="currentColor"/>
+  <path d="M79.5 3H84V17.1H93.2V21H79.5V3Z" fill="currentColor"/>
+  <path d="M97 3H102.3L106.7 14.3L111.1 3H116.4V21H112.2V9.8L108 20.6H105.4L101.2 9.8V21H97V3Z" fill="currentColor"/>
+  <path d="M120.2 15.5H124.5C124.7 17.1 126 17.9 128.1 17.9C130 17.9 131.2 17.1 131.2 15.8C131.2 14.4 130.1 13.9 127.4 13.3C123.7 12.5 120.9 11.3 120.9 7.9C120.9 4.7 123.6 2.7 127.7 2.7C131.9 2.7 134.7 4.7 135 8.1H130.7C130.4 6.7 129.3 6 127.6 6C125.9 6 125 6.7 125 7.7C125 8.9 126.1 9.4 128.8 10C132.7 10.8 135.4 12 135.4 15.5C135.4 19 132.5 21.3 128 21.3C123.3 21.3 120.5 19.1 120.2 15.5Z" fill="currentColor"/>
 </svg>`.trim();
 
-function renderResilientImg(src, fallback, alt, attrs = '') {
-  return `
-    <img src="${escapeHtml(src)}"
+function toAbsoluteMediaUrl(src) {
+  if (!src) return `${SITE_URL}/assets/media/winter-cirkliskis-1200.jpg`;
+  if (/^https?:\/\//i.test(src)) return src;
+  return `${SITE_URL}${src.startsWith('/') ? '' : '/'}${src}`;
+}
+
+function buildOrganizationPersonGraph(lang, profile = null) {
+  const contactEmail = profile?.publicContactEmail || CREATOR.email;
+  const portraitAbs = toAbsoluteMediaUrl(profile?.portraitUrl || '/assets/media/portrait-1200.jpg');
+  return {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'Organization',
+        '@id': `${SITE_URL}/#organization`,
+        name: 'DP FILMS',
+        url: SITE_URL,
+        logo: `${SITE_URL}/assets/dp-films-logo.svg`,
+        email: contactEmail,
+        founder: { '@id': `${SITE_URL}/#person` },
+        sameAs: [
+          CREATOR.instagramUrl,
+          CREATOR.telegramUrl,
+          CREATOR.photographyUrl,
+          CREATOR.imdbUrl
+        ]
+      },
+      {
+        '@type': 'Person',
+        '@id': `${SITE_URL}/#person`,
+        name: profile?.name || CREATOR.name,
+        url: `${SITE_URL}${routePath(lang, 'about')}`,
+        image: portraitAbs,
+        email: contactEmail,
+        jobTitle: lang === 'lt'
+          ? (profile?.titleLt || 'Kino režisierius, kinematografas ir fotografas')
+          : (profile?.titleEn || 'Independent Filmmaker, Director, Cinematographer & Photographer'),
+        nationality: 'LT',
+        worksFor: { '@id': `${SITE_URL}/#organization` },
+        award: '1st Place, Student Category — Ąžuolynas International Film Festival (2026)',
+        sameAs: [
+          CREATOR.instagramUrl,
+          CREATOR.telegramUrl,
+          CREATOR.photographyUrl,
+          CREATOR.imdbUrl
+        ]
+      }
+    ]
+  };
+}
+
+function buildMovieSchema(film, lang) {
+  const filmUrl = `${SITE_URL}${routePath(lang, 'film', film.slug)}`;
+  const isDirected = Array.isArray(film.disciplines) && film.disciplines.includes('directing');
+  const posterAbs = toAbsoluteMediaUrl(film.poster?.primary || '/assets/media/hero-winter-1200.jpg');
+  const movie = {
+    '@type': 'Movie',
+    name: film.title,
+    url: filmUrl,
+    dateCreated: film.date || film.year,
+    description: film.logline?.[lang] || film.logline?.en || '',
+    image: posterAbs,
+    inLanguage: lang,
+    genre: isDirected ? 'Short Narrative Film' : 'Cinematography Study',
+    creator: {
+      '@type': 'Person',
+      name: CREATOR.name,
+      url: `${SITE_URL}${routePath(lang, 'about')}`
+    },
+    director: {
+      '@type': 'Person',
+      name: CREATOR.name
+    },
+    contentLocation: {
+      '@type': 'Place',
+      name: film.location?.[lang] || film.location?.en || 'Lithuania'
+    }
+  };
+  if (film.award?.[lang] || film.award?.en) {
+    movie.award = film.award[lang] || film.award.en;
+  }
+  if (film.imdbId) {
+    movie.sameAs = `https://www.imdb.com/title/${film.imdbId}/`;
+  }
+  if (film.youtubeId) {
+    movie.trailer = {
+      '@type': 'VideoObject',
+      name: film.title,
+      description: film.logline?.[lang] || film.logline?.en || film.title,
+      thumbnailUrl: posterAbs,
+      uploadDate: `${film.year}-01-01`,
+      embedUrl: `https://www.youtube-nocookie.com/embed/${film.youtubeId}`
+    };
+  }
+  return movie;
+}
+
+function renderResilientImg(src, fallback, alt, attrs = '', sizes = '(max-width: 920px) 100vw, 55vw') {
+  const cleanSrc = String(src || '');
+  const localMatch = cleanSrc.match(/^\/assets\/media\/([a-z0-9-]+)-(?:640|1200)\.(?:webp|avif|jpg)$/i);
+  const mediaKey = localMatch ? localMatch[1] : null;
+  const imgSrc = mediaKey ? `/assets/media/${mediaKey}-1200.jpg` : cleanSrc;
+  const onErr = `if(!this.dataset.fbApplied){this.dataset.fbApplied='1';this.src=this.dataset.fallback;}else{this.parentElement&&this.parentElement.classList.add('is-broken');}`;
+
+  const imgTag = `<img src="${escapeHtml(imgSrc)}"
          data-fallback="${escapeHtml(fallback)}"
          alt="${escapeHtml(alt)}"
-         referrerpolicy="no-referrer"
-         onerror="if(!this.dataset.fbApplied){this.dataset.fbApplied='1';this.src=this.dataset.fallback;}else{this.parentElement&&this.parentElement.classList.add('is-broken');}"
-         ${attrs}>
+         decoding="async"
+         ${mediaKey ? '' : 'referrerpolicy="no-referrer"'}
+         onerror="${onErr}"
+         ${attrs}>`;
+
+  const mediaMarkup = mediaKey
+    ? `<picture>
+         <source type="image/avif" srcset="/assets/media/${mediaKey}-640.avif 640w, /assets/media/${mediaKey}-1200.avif 1200w" sizes="${escapeHtml(sizes)}">
+         <source type="image/webp" srcset="/assets/media/${mediaKey}-640.webp 640w, /assets/media/${mediaKey}-1200.webp 1200w" sizes="${escapeHtml(sizes)}">
+         ${imgTag}
+       </picture>`
+    : imgTag;
+
+  return `
+    ${mediaMarkup}
     <div class="frame-fallback" aria-hidden="true">
-      <span>DP.FILMS // ARCHIVE STILL</span>
+      <span>DP FILMS // ARCHIVE STILL</span>
       <span>${escapeHtml(alt)}</span>
     </div>
   `.trim();
@@ -130,8 +250,9 @@ function renderHeader(lang, pageKey, slug = '', queryStr = '') {
   `.trim();
 }
 
-function renderFooter(lang, pageKey, slug = '', queryStr = '') {
+function renderFooter(lang, pageKey, slug = '', queryStr = '', profile = null) {
   const f = COPY[lang].footer;
+  const contactEmail = profile?.publicContactEmail || CREATOR.email;
   return `
     <footer class="site-footer theme-dark">
       <div class="wrap">
@@ -143,7 +264,7 @@ function renderFooter(lang, pageKey, slug = '', queryStr = '') {
           </div>
           <div class="col-9-12" style="display: flex; flex-direction: column; justify-content: flex-end; gap: 14px;">
             <a href="${escapeHtml(routePath(lang, 'contact'))}" class="btn-swiss">${escapeHtml(f.cta)}</a>
-            <a href="mailto:${CREATOR.email}" class="t-mono" style="color: var(--ui-muted); text-decoration: underline; text-underline-offset: 4px;">${CREATOR.email}</a>
+            <a href="mailto:${escapeHtml(contactEmail)}" class="t-mono" style="color: var(--ui-muted); text-decoration: underline; text-underline-offset: 4px;">${escapeHtml(contactEmail)}</a>
           </div>
         </div>
 
@@ -179,7 +300,7 @@ function renderFooter(lang, pageKey, slug = '', queryStr = '') {
           <div>
             <span class="sec-kicker">${escapeHtml(f.cols.channels)}</span>
             <ul class="footer-list">
-              <li><a href="mailto:${CREATOR.email}">${CREATOR.email}</a></li>
+              <li><a href="mailto:${escapeHtml(contactEmail)}">${escapeHtml(contactEmail)}</a></li>
               <li><a href="${CREATOR.instagramUrl}" target="_blank" rel="noopener noreferrer">Instagram (${CREATOR.instagramHandle}) -></a></li>
               <li><a href="${CREATOR.telegramUrl}" target="_blank" rel="noopener noreferrer">Telegram (${CREATOR.telegramHandle}) -></a></li>
               <li><a href="${CREATOR.photographyUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(f.links.photography)}</a></li>
@@ -196,13 +317,30 @@ function renderFooter(lang, pageKey, slug = '', queryStr = '') {
   `.trim();
 }
 
-export function renderShell({ lang, pageKey, slug = '', queryStr = '', title, description, ogImage, mainHtml }) {
+export function renderShell({
+  lang,
+  pageKey,
+  slug = '',
+  queryStr = '',
+  title,
+  description,
+  keywords = '',
+  ogImage,
+  ogType = 'website',
+  jsonLd = null,
+  profile = null,
+  mainHtml
+}) {
   const safeLang = lang === 'lt' ? 'lt' : 'en';
   const t = COPY[safeLang];
   const canonicalUrl = `${SITE_URL}${routePath(safeLang, pageKey, slug)}${queryStr}`;
   const enAlt = `${SITE_URL}${routePath('en', pageKey, slug)}`;
   const ltAlt = `${SITE_URL}${routePath('lt', pageKey, slug)}`;
-  const previewOg = ogImage || `${SITE_URL}/assets/hero-winter.jpg`;
+  const previewOg = ogImage ? toAbsoluteMediaUrl(ogImage) : `${SITE_URL}/assets/media/winter-cirkliskis-1200.jpg`;
+  const defaultKeywords = safeLang === 'lt'
+    ? 'DP FILMS, Dominik Šuškevič, kino režisierius, kinematografija, Frozen Time What If, nepriklausomas kinas Lietuvoje, filmavimas'
+    : 'DP FILMS, Dominik Šuškevič, independent filmmaker, cinematography Lithuania, Frozen Time What If, director DOP, short film';
+  const resolvedKeywords = keywords || defaultKeywords;
 
   return `<!DOCTYPE html>
 <html lang="${safeLang}">
@@ -211,18 +349,30 @@ export function renderShell({ lang, pageKey, slug = '', queryStr = '', title, de
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${escapeHtml(title)}</title>
   <meta name="description" content="${escapeHtml(description)}">
+  <meta name="keywords" content="${escapeHtml(resolvedKeywords)}">
+  <meta name="author" content="Dominik Šuškevič">
   <link rel="canonical" href="${escapeHtml(canonicalUrl)}">
   <link rel="alternate" hreflang="en" href="${escapeHtml(enAlt)}">
   <link rel="alternate" hreflang="lt" href="${escapeHtml(ltAlt)}">
-  <meta property="og:type" content="website">
+  <link rel="alternate" hreflang="x-default" href="${escapeHtml(enAlt)}">
+  <meta property="og:type" content="${escapeHtml(ogType)}">
+  <meta property="og:site_name" content="DP FILMS">
+  <meta property="og:locale" content="${safeLang === 'lt' ? 'lt_LT' : 'en_US'}">
+  <meta property="og:locale:alternate" content="${safeLang === 'lt' ? 'en_US' : 'lt_LT'}">
+  <meta property="og:url" content="${escapeHtml(canonicalUrl)}">
   <meta property="og:title" content="${escapeHtml(title)}">
   <meta property="og:description" content="${escapeHtml(description)}">
   <meta property="og:image" content="${escapeHtml(previewOg)}">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="${escapeHtml(title)}">
+  <meta name="twitter:description" content="${escapeHtml(description)}">
+  <meta name="twitter:image" content="${escapeHtml(previewOg)}">
   <link rel="icon" type="image/svg+xml" href="/assets/dp-films-logo.svg">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&family=Newsreader:ital,opsz,wght@1,6..72,400;1,6..72,500&display=swap" rel="stylesheet">
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/archivo-latin-800-normal.woff2" crossorigin>
+  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/archivo-latin-400-normal.woff2" crossorigin>
+  <link rel="preload" as="style" href="/style.css">
   <link rel="stylesheet" href="/style.css">
+  ${jsonLd ? `<script type="application/ld+json">${safeJsonLd(jsonLd)}</script>` : ''}
 </head>
 <body data-lang="${safeLang}" data-page="${escapeHtml(pageKey)}" data-slug="${escapeHtml(slug)}">
   <a href="#main-content" class="skip-link">${escapeHtml(t.nav.skipToMain)}</a>
@@ -230,7 +380,7 @@ export function renderShell({ lang, pageKey, slug = '', queryStr = '', title, de
   <main id="main-content">
     ${mainHtml}
   </main>
-  ${renderFooter(safeLang, pageKey, slug, queryStr)}
+  ${renderFooter(safeLang, pageKey, slug, queryStr, profile)}
   <script type="module" src="/script.js"></script>
 </body>
 </html>`;
@@ -239,10 +389,17 @@ export function renderShell({ lang, pageKey, slug = '', queryStr = '', title, de
 // --------------------------------------------------------------------------
 // 1. HOMEPAGE (7 Sections, Alternating Surfaces)
 // --------------------------------------------------------------------------
-export function renderHomePage(lang) {
+export function renderHomePage(lang, catalog = FILMS, profile = null, projects = CREATIVE_PROJECTS) {
   const t = COPY[lang];
-  const selectedFilms = SELECTED_SLUGS.map((s) => FILMS.find((f) => f.slug === s)).filter(Boolean);
-  const firstFilm = selectedFilms[0] || FILMS[0];
+  const cmsFeatured = catalog.filter((f) => f.featuredOnHome === true);
+  const selectedFilms = (cmsFeatured.length
+    ? cmsFeatured
+    : SELECTED_SLUGS.map((s) => catalog.find((f) => f.slug === s)).filter(Boolean)
+  ).slice(0, 6);
+  const firstFilm = selectedFilms[0] || catalog[0] || FILMS[0];
+  const totalCount = catalog.length;
+  const allWorksText = lang === 'lt' ? `Visi darbai (${totalCount}) ->` : `Full Index (${totalCount}) ->`;
+  const heroHeadline = (lang === 'lt' ? profile?.heroHeadlineLt : profile?.heroHeadlineEn) || t.hero.headline;
 
   // Section 2: Hero Intro (#F1F0EB)
   const heroHtml = `
@@ -251,7 +408,7 @@ export function renderHomePage(lang) {
         <div class="col-1-7 hero-copy-col">
           <div>
             <span class="sec-kicker">${escapeHtml(t.hero.kicker)}</span>
-            <h1 class="t-display hero-headline" style="margin-top: 18px;">${escapeHtml(t.hero.headline)}</h1>
+            <h1 class="t-display hero-headline" style="margin-top: 18px;">${escapeHtml(heroHeadline)}</h1>
             <p class="t-editorial hero-subcopy" style="margin-top: 24px;">${escapeHtml(t.hero.substatement)}</p>
           </div>
 
@@ -274,15 +431,16 @@ export function renderHomePage(lang) {
         <div class="col-8-12 hero-media-col">
           <div class="frame-box ratio-portrait">
             ${renderResilientImg(
-              'https://i.postimg.cc/qqYn2qPw/winter-album-cirkliskis-07.jpg',
-              '/assets/hero-winter.jpg',
-              'Frozen Time: What If — Cirkliškis Winter Frame',
-              'width="1000" height="1250" fetchpriority="high"'
+              HERO_STILL.primary,
+              HERO_STILL.fallback,
+              'Winter | Cirkliškis — Cinematography Frame',
+              'width="1000" height="1250" fetchpriority="high"',
+              '(max-width: 920px) 100vw, 42vw'
             )}
           </div>
           <div class="hero-caption t-mono">
             <span>${escapeHtml(t.hero.figCaption)}</span>
-            <span>2026</span>
+            <span>2025</span>
           </div>
         </div>
       </div>
@@ -298,7 +456,7 @@ export function renderHomePage(lang) {
             <span class="sec-kicker">${escapeHtml(t.homeSelected.kicker)}</span>
             <h2 class="t-h2" style="margin-top: 8px;">${escapeHtml(t.homeSelected.heading)}</h2>
           </div>
-          <a href="${escapeHtml(routePath(lang, 'filmography'))}" class="sec-link">${escapeHtml(t.homeSelected.allWorksLink)}</a>
+          <a href="${escapeHtml(routePath(lang, 'filmography'))}" class="sec-link">${escapeHtml(allWorksText)}</a>
         </div>
 
         <div class="grid-12" style="align-items: start;">
@@ -338,6 +496,7 @@ export function renderHomePage(lang) {
                    src="${escapeHtml(firstFilm.poster.primary)}"
                    data-fallback="${escapeHtml(firstFilm.poster.fallback)}"
                    alt="${escapeHtml(firstFilm.title)}"
+                   decoding="async"
                    referrerpolicy="no-referrer"
                    onerror="if(!this.dataset.fbApplied){this.dataset.fbApplied='1';this.src=this.dataset.fallback;}"
                    width="1280"
@@ -372,10 +531,10 @@ export function renderHomePage(lang) {
         </div>
 
         <div class="projects-editorial-grid">
-          ${CREATIVE_PROJECTS.map((proj) => `
+          ${projects.map((proj) => `
             <a href="${escapeHtml(routePath(lang, 'film', proj.slug))}" class="project-piece ${proj.layoutClass}">
               <div class="frame-box ${proj.ratioClass}">
-                ${renderResilientImg(proj.image.primary, proj.image.fallback, proj.title[lang], 'loading="lazy"')}
+                ${renderResilientImg(proj.image.primary, proj.image.fallback, proj.title[lang], 'loading="lazy" width="1400" height="800"')}
               </div>
               <div class="project-caption-bar">
                 <div>
@@ -392,6 +551,10 @@ export function renderHomePage(lang) {
   `;
 
   // Section 5: About the Creator (#113939 Deep Green)
+  const aboutPortraitSrc = profile?.portraitUrl || CREATOR.portrait.primary;
+  const aboutQuote = (lang === 'lt' ? profile?.quoteLt : profile?.quoteEn) || t.homeAbout.quote;
+  const aboutBio = (lang === 'lt' ? profile?.bioLt : profile?.bioEn) || t.homeAbout.bio;
+
   const aboutHtml = `
     <section class="band theme-accent">
       <div class="wrap">
@@ -407,17 +570,18 @@ export function renderHomePage(lang) {
           <div class="col-1-5">
             <div class="frame-box ratio-portrait">
               ${renderResilientImg(
-                CREATOR.portrait.primary,
+                aboutPortraitSrc,
                 CREATOR.portrait.fallback,
                 'Dominik Šuškevič — Filmmaker & Cinematographer',
-                'loading="lazy" width="1200" height="1500"'
+                'loading="lazy" width="1200" height="1500"',
+                '(max-width: 920px) 100vw, 35vw'
               )}
             </div>
           </div>
 
           <div class="col-6-12">
-            <blockquote class="about-quote">${escapeHtml(t.homeAbout.quote)}</blockquote>
-            <p style="max-width: 60ch; color: var(--bg-light); margin: 0;">${escapeHtml(t.homeAbout.bio)}</p>
+            <blockquote class="about-quote">${escapeHtml(aboutQuote)}</blockquote>
+            <p style="max-width: 60ch; color: var(--bg-light); margin: 0;">${escapeHtml(aboutBio)}</p>
 
             <dl class="about-facts">
               ${t.homeAbout.facts.map((fact) => `
@@ -433,7 +597,7 @@ export function renderHomePage(lang) {
     </section>
   `;
 
-  // Section 6: Creative Disciplines (#D9DAD5 / #F1F0EB Accordion)
+  // Section 6: Creative Disciplines (#D9DAD5 Accordion)
   const disciplinesHtml = `
     <section class="band theme-muted">
       <div class="wrap">
@@ -475,7 +639,9 @@ export function renderHomePage(lang) {
       : 'DP FILMS — Dominik Šuškevič | Space. Light. Emotion.',
     description: lang === 'lt'
       ? 'Nepriklausomo kino kūrėjo Dominik Šuškevič svetainė — trumpo metro kinas, kinematografija ir vizualinės studijos.'
-      : 'Swiss Kinetic Index portfolio of independent filmmaker and cinematographer Dominik Šuškevič.',
+      : 'Independent cinema, cinematography, and visual studies by Lithuanian filmmaker Dominik Šuškevič — DP FILMS.',
+    jsonLd: buildOrganizationPersonGraph(lang, profile),
+    profile,
     mainHtml: `${heroHtml}${selectedHtml}${projectsHtml}${aboutHtml}${disciplinesHtml}`
   });
 }
@@ -483,11 +649,32 @@ export function renderHomePage(lang) {
 // --------------------------------------------------------------------------
 // 2. FILMOGRAPHY INDEX (/en/filmography | /lt/filmografija)
 // --------------------------------------------------------------------------
-export function renderFilmographyPage(lang, activeRole = 'all') {
+export function renderFilmographyPage(lang, activeRole = 'all', catalog = FILMS, profile = null) {
   const t = COPY[lang].filmographyPage;
   const roleKeys = ['all', ...DISCIPLINES.map((d) => d.key)];
   const safeRole = roleKeys.includes(activeRole) ? activeRole : 'all';
   const queryStr = safeRole !== 'all' ? `?role=${encodeURIComponent(safeRole)}` : '';
+
+  const pageTitle = lang === 'lt'
+    ? `Filmografijos archyvas (${catalog.length} darbai) — DP FILMS`
+    : `Filmography Index (${catalog.length} Works) — DP FILMS`;
+
+  const filmographyJsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: pageTitle,
+    url: `${SITE_URL}${routePath(lang, 'filmography')}`,
+    description: t.lead,
+    mainEntity: {
+      '@type': 'ItemList',
+      numberOfItems: catalog.length,
+      itemListElement: catalog.map((film, i) => ({
+        '@type': 'ListItem',
+        position: i + 1,
+        item: buildMovieSchema(film, lang)
+      }))
+    }
+  };
 
   const mainHtml = `
     <section class="page-hero theme-light">
@@ -517,12 +704,16 @@ export function renderFilmographyPage(lang, activeRole = 'all') {
         </div>
 
         <div class="t-mono" style="display:flex; justify-content:space-between; margin-bottom: 24px;">
-          <span>${escapeHtml(t.countLabel)}: <strong id="filmo-visible-count" class="tabular">${FILMS.length}</strong></span>
+          <span>${escapeHtml(t.countLabel)}: <strong id="filmo-visible-count" class="tabular">${catalog.length}</strong></span>
           <span>2024 — 2026</span>
         </div>
 
         <div class="filmo-grid-cards" id="filmo-grid-view">
-          ${FILMS.map((film) => `
+          ${catalog.map((film) => {
+            const watchAttr = film.youtubeId
+              ? `data-youtube-id="${escapeHtml(film.youtubeId)}"`
+              : (film.vimeoId ? `data-vimeo-id="${escapeHtml(film.vimeoId)}"` : '');
+            return `
             <article class="filmo-card" data-disciplines="${escapeHtml(film.disciplines.join(','))}">
               <a href="${escapeHtml(routePath(lang, 'film', film.slug))}" class="frame-box ratio-wide">
                 ${renderResilientImg(film.poster.primary, film.poster.fallback, film.title, 'loading="lazy" width="1280" height="720"')}
@@ -538,14 +729,15 @@ export function renderFilmographyPage(lang, activeRole = 'all') {
               ${film.award ? `<p class="t-mono" style="margin: 10px 0 0; color: var(--accent);">${escapeHtml(film.award[lang])}</p>` : ''}
               <div class="filmo-card-actions">
                 <a href="${escapeHtml(routePath(lang, 'film', film.slug))}" class="sec-link">${escapeHtml(COPY[lang].homeSelected.openPage)}</a>
-                <button type="button" class="sec-link" data-youtube-id="${escapeHtml(film.youtubeId)}" data-film-title="${escapeHtml(film.title)}">${escapeHtml(COPY[lang].homeSelected.watchBtn)}</button>
+                ${watchAttr ? `<button type="button" class="sec-link" ${watchAttr} data-film-title="${escapeHtml(film.title)}">${escapeHtml(COPY[lang].homeSelected.watchBtn)}</button>` : ''}
               </div>
             </article>
-          `).join('')}
+          `;
+          }).join('')}
         </div>
 
         <div class="filmo-list-table" id="filmo-list-view" hidden>
-          ${FILMS.map((film) => `
+          ${catalog.map((film) => `
             <div class="filmo-list-row" data-disciplines="${escapeHtml(film.disciplines.join(','))}">
               <span class="t-mono tabular">${escapeHtml(film.index)}</span>
               <a href="${escapeHtml(routePath(lang, 'film', film.slug))}" class="t-h3" style="font-size: 1.15rem;">${escapeHtml(film.title)}</a>
@@ -569,8 +761,10 @@ export function renderFilmographyPage(lang, activeRole = 'all') {
     lang,
     pageKey: 'filmography',
     queryStr,
-    title: `${t.title} — DP FILMS`,
+    title: pageTitle,
     description: t.lead,
+    jsonLd: filmographyJsonLd,
+    profile,
     mainHtml
   });
 }
@@ -578,11 +772,20 @@ export function renderFilmographyPage(lang, activeRole = 'all') {
 // --------------------------------------------------------------------------
 // 3. INDIVIDUAL FILM DETAIL PAGE (/en/filmography/[slug] | /lt/filmografija/[slug])
 // --------------------------------------------------------------------------
-export function renderFilmDetailPage(lang, film) {
+export function renderFilmDetailPage(lang, film, catalog = FILMS, profile = null) {
   const t = COPY[lang].filmDetail;
-  const idx = FILMS.findIndex((f) => f.slug === film.slug);
-  const prevFilm = FILMS[(idx - 1 + FILMS.length) % FILMS.length];
-  const nextFilm = FILMS[(idx + 1) % FILMS.length];
+  const idx = catalog.findIndex((f) => f.slug === film.slug);
+  const prevFilm = catalog[(idx - 1 + catalog.length) % catalog.length] || film;
+  const nextFilm = catalog[(idx + 1) % catalog.length] || film;
+
+  const movieJsonLd = {
+    '@context': 'https://schema.org',
+    ...buildMovieSchema(film, lang)
+  };
+
+  const watchExternalUrl = film.youtubeId
+    ? `https://www.youtube.com/watch?v=${encodeURIComponent(film.youtubeId)}`
+    : (film.vimeoId ? `https://vimeo.com/${encodeURIComponent(film.vimeoId)}` : '');
 
   const mainHtml = `
     <section class="page-hero theme-light" style="padding-bottom: 36px;">
@@ -611,19 +814,21 @@ export function renderFilmDetailPage(lang, film) {
           <button type="button"
                   class="player-poster-btn"
                   id="film-poster-trigger"
-                  data-inline-youtube="${escapeHtml(film.youtubeId)}"
+                  ${film.youtubeId ? `data-inline-youtube="${escapeHtml(film.youtubeId)}"` : ''}
+                  ${film.vimeoId ? `data-inline-vimeo="${escapeHtml(film.vimeoId)}"` : ''}
                   data-film-title="${escapeHtml(film.title)}"
                   aria-label="${escapeHtml(t.playPrompt)} — ${escapeHtml(film.title)}">
-            ${renderResilientImg(film.poster.primary, film.poster.fallback, film.title, 'width="1600" height="900"')}
+            ${renderResilientImg(film.poster.primary, film.poster.fallback, film.title, 'width="1600" height="900" fetchpriority="high"')}
             <span class="player-play-overlay">
               <span class="player-play-label">${escapeHtml(t.playPrompt)}</span>
             </span>
           </button>
         </div>
 
+        ${watchExternalUrl ? `
         <div style="display:flex; justify-content:flex-end; padding-top:14px;">
-          <a href="https://www.youtube.com/watch?v=${escapeHtml(film.youtubeId)}" target="_blank" rel="noopener noreferrer" class="sec-link">${escapeHtml(t.openExternal)}</a>
-        </div>
+          <a href="${escapeHtml(watchExternalUrl)}" target="_blank" rel="noopener noreferrer" class="sec-link">${escapeHtml(film.vimeoId && !film.youtubeId ? 'Open on Vimeo ->' : t.openExternal)}</a>
+        </div>` : ''}
       </div>
     </section>
 
@@ -659,7 +864,7 @@ export function renderFilmDetailPage(lang, film) {
             ${film.imdbId ? `
               <div class="about-fact-row" style="border-bottom-color: var(--line-light);">
                 <dt style="color: var(--accent);">${escapeHtml(t.labels.imdb)}</dt>
-                <dd style="color: var(--bg-dark);"><a href="${CREATOR.imdbUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">${escapeHtml(film.imdbId)} -></a></dd>
+                <dd style="color: var(--bg-dark);"><a href="${escapeHtml(film.imdbId === 'tt42315532' ? CREATOR.imdbUrl : `https://www.imdb.com/title/${encodeURIComponent(film.imdbId)}/`)}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">${escapeHtml(film.imdbId)} -></a></dd>
               </div>
             ` : ''}
           </dl>
@@ -688,7 +893,7 @@ export function renderFilmDetailPage(lang, film) {
             ${film.stills.map((st) => `
               <figure class="${st.layout}" style="margin: 0;">
                 <div class="frame-box ${st.ratio}">
-                  ${renderResilientImg(st.primary, st.fallback, st.caption[lang], 'loading="lazy"')}
+                  ${renderResilientImg(st.primary, st.fallback, st.caption[lang], 'loading="lazy" width="1400" height="800"')}
                 </div>
                 <figcaption class="t-mono" style="padding-top: 10px; border-top: 1px solid var(--bg-dark); margin-top: 10px;">
                   ${escapeHtml(st.caption[lang])}
@@ -719,6 +924,9 @@ export function renderFilmDetailPage(lang, film) {
     title: `${film.title} (${film.year}) — DP FILMS`,
     description: film.logline[lang],
     ogImage: film.poster.primary,
+    ogType: 'video.movie',
+    jsonLd: movieJsonLd,
+    profile,
     mainHtml
   });
 }
@@ -726,7 +934,7 @@ export function renderFilmDetailPage(lang, film) {
 // --------------------------------------------------------------------------
 // 4. PROJECTS PAGE (/en/projects | /lt/projektai)
 // --------------------------------------------------------------------------
-export function renderProjectsPage(lang) {
+export function renderProjectsPage(lang, profile = null, projects = CREATIVE_PROJECTS) {
   const t = COPY[lang].projectsPage;
   const mainHtml = `
     <section class="page-hero theme-light">
@@ -739,10 +947,10 @@ export function renderProjectsPage(lang) {
 
     <section class="band theme-light">
       <div class="wrap projects-editorial-grid">
-        ${CREATIVE_PROJECTS.map((proj) => `
+        ${projects.map((proj) => `
           <a href="${escapeHtml(routePath(lang, 'film', proj.slug))}" class="project-piece ${proj.layoutClass}">
             <div class="frame-box ${proj.ratioClass}">
-              ${renderResilientImg(proj.image.primary, proj.image.fallback, proj.title[lang], 'loading="lazy"')}
+              ${renderResilientImg(proj.image.primary, proj.image.fallback, proj.title[lang], 'loading="lazy" width="1400" height="800"')}
             </div>
             <div class="project-caption-bar">
               <div>
@@ -775,6 +983,8 @@ export function renderProjectsPage(lang) {
     pageKey: 'projects',
     title: `${t.heading} — DP FILMS`,
     description: t.lead,
+    jsonLd: buildOrganizationPersonGraph(lang, profile),
+    profile,
     mainHtml
   });
 }
@@ -782,14 +992,18 @@ export function renderProjectsPage(lang) {
 // --------------------------------------------------------------------------
 // 5. ABOUT, AWARDS & COLLABORATION PAGES
 // --------------------------------------------------------------------------
-export function renderAboutPage(lang) {
+export function renderAboutPage(lang, profile = null) {
   const t = COPY[lang].aboutPage;
   const h = COPY[lang].homeAbout;
+  const displayName = profile?.name || t.heading;
+  const aboutPortraitSrc = profile?.portraitUrl || CREATOR.portrait.primary;
+  const aboutQuote = (lang === 'lt' ? profile?.quoteLt : profile?.quoteEn) || h.quote;
+  const aboutBio = (lang === 'lt' ? profile?.bioLt : profile?.bioEn) || h.bio;
   const mainHtml = `
     <section class="page-hero theme-light">
       <div class="wrap">
         <span class="sec-kicker">${escapeHtml(t.kicker)}</span>
-        <h1 class="t-display" style="font-size: clamp(2.5rem, 6vw, 5.25rem); margin-top: 14px;">${escapeHtml(t.heading)}</h1>
+        <h1 class="t-display" style="font-size: clamp(2.5rem, 6vw, 5.25rem); margin-top: 14px;">${escapeHtml(displayName)}</h1>
         <p class="t-editorial" style="font-size: clamp(1.1rem, 1.6vw, 1.45rem); max-width: 58ch; margin: 18px 0 0;">${escapeHtml(t.lead)}</p>
       </div>
     </section>
@@ -798,13 +1012,13 @@ export function renderAboutPage(lang) {
       <div class="wrap grid-12">
         <div class="col-1-5">
           <div class="frame-box ratio-portrait">
-            ${renderResilientImg(CREATOR.portrait.primary, CREATOR.portrait.fallback, 'Dominik Šuškevič', 'width="1200" height="1500"')}
+            ${renderResilientImg(aboutPortraitSrc, CREATOR.portrait.fallback, 'Dominik Šuškevič', 'width="1200" height="1500"', '(max-width: 920px) 100vw, 35vw')}
           </div>
         </div>
         <div class="col-6-12">
           <span class="sec-kicker">${escapeHtml(t.profileTitle)}</span>
-          <blockquote class="about-quote" style="margin-top:14px;">${escapeHtml(h.quote)}</blockquote>
-          <p style="max-width:60ch; color:var(--bg-light); margin:0;">${escapeHtml(h.bio)}</p>
+          <blockquote class="about-quote" style="margin-top:14px;">${escapeHtml(aboutQuote)}</blockquote>
+          <p style="max-width:60ch; color:var(--bg-light); margin:0;">${escapeHtml(aboutBio)}</p>
           <dl class="about-facts">
             ${h.facts.map((fact) => `
               <div class="about-fact-row">
@@ -862,8 +1076,10 @@ export function renderAboutPage(lang) {
   return renderShell({
     lang,
     pageKey: 'about',
-    title: `${t.heading} — DP FILMS`,
+    title: `${displayName} — DP FILMS`,
     description: t.lead,
+    jsonLd: buildOrganizationPersonGraph(lang, profile),
+    profile,
     mainHtml
   });
 }
@@ -872,9 +1088,10 @@ export function renderAboutPage(lang) {
 // 6. CONTACT & FIREBASE SUBMISSION PAGE (/en/contact | /lt/kontaktai)
 // Preserves full #film-proposal-form IDs and names for Firebase integration
 // --------------------------------------------------------------------------
-export function renderContactPage(lang) {
+export function renderContactPage(lang, profile = null) {
   const t = COPY[lang].contactPage;
   const f = t.labels;
+  const contactEmail = profile?.publicContactEmail || CREATOR.email;
   const mainHtml = `
     <section class="page-hero theme-light">
       <div class="wrap">
@@ -891,7 +1108,7 @@ export function renderContactPage(lang) {
           <dl class="about-facts" style="border-top-color: var(--bg-dark); margin-top: 18px;">
             <div class="about-fact-row" style="border-bottom-color: var(--line-light);">
               <dt style="color: var(--accent);">Email</dt>
-              <dd style="color: var(--bg-dark);"><a href="mailto:${CREATOR.email}" style="text-decoration:underline;">${CREATOR.email}</a></dd>
+              <dd style="color: var(--bg-dark);"><a href="mailto:${escapeHtml(contactEmail)}" style="text-decoration:underline;">${escapeHtml(contactEmail)}</a></dd>
             </div>
             <div class="about-fact-row" style="border-bottom-color: var(--line-light);">
               <dt style="color: var(--accent);">Telegram</dt>
@@ -1017,6 +1234,7 @@ export function renderContactPage(lang) {
     pageKey: 'contact',
     title: `${t.heading} — DP FILMS`,
     description: t.lead,
+    profile,
     mainHtml
   });
 }
@@ -1024,27 +1242,27 @@ export function renderContactPage(lang) {
 // --------------------------------------------------------------------------
 // 7. LEGAL PAGES (Privacy & Terms) + 404
 // --------------------------------------------------------------------------
-export function renderLegalPage(lang, kind) {
+export function renderLegalPage(lang, kind, profile = null) {
   const isPrivacy = kind === 'privacy';
   const title = isPrivacy ? COPY[lang].footer.links.privacy : COPY[lang].footer.links.terms;
 
   const content = isPrivacy
     ? (lang === 'lt'
       ? `
-        <p>Asmens duomenis, pateiktus per <code>films.dominikphotofficial.lt</code>, valdo <strong>Dominik Šuškevič (DP.FILMS)</strong>, Lietuva (${CREATOR.email}).</p>
+        <p>Asmens duomenis, pateiktus per <code>films.dominikphotofficial.lt</code>, valdo <strong>Dominik Šuškevič (DP FILMS)</strong>, Lietuva (${CREATOR.email}).</p>
         <p>Renkami tik jūsų savanoriškai pateikti duomenys: vardas, šalis, pasirinkta rolė, kontaktas, žinutė ir pasirinktinis scenarijaus failas. Duomenys tvarkomi tik gavus jūsų sutikimą (BDAR 6 str. 1 d. a p.) ir saugomi „Google Firebase“ aplinkoje iki 12 mėn.</p>
       `
       : `
-        <p>Personal data submitted through <code>films.dominikphotofficial.lt</code> is controlled by <strong>Dominik Šuškevič (DP.FILMS)</strong>, Lithuania (${CREATOR.email}).</p>
+        <p>Personal data submitted through <code>films.dominikphotofficial.lt</code> is controlled by <strong>Dominik Šuškevič (DP FILMS)</strong>, Lithuania (${CREATOR.email}).</p>
         <p>Only information you explicitly provide (name, location, role, preferred contact, message, and optional script files) is processed under GDPR Article 6(1)(a) to review collaboration proposals and retained in Google Firebase for up to 12 months unless erased earlier upon request.</p>
       `)
     : (lang === 'lt'
       ? `
-        <p>Pateikdami scenarijų ar idėją per DP.FILMS, <strong>išlaikote 100 % autorinių ir turtinių teisių</strong> į savo originalų kūrinį. Joks projektas nepradedamas be abipusio rašytinio susitarimo.</p>
+        <p>Pateikdami scenarijų ar idėją per DP FILMS, <strong>išlaikote 100 % autorinių ir turtinių teisių</strong> į savo originalų kūrinį. Joks projektas nepradedamas be abipusio rašytinio susitarimo.</p>
         <p>Filmas <em>Frozen Time: What If</em> pelnė I vietą studentų kategorijoje „Ąžuolyno“ tarptautiniame kino festivalyje (2026 m. balandžio 30 d.). Ši svetainė yra asmeninis portfolio ir nepriima paraiškų pačiam festivaliui.</p>
       `
       : `
-        <p>Submitting a screenplay or treatment via DP.FILMS does not transfer ownership. <strong>You retain 100% copyright and moral authorship</strong> over your original creative material; production proceeds only under a mutually signed bilateral deal memo.</p>
+        <p>Submitting a screenplay or treatment via DP FILMS does not transfer ownership. <strong>You retain 100% copyright and moral authorship</strong> over your original creative material; production proceeds only under a mutually signed bilateral deal memo.</p>
         <p><em>Frozen Time: What If</em> won 1st place in the student category at Ąžuolynas International Film Festival (30 April 2026). This site is Dominik Šuškevič's personal portfolio and does not process festival competition entries.</p>
       `);
 
@@ -1053,10 +1271,11 @@ export function renderLegalPage(lang, kind) {
     pageKey: isPrivacy ? 'privacy' : 'terms',
     title: `${title} — DP FILMS`,
     description: title,
+    profile,
     mainHtml: `
       <section class="page-hero theme-light">
         <div class="wrap">
-          <span class="sec-kicker">DP.FILMS · 2026</span>
+          <span class="sec-kicker">DP FILMS · 2026</span>
           <h1 class="t-display" style="font-size: clamp(2.2rem, 5vw, 4.25rem); margin-top: 14px;">${escapeHtml(title)}</h1>
         </div>
       </section>
@@ -1069,13 +1288,14 @@ export function renderLegalPage(lang, kind) {
   });
 }
 
-export function render404Page(lang = 'en') {
+export function render404Page(lang = 'en', profile = null) {
   const t = COPY[lang].notFound;
   return renderShell({
     lang,
     pageKey: 'home',
     title: '404 — DP FILMS',
     description: t.body,
+    profile,
     mainHtml: `
       <section class="page-hero theme-light" style="min-height: 55vh; display:flex; align-items:center;">
         <div class="wrap">

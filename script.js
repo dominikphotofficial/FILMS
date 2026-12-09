@@ -1,12 +1,13 @@
 // ==========================================================================
-// DP.FILMS — Swiss Kinetic Index Client Controller + Firebase Submissions
+// DP FILMS — Swiss Kinetic Index Client Controller + Firebase Submissions
 // ==========================================================================
 
-import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+import { initializeApp, getApps, getApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
 import {
   getFirestore,
   collection,
   doc,
+  getDocFromServer,
   writeBatch,
   serverTimestamp
 } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
@@ -32,11 +33,21 @@ let db = null;
 let storage = null;
 
 try {
-  app = initializeApp(firebaseConfig);
-  db = getFirestore(app);
+  app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+  db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
   storage = getStorage(app);
+
+  (async function testConnection() {
+    try {
+      await getDocFromServer(doc(db, 'test', 'connection'));
+    } catch (error) {
+      if (error instanceof Error && error.message.includes('the client is offline')) {
+        console.error('[DP FILMS] Please check your Firebase configuration.');
+      }
+    }
+  })();
 } catch (err) {
-  console.error('[DP.FILMS] Firebase init error:', err);
+  console.error('[DP FILMS] Firebase init error:', err);
 }
 
 function escapeHtml(str) {
@@ -333,9 +344,13 @@ function initFilmDetailPlayer() {
   if (posterBtn && frame) {
     posterBtn.addEventListener('click', () => {
       const ytId = posterBtn.getAttribute('data-inline-youtube');
+      const vimeoId = posterBtn.getAttribute('data-inline-vimeo');
       const title = posterBtn.getAttribute('data-film-title') || 'DP FILMS';
-      if (!ytId) return;
-      frame.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(ytId)}?autoplay=1&rel=0&modestbranding=1" title="${escapeHtml(title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+      if (ytId) {
+        frame.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(ytId)}?autoplay=1&rel=0&modestbranding=1" title="${escapeHtml(title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+      } else if (vimeoId) {
+        frame.innerHTML = `<iframe src="https://player.vimeo.com/video/${encodeURIComponent(vimeoId)}?autoplay=1&dnt=1" title="${escapeHtml(title)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
+      }
     });
   }
 }
@@ -353,7 +368,7 @@ export function createYouTubeLightbox(options = {}) {
     overlay.setAttribute('aria-hidden', 'true');
     overlay.innerHTML = `
       <div class="video-lightbox-top">
-        <span class="t-mono" id="video-overlay-title">DP.FILMS</span>
+        <span class="t-mono" id="video-overlay-title">DP FILMS</span>
         <div style="display:flex; align-items:center; gap:16px;">
           <a href="#" target="_blank" rel="noopener noreferrer" class="sec-link" id="video-overlay-yt">
             ${lang === 'lt' ? 'Atidaryti YouTube ->' : 'Open on YouTube ->'}
@@ -374,13 +389,22 @@ export function createYouTubeLightbox(options = {}) {
   const closeBtn = overlay.querySelector('#video-overlay-close');
   let lastFocus = null;
 
-  const open = (youtubeId, title = 'DP.FILMS') => {
-    if (!youtubeId) return;
+  const open = (videoId, title = 'DP FILMS', provider = 'youtube') => {
+    if (!videoId) return;
     lastFocus = document.activeElement;
     if (titleEl) titleEl.textContent = title;
-    if (ytLink) ytLink.href = `https://www.youtube.com/watch?v=${encodeURIComponent(youtubeId)}`;
+    if (ytLink) {
+      ytLink.href = provider === 'vimeo'
+        ? `https://vimeo.com/${encodeURIComponent(videoId)}`
+        : `https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}`;
+      ytLink.textContent = provider === 'vimeo'
+        ? (lang === 'lt' ? 'Atidaryti Vimeo ->' : 'Open on Vimeo ->')
+        : (lang === 'lt' ? 'Atidaryti YouTube ->' : 'Open on YouTube ->');
+    }
     if (stage) {
-      stage.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(youtubeId)}?autoplay=1&rel=0&modestbranding=1" title="${escapeHtml(title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+      stage.innerHTML = provider === 'vimeo'
+        ? `<iframe src="https://player.vimeo.com/video/${encodeURIComponent(videoId)}?autoplay=1&dnt=1" title="${escapeHtml(title)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`
+        : `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0&modestbranding=1" title="${escapeHtml(title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
     }
     overlay.classList.add('open');
     overlay.setAttribute('aria-hidden', 'false');
@@ -409,12 +433,14 @@ export function createYouTubeLightbox(options = {}) {
       if (e.key === 'Escape') close();
     });
     document.addEventListener('click', (e) => {
-      const trigger = e.target.closest('[data-youtube-id]');
+      const trigger = e.target.closest('[data-youtube-id], [data-vimeo-id]');
       if (!trigger) return;
       e.preventDefault();
       const ytId = trigger.getAttribute('data-youtube-id');
-      const title = trigger.getAttribute('data-film-title') || 'DP.FILMS';
-      open(ytId, title);
+      const vimeoId = trigger.getAttribute('data-vimeo-id');
+      const title = trigger.getAttribute('data-film-title') || 'DP FILMS';
+      if (ytId) open(ytId, title, 'youtube');
+      else if (vimeoId) open(vimeoId, title, 'vimeo');
     });
   }
 
@@ -634,7 +660,7 @@ function initSubmissionForm() {
                 clearTimeout(timeout);
                 storageUploaded = false;
                 storagePath = null;
-                console.error('[DP.FILMS] Storage upload error:', storageErr?.code || storageErr?.message || storageErr);
+                console.error('[DP FILMS] Storage upload error:', storageErr?.code || storageErr?.message || storageErr);
                 resolve();
               },
               () => {
@@ -688,7 +714,7 @@ function initSubmissionForm() {
             : 'Attachment: None';
 
           const plainText = [
-            `NEW COLLABORATION BRIEF — DP.FILMS`,
+            `NEW COLLABORATION BRIEF — DP FILMS`,
             `====================================`,
             `Submission ID: ${subRef.id}`,
             `Full Name:     ${name}`,
@@ -707,7 +733,7 @@ function initSubmissionForm() {
           const htmlBody = `
             <div style="font-family:Archivo,Arial,sans-serif;max-width:600px;margin:0 auto;padding:24px;color:#111313;background:#F1F0EB;border:1px solid #111313;">
               <div style="border-bottom:2px solid #113939;padding-bottom:12px;margin-bottom:20px;">
-                <div style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#113939;font-weight:700;">DP.FILMS — New Collaboration Brief</div>
+                <div style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#113939;font-weight:700;">DP FILMS — New Collaboration Brief</div>
                 <h2 style="margin:6px 0 0;font-size:20px;color:#111313;">${escapeHtml(name)} — ${escapeHtml(role)} (${escapeHtml(country)})</h2>
               </div>
               <p style="font-size:14px;line-height:1.6;margin:0 0 12px;">
@@ -753,7 +779,7 @@ function initSubmissionForm() {
           saved = true;
           emailQueued = true;
         } catch (fsErr) {
-          console.error('[DP.FILMS] Firestore batch error:', fsErr);
+          console.error('[DP FILMS] Firestore batch error:', fsErr);
           submissionDoc.firestoreError = fsErr?.code || fsErr?.message || 'firestore_batch_failed';
           submissionDoc.emailNotificationQueued = false;
         }

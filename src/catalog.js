@@ -1,13 +1,14 @@
 // ==========================================================================
-// DP.FILMS — Single-Source Bilingual Filmography, Projects & Disciplines Catalog
+// DP FILMS — Single-Source Bilingual Filmography, Projects & Disciplines Catalog
 // Preserves all verified film IDs, YouTube IDs, locations, credits, & awards
+// Serves local self-hosted AVIF/WebP responsive media assets for 100% Lighthouse
 // ==========================================================================
 
 export const SITE_URL = 'https://films.dominikphotofficial.lt';
 
 export const CREATOR = {
   name: 'Dominik Šuškevič',
-  brand: 'DP.FILMS',
+  brand: 'DP FILMS',
   email: 'info@dominikphotofficial.lt',
   instagramHandle: '@dominikphotofficial',
   instagramUrl: 'https://www.instagram.com/dominikphotofficial',
@@ -17,9 +18,16 @@ export const CREATOR = {
   imdbUrl: 'https://www.imdb.com/title/tt42315532/?ref_=ext_shr_lnk',
   festivalUrl: 'https://azuolynasinternationalfilmfestival.github.io/',
   portrait: {
-    primary: 'https://i.postimg.cc/GtJB0hqn/Portrait-nuotrauka-1.jpg',
-    fallback: '/assets/hero-winter.jpg'
+    mediaKey: 'portrait',
+    primary: '/assets/media/portrait-1200.webp',
+    fallback: '/assets/media/hero-winter-1200.jpg'
   }
+};
+
+export const HERO_STILL = {
+  mediaKey: 'winter-cirkliskis',
+  primary: '/assets/media/winter-cirkliskis-1200.webp',
+  fallback: '/assets/media/hero-winter-1200.jpg'
 };
 
 export const FILMS = [
@@ -49,12 +57,14 @@ export const FILMS = [
     },
     aspectDefault: '16:9',
     poster: {
-      primary: 'https://i.postimg.cc/mkkFKNzt/IMG-4556.jpg',
-      fallback: '/assets/hero-winter.jpg'
+      mediaKey: 'frozen-time-01',
+      primary: '/assets/media/frozen-time-01-1200.webp',
+      fallback: '/assets/media/hero-winter-1200.jpg'
     },
     verticalPoster: {
-      primary: 'https://i.postimg.cc/9FtL9g39/Frozen-Time-poster.png',
-      fallback: '/assets/hero-winter.jpg'
+      mediaKey: 'frozen-time-poster',
+      primary: '/assets/media/frozen-time-poster-1200.webp',
+      fallback: '/assets/media/hero-winter-1200.jpg'
     },
     logline: {
       en: 'A winter narrative exploring stillness, memory, and what remains visible when time halts.',
@@ -66,29 +76,33 @@ export const FILMS = [
     },
     stills: [
       {
-        primary: 'https://i.postimg.cc/mkkFKNzt/IMG-4556.jpg',
-        fallback: '/assets/hero-winter.jpg',
+        mediaKey: 'frozen-time-01',
+        primary: '/assets/media/frozen-time-01-1200.webp',
+        fallback: '/assets/media/hero-winter-1200.jpg',
         ratio: 'ratio-wide',
         layout: 'still-wide',
-        caption: { en: 'FRAME 01 · MANOR GROUNDS · WINTER AMBIENT', lt: 'KADRAS 01 · DVARO TERITORIJA · ŽIEMOS ŠVIESA' }
+        caption: { en: 'FRAME 01 · MANOR GROUNDS · WINTER AMBIENT', lt: 'KADRAS 01 · DVARO TERITORJA · ŽIEMOS ŠVIESA' }
       },
       {
-        primary: 'https://i.postimg.cc/9FtL9g39/Frozen-Time-poster.png',
-        fallback: '/assets/hero-light.jpg',
+        mediaKey: 'frozen-time-poster',
+        primary: '/assets/media/frozen-time-poster-1200.webp',
+        fallback: '/assets/media/hero-light-1200.jpg',
         ratio: 'ratio-portrait',
         layout: 'still-tall',
         caption: { en: 'FRAME 02 · OFFICIAL FESTIVAL POSTER (2026)', lt: 'KADRAS 02 · OFICIALUS FESTIVALIO PLAKATAS (2026)' }
       },
       {
-        primary: 'https://i.postimg.cc/mkkFKNzP/IMG-4557.jpg',
-        fallback: '/assets/hero-dusk.jpg',
+        mediaKey: 'frozen-time-03',
+        primary: '/assets/media/frozen-time-03-1200.webp',
+        fallback: '/assets/media/hero-dusk-1200.jpg',
         ratio: 'ratio-scope',
         layout: 'still-full',
         caption: { en: 'FRAME 03 · 2.39:1 STUDY · SILENCE & BRANCHES', lt: 'KADRAS 03 · 2.39:1 STUDIJA · TYLA IR ŠAKOS' }
       },
       {
-        primary: 'https://i.postimg.cc/mkkFKNzc/IMG-4558.jpg',
-        fallback: '/assets/hero-winter.jpg',
+        mediaKey: 'frozen-time-04',
+        primary: '/assets/media/frozen-time-04-1200.webp',
+        fallback: '/assets/media/hero-winter-1200.jpg',
         ratio: 'ratio-wide',
         layout: 'still-wide',
         caption: { en: 'FRAME 04 · FINAL SEQUENCE', lt: 'KADRAS 04 · FINALINĖ SEKA' }
@@ -107,8 +121,9 @@ export const FILMS = [
     primaryRole: { en: 'Cinematography · Edit', lt: 'Kinematografija · Montažas' },
     roles: { en: ['Cinematography'], lt: ['Kinematografija'] },
     poster: {
-      primary: 'https://i.postimg.cc/qqYn2qPw/winter-album-cirkliskis-07.jpg',
-      fallback: '/assets/hero-winter.jpg'
+      mediaKey: 'winter-cirkliskis',
+      primary: '/assets/media/winter-cirkliskis-1200.webp',
+      fallback: '/assets/media/hero-winter-1200.jpg'
     },
     logline: {
       en: 'Atmospheric winter cinematography study examining frost, historic stone, and solitary scale.',
@@ -120,8 +135,9 @@ export const FILMS = [
     },
     stills: [
       {
-        primary: 'https://i.postimg.cc/qqYn2qPw/winter-album-cirkliskis-07.jpg',
-        fallback: '/assets/hero-winter.jpg',
+        mediaKey: 'winter-cirkliskis',
+        primary: '/assets/media/winter-cirkliskis-1200.webp',
+        fallback: '/assets/media/hero-winter-1200.jpg',
         ratio: 'ratio-scope',
         layout: 'still-full',
         caption: { en: 'FRAME 01 · CIRKLIŠKIS · 2025', lt: 'KADRAS 01 · CIRKLIŠKIS · 2025' }
@@ -140,8 +156,9 @@ export const FILMS = [
     primaryRole: { en: 'Cinematography', lt: 'Kinematografija' },
     roles: { en: ['Cinematography'], lt: ['Kinematografija'] },
     poster: {
-      primary: 'https://img.youtube.com/vi/XRJbHKVramA/maxresdefault.jpg',
-      fallback: '/assets/hero-dusk.jpg'
+      mediaKey: 'film-winter-sventa',
+      primary: '/assets/media/film-winter-sventa-1200.webp',
+      fallback: '/assets/media/hero-dusk-1200.jpg'
     },
     logline: {
       en: 'Cold riverbanks, shifting ice patterns, and late afternoon horizon light at Šventa.',
@@ -153,8 +170,9 @@ export const FILMS = [
     },
     stills: [
       {
-        primary: '/assets/hero-dusk.jpg',
-        fallback: '/assets/hero-dusk.jpg',
+        mediaKey: 'hero-dusk',
+        primary: '/assets/media/hero-dusk-1200.webp',
+        fallback: '/assets/media/hero-dusk-1200.jpg',
         ratio: 'ratio-wide',
         layout: 'still-wide',
         caption: { en: 'FRAME 01 · ŠVENTA DUSK STUDY', lt: 'KADRAS 01 · ŠVENTOS PRIEBLANDA' }
@@ -173,8 +191,9 @@ export const FILMS = [
     primaryRole: { en: 'Cinematography', lt: 'Kinematografija' },
     roles: { en: ['Cinematography'], lt: ['Kinematografija'] },
     poster: {
-      primary: 'https://img.youtube.com/vi/z02gKOaMJxw/maxresdefault.jpg',
-      fallback: '/assets/hero-winter.jpg'
+      mediaKey: 'film-winter-kauno-marios',
+      primary: '/assets/media/film-winter-kauno-marios-1200.webp',
+      fallback: '/assets/media/hero-winter-1200.jpg'
     },
     logline: {
       en: 'Wide architectural horizon compositions across frozen Kauno Marios.',
@@ -186,8 +205,9 @@ export const FILMS = [
     },
     stills: [
       {
-        primary: '/assets/hero-winter.jpg',
-        fallback: '/assets/hero-winter.jpg',
+        mediaKey: 'hero-winter',
+        primary: '/assets/media/hero-winter-1200.webp',
+        fallback: '/assets/media/hero-winter-1200.jpg',
         ratio: 'ratio-scope',
         layout: 'still-full',
         caption: { en: 'FRAME 01 · KAUNO MARIOS · HORIZON', lt: 'KADRAS 01 · KAUNO MARIOS · HORIZONTAS' }
@@ -206,8 +226,9 @@ export const FILMS = [
     primaryRole: { en: 'Cinematography', lt: 'Kinematografija' },
     roles: { en: ['Cinematography'], lt: ['Kinematografija'] },
     poster: {
-      primary: 'https://img.youtube.com/vi/auGtquFMqBg/maxresdefault.jpg',
-      fallback: '/assets/hero-dusk.jpg'
+      mediaKey: 'film-winter-forest',
+      primary: '/assets/media/film-winter-forest-1200.webp',
+      fallback: '/assets/media/hero-dusk-1200.jpg'
     },
     logline: {
       en: 'Vertical pine trunks, frost silence, and diffused woodland contrast.',
@@ -231,8 +252,9 @@ export const FILMS = [
     primaryRole: { en: 'Cinematography', lt: 'Kinematografija' },
     roles: { en: ['Cinematography'], lt: ['Kinematografija'] },
     poster: {
-      primary: 'https://img.youtube.com/vi/VIl8znMZYEA/maxresdefault.jpg',
-      fallback: '/assets/hero-light.jpg'
+      mediaKey: 'film-the-village',
+      primary: '/assets/media/film-the-village-1200.webp',
+      fallback: '/assets/media/hero-light-1200.jpg'
     },
     logline: {
       en: 'Observational study of quiet countryside geometry and wooden vernacular craft.',
@@ -256,8 +278,9 @@ export const FILMS = [
     primaryRole: { en: 'Cinematography', lt: 'Kinematografija' },
     roles: { en: ['Cinematography'], lt: ['Kinematografija'] },
     poster: {
-      primary: 'https://img.youtube.com/vi/qbA6W_XckMI/maxresdefault.jpg',
-      fallback: '/assets/hero-light.jpg'
+      mediaKey: 'film-mikio-kelione',
+      primary: '/assets/media/film-mikio-kelione-1200.webp',
+      fallback: '/assets/media/hero-light-1200.jpg'
     },
     logline: {
       en: 'A compact rhythmic short visual piece centered on motion and perspective.',
@@ -281,8 +304,9 @@ export const FILMS = [
     primaryRole: { en: 'Cinematography', lt: 'Kinematografija' },
     roles: { en: ['Cinematography'], lt: ['Kinematografija'] },
     poster: {
-      primary: 'https://img.youtube.com/vi/ROSzuN4vsiE/maxresdefault.jpg',
-      fallback: '/assets/hero-dusk.jpg'
+      mediaKey: 'film-nature-video',
+      primary: '/assets/media/film-nature-video-1200.webp',
+      fallback: '/assets/media/hero-dusk-1200.jpg'
     },
     logline: {
       en: 'Color, foliage, and natural ambient motion study.',
@@ -306,8 +330,9 @@ export const FILMS = [
     primaryRole: { en: 'Cinematography · Edit', lt: 'Kinematografija · Montažas' },
     roles: { en: ['Cinematography'], lt: ['Kinematografija'] },
     poster: {
-      primary: 'https://img.youtube.com/vi/buw2uCYHTfA/maxresdefault.jpg',
-      fallback: '/assets/hero-light.jpg'
+      mediaKey: 'film-exit',
+      primary: '/assets/media/film-exit-1200.webp',
+      fallback: '/assets/media/hero-light-1200.jpg'
     },
     logline: {
       en: 'Sharp interior thresholds, exit framing, and rhythmic architectural shadows.',
@@ -331,8 +356,9 @@ export const FILMS = [
     primaryRole: { en: 'Cinematography', lt: 'Kinematografija' },
     roles: { en: ['Cinematography'], lt: ['Kinematografija'] },
     poster: {
-      primary: 'https://img.youtube.com/vi/U9eYg2HCX08/maxresdefault.jpg',
-      fallback: '/assets/hero-light.jpg'
+      mediaKey: 'film-cirkliskis',
+      primary: '/assets/media/film-cirkliskis-1200.webp',
+      fallback: '/assets/media/hero-light-1200.jpg'
     },
     logline: {
       en: 'Architectural and manor grounds study filmed at Cirkliškis.',
@@ -356,8 +382,9 @@ export const FILMS = [
     primaryRole: { en: 'Cinematography', lt: 'Kinematografija' },
     roles: { en: ['Cinematography'], lt: ['Kinematografija'] },
     poster: {
-      primary: 'https://img.youtube.com/vi/779CwbrvWpA/maxresdefault.jpg',
-      fallback: '/assets/hero-light.jpg'
+      mediaKey: 'film-ruduo-prie-gimnazijos',
+      primary: '/assets/media/film-ruduo-prie-gimnazijos-1200.webp',
+      fallback: '/assets/media/hero-light-1200.jpg'
     },
     logline: {
       en: 'Low autumn sun across gymnasium grounds and warm ochre foliage.',
@@ -382,7 +409,7 @@ export const SELECTED_SLUGS = [
 export const CREATIVE_PROJECTS = [
   {
     id: 'proj-frozen-manor',
-    index: 'PRJ.01',
+    index: '01',
     ratioLabel: '2.39:1',
     ratioClass: 'ratio-scope',
     layoutClass: 'project-piece-scope',
@@ -395,14 +422,15 @@ export const CREATIVE_PROJECTS = [
       lt: 'Trumpametražis filmas · I vieta studentų kat. · 2026'
     },
     image: {
-      primary: 'https://i.postimg.cc/mkkFKNzt/IMG-4556.jpg',
-      fallback: '/assets/hero-light.jpg'
+      mediaKey: 'frozen-time-01',
+      primary: '/assets/media/frozen-time-01-1200.webp',
+      fallback: '/assets/media/hero-light-1200.jpg'
     },
     slug: 'frozen-time-what-if'
   },
   {
     id: 'proj-cirkliskis-portrait',
-    index: 'PRJ.02',
+    index: '02',
     ratioLabel: '4:5',
     ratioClass: 'ratio-portrait',
     layoutClass: 'project-piece-portrait',
@@ -415,14 +443,15 @@ export const CREATIVE_PROJECTS = [
       lt: 'Kinematografijos studija · Žiema 2025'
     },
     image: {
-      primary: 'https://i.postimg.cc/qqYn2qPw/winter-album-cirkliskis-07.jpg',
-      fallback: '/assets/hero-winter.jpg'
+      mediaKey: 'winter-cirkliskis',
+      primary: '/assets/media/winter-cirkliskis-1200.webp',
+      fallback: '/assets/media/hero-winter-1200.jpg'
     },
     slug: 'winter-cirkliskis-2025'
   },
   {
     id: 'proj-azuolynas-strip',
-    index: 'PRJ.03',
+    index: '03',
     ratioLabel: '16:5',
     ratioClass: 'ratio-panoramic',
     layoutClass: 'project-piece-panoramic',
@@ -435,8 +464,9 @@ export const CREATIVE_PROJECTS = [
       lt: 'Plačiaformatė vizualinė serija · 2024–2025'
     },
     image: {
-      primary: 'https://i.postimg.cc/rmRSmS5h/street-azuolynas-03.jpg',
-      fallback: '/assets/hero-dusk.jpg'
+      mediaKey: 'azuolynas-03',
+      primary: '/assets/media/azuolynas-03-1200.webp',
+      fallback: '/assets/media/hero-dusk-1200.jpg'
     },
     slug: 'winter-kauno-marios-2025'
   }
@@ -521,9 +551,169 @@ export const AWARDS_LEDGER = [
   }
 ];
 
-export function findFilmBySlug(slug) {
+function extractMediaKeyFromUrl(url) {
+  const clean = String(url || '').trim();
+  const match = clean.match(/^\/assets\/media\/([a-z0-9-]+)-(?:640|1200)\.(?:webp|avif|jpg)$/i);
+  return match ? match[1] : undefined;
+}
+
+function mapRatioMeta(ratioLabel) {
+  switch (ratioLabel) {
+    case '2.39:1':
+      return { ratio: 'ratio-scope', layoutStill: 'still-full', layoutProj: 'project-piece-scope' };
+    case '4:5':
+      return { ratio: 'ratio-portrait', layoutStill: 'still-tall', layoutProj: 'project-piece-portrait' };
+    case '16:5':
+      return { ratio: 'ratio-panoramic', layoutStill: 'still-full', layoutProj: 'project-piece-panoramic' };
+    default:
+      return { ratio: 'ratio-wide', layoutStill: 'still-wide', layoutProj: 'project-piece-wide' };
+  }
+}
+
+export function findFilmBySlug(slug, catalog = FILMS) {
   const clean = String(slug || '').trim().toLowerCase();
-  return FILMS.find(
+  return catalog.find(
     (f) => f.slug === clean || (Array.isArray(f.aliases) && f.aliases.includes(clean))
   ) || null;
+}
+
+export function normalizeCmsFilm(docData, fallbackIdx = 99) {
+  if (!docData || !docData.slug || !docData.title) return null;
+  const slug = String(docData.slug).trim().toLowerCase();
+  const base = FILMS.find((f) => f.slug === slug);
+  const ytId = String(docData.youtubeId || base?.youtubeId || '').trim();
+  const rawPosterUrl = String(docData.posterUrl || '').trim();
+  const posterUrl = rawPosterUrl || base?.poster?.primary || '/assets/media/hero-winter-1200.webp';
+  const posterMediaKey = extractMediaKeyFromUrl(posterUrl)
+    || (base?.poster?.primary === posterUrl ? base?.poster?.mediaKey : undefined);
+
+  const disciplines = Array.isArray(docData.disciplines) && docData.disciplines.length
+    ? docData.disciplines.map((d) => String(d).trim())
+    : (base?.disciplines || ['cinematography']);
+
+  const roleEn = String(docData.roleEn || base?.primaryRole?.en || 'Cinematography').trim();
+  const roleLt = String(docData.roleLt || base?.primaryRole?.lt || 'Kinematografija').trim();
+
+  const normalizedStills = Array.isArray(docData.stills) && docData.stills.length
+    ? docData.stills
+        .filter((s) => s && s.url)
+        .map((s) => {
+          const rm = mapRatioMeta(s.ratio);
+          const urlStr = String(s.url).trim();
+          const matchedBase = base?.stills?.find((bs) => bs.primary === urlStr);
+          return {
+            mediaKey: extractMediaKeyFromUrl(urlStr) || matchedBase?.mediaKey,
+            primary: urlStr,
+            fallback: matchedBase?.fallback || '/assets/media/hero-winter-1200.jpg',
+            ratio: rm.ratio,
+            layout: rm.layoutStill,
+            caption: {
+              en: String(s.captionEn || s.captionLt || 'STILL').trim(),
+              lt: String(s.captionLt || s.captionEn || 'KADRAS').trim()
+            }
+          };
+        })
+    : (base?.stills || []);
+
+  return {
+    ...(base || {}),
+    index: String(docData.index || base?.index || String(fallbackIdx).padStart(2, '0')).trim(),
+    slug,
+    aliases: base?.aliases || [],
+    title: String(docData.title).trim(),
+    year: String(docData.year || base?.year || '2026').trim(),
+    date: String(docData.date || docData.year || base?.date || '2026').trim(),
+    location: {
+      en: String(docData.locationEn || base?.location?.en || 'Lithuania').trim(),
+      lt: String(docData.locationLt || base?.location?.lt || 'Lietuva').trim()
+    },
+    youtubeId: ytId,
+    vimeoId: docData.vimeoId ? String(docData.vimeoId).trim() : (base?.vimeoId || ''),
+    imdbId: docData.imdbId ? String(docData.imdbId).trim() : (base?.imdbId || ''),
+    music: docData.music ? String(docData.music).trim() : (base?.music || ''),
+    disciplines,
+    primaryRole: { en: roleEn, lt: roleLt },
+    roles: {
+      en: roleEn.split(/[·,/]/).map((s) => s.trim()).filter(Boolean),
+      lt: roleLt.split(/[·,/]/).map((s) => s.trim()).filter(Boolean)
+    },
+    award: (docData.awardEn || docData.awardLt || base?.award)
+      ? {
+          en: String(docData.awardEn || base?.award?.en || docData.awardLt || '').trim(),
+          lt: String(docData.awardLt || base?.award?.lt || docData.awardEn || '').trim()
+        }
+      : undefined,
+    poster: {
+      mediaKey: posterMediaKey,
+      primary: posterUrl,
+      fallback: base?.poster?.fallback || '/assets/media/hero-winter-1200.jpg'
+    },
+    logline: {
+      en: String(docData.loglineEn || base?.logline?.en || '').trim(),
+      lt: String(docData.loglineLt || base?.logline?.lt || docData.loglineEn || '').trim()
+    },
+    editorialNote: {
+      en: String(docData.noteEn || base?.editorialNote?.en || docData.loglineEn || '').trim(),
+      lt: String(docData.noteLt || base?.editorialNote?.lt || docData.loglineLt || '').trim()
+    },
+    stills: normalizedStills,
+    featuredOnHome: typeof docData.featuredOnHome === 'boolean'
+      ? docData.featuredOnHome
+      : SELECTED_SLUGS.includes(slug),
+    published: docData.published !== false
+  };
+}
+
+export function mergeCatalogFilms(cmsDocs = []) {
+  if (!Array.isArray(cmsDocs) || cmsDocs.length === 0) return FILMS;
+  const bySlug = new Map();
+  FILMS.forEach((f) => bySlug.set(f.slug, f));
+  cmsDocs.forEach((docData, idx) => {
+    const normalized = normalizeCmsFilm(docData, idx + 1);
+    if (!normalized) return;
+    if (normalized.published === false) {
+      bySlug.delete(normalized.slug);
+    } else {
+      bySlug.set(normalized.slug, normalized);
+    }
+  });
+  return Array.from(bySlug.values()).sort((a, b) => String(a.index).localeCompare(String(b.index), undefined, { numeric: true }));
+}
+
+export function mergeCmsProjects(cmsDocs = []) {
+  if (!Array.isArray(cmsDocs) || cmsDocs.length === 0) return CREATIVE_PROJECTS;
+  const byId = new Map();
+  CREATIVE_PROJECTS.forEach((p) => byId.set(p.id, p));
+  cmsDocs.forEach((docData) => {
+    if (!docData || !docData.id || !docData.titleEn) return;
+    const base = CREATIVE_PROJECTS.find((p) => p.id === docData.id);
+    if (docData.published === false) {
+      byId.delete(docData.id);
+      return;
+    }
+    const rm = mapRatioMeta(docData.ratioLabel);
+    const imgUrl = String(docData.imageUrl || base?.image?.primary || '/assets/media/frozen-time-01-1200.webp').trim();
+    byId.set(docData.id, {
+      id: String(docData.id).trim(),
+      index: String(docData.index || base?.index || '01').trim(),
+      ratioLabel: String(docData.ratioLabel || base?.ratioLabel || '16:9').trim(),
+      ratioClass: rm.ratio,
+      layoutClass: rm.layoutProj,
+      title: {
+        en: String(docData.titleEn).trim(),
+        lt: String(docData.titleLt || docData.titleEn).trim()
+      },
+      meta: {
+        en: String(docData.metaEn || base?.meta?.en || '').trim(),
+        lt: String(docData.metaLt || docData.metaEn || base?.meta?.lt || '').trim()
+      },
+      image: {
+        mediaKey: extractMediaKeyFromUrl(imgUrl) || (base?.image?.primary === imgUrl ? base?.image?.mediaKey : undefined),
+        primary: imgUrl,
+        fallback: base?.image?.fallback || '/assets/media/hero-winter-1200.jpg'
+      },
+      slug: String(docData.filmSlug || base?.slug || 'frozen-time-what-if').trim()
+    });
+  });
+  return Array.from(byId.values()).sort((a, b) => String(a.index).localeCompare(String(b.index), undefined, { numeric: true }));
 }

@@ -2,290 +2,188 @@
   "entities": {
     "Submission": {
       "title": "Film Team Submission",
-      "description": "Incoming applications from filmmakers, screenwriters, actors, sound designers, and crew wanting to collaborate with DP | FILMS.",
+      "description": "Incoming collaboration proposals and film team applications submitted via DP FILMS.",
       "type": "object",
       "properties": {
-        "name": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 120,
-          "description": "Applicant full name"
-        },
-        "country": {
-          "type": "string",
-          "maxLength": 120,
-          "description": "Applicant country or location"
-        },
-        "role": {
-          "type": "string",
-          "maxLength": 80,
-          "description": "Desired filmmaking role (Screenwriter, Actor, Director, Sound/Music, Crew, etc.)"
-        },
-        "category": {
-          "type": "string",
-          "maxLength": 40,
-          "description": "Normalized role category (Screenwriters, Actors, Directors, Sound, Crew)"
-        },
-        "type": {
-          "type": "string",
-          "maxLength": 80,
-          "description": "Type of proposal or collaboration"
-        },
-        "contactType": {
-          "type": "string",
-          "maxLength": 40,
-          "description": "Contact channel type (Email, Telegram, Instagram, Phone)"
-        },
-        "handle": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 200,
-          "description": "Contact handle or email address provided by applicant"
-        },
-        "contact": {
-          "type": "string",
-          "maxLength": 250,
-          "description": "Formatted contact identifier"
-        },
-        "message": {
-          "type": "string",
-          "minLength": 1,
-          "maxLength": 8000,
-          "description": "Application statement, pitch, or screenplay synopsis"
-        },
-        "consent": {
-          "type": "boolean",
-          "description": "Applicant privacy and GDPR consent confirmation"
-        },
-        "status": {
-          "type": "string",
-          "enum": ["new", "reviewing", "shortlisted", "accepted", "rejected"],
-          "description": "Processing status"
-        },
-        "unread": {
-          "type": "boolean",
-          "description": "Unread indicator"
-        },
-        "notes": {
-          "type": "string",
-          "maxLength": 5000,
-          "description": "Admin internal notes"
-        },
-        "lang": {
-          "type": "string",
-          "enum": ["en", "lt"],
-          "description": "Source language"
-        },
-        "fileName": {
-          "type": "string",
-          "maxLength": 255,
-          "description": "Uploaded PDF or document file name"
-        },
-        "fileSizeBytes": {
-          "type": "number",
-          "description": "Size of uploaded file in bytes"
-        },
-        "fileMimeType": {
-          "type": "string",
-          "maxLength": 120,
-          "description": "MIME type of uploaded document"
-        },
-        "fileUrl": {
-          "type": "string",
-          "maxLength": 2000,
-          "description": "Firebase Storage download URL (resolved only by admin)"
-        },
-        "storagePath": {
-          "type": "string",
-          "maxLength": 500,
-          "description": "Firebase Storage object path"
-        },
-        "storageMethod": {
-          "type": "string",
-          "maxLength": 50,
-          "description": "Storage method indicator"
-        },
-        "createdAt": {
-          "type": "string",
-          "description": "Server timestamp of creation"
-        }
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "country": { "type": "string", "maxLength": 120 },
+        "role": { "type": "string", "maxLength": 80 },
+        "category": { "type": "string", "maxLength": 40 },
+        "type": { "type": "string", "maxLength": 80 },
+        "contactType": { "type": "string", "maxLength": 40 },
+        "handle": { "type": "string", "minLength": 1, "maxLength": 200 },
+        "contact": { "type": "string", "minLength": 1, "maxLength": 250 },
+        "message": { "type": "string", "minLength": 1, "maxLength": 8000 },
+        "status": { "type": "string", "enum": ["new", "reviewing", "shortlisted", "accepted", "rejected"] },
+        "unread": { "type": "boolean" },
+        "notes": { "type": "string", "maxLength": 5000 },
+        "lang": { "type": "string", "enum": ["en", "lt"] },
+        "fileName": { "type": "string", "maxLength": 255 },
+        "fileSizeBytes": { "type": "number" },
+        "fileMimeType": { "type": "string", "maxLength": 120 },
+        "storagePath": { "type": "string", "maxLength": 500 },
+        "fileUrl": { "type": "string", "maxLength": 2000 },
+        "createdAt": { "type": "string" }
       },
       "required": ["name", "handle", "message", "contact"]
     },
     "MailTrigger": {
       "title": "Trigger Email Message",
-      "description": "Email queue document consumed by the Firebase Extension firebase/firestore-send-email.",
+      "description": "Email queue document consumed by Trigger Email from Firestore extension.",
       "type": "object",
       "properties": {
-        "to": {
-          "type": "array",
-          "description": "List of recipient email addresses. Public form is strictly limited to info@dominikphotofficial.lt without templates.",
-          "items": {
-            "type": "string",
-            "maxLength": 100
-          }
-        },
-        "from": {
-          "type": "string",
-          "maxLength": 120,
-          "description": "Sender address for Trigger Email (DP.FILMS <films@dominikphotofficial.lt>)"
-        },
-        "replyTo": {
-          "type": "string",
-          "maxLength": 120,
-          "description": "Reply-To address (info@dominikphotofficial.lt)"
-        },
-        "submissionId": {
-          "type": "string",
-          "maxLength": 128,
-          "description": "Reference to the corresponding submission"
-        },
-        "applicantName": {
-          "type": "string",
-          "maxLength": 120,
-          "description": "Applicant full name"
-        },
-        "applicantCountry": {
-          "type": "string",
-          "maxLength": 120,
-          "description": "Applicant country"
-        },
-        "applicantRole": {
-          "type": "string",
-          "maxLength": 80,
-          "description": "Requested role"
-        },
-        "proposalType": {
-          "type": "string",
-          "maxLength": 80,
-          "description": "Type of proposal"
-        },
-        "applicantContactType": {
-          "type": "string",
-          "maxLength": 40,
-          "description": "Preferred contact channel"
-        },
-        "applicantHandle": {
-          "type": "string",
-          "maxLength": 200,
-          "description": "Applicant email or social handle"
-        },
-        "applicantContact": {
-          "type": "string",
-          "maxLength": 250,
-          "description": "Formatted applicant contact string"
-        },
-        "applicantMessage": {
-          "type": "string",
-          "maxLength": 8000,
-          "description": "Applicant message text"
-        },
-        "fileName": {
-          "type": "string",
-          "maxLength": 255,
-          "description": "Uploaded attachment file name"
-        },
-        "storagePath": {
-          "type": "string",
-          "maxLength": 500,
-          "description": "Firebase Storage object path"
-        },
-        "lang": {
-          "type": "string",
-          "enum": ["en", "lt"],
-          "description": "Submission language"
-        },
-        "message": {
-          "type": "object",
-          "properties": {
-            "subject": {
-              "type": "string",
-              "maxLength": 250,
-              "description": "Email subject line"
-            },
-            "text": {
-              "type": "string",
-              "maxLength": 15000,
-              "description": "Plain-text email body"
-            },
-            "html": {
-              "type": "string",
-              "maxLength": 30000,
-              "description": "Simple styled HTML email body"
-            }
-          }
-        },
-        "template": {
-          "type": "object",
-          "properties": {
-            "name": {
-              "type": "string",
-              "maxLength": 100,
-              "description": "Template name matching a document in mailTemplates"
-            },
-            "data": {
-              "type": "object",
-              "description": "Handlebars replacement variables"
-            }
-          }
-        },
-        "createdAt": {
-          "type": "string",
-          "description": "Server timestamp of creation"
-        }
+        "to": { "type": "array" },
+        "from": { "type": "string", "maxLength": 120 },
+        "replyTo": { "type": "string", "maxLength": 120 },
+        "submissionId": { "type": "string", "maxLength": 128 },
+        "applicantName": { "type": "string", "maxLength": 120 },
+        "applicantCountry": { "type": "string", "maxLength": 120 },
+        "applicantRole": { "type": "string", "maxLength": 80 },
+        "proposalType": { "type": "string", "maxLength": 80 },
+        "applicantContactType": { "type": "string", "maxLength": 40 },
+        "applicantHandle": { "type": "string", "maxLength": 200 },
+        "applicantContact": { "type": "string", "maxLength": 250 },
+        "applicantMessage": { "type": "string", "maxLength": 8000 },
+        "fileName": { "type": "string", "maxLength": 255 },
+        "storagePath": { "type": "string", "maxLength": 500 },
+        "lang": { "type": "string", "enum": ["en", "lt"] },
+        "message": { "type": "object" },
+        "createdAt": { "type": "string" }
       },
-      "required": ["to"]
+      "required": ["to", "message"]
     },
     "MailTemplate": {
       "title": "Email Template",
-      "description": "Reusable email template consumed by the Trigger Email extension with Handlebars variables.",
+      "description": "Reusable email template for Trigger Email extension.",
       "type": "object",
       "properties": {
-        "name": {
-          "type": "string",
-          "maxLength": 100,
-          "description": "Human readable name of the template"
-        },
-        "category": {
-          "type": "string",
-          "maxLength": 100,
-          "description": "Proposal category or general group"
-        },
-        "subject": {
-          "type": "string",
-          "maxLength": 250,
-          "description": "Subject template with {{variables}}"
-        },
-        "text": {
-          "type": "string",
-          "maxLength": 15000,
-          "description": "Plain text body template"
-        },
-        "html": {
-          "type": "string",
-          "maxLength": 30000,
-          "description": "HTML body template"
-        },
-        "updatedAt": {
-          "type": "string",
-          "description": "Last updated timestamp"
-        }
+        "id": { "type": "string", "maxLength": 128 },
+        "name": { "type": "string", "maxLength": 100 },
+        "category": { "type": "string", "maxLength": 100 },
+        "subject": { "type": "string", "maxLength": 250 },
+        "text": { "type": "string", "maxLength": 15000 },
+        "html": { "type": "string", "maxLength": 30000 },
+        "updatedAt": { "type": "string" }
       },
-      "required": ["subject", "html"]
+      "required": ["name", "subject", "html"]
+    },
+    "Film": {
+      "title": "CMS Film Entry",
+      "description": "Structured filmography entry managed via DP FILMS CMS.",
+      "type": "object",
+      "properties": {
+        "slug": { "type": "string", "minLength": 1, "maxLength": 120, "pattern": "^[a-z0-9\\-]+$" },
+        "index": { "type": "string", "minLength": 1, "maxLength": 10 },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "year": { "type": "string", "minLength": 4, "maxLength": 20 },
+        "date": { "type": "string", "minLength": 4, "maxLength": 30 },
+        "locationEn": { "type": "string", "maxLength": 120 },
+        "locationLt": { "type": "string", "maxLength": 120 },
+        "roleEn": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "roleLt": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "youtubeId": { "type": "string", "maxLength": 64 },
+        "vimeoId": { "type": "string", "maxLength": 64 },
+        "imdbId": { "type": "string", "maxLength": 32 },
+        "music": { "type": "string", "maxLength": 160 },
+        "disciplines": { "type": "array" },
+        "awardEn": { "type": "string", "maxLength": 240 },
+        "awardLt": { "type": "string", "maxLength": 240 },
+        "posterUrl": { "type": "string", "maxLength": 2000 },
+        "loglineEn": { "type": "string", "maxLength": 600 },
+        "loglineLt": { "type": "string", "maxLength": 600 },
+        "noteEn": { "type": "string", "maxLength": 2500 },
+        "noteLt": { "type": "string", "maxLength": 2500 },
+        "stills": { "type": "array" },
+        "published": { "type": "boolean" },
+        "featuredOnHome": { "type": "boolean" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["slug", "index", "title", "year", "roleEn", "roleLt", "published"]
+    },
+    "CreativeProject": {
+      "title": "CMS Creative Project Frame",
+      "description": "Asymmetric editorial project frame displayed on the homepage and projects gallery.",
+      "type": "object",
+      "properties": {
+        "id": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "index": { "type": "string", "minLength": 1, "maxLength": 10 },
+        "ratioLabel": { "type": "string", "enum": ["2.39:1", "4:5", "16:9", "16:5"] },
+        "titleEn": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "titleLt": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "metaEn": { "type": "string", "maxLength": 180 },
+        "metaLt": { "type": "string", "maxLength": 180 },
+        "imageUrl": { "type": "string", "minLength": 1, "maxLength": 2000 },
+        "filmSlug": { "type": "string", "maxLength": 120 },
+        "published": { "type": "boolean" },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["id", "index", "ratioLabel", "titleEn", "titleLt", "imageUrl", "published"]
+    },
+    "SiteContent": {
+      "title": "CMS Public Editorial Settings",
+      "description": "Verified public editorial copy (hero, about quote, bio, portrait, public contact email).",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "maxLength": 120 },
+        "titleEn": { "type": "string", "maxLength": 160 },
+        "titleLt": { "type": "string", "maxLength": 160 },
+        "publicContactEmail": { "type": "string", "maxLength": 160 },
+        "portraitUrl": { "type": "string", "maxLength": 2000 },
+        "quoteEn": { "type": "string", "maxLength": 600 },
+        "quoteLt": { "type": "string", "maxLength": 600 },
+        "bioEn": { "type": "string", "maxLength": 2000 },
+        "bioLt": { "type": "string", "maxLength": 2000 },
+        "heroHeadlineEn": { "type": "string", "maxLength": 160 },
+        "heroHeadlineLt": { "type": "string", "maxLength": 160 },
+        "heroSubEn": { "type": "string", "maxLength": 500 },
+        "heroSubLt": { "type": "string", "maxLength": 500 },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["name", "publicContactEmail"]
+    },
+    "TeamMember": {
+      "title": "Production Collaborator",
+      "description": "Private directory of verified production collaborators (Admin-only access).",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 1, "maxLength": 120 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 180 },
+        "role": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "permission": { "type": "string", "maxLength": 60 },
+        "status": { "type": "string", "enum": ["Active", "Archived"] },
+        "updatedAt": { "type": "string" }
+      },
+      "required": ["name", "email", "role", "status"]
     }
   },
   "firestore": {
     "/submissions/{submissionId}": {
       "schema": "Submission",
-      "description": "Collection of team recruitment applications and film pitch submissions."
+      "description": "Incoming collaboration proposals and screenplay applications."
     },
     "/mail/{mailId}": {
       "schema": "MailTrigger",
-      "description": "Queue collection consumed by the Firebase Extension Trigger Email from Firestore."
+      "description": "Trigger Email extension queue."
     },
     "/mailTemplates/{templateId}": {
       "schema": "MailTemplate",
-      "description": "Reusable email templates consumed by the Trigger Email extension template feature."
+      "description": "Admin-managed email templates."
+    },
+    "/films/{filmId}": {
+      "schema": "Film",
+      "description": "CMS-managed filmography items."
+    },
+    "/projects/{projectId}": {
+      "schema": "CreativeProject",
+      "description": "CMS-managed creative projects."
+    },
+    "/siteContent/{docId}": {
+      "schema": "SiteContent",
+      "description": "Publicly readable editorial profile and about copy."
+    },
+    "/team/{memberId}": {
+      "schema": "TeamMember",
+      "description": "Admin-only production collaborator directory containing PII."
     }
   }
 }
