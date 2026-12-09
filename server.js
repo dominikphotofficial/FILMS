@@ -511,9 +511,11 @@ app.get(['/admin', '/admin.html'], (req, res) => {
 // Block private/config/rules artifacts from public HTTP access
 app.use([
   '/data',
+  '/scripts',
   '/firestore.rules',
   '/firestore.rules.test.ts',
   '/storage.rules',
+  '/firebase.json',
   '/firebase-blueprint.json',
   '/firebase-applet-config.json',
   '/eslint.config.js',

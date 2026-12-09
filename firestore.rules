@@ -99,7 +99,14 @@ service cloud.firestore {
           && data.to.size() == 1
           && data.to[0] == 'info@dominikphotofficial.lt'
           && (!('from' in data) || data.from == 'DP FILMS <films@dominikphotofficial.lt>')
-          && (!('replyTo' in data) || data.replyTo == 'info@dominikphotofficial.lt')
+          && (!('replyTo' in data)
+              || data.replyTo == 'info@dominikphotofficial.lt'
+              || (('applicantContactType' in data)
+                  && data.applicantContactType == 'Email'
+                  && ('applicantHandle' in data)
+                  && data.replyTo is string
+                  && data.replyTo == data.applicantHandle
+                  && data.replyTo.size() <= 200))
           && isValidId(data.submissionId)
           && existsAfter(/databases/$(database)/documents/submissions/$(data.submissionId))
           && data.applicantName is string && data.applicantName.size() > 0 && data.applicantName.size() <= 120

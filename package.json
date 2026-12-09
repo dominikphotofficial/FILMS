@@ -5,8 +5,9 @@
   "scripts": {
     "dev": "node server.js",
     "start": "node server.js",
-    "build": "node -e \"console.log('Build complete')\"",
-    "lint": "node -c server.js firebase-config.js script.js mail-templates.js src/catalog.js src/i18n.js src/render.js"
+    "build": "node scripts/build-static.mjs",
+    "build:static": "node scripts/build-static.mjs",
+    "lint": "node -c server.js firebase-config.js script.js mail-templates.js src/catalog.js src/i18n.js src/render.js scripts/build-static.mjs"
   },
   "dependencies": {
     "@fontsource/archivo": "^5.3.1",

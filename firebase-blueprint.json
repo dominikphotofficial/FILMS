@@ -34,7 +34,7 @@
       "properties": {
         "to": { "type": "array" },
         "from": { "type": "string", "maxLength": 120 },
-        "replyTo": { "type": "string", "maxLength": 120 },
+        "replyTo": { "type": "string", "maxLength": 200 },
         "submissionId": { "type": "string", "maxLength": 128 },
         "applicantName": { "type": "string", "maxLength": 120 },
         "applicantCountry": { "type": "string", "maxLength": 120 },

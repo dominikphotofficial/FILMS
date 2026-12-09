@@ -631,48 +631,50 @@ function initSubmissionForm() {
         if (progressBox) progressBox.style.display = 'block';
         if (progressBar) progressBar.style.width = '20%';
 
-        if (storage) {
-          const safeName = (file.name || 'attachment').replace(/[^a-zA-Z0-9._-]/g, '_').slice(0, 180);
-          const targetPath = `${STORAGE_FOLDER}/${Date.now()}_${safeName}`;
-          const storageRef = ref(storage, targetPath);
-
-          await new Promise((resolve) => {
-            const timeout = setTimeout(() => resolve(), 25000);
-            const task = uploadBytesResumable(storageRef, file, {
-              contentType: file.type || 'application/octet-stream',
-              customMetadata: {
-                applicantName: name,
-                applicantCountry: country,
-                applicantRole: role,
-                applicantContact: contactLine,
-                proposalType: type
-              }
-            });
-            task.on(
-              'state_changed',
-              (snapshot) => {
-                if (snapshot.totalBytes > 0 && progressBar) {
-                  const pct = Math.round((snapshot.bytesTransferred / snapshot.totalBytes) * 100);
-                  progressBar.style.width = `${Math.min(95, pct)}%`;
-                }
-              },
-              (storageErr) => {
-                clearTimeout(timeout);
-                storageUploaded = false;
-                storagePath = null;
-                console.error('[DP FILMS] Storage upload error:', storageErr?.code || storageErr?.message || storageErr);
-                resolve();
-              },
-              () => {
-                clearTimeout(timeout);
-                if (progressBar) progressBar.style.width = '100%';
-                storageUploaded = true;
-                storagePath = targetPath;
-                resolve();
-              }
-            );
-          });
+        if (!storage) {
+          throw new Error('STORAGE_UNAVAILABLE');
         }
+
+        const safeName = (file.name || 'attachment').replace(/[^a-zA-Z0-9._-]/g, '_').slice(0, 180);
+        const targetPath = `${STORAGE_FOLDER}/${Date.now()}_${safeName}`;
+        const storageRef = ref(storage, targetPath);
+
+        await new Promise((resolve, reject) => {
+          const timeout = setTimeout(() => reject(new Error('ATTACHMENT_UPLOAD_FAILED')), 25000);
+          const task = uploadBytesResumable(storageRef, file, {
+            contentType: file.type || 'application/octet-stream',
+            customMetadata: {
+              applicantName: name,
+              applicantCountry: country,
+              applicantRole: role,
+              applicantContact: contactLine,
+              proposalType: type
+            }
+          });
+          task.on(
+            'state_changed',
+            (snapshot) => {
+              if (snapshot.totalBytes > 0 && progressBar) {
+                const pct = Math.round((snapshot.bytesTransferred / snapshot.totalBytes) * 100);
+                progressBar.style.width = `${Math.min(95, pct)}%`;
+              }
+            },
+            (storageErr) => {
+              clearTimeout(timeout);
+              storageUploaded = false;
+              storagePath = null;
+              console.error('[DP FILMS] Storage upload error:', storageErr?.code || storageErr?.message || storageErr);
+              reject(new Error('ATTACHMENT_UPLOAD_FAILED'));
+            },
+            () => {
+              clearTimeout(timeout);
+              if (progressBar) progressBar.style.width = '100%';
+              storageUploaded = true;
+              storagePath = targetPath;
+              resolve();
+            }
+          );
+        });
       }
 
       const category = normalizeCategory(role);
@@ -750,11 +752,12 @@ function initSubmissionForm() {
             </div>
           `.slice(0, 30000);
 
+          const replyToAddress = (contactType === 'Email' && handle) ? handle : NOTIFICATION_EMAIL;
           const mailRef = doc(collection(db, 'mail'));
           batch.set(mailRef, {
             from: TRIGGER_EMAIL_FROM,
             to: [NOTIFICATION_EMAIL],
-            replyTo: NOTIFICATION_EMAIL,
+            replyTo: replyToAddress,
             submissionId: subRef.id,
             applicantName: name,
             applicantCountry: country,
@@ -817,13 +820,20 @@ function initSubmissionForm() {
       }
     } catch (err) {
       const msg = err?.message || '';
-      const readable = !navigator.onLine || msg.includes('offline')
-        ? (currentLang === 'lt'
+      let readable;
+      if (msg === 'ATTACHMENT_UPLOAD_FAILED' || msg === 'STORAGE_UNAVAILABLE') {
+        readable = currentLang === 'lt'
+          ? 'Nepavyko įkelti pridėto failo į saugyklą. Bandykite dar kartą arba pašalinkite failą (×) ir įklijuokite nuorodą žinutėje.'
+          : 'Could not upload your attached file to storage. Please retry, or remove the file (×) and paste a cloud link in your message.';
+      } else if (!navigator.onLine || msg.includes('offline')) {
+        readable = currentLang === 'lt'
           ? 'Nėra interneto ryšio. Patikrinkite ryšį ir spauskite „Bandyti dar kartą“.'
-          : 'You appear to be offline. Check your connection and retry.')
-        : (currentLang === 'lt'
+          : 'You appear to be offline. Check your connection and retry.';
+      } else {
+        readable = currentLang === 'lt'
           ? `Nepavyko išsaugoti paraiškos. Bandykite dar kartą arba rašykite ${NOTIFICATION_EMAIL}.`
-          : `Could not save your application right now. Please retry or email ${NOTIFICATION_EMAIL}.`);
+          : `Could not save your application right now. Please retry or email ${NOTIFICATION_EMAIL}.`;
+      }
       showAlert(readable, true);
     } finally {
       if (submitBtn) {

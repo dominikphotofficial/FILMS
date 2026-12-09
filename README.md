@@ -1,94 +1,21 @@
-# DP | FILMS — Portfolio Website & Submission Engine
+# DP FILMS — Dominik Šuškevič
 
-Official website for **DP | FILMS** (Dominik Šuškevič — Videographer, Photographer & Filmmaker).
+Official cinema portfolio, bilingual SSR/SSG archive (`EN` / `LT`), and Firebase-backed CMS for **DP FILMS** (`films.dominikphotofficial.lt`).
 
-- **Lithuanian version**: `/index.html` (default route `/`)
-- **English version**: `/en/index.html` (route `/en`)
-- **Config & data**: `/config.js` (Films list, social handles, Firebase credentials)
+- **English**: `/en`
+- **Lietuvių**: `/lt`
+- **CMS Studio**: `/admin.html` (protected via Google OAuth for verified `@dominikphotofficial.lt` accounts and the studio owner account)
 
----
+## Architecture
 
-## Firebase Configuration & Security Rules
+- **Express SSR (`server.js`)**: Compresses responses, serves bilingual HTML via `src/render.js`, pulls published CMS entries from Cloud Firestore (`ai-studio-films-b00f9360-b71a-4b64-b576-2d66f5a64921`), and generates `/sitemap.xml`.
+- **Static SSG (`npm run build`)**: Generates unified static directory pages (`/en/index.html`, `/lt/index.html`, `/en/filmography/*/index.html`, `/404.html`, etc.) directly from `src/render.js` so static hosting mirrors SSR output with zero markup divergence.
+- **Self-Hosted Typography & Media**: Local subsetted `.woff2` fonts (`Archivo`, `Newsreader`, `IBM Plex Mono`) under `/assets/fonts/` and responsive `AVIF`/`WebP`/`JPG` assets under `/assets/media/`.
 
-Submissions and scripts are stored in the Firebase project (`tfp-form`):
-- Text fields & metadata: **Firestore Database** (`submissions` collection)
-- Uploaded files: **Firebase Storage** (`submissions/` directory) with resilient Base64 fallback in Firestore for documents (CVs, scripts, text files) under 750 KB.
+## Development & Verification
 
-### 1. Firebase Storage Security Rules
-In the [Firebase Console](https://console.firebase.google.com/) → **Storage** → **Rules**, paste the following:
-
-```javascript
-rules_version = '2';
-service firebase.storage {
-  match /b/{bucket}/o {
-    // Submissions folder: allow public/anonymous uploads up to 25 MB
-    match /submissions/{allPaths=**} {
-      allow write: if request.resource.size <= 25 * 1024 * 1024;
-      allow read, delete: if false; // Only accessible by admin in the Firebase Console
-    }
-    
-    // Deny all other access
-    match /{allPaths=**} {
-      allow read, write: if false;
-    }
-  }
-}
+```bash
+npm run build   # Generates unified static HTML routes from src/render.js
+npm run lint    # Syntax checks server, client scripts, and render modules
+npm start       # Starts Express SSR server on port 3000
 ```
-
-> **Note**: If you have Anonymous Authentication enabled in **Firebase Console → Authentication → Sign-in method → Anonymous**, you can also use `allow write: if request.auth != null && request.resource.size <= 25 * 1024 * 1024;`. Both modes are supported automatically by `script.js`.
-
----
-
-### 2. Cloud Firestore Security Rules
-In the [Firebase Console](https://console.firebase.google.com/) → **Firestore Database** → **Rules**, paste the following:
-
-```javascript
-rules_version = '2';
-service cloud.firestore {
-  match /databases/{database}/documents {
-    // Submissions collection: public users can create new entries, but cannot read, list, update, or delete
-    match /submissions/{submissionId} {
-      allow create: if request.resource.data.name is string
-                    && request.resource.data.contactType is string
-                    && request.resource.data.handle is string
-                    && request.resource.data.type is string
-                    && request.resource.data.message is string;
-      allow read, update, delete: if false;
-    }
-
-    // Default lock down
-    match /{document=**} {
-      allow read, write: if false;
-    }
-  }
-}
-```
-
----
-
-## Where to View Submissions
-
-1. Open the [Firebase Console](https://console.firebase.google.com/) and select the **tfp-form** project.
-2. Go to **Firestore Database** in the left menu.
-3. Open the **`submissions`** collection. Each submitted proposal contains:
-   - `name`: Sender's name
-   - `contactType`: Chosen communication channel (Instagram, Telegram, WhatsApp, Messenger, or Email)
-   - `handle`: Username or contact address
-   - `type`: Submission category (`idea`, `script`, `festival`, `other`)
-   - `message`: Proposal text or script outline
-   - `lang`: Language used (`lt` or `en`)
-   - `createdAt`: Timestamp
-   - `storageMethod`: `firebase_storage` (with direct download link in `fileUrl`) or `firestore_direct_base64` (embedded file data in `fileDataUrl` for documents such as CVs and scripts).
-4. For files stored in Firebase Storage, open **Storage** → **Files** → `submissions/` to inspect or download.
-
----
-
-## Development & Deployment
-
-- **Dev / Production Server**:
-  ```bash
-  npm start
-  # or
-  node server.js
-  ```
-  Listens on port `3000` (serves `/` and `/en`).

@@ -1,0 +1,9 @@
+{
+  "firestore": {
+    "database": "ai-studio-films-b00f9360-b71a-4b64-b576-2d66f5a64921",
+    "rules": "firestore.rules"
+  },
+  "storage": {
+    "rules": "storage.rules"
+  }
+}

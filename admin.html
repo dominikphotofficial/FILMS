@@ -1609,7 +1609,8 @@
         box.innerHTML = snap.docs.map((d) => {
           const data = d.data();
           const state = data.delivery?.state || 'QUEUED';
-          return `<div style="padding:8px 0;border-bottom:1px solid var(--line-light);"><strong>${escapeHtml(data.message?.subject || 'Email')}</strong> -> ${escapeHtml((data.to || []).join(', '))} (<strong>${escapeHtml(state)}</strong>)</div>`;
+          const errDetail = data.delivery?.error ? `<div style="margin-top:4px;color:#8a2121;">${escapeHtml(String(data.delivery.error))}</div>` : '';
+          return `<div style="padding:8px 0;border-bottom:1px solid var(--line-light);"><strong>${escapeHtml(data.message?.subject || 'Email')}</strong> -> ${escapeHtml((data.to || []).join(', '))} (<strong>${escapeHtml(state)}</strong>)${errDetail}</div>`;
         }).join('');
       } catch (err) {
         box.textContent = `Unable to load delivery status: ${err.message}`;
