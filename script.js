@@ -1,11 +1,12 @@
-// DP.FILMS Client Script
+// ==========================================================================
+// DP.FILMS — Swiss Kinetic Index Client Controller + Firebase Submissions
+// ==========================================================================
 
 import { initializeApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
 import {
   getFirestore,
   collection,
   doc,
-  getDocFromServer,
   writeBatch,
   serverTimestamp
 } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
@@ -19,43 +20,16 @@ import {
   FIRESTORE_COLLECTION,
   STORAGE_FOLDER,
   NOTIFICATION_EMAIL,
-  TRIGGER_EMAIL_FROM,
-  filmsList,
-  awardsData
+  TRIGGER_EMAIL_FROM
 } from './firebase-config.js';
 
 const currentLang = document.documentElement.lang === 'lt' ? 'lt' : 'en';
-const rootPrefix = document.body?.getAttribute('data-root') || '';
 const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 const prefersReducedMotion = () => reducedMotionQuery.matches;
 
 let app = null;
 let db = null;
 let storage = null;
-
-function logFirestoreError(operationType, path, error) {
-  const errInfo = {
-    error: error?.message || String(error),
-    code: error?.code || 'unknown',
-    operationType,
-    path,
-    projectId: firebaseConfig.projectId
-  };
-  console.error('[DP.FILMS] Firestore Error:', JSON.stringify(errInfo));
-  return errInfo;
-}
-
-async function testFirestoreConnection() {
-  if (!db) return;
-  try {
-    await getDocFromServer(doc(db, FIRESTORE_COLLECTION, '__connection_probe__'));
-  } catch (err) {
-    const msg = String(err?.message || '');
-    if (msg.includes('client is offline') || err?.code === 'unavailable') {
-      logFirestoreError('get', `${FIRESTORE_COLLECTION}/__connection_probe__`, err);
-    }
-  }
-}
 
 try {
   app = initializeApp(firebaseConfig);
@@ -65,417 +39,306 @@ try {
   console.error('[DP.FILMS] Firebase init error:', err);
 }
 
-// Header Scroll State
-function initHeaderScroll() {
-  const header = document.getElementById('main-header');
-  const heroScroll = document.querySelector('.hero-scroll');
-  const heroProgress = document.querySelector('.hero-progress');
-
-  const updateScroll = () => {
-    const y = window.scrollY || window.pageYOffset || 0;
-    if (header) {
-      header.classList.toggle('scrolled', y > 80);
-    }
-    const hideHeroHints = y > 40;
-    if (heroScroll) heroScroll.classList.toggle('hidden', hideHeroHints);
-    if (heroProgress) heroProgress.classList.toggle('hidden', hideHeroHints);
-  };
-
-  window.addEventListener('scroll', updateScroll, { passive: true });
-  updateScroll();
-}
-
-// Navigation Drawer
-function initDrawerMenu() {
-  const burger = document.getElementById('burger-menu');
-  const overlay = document.getElementById('nav-overlay');
-  const closeBtn = document.getElementById('nav-close');
-  if (!burger || !overlay) return;
-
-  let lastTrigger = null;
-
-  const openMenu = () => {
-    lastTrigger = document.activeElement;
-    overlay.classList.add('open');
-    overlay.setAttribute('aria-hidden', 'false');
-    burger.classList.add('active');
-    burger.setAttribute('aria-expanded', 'true');
-    document.body.classList.add('menu-open');
-    if (closeBtn) closeBtn.focus();
-  };
-
-  const closeMenu = () => {
-    overlay.classList.remove('open');
-    overlay.setAttribute('aria-hidden', 'true');
-    burger.classList.remove('active');
-    burger.setAttribute('aria-expanded', 'false');
-    document.body.classList.remove('menu-open');
-    if (lastTrigger && typeof lastTrigger.focus === 'function') {
-      lastTrigger.focus();
-    }
-  };
-
-  burger.addEventListener('click', () => {
-    if (overlay.classList.contains('open')) {
-      closeMenu();
-    } else {
-      openMenu();
-    }
-  });
-
-  if (closeBtn) {
-    closeBtn.addEventListener('click', closeMenu);
-  }
-
-  overlay.addEventListener('click', (e) => {
-    if (e.target === overlay) {
-      closeMenu();
-    }
-  });
-
-  overlay.querySelectorAll('.nav-link').forEach((link) => {
-    link.addEventListener('click', () => {
-      closeMenu();
-    });
-  });
-
-  function trapModalTab(container, event) {
-    if (event.key !== 'Tab') return;
-    const focusables = Array.from(
-      container.querySelectorAll('a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])')
-    ).filter((el) => el.offsetParent !== null);
-    if (!focusables.length) return;
-    const first = focusables[0];
-    const last = focusables[focusables.length - 1];
-    if (event.shiftKey && document.activeElement === first) {
-      event.preventDefault();
-      last.focus();
-    } else if (!event.shiftKey && document.activeElement === last) {
-      event.preventDefault();
-      first.focus();
-    }
-  }
-
-  document.addEventListener('keydown', (e) => {
-    if (!overlay.classList.contains('open')) return;
-    if (e.key === 'Escape') {
-      closeMenu();
-    } else {
-      trapModalTab(overlay, e);
-    }
-  });
-}
-
-// Hero Slideshow
-function initHeroSlideshow() {
-  const slides = Array.from(document.querySelectorAll('.hero-slide'));
-  const lines = Array.from(document.querySelectorAll('.hero-progress-line'));
-  if (slides.length <= 1) return;
-
-  let currentIndex = slides.findIndex((s) => s.classList.contains('active'));
-  if (currentIndex < 0) currentIndex = 0;
-
-  let timer = null;
-
-  const setSlide = (idx) => {
-    currentIndex = (idx + slides.length) % slides.length;
-    slides.forEach((slide, i) => {
-      slide.classList.toggle('active', i === currentIndex);
-    });
-    lines.forEach((line, i) => {
-      line.classList.toggle('active', i === currentIndex);
-      line.setAttribute('aria-pressed', i === currentIndex ? 'true' : 'false');
-    });
-  };
-
-  const startTimer = () => {
-    if (prefersReducedMotion()) return;
-    clearInterval(timer);
-    timer = setInterval(() => {
-      setSlide(currentIndex + 1);
-    }, 6000);
-  };
-
-  lines.forEach((line, index) => {
-    line.addEventListener('click', () => {
-      setSlide(index);
-      startTimer();
-    });
-  });
-
-  startTimer();
-}
-
-// Scroll Reveals & Lazy Images
-function observeReveals(scope = document) {
-  const targets = Array.from(scope.querySelectorAll('.fade-in-up, .reveal'));
-  if (!targets.length) return;
-
-  if (prefersReducedMotion() || !('IntersectionObserver' in window)) {
-    targets.forEach((el) => el.classList.add('visible'));
-    return;
-  }
-
-  targets.forEach((el) => {
-    if (el.classList.contains('film-card') && el.parentElement?.classList.contains('film-grid')) {
-      const siblings = Array.from(el.parentElement.children);
-      const idx = siblings.indexOf(el);
-      el.style.transitionDelay = `${(idx % 2) * 80}ms`;
-    }
-  });
-
-  const observer = new IntersectionObserver(
-    (entries, obs) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('visible');
-          obs.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.05, rootMargin: '0px 0px -24px 0px' }
-  );
-
-  targets.forEach((el) => observer.observe(el));
-
-  // Fallback timer ensures no element stalls invisible
-  setTimeout(() => {
-    targets.forEach((el) => {
-      const rect = el.getBoundingClientRect();
-      if (rect.top < window.innerHeight + 120) {
-        el.classList.add('visible');
-      }
-    });
-  }, 450);
-}
-
-function initLazyImages(scope = document) {
-  const images = Array.from(scope.querySelectorAll('img.dp-lazy'));
-  images.forEach((img) => {
-    const markLoaded = () => img.classList.add('loaded');
-    if (img.complete && img.naturalWidth > 0) {
-      markLoaded();
-    } else {
-      img.addEventListener('load', markLoaded, { once: true });
-      img.addEventListener('error', markLoaded, { once: true });
-    }
-  });
-}
-
-// Page Transition
-function initPageTransitions() {
-  window.addEventListener('pageshow', () => {
-    document.body.classList.remove('page-leaving');
-  });
-
-  document.addEventListener('click', (e) => {
-    if (prefersReducedMotion()) return;
-    if (e.defaultPrevented || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-
-    const link = e.target.closest('a[href]');
-    if (!link) return;
-    if (link.target === '_blank' || link.hasAttribute('download')) return;
-
-    const href = link.getAttribute('href') || '';
-    if (
-      !href ||
-      href.startsWith('#') ||
-      href.startsWith('mailto:') ||
-      href.startsWith('tel:') ||
-      href.startsWith('javascript:')
-    ) {
-      return;
-    }
-
-    let url;
-    try {
-      url = new URL(link.href, window.location.href);
-    } catch {
-      return;
-    }
-
-    if (url.origin !== window.location.origin) return;
-    if (url.pathname === window.location.pathname && url.hash) return;
-    if (url.pathname.toLowerCase().endsWith('.pdf')) return;
-
-    e.preventDefault();
-    document.body.classList.add('page-leaving');
-    setTimeout(() => {
-      window.location.href = url.href;
-    }, 200);
-  });
-}
-
-// Frozen Time Background Video & Scroll Theme
-function shouldReduceDataOrMotion() {
-  if (prefersReducedMotion()) return true;
-  if (window.matchMedia('(prefers-reduced-data: reduce)').matches) return true;
-  const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
-  if (conn && conn.saveData) return true;
-  return false;
-}
-
-function initFrozenTimeHeroVideo() {
-  if (!document.body.classList.contains('frozen-time')) return;
-  const wrap = document.getElementById('hero-video-wrap');
-  const poster = document.getElementById('hero-poster-img');
-  if (!wrap) return;
-
-  const filmId = wrap.getAttribute('data-hero-youtube-id') || '';
-  if (!filmId || shouldReduceDataOrMotion()) return;
-
-  const mountVideo = () => {
-    window.requestAnimationFrame(() => {
-      if (wrap.querySelector('iframe')) return;
-      const iframe = document.createElement('iframe');
-      iframe.src = `https://www.youtube-nocookie.com/embed/${encodeURIComponent(filmId)}?autoplay=1&mute=1&controls=0&loop=1&playlist=${encodeURIComponent(filmId)}&playsinline=1&rel=0&modestbranding=1`;
-      iframe.title = 'Frozen Time: What If — Background Film';
-      iframe.setAttribute('allow', 'autoplay; encrypted-media; picture-in-picture');
-      iframe.setAttribute('aria-hidden', 'true');
-      iframe.tabIndex = -1;
-      iframe.addEventListener('load', () => {
-        wrap.classList.add('is-ready');
-      }, { once: true });
-      iframe.addEventListener('error', () => {
-        wrap.innerHTML = '';
-        wrap.classList.remove('is-ready');
-      }, { once: true });
-      wrap.appendChild(iframe);
-    });
-  };
-
-  if (poster && !poster.complete) {
-    poster.addEventListener('load', mountVideo, { once: true });
-    poster.addEventListener('error', mountVideo, { once: true });
-  } else {
-    mountVideo();
-  }
-}
-
-function initFrozenTimeWarmth() {
-  if (!document.body.classList.contains('frozen-time')) return;
-
-  const progressFill = document.querySelector('.reading-progress-fill');
-  const warmthSections = Array.from(document.querySelectorAll('[data-warmth]'));
-
-  if (warmthSections.length && 'IntersectionObserver' in window) {
-    const warmthObserver = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            const val = parseFloat(entry.target.getAttribute('data-warmth') || '0');
-            if (!Number.isNaN(val)) {
-              document.body.style.setProperty('--warmth', String(Math.min(1, Math.max(0, val))));
-            }
-          }
-        });
-      },
-      { threshold: 0.4 }
-    );
-    warmthSections.forEach((sec) => warmthObserver.observe(sec));
-  }
-
-  let ticking = false;
-  const updateProgress = () => {
-    ticking = false;
-    if (!progressFill) return;
-    const docHeight = document.documentElement.scrollHeight - window.innerHeight;
-    const scrollY = window.scrollY || window.pageYOffset || 0;
-    const ratio = docHeight > 0 ? Math.min(1, Math.max(0, scrollY / docHeight)) : 0;
-    progressFill.style.transform = `scaleX(${ratio.toFixed(4)})`;
-  };
-
-  window.addEventListener('scroll', () => {
-    if (!ticking) {
-      ticking = true;
-      window.requestAnimationFrame(updateProgress);
-    }
-  }, { passive: true });
-  updateProgress();
-}
-
-function initLineReveals() {
-  if (!document.body.classList.contains('frozen-time')) return;
-  const targets = Array.from(document.querySelectorAll('body.frozen-time .editorial-sticky-col h2, body.frozen-time .pull-quote-text'));
-  if (!targets.length) return;
-
-  if (prefersReducedMotion() || !('IntersectionObserver' in window)) {
-    targets.forEach((el) => el.classList.add('is-lines-visible'));
-    return;
-  }
-
-  targets.forEach((el) => {
-    const rawText = el.textContent.trim();
-    if (!rawText) return;
-    const words = rawText.split(/\s+/);
-    el.innerHTML = '';
-    const wordSpans = words.map((w, idx) => {
-      const span = document.createElement('span');
-      span.textContent = w;
-      el.appendChild(span);
-      if (idx < words.length - 1) {
-        el.appendChild(document.createTextNode(' '));
-      }
-      return span;
-    });
-
-    const lines = [];
-    let currentTop = null;
-    let currentLineWords = [];
-    wordSpans.forEach((span) => {
-      const top = Math.round(span.getBoundingClientRect().top);
-      if (currentTop === null || Math.abs(top - currentTop) <= 4) {
-        currentTop = currentTop === null ? top : currentTop;
-        currentLineWords.push(span.textContent);
-      } else {
-        lines.push(currentLineWords.join(' '));
-        currentTop = top;
-        currentLineWords = [span.textContent];
-      }
-    });
-    if (currentLineWords.length) {
-      lines.push(currentLineWords.join(' '));
-    }
-
-    el.innerHTML = '';
-    lines.forEach((lineText, idx) => {
-      const wrap = document.createElement('span');
-      wrap.className = 'line-wrap';
-      const inner = document.createElement('span');
-      inner.className = 'line-inner';
-      inner.style.transitionDelay = `${idx * 80}ms`;
-      inner.textContent = lineText;
-      wrap.appendChild(inner);
-      el.appendChild(wrap);
-    });
-  });
-
-  const observer = new IntersectionObserver(
-    (entries, obs) => {
-      entries.forEach((entry) => {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-lines-visible');
-          obs.unobserve(entry.target);
-        }
-      });
-    },
-    { threshold: 0.15 }
-  );
-
-  targets.forEach((el) => observer.observe(el));
-}
-
-// YouTube Lightbox Player
 function escapeHtml(str) {
-  return String(str || '')
+  return String(str ?? '')
     .replace(/&/g, '&amp;')
     .replace(/</g, '&lt;')
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
-    .replace(/'/g, '&#039;');
+    .replace(/'/g, '&#39;');
 }
 
-const PLAY_ICON_SVG = `<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><polygon points="6,4 20,12 6,20"></polygon></svg>`;
+// --------------------------------------------------------------------------
+// 1. Mobile Overlay Menu with Focus Trap
+// --------------------------------------------------------------------------
+function initMobileOverlayMenu() {
+  const openBtn = document.getElementById('mobile-menu-btn');
+  const closeBtn = document.getElementById('mobile-menu-close');
+  const overlay = document.getElementById('mobile-nav-overlay');
+  if (!openBtn || !overlay) return;
+
+  let lastFocus = null;
+
+  const openMenu = () => {
+    lastFocus = document.activeElement;
+    overlay.classList.add('is-open');
+    overlay.setAttribute('aria-hidden', 'false');
+    openBtn.setAttribute('aria-expanded', 'true');
+    document.body.classList.add('menu-open');
+    closeBtn?.focus();
+  };
+
+  const closeMenu = () => {
+    overlay.classList.remove('is-open');
+    overlay.setAttribute('aria-hidden', 'true');
+    openBtn.setAttribute('aria-expanded', 'false');
+    document.body.classList.remove('menu-open');
+    if (lastFocus && typeof lastFocus.focus === 'function') {
+      lastFocus.focus();
+    }
+  };
+
+  openBtn.addEventListener('click', openMenu);
+  closeBtn?.addEventListener('click', closeMenu);
+
+  overlay.querySelectorAll('a').forEach((link) => {
+    link.addEventListener('click', closeMenu);
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (!overlay.classList.contains('is-open')) return;
+    if (e.key === 'Escape') {
+      closeMenu();
+      return;
+    }
+    if (e.key === 'Tab') {
+      const focusables = Array.from(
+        overlay.querySelectorAll('a[href], button:not([disabled])')
+      ).filter((el) => el.offsetParent !== null);
+      if (!focusables.length) return;
+      const first = focusables[0];
+      const last = focusables[focusables.length - 1];
+      if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    }
+  });
+}
+
+// --------------------------------------------------------------------------
+// 2. Homepage Selected Filmography — Pinned Preview & Mobile Tap Preview
+// --------------------------------------------------------------------------
+function initHomeFilmographyIndex() {
+  const list = document.getElementById('home-filmo-index');
+  if (!list) return;
+
+  const rows = Array.from(list.querySelectorAll('.filmo-row'));
+  const previewImg = document.getElementById('pinned-preview-img');
+  const previewRole = document.getElementById('pinned-preview-role');
+  const previewYear = document.getElementById('pinned-preview-year');
+  const previewLogline = document.getElementById('pinned-preview-logline');
+  const previewLink = document.getElementById('pinned-preview-link');
+
+  const activateRow = (row) => {
+    if (!row) return;
+    rows.forEach((r) => {
+      const isCurrent = r === row;
+      r.classList.toggle('is-active', isCurrent);
+      r.querySelector('.filmo-row-btn')?.setAttribute('aria-expanded', isCurrent ? 'true' : 'false');
+    });
+
+    const poster = row.dataset.poster || '';
+    const fallback = row.dataset.fallback || '/assets/hero-winter.jpg';
+    const title = row.dataset.title || '';
+    const role = row.dataset.role || '';
+    const year = row.dataset.year || '';
+    const logline = row.dataset.logline || '';
+    const href = row.dataset.href || '#';
+
+    if (previewRole) previewRole.textContent = role;
+    if (previewYear) previewYear.textContent = year;
+    if (previewLogline) previewLogline.textContent = logline;
+    if (previewLink) previewLink.setAttribute('href', href);
+
+    if (previewImg && poster && previewImg.getAttribute('src') !== poster) {
+      previewImg.dataset.fbApplied = '';
+      previewImg.dataset.fallback = fallback;
+      if (!prefersReducedMotion()) {
+        previewImg.classList.add('is-transitioning');
+        setTimeout(() => {
+          previewImg.setAttribute('src', poster);
+          previewImg.setAttribute('alt', title);
+          previewImg.classList.remove('is-transitioning');
+        }, 90);
+      } else {
+        previewImg.setAttribute('src', poster);
+        previewImg.setAttribute('alt', title);
+      }
+    }
+  };
+
+  rows.forEach((row) => {
+    const btn = row.querySelector('.filmo-row-btn');
+    if (!btn) return;
+
+    row.addEventListener('pointerenter', () => {
+      if (window.innerWidth > 920) {
+        activateRow(row);
+      }
+    });
+
+    btn.addEventListener('focus', () => {
+      if (window.innerWidth > 920) {
+        activateRow(row);
+      }
+    });
+
+    btn.addEventListener('click', () => {
+      if (window.innerWidth <= 920) {
+        const willOpen = !row.classList.contains('is-mobile-open');
+        rows.forEach((r) => {
+          r.classList.remove('is-mobile-open');
+          r.querySelector('.filmo-row-btn')?.setAttribute('aria-expanded', 'false');
+        });
+        row.classList.toggle('is-mobile-open', willOpen);
+        btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+        activateRow(row);
+      } else if (row.dataset.href) {
+        window.location.href = row.dataset.href;
+      }
+    });
+  });
+}
+
+// --------------------------------------------------------------------------
+// 3. Creative Disciplines Accordion
+// --------------------------------------------------------------------------
+function initDisciplinesAccordion() {
+  const accordion = document.getElementById('disciplines-accordion');
+  if (!accordion) return;
+
+  const items = Array.from(accordion.querySelectorAll('.discipline-item'));
+  items.forEach((item) => {
+    const trigger = item.querySelector('.discipline-trigger');
+    if (!trigger) return;
+
+    trigger.addEventListener('click', () => {
+      const isOpen = item.classList.contains('is-open');
+      items.forEach((other) => {
+        other.classList.remove('is-open');
+        other.querySelector('.discipline-trigger')?.setAttribute('aria-expanded', 'false');
+      });
+      if (!isOpen) {
+        item.classList.add('is-open');
+        trigger.setAttribute('aria-expanded', 'true');
+      }
+    });
+  });
+}
+
+// --------------------------------------------------------------------------
+// 4. Filmography Archive Filtering (?role=) & Grid / Index View Toggle
+// --------------------------------------------------------------------------
+function initFilmographyControls() {
+  const filterGroup = document.getElementById('filmo-role-filters');
+  const gridView = document.getElementById('filmo-grid-view');
+  const listView = document.getElementById('filmo-list-view');
+  const emptyState = document.getElementById('filmo-empty-state');
+  const countEl = document.getElementById('filmo-visible-count');
+  const viewBtns = Array.from(document.querySelectorAll('.view-btn[data-view]'));
+  if (!filterGroup || !gridView || !listView) return;
+
+  const cards = Array.from(gridView.querySelectorAll('.filmo-card'));
+  const rows = Array.from(listView.querySelectorAll('.filmo-list-row'));
+  const filterBtns = Array.from(filterGroup.querySelectorAll('.filter-btn'));
+
+  const syncLanguageLinks = (role) => {
+    const q = role && role !== 'all' ? `?role=${encodeURIComponent(role)}` : '';
+    document.querySelectorAll('.lang-switch a').forEach((anchor) => {
+      try {
+        const u = new URL(anchor.getAttribute('href'), window.location.origin);
+        anchor.setAttribute('href', `${u.pathname}${q}`);
+      } catch {
+        // ignore relative edge case
+      }
+    });
+  };
+
+  const applyFilter = (role, updateHistory = true) => {
+    const safeRole = role || 'all';
+    let visibleCount = 0;
+
+    filterBtns.forEach((btn) => {
+      btn.classList.toggle('is-active', btn.dataset.role === safeRole);
+    });
+
+    cards.forEach((card) => {
+      const list = (card.dataset.disciplines || '').split(',').filter(Boolean);
+      const matches = safeRole === 'all' || list.includes(safeRole);
+      card.hidden = !matches;
+      if (matches) visibleCount += 1;
+    });
+
+    rows.forEach((row) => {
+      const list = (row.dataset.disciplines || '').split(',').filter(Boolean);
+      row.hidden = !(safeRole === 'all' || list.includes(safeRole));
+    });
+
+    if (countEl) countEl.textContent = String(visibleCount);
+    if (emptyState) emptyState.hidden = visibleCount > 0;
+
+    if (updateHistory) {
+      const nextUrl = new URL(window.location.href);
+      if (safeRole === 'all') {
+        nextUrl.searchParams.delete('role');
+      } else {
+        nextUrl.searchParams.set('role', safeRole);
+      }
+      window.history.replaceState({}, '', `${nextUrl.pathname}${nextUrl.search}`);
+    }
+    syncLanguageLinks(safeRole);
+  };
+
+  filterBtns.forEach((btn) => {
+    btn.addEventListener('click', () => applyFilter(btn.dataset.role, true));
+  });
+
+  viewBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const mode = btn.dataset.view;
+      viewBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
+      if (mode === 'list') {
+        gridView.hidden = true;
+        listView.hidden = false;
+      } else {
+        gridView.hidden = false;
+        listView.hidden = true;
+      }
+    });
+  });
+
+  const urlRole = new URLSearchParams(window.location.search).get('role') || 'all';
+  const validRoles = filterBtns.map((b) => b.dataset.role);
+  applyFilter(validRoles.includes(urlRole) ? urlRole : 'all', false);
+}
+
+// --------------------------------------------------------------------------
+// 5. Individual Film Detail Player & Ratio Switcher + Lightbox
+// --------------------------------------------------------------------------
+function initFilmDetailPlayer() {
+  const frame = document.getElementById('film-player-frame');
+  const posterBtn = document.getElementById('film-poster-trigger');
+  const wideBtn = document.getElementById('btn-ratio-wide');
+  const scopeBtn = document.getElementById('btn-ratio-scope');
+
+  if (wideBtn && scopeBtn && frame) {
+    wideBtn.addEventListener('click', () => {
+      frame.classList.remove('ratio-scope');
+      frame.classList.add('ratio-wide');
+      wideBtn.classList.add('is-active');
+      scopeBtn.classList.remove('is-active');
+    });
+    scopeBtn.addEventListener('click', () => {
+      frame.classList.remove('ratio-wide');
+      frame.classList.add('ratio-scope');
+      scopeBtn.classList.add('is-active');
+      wideBtn.classList.remove('is-active');
+    });
+  }
+
+  if (posterBtn && frame) {
+    posterBtn.addEventListener('click', () => {
+      const ytId = posterBtn.getAttribute('data-inline-youtube');
+      const title = posterBtn.getAttribute('data-film-title') || 'DP FILMS';
+      if (!ytId) return;
+      frame.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(ytId)}?autoplay=1&rel=0&modestbranding=1" title="${escapeHtml(title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
+    });
+  }
+}
 
 export function createYouTubeLightbox(options = {}) {
   const lang = options.lang === 'lt' ? 'lt' : 'en';
@@ -484,21 +347,23 @@ export function createYouTubeLightbox(options = {}) {
   if (!overlay) {
     overlay = document.createElement('div');
     overlay.id = 'video-overlay';
+    overlay.className = 'video-lightbox';
     overlay.setAttribute('role', 'dialog');
     overlay.setAttribute('aria-modal', 'true');
     overlay.setAttribute('aria-hidden', 'true');
-    overlay.setAttribute('aria-label', lang === 'lt' ? 'Filmo grotuvas' : 'Film Player');
     overlay.innerHTML = `
-      <div class="video-overlay-top">
-        <div class="video-overlay-meta">
-          <span class="video-overlay-title" id="video-overlay-title">DP.FILMS</span>
-          <a href="#" target="_blank" rel="noopener noreferrer" class="video-overlay-yt" id="video-overlay-yt">
-            ${lang === 'lt' ? 'Atidaryti YouTube ↗' : 'Watch on YouTube ↗'}
+      <div class="video-lightbox-top">
+        <span class="t-mono" id="video-overlay-title">DP.FILMS</span>
+        <div style="display:flex; align-items:center; gap:16px;">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="sec-link" id="video-overlay-yt">
+            ${lang === 'lt' ? 'Atidaryti YouTube ->' : 'Open on YouTube ->'}
           </a>
+          <button type="button" class="nav-overlay-close" id="video-overlay-close">
+            ${lang === 'lt' ? 'Uždaryti' : 'Close'}
+          </button>
         </div>
-        <button type="button" class="video-overlay-close" id="video-overlay-close" aria-label="${lang === 'lt' ? 'Uždaryti grotuvą' : 'Close player'}">&times;</button>
       </div>
-      <div class="video-overlay-stage" id="video-overlay-stage"></div>
+      <div class="video-lightbox-stage" id="video-overlay-stage"></div>
     `;
     document.body.appendChild(overlay);
   }
@@ -508,7 +373,6 @@ export function createYouTubeLightbox(options = {}) {
   const ytLink = overlay.querySelector('#video-overlay-yt');
   const closeBtn = overlay.querySelector('#video-overlay-close');
   let lastFocus = null;
-  let bound = overlay.dataset.bound === '1';
 
   const open = (youtubeId, title = 'DP.FILMS') => {
     if (!youtubeId) return;
@@ -520,198 +384,46 @@ export function createYouTubeLightbox(options = {}) {
     }
     overlay.classList.add('open');
     overlay.setAttribute('aria-hidden', 'false');
-    document.body.classList.add('menu-open');
+    document.body.classList.add('modal-open');
     closeBtn?.focus();
   };
 
   const close = () => {
     overlay.classList.remove('open');
     overlay.setAttribute('aria-hidden', 'true');
-    // Destroy the iframe immediately to stop audio & playback
     if (stage) stage.innerHTML = '';
-    document.body.classList.remove('menu-open');
+    document.body.classList.remove('modal-open');
     if (lastFocus && typeof lastFocus.focus === 'function') {
       lastFocus.focus();
     }
   };
 
-  if (!bound) {
+  if (!overlay.dataset.bound) {
     overlay.dataset.bound = '1';
-
     closeBtn?.addEventListener('click', close);
-
     overlay.addEventListener('click', (e) => {
-      if (e.target === overlay) {
-        close();
-      }
+      if (e.target === overlay) close();
     });
-
     document.addEventListener('keydown', (e) => {
       if (!overlay.classList.contains('open')) return;
-      if (e.key === 'Escape') {
-        close();
-        return;
-      }
-      if (e.key === 'Tab') {
-        const focusables = Array.from(
-          overlay.querySelectorAll('a[href], button:not([disabled]), iframe, [tabindex]:not([tabindex="-1"])')
-        ).filter((el) => el.offsetParent !== null);
-        if (!focusables.length) return;
-        const first = focusables[0];
-        const last = focusables[focusables.length - 1];
-        if (e.shiftKey && document.activeElement === first) {
-          e.preventDefault();
-          last.focus();
-        } else if (!e.shiftKey && document.activeElement === last) {
-          e.preventDefault();
-          first.focus();
-        }
-      }
+      if (e.key === 'Escape') close();
     });
-
     document.addEventListener('click', (e) => {
       const trigger = e.target.closest('[data-youtube-id]');
       if (!trigger) return;
       e.preventDefault();
       const ytId = trigger.getAttribute('data-youtube-id');
-      const title = trigger.getAttribute('data-film-title') || trigger.textContent?.trim() || 'DP.FILMS';
-      if (ytId) {
-        open(ytId, title);
-      }
-    });
-
-    document.addEventListener('keydown', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        const focusedTrigger = document.activeElement?.closest('[data-youtube-id]');
-        if (focusedTrigger && focusedTrigger.tagName !== 'BUTTON' && focusedTrigger.tagName !== 'A') {
-          e.preventDefault();
-          focusedTrigger.click();
-        }
-      }
+      const title = trigger.getAttribute('data-film-title') || 'DP.FILMS';
+      open(ytId, title);
     });
   }
 
   return { open, close, element: overlay };
 }
 
-function initVideoOverlay() {
-  const lightbox = createYouTubeLightbox({ lang: currentLang });
-  window.DPYouTubeLightbox = lightbox;
-}
-
-// Filmography Grid
-function bindFilmThumbnailFallback(img, fallbackThumb) {
-  if (!img) return;
-  const applyFallback = () => {
-    if (img.dataset.fb !== '1') {
-      img.dataset.fb = '1';
-      img.src = fallbackThumb;
-    }
-  };
-  img.addEventListener('error', applyFallback);
-  img.addEventListener('load', () => {
-    // YouTube returns a 120x90 grey placeholder when maxresdefault does not exist
-    if (img.naturalWidth > 0 && img.naturalWidth <= 120) {
-      applyFallback();
-    }
-  });
-}
-
-function buildFilmCard(film) {
-  const article = document.createElement('article');
-  article.className = 'film-card fade-in-up';
-
-  const rolesList = film.roles?.[currentLang] || film.roles?.en || [];
-  const rolesCredits = rolesList.map((roleLabel) => `${roleLabel}: Dominik Šuškevič`).join(' · ');
-  const descText = film.desc?.[currentLang] || film.desc?.en || '';
-  const awardSuffix = film.award?.[currentLang] ? ` · ${film.award[currentLang]}` : '';
-  const watchLabel = currentLang === 'lt' ? 'Žiūrėti filmą →' : 'Watch Film →';
-  const captureBadge = currentLang === 'lt' ? 'Video peržiūra' : 'Watch Film';
-  const detailsLabel = currentLang === 'lt' ? 'Apie filmą' : 'Film Page';
-  const thumbUrl = `https://img.youtube.com/vi/${film.youtubeId}/maxresdefault.jpg`;
-  const fallbackThumb = `https://img.youtube.com/vi/${film.youtubeId}/hqdefault.jpg`;
-
-  const metaText = film.duration ? `${film.year} · ${film.duration}${awardSuffix}` : `${film.year}${awardSuffix}`;
-
-  article.innerHTML = `
-    <div class="film-card-media" data-youtube-id="${film.youtubeId}" data-film-title="${escapeHtml(film.title)}" tabindex="0" role="button" aria-label="${escapeHtml(watchLabel)} ${escapeHtml(film.title)}">
-      <img src="${thumbUrl}" alt="${escapeHtml(film.title)} — DP.FILMS" decoding="async" width="1280" height="720">
-      <div class="film-facade-play" aria-hidden="true">
-        <span class="film-facade-btn">${PLAY_ICON_SVG}</span>
-      </div>
-      <div class="film-capture-bar" aria-hidden="true">
-        <span>${captureBadge}</span>
-        <span>${escapeHtml(film.duration || film.year)}</span>
-      </div>
-    </div>
-    <div class="film-card-body">
-      <h3 class="film-card-title">${escapeHtml(film.title)}</h3>
-      <div class="film-card-meta">${escapeHtml(metaText)}</div>
-      <div class="film-roles">${escapeHtml(rolesCredits)}</div>
-      <p class="film-card-desc">${escapeHtml(descText)}</p>
-      <div class="film-card-actions">
-        <button type="button" class="film-card-action" data-youtube-id="${film.youtubeId}" data-film-title="${escapeHtml(film.title)}">${watchLabel}</button>
-        <div style="display:flex;align-items:center;gap:16px;">
-          ${film.detailUrl?.[currentLang] ? `<a href="${rootPrefix}${film.detailUrl[currentLang]}" class="film-yt-link">${detailsLabel}</a>` : ''}
-          <a href="https://www.youtube.com/watch?v=${film.youtubeId}" target="_blank" rel="noopener noreferrer" class="film-yt-link">YouTube ↗</a>
-        </div>
-      </div>
-    </div>
-  `;
-
-  bindFilmThumbnailFallback(article.querySelector('.film-card-media img'), fallbackThumb);
-  return article;
-}
-
-function initFilmGrids() {
-  const previewGrid = document.getElementById('film-grid-preview');
-  const allGrid = document.getElementById('film-grid-all');
-
-  if (previewGrid) {
-    previewGrid.innerHTML = '';
-    filmsList.slice(0, 4).forEach((film) => {
-      previewGrid.appendChild(buildFilmCard(film));
-    });
-    observeReveals(previewGrid);
-  }
-
-  if (allGrid) {
-    allGrid.innerHTML = '';
-    filmsList.forEach((film) => {
-      allGrid.appendChild(buildFilmCard(film));
-    });
-    observeReveals(allGrid);
-  }
-}
-
-// Awards List
-function initAwardsRows() {
-  const container = document.getElementById('awards-rows');
-  if (!container) return;
-
-  container.innerHTML = '';
-  awardsData.forEach((row) => {
-    const el = document.createElement('div');
-    el.className = 'hairline-row fade-in-up';
-    const title = row.title?.[currentLang] || row.title?.en || '';
-    const result = row.result?.[currentLang] || row.result?.en || '';
-    const place = row.place?.[currentLang] || row.place?.en || '';
-    const href = row.href ? `${rootPrefix}${row.href}` : '';
-
-    el.innerHTML = `
-      <span class="hairline-row-year">${escapeHtml(row.year)}</span>
-      <span class="hairline-row-title">${href ? `<a href="${href}">${escapeHtml(title)}</a>` : escapeHtml(title)}</span>
-      <span class="hairline-row-result">${escapeHtml(result)}</span>
-      <span class="hairline-row-place">${escapeHtml(place)}</span>
-    `;
-    container.appendChild(el);
-  });
-
-  observeReveals(container);
-}
-
-
-// Team Submission Form
+// --------------------------------------------------------------------------
+// 6. Collaboration / Contact Form (Firestore Batch + Storage + Trigger Email)
+// --------------------------------------------------------------------------
 function normalizeCategory(roleValue) {
   const val = String(roleValue || '').toLowerCase();
   if (val.includes('screenwriter') || val.includes('writer') || val.includes('scenar')) return 'Screenwriters';
@@ -755,8 +467,8 @@ function initSubmissionForm() {
             <strong>${currentLang === 'lt' ? 'Nepavyko išsiųsti paraiškos' : 'Submission failed'}</strong>
             <div style="margin-top:4px;">${escapeHtml(msg)}</div>
           </div>
-          <button type="button" id="btn-alert-retry" class="btn-primary btn-sm">
-            ${currentLang === 'lt' ? 'Bandyti dar kartą' : 'Retry Submission'}
+          <button type="button" id="btn-alert-retry" class="btn-swiss">
+            ${currentLang === 'lt' ? 'Bandyti dar kartą' : 'Retry'}
           </button>
         </div>
       `;
@@ -774,8 +486,7 @@ function initSubmissionForm() {
   const handleFileSelect = (file) => {
     const allowedExt = ['.pdf', '.doc', '.docx', '.txt'];
     const lowerName = file.name.toLowerCase();
-    const validType = allowedExt.some((ext) => lowerName.endsWith(ext));
-    if (!validType) {
+    if (!allowedExt.some((ext) => lowerName.endsWith(ext))) {
       showAlert(currentLang === 'lt'
         ? 'Leidžiami tik .pdf, .doc, .docx arba .txt failai.'
         : 'Only .pdf, .doc, .docx, or .txt files are allowed.');
@@ -866,16 +577,12 @@ function initSubmissionForm() {
     }
 
     if (contactType === 'Email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(handle)) {
-      showAlert(currentLang === 'lt'
-        ? 'Įveskite teisingą el. pašto adresą.'
-        : 'Please enter a valid email address.');
+      showAlert(currentLang === 'lt' ? 'Įveskite teisingą el. pašto adresą.' : 'Please enter a valid email address.');
       return;
     }
 
     if (!consent) {
-      showAlert(currentLang === 'lt'
-        ? 'Prašome pažymėti sutikimą su privatumo politika.'
-        : 'Please accept the Privacy Policy checkbox to proceed.');
+      showAlert(currentLang === 'lt' ? 'Prašome pažymėti sutikimą su privatumo politika.' : 'Please accept the Privacy Policy checkbox to proceed.');
       return;
     }
 
@@ -896,7 +603,7 @@ function initSubmissionForm() {
         fileName = (file.name || 'attachment').slice(0, 255);
         fileSizeBytes = file.size;
         if (progressBox) progressBox.style.display = 'block';
-        if (progressBar) progressBar.style.width = '25%';
+        if (progressBar) progressBar.style.width = '20%';
 
         if (storage) {
           const safeName = (file.name || 'attachment').replace(/[^a-zA-Z0-9._-]/g, '_').slice(0, 180);
@@ -904,9 +611,7 @@ function initSubmissionForm() {
           const storageRef = ref(storage, targetPath);
 
           await new Promise((resolve) => {
-            const timeout = setTimeout(() => {
-              resolve();
-            }, 14000);
+            const timeout = setTimeout(() => resolve(), 25000);
             const task = uploadBytesResumable(storageRef, file, {
               contentType: file.type || 'application/octet-stream',
               customMetadata: {
@@ -929,7 +634,7 @@ function initSubmissionForm() {
                 clearTimeout(timeout);
                 storageUploaded = false;
                 storagePath = null;
-                console.error('[DP.FILMS] Firebase Storage upload error:', storageErr?.code || storageErr?.message || storageErr);
+                console.error('[DP.FILMS] Storage upload error:', storageErr?.code || storageErr?.message || storageErr);
                 resolve();
               },
               () => {
@@ -967,6 +672,7 @@ function initSubmissionForm() {
       };
 
       let saved = false;
+      let emailQueued = false;
 
       if (db) {
         try {
@@ -982,7 +688,7 @@ function initSubmissionForm() {
             : 'Attachment: None';
 
           const plainText = [
-            `NEW FILM TEAM APPLICATION — DP.FILMS`,
+            `NEW COLLABORATION BRIEF — DP.FILMS`,
             `====================================`,
             `Submission ID: ${subRef.id}`,
             `Full Name:     ${name}`,
@@ -999,10 +705,10 @@ function initSubmissionForm() {
           ].join('\n').slice(0, 15000);
 
           const htmlBody = `
-            <div style="font-family:Montserrat,Arial,sans-serif;max-width:600px;margin:0 auto;padding:24px;color:#1a1a1a;background:#ffffff;border:1px solid #e8e8e8;">
+            <div style="font-family:Archivo,Arial,sans-serif;max-width:600px;margin:0 auto;padding:24px;color:#111313;background:#F1F0EB;border:1px solid #111313;">
               <div style="border-bottom:2px solid #113939;padding-bottom:12px;margin-bottom:20px;">
-                <div style="font-size:11px;letter-spacing:0.22em;text-transform:uppercase;color:#113939;font-weight:600;">DP.FILMS — New Application</div>
-                <h2 style="margin:6px 0 0;font-size:20px;color:#1a1a1a;">${escapeHtml(name)} — ${escapeHtml(role)} (${escapeHtml(country)})</h2>
+                <div style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#113939;font-weight:700;">DP.FILMS — New Collaboration Brief</div>
+                <h2 style="margin:6px 0 0;font-size:20px;color:#111313;">${escapeHtml(name)} — ${escapeHtml(role)} (${escapeHtml(country)})</h2>
               </div>
               <p style="font-size:14px;line-height:1.6;margin:0 0 12px;">
                 <strong>Full Name:</strong> ${escapeHtml(name)}<br>
@@ -1014,7 +720,7 @@ function initSubmissionForm() {
                 <strong>Submission ID:</strong> ${escapeHtml(subRef.id)}
                 ${fileName ? `<br><strong>Attachment:</strong> ${escapeHtml(fileName)}${storageUploaded && storagePath ? ` (${escapeHtml(storagePath)}) — <a href="https://films.dominikphotofficial.lt/admin.html" style="color:#113939;">Open in Admin</a>` : ' (upload incomplete)'}` : ''}
               </p>
-              <div style="background:#fafaf8;border-left:2px solid #113939;padding:16px;font-size:14px;line-height:1.65;white-space:pre-wrap;">${escapeHtml(message)}</div>
+              <div style="background:#FFFFFF;border:1px solid #111313;padding:16px;font-size:14px;line-height:1.65;white-space:pre-wrap;">${escapeHtml(message)}</div>
             </div>
           `.slice(0, 30000);
 
@@ -1045,30 +751,22 @@ function initSubmissionForm() {
 
           await batch.commit();
           saved = true;
+          emailQueued = true;
         } catch (fsErr) {
-          logFirestoreError('write', `${FIRESTORE_COLLECTION}+mail`, fsErr);
+          console.error('[DP.FILMS] Firestore batch error:', fsErr);
           submissionDoc.firestoreError = fsErr?.code || fsErr?.message || 'firestore_batch_failed';
           submissionDoc.emailNotificationQueued = false;
         }
       }
 
       if (!saved) {
-        try {
-          const apiRes = await fetch('/api/submit-proposal', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify(submissionDoc)
-          });
-          if (apiRes.ok) {
-            saved = true;
-            if (submissionDoc.firestoreError) {
-              console.error('[DP.FILMS] Submission saved via /api/submit-proposal fallback ONLY. Trigger Email document was NOT created in Firestore:', submissionDoc.firestoreError);
-            }
-          } else {
-            console.error('[DP.FILMS] /api/submit-proposal fallback returned HTTP', apiRes.status);
-          }
-        } catch (apiErr) {
-          console.error('[DP.FILMS] /api/submit-proposal fallback network error:', apiErr);
+        const apiRes = await fetch('/api/submit-proposal', {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json' },
+          body: JSON.stringify(submissionDoc)
+        });
+        if (apiRes.ok) {
+          saved = true;
         }
       }
 
@@ -1079,9 +777,13 @@ function initSubmissionForm() {
       localStorage.setItem('dp_last_submit_ts', String(Date.now()));
       form.style.display = 'none';
       if (successDesc) {
-        successDesc.textContent = currentLang === 'lt'
-          ? `Ačiū, ${name}. Jūsų paraiška (${role}) sėkmingai gauta. Dominik susisieks per 48 valandas.`
-          : `Thank you, ${name}. Your application (${role}) has been received. Dominik will review and reply within 48 hours.`;
+        successDesc.textContent = emailQueued
+          ? (currentLang === 'lt'
+            ? `Ačiū, ${name}. Jūsų paraiška (${role}) sėkmingai gauta. Dominik susisieks per 48 valandas.`
+            : `Thank you, ${name}. Your application (${role}) has been received. Dominik will review and reply within 48 hours.`)
+          : (currentLang === 'lt'
+            ? `Ačiū, ${name}. Paraiška įrašyta į vietinį serverį, tačiau el. pašto eilė nebuvo sukurta — patikimumui parašykite ${NOTIFICATION_EMAIL}.`
+            : `Thank you, ${name}. Saved locally, though cloud email queueing failed — for direct confirmation email ${NOTIFICATION_EMAIL}.`);
       }
       if (successCard) {
         successCard.classList.add('visible');
@@ -1089,16 +791,13 @@ function initSubmissionForm() {
       }
     } catch (err) {
       const msg = err?.message || '';
-      let readable;
-      if (!navigator.onLine || msg.includes('offline')) {
-        readable = currentLang === 'lt'
+      const readable = !navigator.onLine || msg.includes('offline')
+        ? (currentLang === 'lt'
           ? 'Nėra interneto ryšio. Patikrinkite ryšį ir spauskite „Bandyti dar kartą“.'
-          : 'You appear to be offline. Check your connection and retry.';
-      } else {
-        readable = currentLang === 'lt'
-          ? `Nepavyko išsaugoti paraiškos duomenų bazėje. Bandykite dar kartą arba rašykite ${NOTIFICATION_EMAIL}.`
-          : `Could not save your application right now. Please retry or email ${NOTIFICATION_EMAIL}.`;
-      }
+          : 'You appear to be offline. Check your connection and retry.')
+        : (currentLang === 'lt'
+          ? `Nepavyko išsaugoti paraiškos. Bandykite dar kartą arba rašykite ${NOTIFICATION_EMAIL}.`
+          : `Could not save your application right now. Please retry or email ${NOTIFICATION_EMAIL}.`);
       showAlert(readable, true);
     } finally {
       if (submitBtn) {
@@ -1114,20 +813,11 @@ function initSubmissionForm() {
 // Boot
 // --------------------------------------------------------------------------
 document.addEventListener('DOMContentLoaded', () => {
-  initHeaderScroll();
-  initDrawerMenu();
-  initHeroSlideshow();
-  initFrozenTimeHeroVideo();
-  initPageTransitions();
-  initFrozenTimeWarmth();
-  initLineReveals();
-  initVideoOverlay();
-  initFilmGrids();
-  initAwardsRows();
+  initMobileOverlayMenu();
+  initHomeFilmographyIndex();
+  initDisciplinesAccordion();
+  initFilmographyControls();
+  initFilmDetailPlayer();
+  window.DPYouTubeLightbox = createYouTubeLightbox({ lang: currentLang });
   initSubmissionForm();
-  observeReveals(document);
-  initLazyImages(document);
-  if (document.getElementById('film-proposal-form')) {
-    testFirestoreConnection();
-  }
 });

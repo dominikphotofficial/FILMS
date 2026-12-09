@@ -6,59 +6,31 @@
   <title>Admin Portal — DP.FILMS</title>
   <meta name="description" content="Protected administration portal for DP.FILMS submissions, mail templates, and production collaboration.">
   <meta name="robots" content="noindex, nofollow">
-  <link rel="icon" type="image/png" href="https://iili.io/fjNLbs4.png">
+  <link rel="icon" type="image/svg+xml" href="/assets/dp-films-logo.svg">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="style.css">
+  <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;700;800&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
 </head>
 <body data-root="">
-  <header id="main-header">
-    <div class="header-container">
-      <a href="index.html" class="logo" aria-label="DP.FILMS">
-        <span class="logo-mark"><img src="https://iili.io/fjNLbs4.png" alt="DP.FILMS" class="logo-img"></span>
-        <span class="logo-sub">Films · Admin</span>
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a href="/en" class="brand-link" aria-label="DP FILMS — Admin">
+        <img src="/assets/dp-films-logo.svg" alt="DP FILMS" class="brand-svg" style="height:18px;">
       </a>
-      <div class="header-right">
-        <div class="header-langs" aria-label="Language">
-          <a href="index.html">Home</a>
-        </div>
-        <button type="button" class="burger" id="burger-menu" aria-label="Open menu" aria-expanded="false" aria-controls="nav-overlay">
-          <span></span><span></span><span></span>
-        </button>
+      <nav class="desktop-nav" aria-label="Admin navigation">
+        <a href="/en" class="nav-item-link">Home</a>
+        <a href="/en/filmography" class="nav-item-link">Filmography</a>
+        <a href="/en/contact" class="nav-item-link">Contact</a>
+      </nav>
+      <div class="header-actions">
+        <span class="t-mono">ADMIN</span>
       </div>
     </div>
   </header>
 
-  <div class="nav-overlay" id="nav-overlay" aria-hidden="true">
-    <div class="nav-panel" role="dialog" aria-modal="true" aria-label="Navigation">
-      <div class="nav-panel-top">
-        <span class="nav-panel-label">DP.FILMS</span>
-        <button type="button" class="nav-close" id="nav-close" aria-label="Close menu">&times;</button>
-      </div>
-      <nav class="mobile-nav" aria-label="Primary">
-        <a href="index.html" class="nav-link"><span class="nav-num">01</span><span class="nav-label-text">Home</span></a>
-        <a href="films.html" class="nav-link"><span class="nav-num">02</span><span class="nav-label-text">Films</span></a>
-        <a href="awards.html" class="nav-link"><span class="nav-num">03</span><span class="nav-label-text">Awards</span></a>
-        <a href="about.html" class="nav-link"><span class="nav-num">04</span><span class="nav-label-text">About</span></a>
-        <a href="services.html" class="nav-link"><span class="nav-num">05</span><span class="nav-label-text">Collaboration</span></a>
-        <a href="submit.html" class="nav-link"><span class="nav-num">06</span><span class="nav-label-text">Join the Team</span></a>
-        <a href="contact.html" class="nav-link nav-secondary"><span class="nav-label-text">Contact</span></a>
-        <a href="privacy.html" class="nav-link nav-secondary"><span class="nav-label-text">Privacy Policy</span></a>
-        <a href="terms.html" class="nav-link nav-secondary"><span class="nav-label-text">Terms of Service</span></a>
-      </nav>
-      <div class="nav-panel-footer">
-        <div class="nav-panel-langs">
-          <a href="index.html" class="active">EN</a>
-          <a href="lt/index.html">LT</a>
-        </div>
-        <a href="mailto:info@dominikphotofficial.lt">info@dominikphotofficial.lt</a>
-      </div>
-    </div>
-  </div>
-
-  <main class="page-main">
+  <main class="page-main" style="padding-block: 40px;">
     <div class="container">
       <section id="admin-auth-gate" class="container-narrow card-surface" style="margin-block: var(--sp-6); text-align: center;">
         <span class="feature-kicker">Administrator Access</span>

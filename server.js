@@ -406,73 +406,157 @@ app.post('/api/admin/profile', (req, res) => {
 });
 
 // ==========================================================================
-// Static Assets & Flat Multi-Page Web Routes
+// SSR Bilingual Routes (Swiss Kinetic Index) + Static Assets
 // ==========================================================================
 
-app.use(express.static(__dirname));
+import { findFilmBySlug } from './src/catalog.js';
+import {
+  renderHomePage,
+  renderFilmographyPage,
+  renderFilmDetailPage,
+  renderProjectsPage,
+  renderAboutPage,
+  renderContactPage,
+  renderLegalPage,
+  render404Page
+} from './src/render.js';
 
-const FLAT_PAGES = [
-  'films',
-  'awards',
-  'frozen-time',
-  'about',
-  'services',
-  'submit',
-  'contact',
-  'privacy',
-  'terms'
-];
-
-// Clean flat routes & trailing-slash canonicalization
-FLAT_PAGES.forEach((page) => {
-  app.get(`/${page}/`, (req, res) => {
-    res.redirect(301, `/${page}.html`);
-  });
-  app.get([`/${page}`, `/${page}.html`], (req, res) => {
-    res.sendFile(path.join(__dirname, `${page}.html`));
-  });
-  app.get(`/en/${page}/`, (req, res) => {
-    res.redirect(301, `/en/${page}.html`);
-  });
-  app.get([`/en/${page}`, `/en/${page}.html`], (req, res) => {
-    res.sendFile(path.join(__dirname, 'en', `${page}.html`));
-  });
-  app.get(`/lt/${page}/`, (req, res) => {
-    res.redirect(301, `/lt/${page}.html`);
-  });
-  app.get([`/lt/${page}`, `/lt/${page}.html`], (req, res) => {
-    res.sendFile(path.join(__dirname, 'lt', `${page}.html`));
-  });
+// Root / redirects to /en (per Bilingual Architecture Spec)
+app.get(['/', '/index.html'], (req, res) => {
+  res.redirect(302, '/en');
 });
 
-// Legacy alias support for /awards/frozen-time paths -> flat frozen-time.html
-app.get(['/awards/frozen-time', '/awards/frozen-time/', '/awards/frozen-time.html'], (req, res) => {
-  res.redirect(301, '/frozen-time.html');
+// Homepages
+app.get(['/en', '/en/', '/en/index.html'], (req, res) => {
+  res.type('html').send(renderHomePage('en'));
 });
-app.get(['/en/awards/frozen-time', '/en/awards/frozen-time/', '/en/awards/frozen-time.html'], (req, res) => {
-  res.redirect(301, '/en/frozen-time.html');
-});
-app.get(['/lt/awards/frozen-time', '/lt/awards/frozen-time/', '/lt/awards/frozen-time.html'], (req, res) => {
-  res.redirect(301, '/lt/frozen-time.html');
+app.get(['/lt', '/lt/', '/lt/index.html'], (req, res) => {
+  res.type('html').send(renderHomePage('lt'));
 });
 
-// Explicit English mirror: /en/ (redirect bare /en without slash so relative assets resolve inside /en/)
-app.get('/en', (req, res) => {
-  res.redirect(301, '/en/');
+// Filmography Index (?role= supported server-side & client-side)
+app.get(['/en/filmography', '/en/filmography/'], (req, res) => {
+  res.type('html').send(renderFilmographyPage('en', String(req.query.role || 'all')));
 });
-app.get(['/en/', '/en/index.html'], (req, res) => {
-  res.sendFile(path.join(__dirname, 'en', 'index.html'));
-});
-
-// Explicit Lithuanian version: /lt/ (redirect bare /lt without slash so relative assets resolve inside /lt/)
-app.get('/lt', (req, res) => {
-  res.redirect(301, '/lt/');
-});
-app.get(['/lt/', '/lt/index.html'], (req, res) => {
-  res.sendFile(path.join(__dirname, 'lt', 'index.html'));
+app.get(['/lt/filmografija', '/lt/filmografija/'], (req, res) => {
+  res.type('html').send(renderFilmographyPage('lt', String(req.query.role || 'all')));
 });
 
-// Admin panel
+// Individual Film Detail Pages (/filmography/[slug] & /filmografija/[slug])
+app.get('/en/filmography/:slug', (req, res) => {
+  const film = findFilmBySlug(req.params.slug);
+  if (!film) return res.status(404).type('html').send(render404Page('en'));
+  if (req.params.slug !== film.slug) {
+    return res.redirect(301, `/en/filmography/${film.slug}`);
+  }
+  return res.type('html').send(renderFilmDetailPage('en', film));
+});
+app.get('/lt/filmografija/:slug', (req, res) => {
+  const film = findFilmBySlug(req.params.slug);
+  if (!film) return res.status(404).type('html').send(render404Page('lt'));
+  if (req.params.slug !== film.slug) {
+    return res.redirect(301, `/lt/filmografija/${film.slug}`);
+  }
+  return res.type('html').send(renderFilmDetailPage('lt', film));
+});
+
+// Creative Projects
+app.get(['/en/projects', '/en/projects/'], (req, res) => {
+  res.type('html').send(renderProjectsPage('en'));
+});
+app.get(['/lt/projektai', '/lt/projektai/'], (req, res) => {
+  res.type('html').send(renderProjectsPage('lt'));
+});
+
+// About, Awards, Collaboration
+app.get(['/en/about', '/en/about/', '/en/awards', '/en/awards/', '/en/collaboration', '/en/collaboration/'], (req, res) => {
+  res.type('html').send(renderAboutPage('en'));
+});
+app.get(['/lt/apie', '/lt/apie/', '/lt/apdovanojimai', '/lt/apdovanojimai/', '/lt/bendradarbiavimas', '/lt/bendradarbiavimas/'], (req, res) => {
+  res.type('html').send(renderAboutPage('lt'));
+});
+
+// Contact & Team Application
+app.get(['/en/contact', '/en/contact/', '/en/submit', '/en/submit/'], (req, res) => {
+  res.type('html').send(renderContactPage('en'));
+});
+app.get(['/lt/kontaktai', '/lt/kontaktai/', '/lt/pateikti', '/lt/pateikti/'], (req, res) => {
+  res.type('html').send(renderContactPage('lt'));
+});
+
+// Privacy & Terms
+app.get(['/en/privacy', '/en/privacy/'], (req, res) => {
+  res.type('html').send(renderLegalPage('en', 'privacy'));
+});
+app.get(['/lt/privatumas', '/lt/privatumas/'], (req, res) => {
+  res.type('html').send(renderLegalPage('lt', 'privacy'));
+});
+app.get(['/en/terms', '/en/terms/'], (req, res) => {
+  res.type('html').send(renderLegalPage('en', 'terms'));
+});
+app.get(['/lt/salygos', '/lt/salygos/'], (req, res) => {
+  res.type('html').send(renderLegalPage('lt', 'terms'));
+});
+
+// Legacy .html & shorthand redirects (preserve existing bookmarks & external links)
+const LEGACY_REDIRECTS = {
+  '/filmography': '/en/filmography',
+  '/films': '/en/filmography',
+  '/films.html': '/en/filmography',
+  '/en/films': '/en/filmography',
+  '/en/films.html': '/en/filmography',
+  '/lt/films': '/lt/filmografija',
+  '/lt/films.html': '/lt/filmografija',
+  '/frozen-time': '/en/filmography/frozen-time-what-if',
+  '/frozen-time.html': '/en/filmography/frozen-time-what-if',
+  '/en/frozen-time.html': '/en/filmography/frozen-time-what-if',
+  '/lt/frozen-time.html': '/lt/filmografija/frozen-time-what-if',
+  '/awards/frozen-time': '/en/filmography/frozen-time-what-if',
+  '/awards/frozen-time.html': '/en/filmography/frozen-time-what-if',
+  '/about': '/en/about',
+  '/about.html': '/en/about',
+  '/en/about.html': '/en/about',
+  '/lt/about': '/lt/apie',
+  '/lt/about.html': '/lt/apie',
+  '/awards': '/en/awards',
+  '/awards.html': '/en/awards',
+  '/en/awards.html': '/en/awards',
+  '/lt/awards': '/lt/apdovanojimai',
+  '/lt/awards.html': '/lt/apdovanojimai',
+  '/services': '/en/collaboration',
+  '/services.html': '/en/collaboration',
+  '/en/services.html': '/en/collaboration',
+  '/lt/services': '/lt/bendradarbiavimas',
+  '/lt/services.html': '/lt/bendradarbiavimas',
+  '/contact': '/en/contact',
+  '/contact.html': '/en/contact',
+  '/en/contact.html': '/en/contact',
+  '/lt/contact': '/lt/kontaktai',
+  '/lt/contact.html': '/lt/kontaktai',
+  '/submit': '/en/contact',
+  '/submit.html': '/en/contact',
+  '/en/submit.html': '/en/contact',
+  '/lt/submit': '/lt/kontaktai',
+  '/lt/submit.html': '/lt/kontaktai',
+  '/privacy': '/en/privacy',
+  '/privacy.html': '/en/privacy',
+  '/en/privacy.html': '/en/privacy',
+  '/lt/privacy': '/lt/privatumas',
+  '/lt/privacy.html': '/lt/privatumas',
+  '/terms': '/en/terms',
+  '/terms.html': '/en/terms',
+  '/en/terms.html': '/en/terms',
+  '/lt/terms': '/lt/salygos',
+  '/lt/terms.html': '/lt/salygos'
+};
+
+Object.entries(LEGACY_REDIRECTS).forEach(([fromPath, toPath]) => {
+  app.get(fromPath, (req, res) => {
+    res.redirect(301, toPath);
+  });
+});
+
+// Admin Portal
 app.get('/admin/', (req, res) => {
   res.redirect(301, '/admin.html');
 });
@@ -480,14 +564,13 @@ app.get(['/admin', '/admin.html'], (req, res) => {
   res.sendFile(path.join(__dirname, 'admin.html'));
 });
 
-// Root /
-app.get(['/', '/index.html'], (req, res) => {
-  res.sendFile(path.join(__dirname, 'index.html'));
-});
+// Static assets (CSS, JS, local hero images, SVG logo, etc.)
+app.use(express.static(__dirname, { index: false }));
 
 // Branded 404 handler
 app.use((req, res) => {
-  res.status(404).sendFile(path.join(__dirname, '404.html'));
+  const isLt = req.path.startsWith('/lt');
+  res.status(404).type('html').send(render404Page(isLt ? 'lt' : 'en'));
 });
 
 app.listen(PORT, HOST, () => {
