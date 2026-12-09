@@ -109,7 +109,7 @@
         <div id="view-projects" style="display: none;">
           <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px;">
             <p style="margin: 0; max-width: 62ch; font-size: 0.92rem;">
-              Curated asymmetric frames displayed in the Creative Projects band (respecting 2.39:1, 4:5, 16:9, and 16:5 aspect ratios).
+              Curated frames displayed in the Creative Projects band (respecting 16:9 Wide and 4:5 Portrait aspect ratios).
             </p>
             <div style="display: flex; gap: 10px; flex-wrap: wrap;">
               <button type="button" id="btn-seed-projects" class="btn-secondary btn-sm">Sync Verified Projects (3)</button>
@@ -429,7 +429,7 @@
         <div>
           <label class="form-label" for="film-poster-url">Primary Poster / Still URL &amp; Stills Uploader</label>
           <div class="cms-upload-row">
-            <input type="text" id="film-poster-url" class="form-input" placeholder="/assets/media/frozen-time-01-1200.webp or Storage URL" maxlength="2000">
+            <input type="text" id="film-poster-url" class="form-input" placeholder="Leave blank to auto-use YouTube cover, or paste Storage URL" maxlength="2000">
             <input type="file" id="film-poster-file" accept="image/*" style="display:none;">
             <button type="button" id="btn-upload-poster" class="btn-secondary btn-sm">Upload Poster Still</button>
           </div>
@@ -507,10 +507,8 @@
             <div>
               <label class="form-label" for="proj-ratio">Aspect Ratio *</label>
               <select id="proj-ratio" class="form-input" required>
-                <option value="2.39:1">2.39:1 Scope</option>
-                <option value="4:5">4:5 Portrait</option>
                 <option value="16:9">16:9 Wide</option>
-                <option value="16:5">16:5 Panoramic</option>
+                <option value="4:5">4:5 Portrait</option>
               </select>
             </div>
           </div>
@@ -673,7 +671,7 @@
   </footer>
 
   <script type="module">
-    import { initializeApp, getApps, getApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+    import { initializeApp, getApps, getApp } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js';
     import {
       getFirestore,
       collection,
@@ -691,20 +689,20 @@
       updateDoc,
       deleteDoc,
       serverTimestamp
-    } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+    } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js';
     import {
       getAuth,
       onAuthStateChanged,
       GoogleAuthProvider,
       signInWithPopup,
       signOut
-    } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js';
+    } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-auth.js';
     import {
       getStorage,
       ref as storageRefFn,
       uploadBytesResumable,
       getDownloadURL
-    } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-storage.js';
+    } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-storage.js';
     import {
       firebaseConfig,
       FIRESTORE_COLLECTION,
@@ -1271,7 +1269,7 @@
       idEl.value = proj?.id || `proj-${Date.now()}`;
       idEl.readOnly = Boolean(editingProjectId);
       document.getElementById('proj-index').value = proj?.index || String(cmsProjects.length + 1).padStart(2, '0');
-      document.getElementById('proj-ratio').value = proj?.ratioLabel || '2.39:1';
+      document.getElementById('proj-ratio').value = proj?.ratioLabel === '4:5' ? '4:5' : '16:9';
       document.getElementById('proj-title-en').value = proj?.titleEn || '';
       document.getElementById('proj-title-lt').value = proj?.titleLt || '';
       document.getElementById('proj-meta-en').value = proj?.metaEn || '';

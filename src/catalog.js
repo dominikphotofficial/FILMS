@@ -1,10 +1,20 @@
 // ==========================================================================
 // DP FILMS — Single-Source Bilingual Filmography, Projects & Disciplines Catalog
-// Preserves all verified film IDs, YouTube IDs, locations, credits, & awards
-// Serves local self-hosted AVIF/WebP responsive media assets for 100% Lighthouse
+// Verified film IDs, YouTube IDs, real YouTube covers, & authentic user stills only
 // ==========================================================================
 
 export const SITE_URL = 'https://films.dominikphotofficial.lt';
+
+export function youtubeCover(youtubeId) {
+  const cleanId = String(youtubeId || '').trim();
+  if (!cleanId) {
+    return { primary: '', fallback: '' };
+  }
+  return {
+    primary: `https://i.ytimg.com/vi/${encodeURIComponent(cleanId)}/maxresdefault.jpg`,
+    fallback: `https://i.ytimg.com/vi/${encodeURIComponent(cleanId)}/hqdefault.jpg`
+  };
+}
 
 export const CREATOR = {
   name: 'Dominik Šuškevič',
@@ -20,14 +30,16 @@ export const CREATOR = {
   portrait: {
     mediaKey: 'portrait',
     primary: '/assets/media/portrait-1200.webp',
-    fallback: '/assets/media/hero-winter-1200.jpg'
+    fallback: '/assets/media/portrait-1200.jpg'
   }
 };
 
 export const HERO_STILL = {
-  mediaKey: 'winter-cirkliskis',
-  primary: '/assets/media/winter-cirkliskis-1200.webp',
-  fallback: '/assets/media/hero-winter-1200.jpg'
+  ...youtubeCover('bcLq-VXBpzI'),
+  slug: 'frozen-time-what-if',
+  youtubeId: 'bcLq-VXBpzI',
+  title: 'Frozen Time: What If',
+  year: '2026'
 };
 
 export const FILMS = [
@@ -55,16 +67,11 @@ export const FILMS = [
       en: '1st Place, Student Category — Ąžuolynas International Film Festival (KTG)',
       lt: 'I vieta studentų kategorijoje — „Ąžuolyno“ tarptautinis kino festivalis (KTG)'
     },
-    aspectDefault: '16:9',
-    poster: {
-      mediaKey: 'frozen-time-01',
-      primary: '/assets/media/frozen-time-01-1200.webp',
-      fallback: '/assets/media/hero-winter-1200.jpg'
-    },
+    poster: youtubeCover('bcLq-VXBpzI'),
     verticalPoster: {
       mediaKey: 'frozen-time-poster',
       primary: '/assets/media/frozen-time-poster-1200.webp',
-      fallback: '/assets/media/hero-winter-1200.jpg'
+      fallback: '/assets/media/frozen-time-poster-1200.jpg'
     },
     logline: {
       en: 'A winter narrative exploring stillness, memory, and what remains visible when time halts.',
@@ -78,34 +85,26 @@ export const FILMS = [
       {
         mediaKey: 'frozen-time-01',
         primary: '/assets/media/frozen-time-01-1200.webp',
-        fallback: '/assets/media/hero-winter-1200.jpg',
+        fallback: '/assets/media/frozen-time-01-1200.jpg',
         ratio: 'ratio-wide',
         layout: 'still-wide',
-        caption: { en: 'FRAME 01 · MANOR GROUNDS · WINTER AMBIENT', lt: 'KADRAS 01 · DVARO TERITORJA · ŽIEMOS ŠVIESA' }
+        caption: { en: 'FRAME 01 · MANOR GROUNDS · WINTER AMBIENT', lt: 'KADRAS 01 · DVARO TERITORIJA · ŽIEMOS ŠVIESA' }
       },
       {
         mediaKey: 'frozen-time-poster',
         primary: '/assets/media/frozen-time-poster-1200.webp',
-        fallback: '/assets/media/hero-light-1200.jpg',
+        fallback: '/assets/media/frozen-time-poster-1200.jpg',
         ratio: 'ratio-portrait',
         layout: 'still-tall',
         caption: { en: 'FRAME 02 · OFFICIAL FESTIVAL POSTER (2026)', lt: 'KADRAS 02 · OFICIALUS FESTIVALIO PLAKATAS (2026)' }
       },
       {
-        mediaKey: 'frozen-time-03',
-        primary: '/assets/media/frozen-time-03-1200.webp',
-        fallback: '/assets/media/hero-dusk-1200.jpg',
-        ratio: 'ratio-scope',
-        layout: 'still-full',
-        caption: { en: 'FRAME 03 · 2.39:1 STUDY · SILENCE & BRANCHES', lt: 'KADRAS 03 · 2.39:1 STUDIJA · TYLA IR ŠAKOS' }
-      },
-      {
         mediaKey: 'frozen-time-04',
         primary: '/assets/media/frozen-time-04-1200.webp',
-        fallback: '/assets/media/hero-winter-1200.jpg',
+        fallback: '/assets/media/frozen-time-04-1200.jpg',
         ratio: 'ratio-wide',
-        layout: 'still-wide',
-        caption: { en: 'FRAME 04 · FINAL SEQUENCE', lt: 'KADRAS 04 · FINALINĖ SEKA' }
+        layout: 'still-full',
+        caption: { en: 'FRAME 03 · FINAL SEQUENCE', lt: 'KADRAS 03 · FINALINĖ SEKA' }
       }
     ]
   },
@@ -120,11 +119,7 @@ export const FILMS = [
     disciplines: ['cinematography', 'editing', 'audiovisual'],
     primaryRole: { en: 'Cinematography · Edit', lt: 'Kinematografija · Montažas' },
     roles: { en: ['Cinematography'], lt: ['Kinematografija'] },
-    poster: {
-      mediaKey: 'winter-cirkliskis',
-      primary: '/assets/media/winter-cirkliskis-1200.webp',
-      fallback: '/assets/media/hero-winter-1200.jpg'
-    },
+    poster: youtubeCover('UHx5LrClink'),
     logline: {
       en: 'Atmospheric winter cinematography study examining frost, historic stone, and solitary scale.',
       lt: 'Atmosferinė žiemos kinematografijos studija Cirkliškio apylinkėse.'
@@ -133,16 +128,7 @@ export const FILMS = [
       en: 'Captured exclusively under overcast Baltic winter light with restrained camera movement and long ambient holds.',
       lt: 'Nufilmuota natūralioje apniukusioje žiemos šviesoje su minimaliu kameros judesiu.'
     },
-    stills: [
-      {
-        mediaKey: 'winter-cirkliskis',
-        primary: '/assets/media/winter-cirkliskis-1200.webp',
-        fallback: '/assets/media/hero-winter-1200.jpg',
-        ratio: 'ratio-scope',
-        layout: 'still-full',
-        caption: { en: 'FRAME 01 · CIRKLIŠKIS · 2025', lt: 'KADRAS 01 · CIRKLIŠKIS · 2025' }
-      }
-    ]
+    stills: []
   },
   {
     index: '03',
@@ -155,11 +141,7 @@ export const FILMS = [
     disciplines: ['cinematography', 'editing'],
     primaryRole: { en: 'Cinematography', lt: 'Kinematografija' },
     roles: { en: ['Cinematography'], lt: ['Kinematografija'] },
-    poster: {
-      mediaKey: 'film-winter-sventa',
-      primary: '/assets/media/film-winter-sventa-1200.webp',
-      fallback: '/assets/media/hero-dusk-1200.jpg'
-    },
+    poster: youtubeCover('XRJbHKVramA'),
     logline: {
       en: 'Cold riverbanks, shifting ice patterns, and late afternoon horizon light at Šventa.',
       lt: 'Žiemos vaizdo studija prie Šventos upės ir miškų ribos.'
@@ -168,16 +150,7 @@ export const FILMS = [
       en: 'Focused on natural exposure transitions as dusk settles along freezing water.',
       lt: 'Eksponuojama natūrali prieblandos kaita virš užšąlančio vandens.'
     },
-    stills: [
-      {
-        mediaKey: 'hero-dusk',
-        primary: '/assets/media/hero-dusk-1200.webp',
-        fallback: '/assets/media/hero-dusk-1200.jpg',
-        ratio: 'ratio-wide',
-        layout: 'still-wide',
-        caption: { en: 'FRAME 01 · ŠVENTA DUSK STUDY', lt: 'KADRAS 01 · ŠVENTOS PRIEBLANDA' }
-      }
-    ]
+    stills: []
   },
   {
     index: '04',
@@ -190,11 +163,7 @@ export const FILMS = [
     disciplines: ['cinematography', 'audiovisual'],
     primaryRole: { en: 'Cinematography', lt: 'Kinematografija' },
     roles: { en: ['Cinematography'], lt: ['Kinematografija'] },
-    poster: {
-      mediaKey: 'film-winter-kauno-marios',
-      primary: '/assets/media/film-winter-kauno-marios-1200.webp',
-      fallback: '/assets/media/hero-winter-1200.jpg'
-    },
+    poster: youtubeCover('z02gKOaMJxw'),
     logline: {
       en: 'Wide architectural horizon compositions across frozen Kauno Marios.',
       lt: 'Plačių horizontų žiemos studija prie Kauno marių.'
@@ -203,16 +172,7 @@ export const FILMS = [
       en: 'Minimalist framing where snow texture merges seamlessly into sky tone.',
       lt: 'Minimalistinė kompozicija, jungianti sniego faktūrą ir dangaus toną.'
     },
-    stills: [
-      {
-        mediaKey: 'hero-winter',
-        primary: '/assets/media/hero-winter-1200.webp',
-        fallback: '/assets/media/hero-winter-1200.jpg',
-        ratio: 'ratio-scope',
-        layout: 'still-full',
-        caption: { en: 'FRAME 01 · KAUNO MARIOS · HORIZON', lt: 'KADRAS 01 · KAUNO MARIOS · HORIZONTAS' }
-      }
-    ]
+    stills: []
   },
   {
     index: '05',
@@ -225,11 +185,7 @@ export const FILMS = [
     disciplines: ['cinematography', 'editing'],
     primaryRole: { en: 'Cinematography', lt: 'Kinematografija' },
     roles: { en: ['Cinematography'], lt: ['Kinematografija'] },
-    poster: {
-      mediaKey: 'film-winter-forest',
-      primary: '/assets/media/film-winter-forest-1200.webp',
-      fallback: '/assets/media/hero-dusk-1200.jpg'
-    },
+    poster: youtubeCover('auGtquFMqBg'),
     logline: {
       en: 'Vertical pine trunks, frost silence, and diffused woodland contrast.',
       lt: 'Žiemos miško šviesos ir vertikalių faktūrų studija.'
@@ -251,11 +207,7 @@ export const FILMS = [
     disciplines: ['cinematography', 'audiovisual'],
     primaryRole: { en: 'Cinematography', lt: 'Kinematografija' },
     roles: { en: ['Cinematography'], lt: ['Kinematografija'] },
-    poster: {
-      mediaKey: 'film-the-village',
-      primary: '/assets/media/film-the-village-1200.webp',
-      fallback: '/assets/media/hero-light-1200.jpg'
-    },
+    poster: youtubeCover('VIl8znMZYEA'),
     logline: {
       en: 'Observational study of quiet countryside geometry and wooden vernacular craft.',
       lt: 'Dokumentinio stiliaus Lietuvos kaimo aplinkos ir architektūros vaizdo studija.'
@@ -277,11 +229,7 @@ export const FILMS = [
     disciplines: ['cinematography', 'editing'],
     primaryRole: { en: 'Cinematography', lt: 'Kinematografija' },
     roles: { en: ['Cinematography'], lt: ['Kinematografija'] },
-    poster: {
-      mediaKey: 'film-mikio-kelione',
-      primary: '/assets/media/film-mikio-kelione-1200.webp',
-      fallback: '/assets/media/hero-light-1200.jpg'
-    },
+    poster: youtubeCover('qbA6W_XckMI'),
     logline: {
       en: 'A compact rhythmic short visual piece centered on motion and perspective.',
       lt: 'Trumpas dinamiškas vaizdo kūrinys apie judesį ir perspektyvą.'
@@ -303,11 +251,7 @@ export const FILMS = [
     disciplines: ['cinematography'],
     primaryRole: { en: 'Cinematography', lt: 'Kinematografija' },
     roles: { en: ['Cinematography'], lt: ['Kinematografija'] },
-    poster: {
-      mediaKey: 'film-nature-video',
-      primary: '/assets/media/film-nature-video-1200.webp',
-      fallback: '/assets/media/hero-dusk-1200.jpg'
-    },
+    poster: youtubeCover('ROSzuN4vsiE'),
     logline: {
       en: 'Color, foliage, and natural ambient motion study.',
       lt: 'Natūralios gamtos šviesos ir spalvos vaizdo darbas.'
@@ -329,11 +273,7 @@ export const FILMS = [
     disciplines: ['cinematography', 'editing', 'audiovisual'],
     primaryRole: { en: 'Cinematography · Edit', lt: 'Kinematografija · Montažas' },
     roles: { en: ['Cinematography'], lt: ['Kinematografija'] },
-    poster: {
-      mediaKey: 'film-exit',
-      primary: '/assets/media/film-exit-1200.webp',
-      fallback: '/assets/media/hero-light-1200.jpg'
-    },
+    poster: youtubeCover('buw2uCYHTfA'),
     logline: {
       en: 'Sharp interior thresholds, exit framing, and rhythmic architectural shadows.',
       lt: 'Trumpas vizualinis darbas apie perėjimus, erdves ir šviesos ribas.'
@@ -355,11 +295,7 @@ export const FILMS = [
     disciplines: ['cinematography'],
     primaryRole: { en: 'Cinematography', lt: 'Kinematografija' },
     roles: { en: ['Cinematography'], lt: ['Kinematografija'] },
-    poster: {
-      mediaKey: 'film-cirkliskis',
-      primary: '/assets/media/film-cirkliskis-1200.webp',
-      fallback: '/assets/media/hero-light-1200.jpg'
-    },
+    poster: youtubeCover('U9eYg2HCX08'),
     logline: {
       en: 'Architectural and manor grounds study filmed at Cirkliškis.',
       lt: 'Architektūrinė dvaro ir parko aplinkos studija Cirkliškyje.'
@@ -381,11 +317,7 @@ export const FILMS = [
     disciplines: ['cinematography', 'editing'],
     primaryRole: { en: 'Cinematography', lt: 'Kinematografija' },
     roles: { en: ['Cinematography'], lt: ['Kinematografija'] },
-    poster: {
-      mediaKey: 'film-ruduo-prie-gimnazijos',
-      primary: '/assets/media/film-ruduo-prie-gimnazijos-1200.webp',
-      fallback: '/assets/media/hero-light-1200.jpg'
-    },
+    poster: youtubeCover('779CwbrvWpA'),
     logline: {
       en: 'Low autumn sun across gymnasium grounds and warm ochre foliage.',
       lt: 'Rudens šviesos ir tylos studija prie Kauno gimnazijos.'
@@ -410,12 +342,12 @@ export const CREATIVE_PROJECTS = [
   {
     id: 'proj-frozen-manor',
     index: '01',
-    ratioLabel: '2.39:1',
-    ratioClass: 'ratio-scope',
-    layoutClass: 'project-piece-scope',
+    ratioLabel: '16:9',
+    ratioClass: 'ratio-wide',
+    layoutClass: 'project-piece-wide',
     title: {
-      en: 'Frozen Time: What If — Cirkliškis Manor',
-      lt: 'Frozen Time: What If — Cirkliškio dvaras'
+      en: 'Frozen Time: What If — Frame Study',
+      lt: 'Frozen Time: What If — Kadro studija'
     },
     meta: {
       en: 'Narrative Short · 1st Place Student Award · 2026',
@@ -424,51 +356,51 @@ export const CREATIVE_PROJECTS = [
     image: {
       mediaKey: 'frozen-time-01',
       primary: '/assets/media/frozen-time-01-1200.webp',
-      fallback: '/assets/media/hero-light-1200.jpg'
+      fallback: '/assets/media/frozen-time-01-1200.jpg'
     },
     slug: 'frozen-time-what-if'
   },
   {
-    id: 'proj-cirkliskis-portrait',
+    id: 'proj-frozen-poster',
     index: '02',
     ratioLabel: '4:5',
     ratioClass: 'ratio-portrait',
     layoutClass: 'project-piece-portrait',
     title: {
-      en: 'Winter | Cirkliškis Monograph',
-      lt: 'Winter | Cirkliškis monografija'
+      en: 'Frozen Time — Official Festival Poster',
+      lt: 'Frozen Time — Oficialus festivalio plakatas'
     },
     meta: {
-      en: 'Cinematography Study · Winter 2025',
-      lt: 'Kinematografijos studija · Žiema 2025'
+      en: 'Ąžuolynas IFF Selection · 2026',
+      lt: '„Ąžuolyno“ tarptautinis kino festivalis · 2026'
     },
     image: {
-      mediaKey: 'winter-cirkliskis',
-      primary: '/assets/media/winter-cirkliskis-1200.webp',
-      fallback: '/assets/media/hero-winter-1200.jpg'
+      mediaKey: 'frozen-time-poster',
+      primary: '/assets/media/frozen-time-poster-1200.webp',
+      fallback: '/assets/media/frozen-time-poster-1200.jpg'
     },
-    slug: 'winter-cirkliskis-2025'
+    slug: 'frozen-time-what-if'
   },
   {
     id: 'proj-azuolynas-strip',
     index: '03',
-    ratioLabel: '16:5',
-    ratioClass: 'ratio-panoramic',
-    layoutClass: 'project-piece-panoramic',
+    ratioLabel: '16:9',
+    ratioClass: 'ratio-wide',
+    layoutClass: 'project-piece-editorial',
     title: {
-      en: 'Ąžuolynas & Kauno Marios — Space & Light',
-      lt: 'Ąžuolynas ir Kauno marios — Erdvė ir šviesa'
+      en: 'Kaunas — Natural Light & Shadow Study',
+      lt: 'Kaunas — Natūralios šviesos ir šešėlių studija'
     },
     meta: {
-      en: 'Wide Frame Visual Series · 2024–2025',
-      lt: 'Plačiaformatė vizualinė serija · 2024–2025'
+      en: 'Location Photography · Lithuania · 2025',
+      lt: 'Lokacijos fotografija · Lietuva · 2025'
     },
     image: {
       mediaKey: 'azuolynas-03',
       primary: '/assets/media/azuolynas-03-1200.webp',
-      fallback: '/assets/media/hero-dusk-1200.jpg'
+      fallback: '/assets/media/azuolynas-03-1200.jpg'
     },
-    slug: 'winter-kauno-marios-2025'
+    slug: 'frozen-time-what-if'
   }
 ];
 
@@ -559,12 +491,11 @@ function extractMediaKeyFromUrl(url) {
 
 function mapRatioMeta(ratioLabel) {
   switch (ratioLabel) {
-    case '2.39:1':
-      return { ratio: 'ratio-scope', layoutStill: 'still-full', layoutProj: 'project-piece-scope' };
     case '4:5':
       return { ratio: 'ratio-portrait', layoutStill: 'still-tall', layoutProj: 'project-piece-portrait' };
+    case '2.39:1':
     case '16:5':
-      return { ratio: 'ratio-panoramic', layoutStill: 'still-full', layoutProj: 'project-piece-panoramic' };
+    case '16:9':
     default:
       return { ratio: 'ratio-wide', layoutStill: 'still-wide', layoutProj: 'project-piece-wide' };
   }
@@ -582,10 +513,11 @@ export function normalizeCmsFilm(docData, fallbackIdx = 99) {
   const slug = String(docData.slug).trim().toLowerCase();
   const base = FILMS.find((f) => f.slug === slug);
   const ytId = String(docData.youtubeId || base?.youtubeId || '').trim();
+  const ytCover = youtubeCover(ytId);
   const rawPosterUrl = String(docData.posterUrl || '').trim();
-  const posterUrl = rawPosterUrl || base?.poster?.primary || '/assets/media/hero-winter-1200.webp';
-  const posterMediaKey = extractMediaKeyFromUrl(posterUrl)
-    || (base?.poster?.primary === posterUrl ? base?.poster?.mediaKey : undefined);
+  const posterUrl = rawPosterUrl || ytCover.primary || base?.poster?.primary || '';
+  const posterFallback = ytCover.fallback || base?.poster?.fallback || '';
+  const posterMediaKey = extractMediaKeyFromUrl(posterUrl);
 
   const disciplines = Array.isArray(docData.disciplines) && docData.disciplines.length
     ? docData.disciplines.map((d) => String(d).trim())
@@ -604,7 +536,7 @@ export function normalizeCmsFilm(docData, fallbackIdx = 99) {
           return {
             mediaKey: extractMediaKeyFromUrl(urlStr) || matchedBase?.mediaKey,
             primary: urlStr,
-            fallback: matchedBase?.fallback || '/assets/media/hero-winter-1200.jpg',
+            fallback: matchedBase?.fallback || urlStr,
             ratio: rm.ratio,
             layout: rm.layoutStill,
             caption: {
@@ -646,7 +578,7 @@ export function normalizeCmsFilm(docData, fallbackIdx = 99) {
     poster: {
       mediaKey: posterMediaKey,
       primary: posterUrl,
-      fallback: base?.poster?.fallback || '/assets/media/hero-winter-1200.jpg'
+      fallback: posterFallback
     },
     logline: {
       en: String(docData.loglineEn || base?.logline?.en || '').trim(),
@@ -692,7 +624,7 @@ export function mergeCmsProjects(cmsDocs = []) {
       return;
     }
     const rm = mapRatioMeta(docData.ratioLabel);
-    const imgUrl = String(docData.imageUrl || base?.image?.primary || '/assets/media/frozen-time-01-1200.webp').trim();
+    const imgUrl = String(docData.imageUrl || base?.image?.primary || '').trim();
     byId.set(docData.id, {
       id: String(docData.id).trim(),
       index: String(docData.index || base?.index || '01').trim(),
@@ -710,7 +642,7 @@ export function mergeCmsProjects(cmsDocs = []) {
       image: {
         mediaKey: extractMediaKeyFromUrl(imgUrl) || (base?.image?.primary === imgUrl ? base?.image?.mediaKey : undefined),
         primary: imgUrl,
-        fallback: base?.image?.fallback || '/assets/media/hero-winter-1200.jpg'
+        fallback: base?.image?.fallback || imgUrl
       },
       slug: String(docData.filmSlug || base?.slug || 'frozen-time-what-if').trim()
     });

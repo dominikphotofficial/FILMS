@@ -43,7 +43,7 @@ const SVG_WORDMARK = `
 </svg>`.trim();
 
 function toAbsoluteMediaUrl(src) {
-  if (!src) return `${SITE_URL}/assets/media/winter-cirkliskis-1200.jpg`;
+  if (!src) return `https://i.ytimg.com/vi/bcLq-VXBpzI/maxresdefault.jpg`;
   if (/^https?:\/\//i.test(src)) return src;
   return `${SITE_URL}${src.startsWith('/') ? '' : '/'}${src}`;
 }
@@ -96,7 +96,8 @@ function buildOrganizationPersonGraph(lang, profile = null) {
 function buildMovieSchema(film, lang) {
   const filmUrl = `${SITE_URL}${routePath(lang, 'film', film.slug)}`;
   const isDirected = Array.isArray(film.disciplines) && film.disciplines.includes('directing');
-  const posterAbs = toAbsoluteMediaUrl(film.poster?.primary || '/assets/media/hero-winter-1200.jpg');
+  const ytFallbackImg = film.youtubeId ? `https://i.ytimg.com/vi/${film.youtubeId}/maxresdefault.jpg` : '/assets/media/frozen-time-01-1200.jpg';
+  const posterAbs = toAbsoluteMediaUrl(film.poster?.primary || ytFallbackImg);
   const movie = {
     '@type': 'Movie',
     name: film.title,
@@ -140,14 +141,25 @@ function buildMovieSchema(film, lang) {
 }
 
 function renderResilientImg(src, fallback, alt, attrs = '', sizes = '(max-width: 920px) 100vw, 55vw') {
-  const cleanSrc = String(src || '');
+  const cleanSrc = String(src || '').trim();
+  const cleanFallback = String(fallback || '').trim();
+  if (!cleanSrc) {
+    return `
+      <div class="frame-fallback" style="display:flex;" aria-label="${escapeHtml(alt)}">
+        <span>DP FILMS // VERIFIED RECORD</span>
+        <span>${escapeHtml(alt)}</span>
+      </div>
+    `.trim();
+  }
   const localMatch = cleanSrc.match(/^\/assets\/media\/([a-z0-9-]+)-(?:640|1200)\.(?:webp|avif|jpg)$/i);
   const mediaKey = localMatch ? localMatch[1] : null;
   const imgSrc = mediaKey ? `/assets/media/${mediaKey}-1200.jpg` : cleanSrc;
-  const onErr = `if(!this.dataset.fbApplied){this.dataset.fbApplied='1';this.src=this.dataset.fallback;}else{this.parentElement&&this.parentElement.classList.add('is-broken');}`;
+  const onErr = cleanFallback && cleanFallback !== imgSrc
+    ? `if(!this.dataset.fbApplied){this.dataset.fbApplied='1';this.src=this.dataset.fallback;}else{this.parentElement&&this.parentElement.classList.add('is-broken');}`
+    : `this.parentElement&&this.parentElement.classList.add('is-broken');`;
 
   const imgTag = `<img src="${escapeHtml(imgSrc)}"
-         data-fallback="${escapeHtml(fallback)}"
+         data-fallback="${escapeHtml(cleanFallback)}"
          alt="${escapeHtml(alt)}"
          decoding="async"
          ${mediaKey ? '' : 'referrerpolicy="no-referrer"'}
@@ -165,7 +177,7 @@ function renderResilientImg(src, fallback, alt, attrs = '', sizes = '(max-width:
   return `
     ${mediaMarkup}
     <div class="frame-fallback" aria-hidden="true">
-      <span>DP FILMS // ARCHIVE STILL</span>
+      <span>DP FILMS // ARCHIVE</span>
       <span>${escapeHtml(alt)}</span>
     </div>
   `.trim();
@@ -336,7 +348,7 @@ export function renderShell({
   const canonicalUrl = `${SITE_URL}${routePath(safeLang, pageKey, slug)}${queryStr}`;
   const enAlt = `${SITE_URL}${routePath('en', pageKey, slug)}`;
   const ltAlt = `${SITE_URL}${routePath('lt', pageKey, slug)}`;
-  const previewOg = ogImage ? toAbsoluteMediaUrl(ogImage) : `${SITE_URL}/assets/media/winter-cirkliskis-1200.jpg`;
+  const previewOg = ogImage ? toAbsoluteMediaUrl(ogImage) : 'https://i.ytimg.com/vi/bcLq-VXBpzI/maxresdefault.jpg';
   const defaultKeywords = safeLang === 'lt'
     ? 'DP FILMS, Dominik Šuškevič, kino režisierius, kinematografija, Frozen Time What If, nepriklausomas kinas Lietuvoje, filmavimas'
     : 'DP FILMS, Dominik Šuškevič, independent filmmaker, cinematography Lithuania, Frozen Time What If, director DOP, short film';
@@ -429,18 +441,29 @@ export function renderHomePage(lang, catalog = FILMS, profile = null, projects =
         </div>
 
         <div class="col-8-12 hero-media-col">
-          <div class="frame-box ratio-portrait">
-            ${renderResilientImg(
-              HERO_STILL.primary,
-              HERO_STILL.fallback,
-              'Winter | Cirkliškis — Cinematography Frame',
-              'width="1000" height="1250" fetchpriority="high"',
-              '(max-width: 920px) 100vw, 42vw'
-            )}
-          </div>
-          <div class="hero-caption t-mono">
-            <span>${escapeHtml(t.hero.figCaption)}</span>
-            <span>2025</span>
+          <div class="hero-plate">
+            <a href="${escapeHtml(routePath(lang, 'film', HERO_STILL.slug))}" class="frame-box ratio-wide" style="display:block;">
+              ${renderResilientImg(
+                HERO_STILL.primary,
+                HERO_STILL.fallback,
+                `${HERO_STILL.title} — YouTube Cover`,
+                'width="1280" height="720" fetchpriority="high"',
+                '(max-width: 920px) 100vw, 42vw'
+              )}
+            </a>
+            <div class="hero-caption t-mono">
+              <span>${escapeHtml(t.hero.figCaption)}</span>
+              <span>${escapeHtml(HERO_STILL.year)}</span>
+            </div>
+            <div class="hero-plate-footer">
+              <button type="button"
+                      class="sec-link"
+                      data-youtube-id="${escapeHtml(HERO_STILL.youtubeId)}"
+                      data-film-title="${escapeHtml(HERO_STILL.title)}">
+                ${escapeHtml(t.filmDetail.playPrompt)}
+              </button>
+              <a href="${escapeHtml(routePath(lang, 'film', HERO_STILL.slug))}" class="sec-link">${escapeHtml(t.homeSelected.openPage)}</a>
+            </div>
           </div>
         </div>
       </div>
@@ -804,10 +827,7 @@ export function renderFilmDetailPage(lang, film, catalog = FILMS, profile = null
       <div class="wrap">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
           <span class="t-mono" style="color: var(--ui-muted);">${escapeHtml(film.primaryRole[lang])}</span>
-          <div style="display:flex; align-items:center; gap:8px;">
-            <button type="button" class="view-btn is-active" id="btn-ratio-wide" style="color:var(--bg-light); border-color:var(--line-dark);">${escapeHtml(t.ratioWide)}</button>
-            <button type="button" class="view-btn" id="btn-ratio-scope" style="color:var(--bg-light); border-color:var(--line-dark);">${escapeHtml(t.ratioScope)}</button>
-          </div>
+          <span class="t-mono" style="color: var(--ui-muted);">${escapeHtml(film.index)} · 16:9</span>
         </div>
 
         <div class="player-frame ratio-wide" id="film-player-frame">

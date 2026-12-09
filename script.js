@@ -2,7 +2,7 @@
 // DP FILMS — Swiss Kinetic Index Client Controller + Firebase Submissions
 // ==========================================================================
 
-import { initializeApp, getApps, getApp } from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js';
+import { initializeApp, getApps, getApp } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js';
 import {
   getFirestore,
   collection,
@@ -10,12 +10,12 @@ import {
   getDocFromServer,
   writeBatch,
   serverTimestamp
-} from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-firestore.js';
+} from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js';
 import {
   getStorage,
   ref,
   uploadBytesResumable
-} from 'https://www.gstatic.com/firebasejs/10.12.0/firebase-storage.js';
+} from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-storage.js';
 import {
   firebaseConfig,
   FIRESTORE_COLLECTION,
@@ -143,7 +143,7 @@ function initHomeFilmographyIndex() {
     });
 
     const poster = row.dataset.poster || '';
-    const fallback = row.dataset.fallback || '/assets/hero-winter.jpg';
+    const fallback = row.dataset.fallback || poster;
     const title = row.dataset.title || '';
     const role = row.dataset.role || '';
     const year = row.dataset.year || '';
@@ -323,23 +323,6 @@ function initFilmographyControls() {
 function initFilmDetailPlayer() {
   const frame = document.getElementById('film-player-frame');
   const posterBtn = document.getElementById('film-poster-trigger');
-  const wideBtn = document.getElementById('btn-ratio-wide');
-  const scopeBtn = document.getElementById('btn-ratio-scope');
-
-  if (wideBtn && scopeBtn && frame) {
-    wideBtn.addEventListener('click', () => {
-      frame.classList.remove('ratio-scope');
-      frame.classList.add('ratio-wide');
-      wideBtn.classList.add('is-active');
-      scopeBtn.classList.remove('is-active');
-    });
-    scopeBtn.addEventListener('click', () => {
-      frame.classList.remove('ratio-wide');
-      frame.classList.add('ratio-scope');
-      scopeBtn.classList.add('is-active');
-      wideBtn.classList.remove('is-active');
-    });
-  }
 
   if (posterBtn && frame) {
     posterBtn.addEventListener('click', () => {

@@ -53,7 +53,7 @@ export const COPY = {
       ],
       ctaPrimary: 'Explore Filmography',
       ctaSecondary: 'Collaborate',
-      figCaption: 'WINTER | CIRKLIŠKIS · NATURAL LIGHT STUDY'
+      figCaption: 'FROZEN TIME: WHAT IF · YOUTUBE FILM COVER'
     },
     homeSelected: {
       kicker: '02 — Selected Index',
@@ -123,8 +123,6 @@ export const COPY = {
       backLink: '<- Filmography Index',
       playPrompt: '[ Play Film ]',
       openExternal: 'Open on YouTube ->',
-      ratioWide: '16:9 Wide',
-      ratioScope: '2.39:1 Scope',
       creditsHeading: 'Production Ledger',
       noteHeading: 'Director Note',
       stillsHeading: 'Selected Stills',
@@ -217,7 +215,7 @@ export const COPY = {
       ],
       ctaPrimary: 'Žiūrėti filmografiją',
       ctaSecondary: 'Bendradarbiauti',
-      figCaption: 'WINTER | CIRKLIŠKIS · NATŪRALIOS ŠVIESOS STUDIJA'
+      figCaption: 'FROZEN TIME: WHAT IF · YOUTUBE FILMO VIRŠELIS'
     },
     homeSelected: {
       kicker: '02 — Atrinktas sąrašas',
@@ -287,8 +285,6 @@ export const COPY = {
       backLink: '<- Grįžti į filmografiją',
       playPrompt: '[ Žiūrėti filmą ]',
       openExternal: 'Atidaryti YouTube ->',
-      ratioWide: '16:9 Platus',
-      ratioScope: '2.39:1 Anamorf.',
       creditsHeading: 'Kūrybiniai duomenys',
       noteHeading: 'Režisieriaus pastaba',
       stillsHeading: 'Atrinkti kadrai',
