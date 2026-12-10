@@ -3554,6 +3554,41 @@ textarea.field-input {
   }
 }
 
+.admin-mobile-nav {
+  display: none;
+  border-bottom: 1px solid var(--line-light);
+  background-color: var(--bg-light);
+}
+
+.admin-mobile-nav-inner {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 16px;
+  padding-block: 10px;
+}
+
+.admin-mobile-nav a {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--bg-dark);
+  padding: 6px 0;
+  min-height: 36px;
+  display: inline-flex;
+  align-items: center;
+}
+
+.admin-mobile-nav a:hover {
+  color: var(--accent);
+}
+
+@media (max-width: 900px) {
+  .admin-mobile-nav {
+    display: block;
+  }
+}
+
 @media (max-width: 640px) {
   .admin-kpi-grid {
     grid-template-columns: 1fr;

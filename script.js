@@ -1077,27 +1077,36 @@ function initSubmissionForm() {
         }
       }
 
-      // Stage 3: Emergency Local Server Fallback (/api/submit-proposal)
+      // Stage 3: Emergency Local Server Fallback (/api/submit-proposal — active on Node/Express hosts)
       if (!saved) {
         diagTrace.stage = 'api-fallback';
-        const apiRes = await fetch('/api/submit-proposal', {
-          method: 'POST',
-          headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify({
-            ...submissionDoc,
-            emailNotificationQueued: false,
-            firestoreError: diagTrace.submissionOnlyError || diagTrace.batchError,
-            mailError: diagTrace.batchError,
-            storageError: diagTrace.storageError,
-            diagnosticStage: diagTrace.stage
-          })
-        });
-        diagTrace.apiFallbackStatus = apiRes.status;
-        if (apiRes.ok) {
-          const resJson = await apiRes.json().catch(() => ({}));
-          saved = true;
-          savedVia = 'server-fallback';
-          savedSubId = resJson.id || '';
+        try {
+          const apiRes = await fetch('/api/submit-proposal', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+              ...submissionDoc,
+              emailNotificationQueued: false,
+              firestoreError: diagTrace.submissionOnlyError || diagTrace.batchError,
+              mailError: diagTrace.batchError,
+              storageError: diagTrace.storageError,
+              diagnosticStage: diagTrace.stage
+            })
+          });
+          diagTrace.apiFallbackStatus = apiRes.status;
+          const ct = apiRes.headers.get('content-type') || '';
+          if (apiRes.ok && ct.includes('application/json')) {
+            const resJson = await apiRes.json().catch(() => null);
+            if (resJson && (resJson.ok || resJson.id)) {
+              saved = true;
+              savedVia = 'server-fallback';
+              savedSubId = resJson.id || '';
+            }
+          } else {
+            diagTrace.apiFallbackNote = `Static host / non-JSON response (HTTP ${apiRes.status}) — public submission requires active Firestore rules on "${firebaseConfig.projectId}".`;
+          }
+        } catch (apiErr) {
+          diagTrace.apiFallbackNote = apiErr?.message || 'Fallback endpoint unreachable';
         }
       }
 
@@ -1135,6 +1144,8 @@ function initSubmissionForm() {
     } catch (err) {
       const msg = err?.message || '';
       const detail = err?.diagTrace || diagTrace;
+      const permDenied = [detail.batchError, detail.submissionOnlyError, detail.storageError]
+        .some((v) => String(v || '').toLowerCase().includes('permission') || String(v || '').toLowerCase().includes('unauthorized'));
       let readable;
       if (msg === 'ATTACHMENT_UPLOAD_FAILED' || msg === 'STORAGE_UNAVAILABLE') {
         readable = currentLang === 'lt'
@@ -1144,6 +1155,10 @@ function initSubmissionForm() {
         readable = currentLang === 'lt'
           ? 'Nėra interneto ryšio. Patikrinkite ryšį ir spauskite „Bandyti dar kartą“.'
           : 'You appear to be offline. Check your connection and retry.';
+      } else if (permDenied) {
+        readable = currentLang === 'lt'
+          ? `Firebase taisyklės projekte „${firebaseConfig.projectId}“ dar neleidžia viešo įrašymo. Atidarykite /admin.html → Diagnostics ir nukopijuokite firestore.rules, arba rašykite ${NOTIFICATION_EMAIL}.`
+          : `Firebase rules on "${firebaseConfig.projectId}" rejected this write. Open /admin.html → Diagnostics to publish firestore.rules, or email ${NOTIFICATION_EMAIL}.`;
       } else {
         readable = currentLang === 'lt'
           ? `Nepavyko išsaugoti paraiškos (${detail.stage}). Bandykite dar kartą arba rašykite ${NOTIFICATION_EMAIL}.`

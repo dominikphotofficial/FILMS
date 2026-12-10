@@ -31,92 +31,124 @@ function renderRedirectPage(targetPath, title) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${title} — DP FILMS</title>
-  <meta http-equiv="refresh" content="0; url=${targetPath}">
   <link rel="canonical" href="${abs}">
   <link rel="icon" type="image/svg+xml" href="/assets/dp-films-logo.svg">
   <link rel="stylesheet" href="/style.css">
 </head>
 <body class="theme-dark">
   <main class="wrap" style="padding-block: 64px;">
-    <p class="t-mono">Redirecting to <a href="${targetPath}" style="text-decoration: underline;">${targetPath}</a>...</p>
+    <p class="t-mono">Redirecting to <a id="redirect-link" href="${targetPath}" style="text-decoration: underline;">${targetPath}</a>...</p>
   </main>
-  <script>window.location.replace(${JSON.stringify(targetPath)});</script>
+  <script>
+    (function () {
+      var target = ${JSON.stringify(targetPath)} + (window.location.search || '') + (window.location.hash || '');
+      var link = document.getElementById('redirect-link');
+      if (link) link.href = target;
+      window.location.replace(target);
+    })();
+  </script>
 </body>
 </html>
 `;
 }
 
-// 1. Canonical Root, EN & LT directory pages (SSG parity with Express SSR)
+// 1. Pre-render core bilingual HTML payloads once (SSG parity with Express SSR)
 const enHomeHtml = renderHomePage('en', FILMS, null, CREATIVE_PROJECTS);
 const ltHomeHtml = renderHomePage('lt', FILMS, null, CREATIVE_PROJECTS);
+const enFilmographyHtml = renderFilmographyPage('en', 'all', FILMS, null);
+const ltFilmographyHtml = renderFilmographyPage('lt', 'all', FILMS, null);
+const enProjectsHtml = renderProjectsPage('en', null, CREATIVE_PROJECTS);
+const ltProjectsHtml = renderProjectsPage('lt', null, CREATIVE_PROJECTS);
+const enAboutHtml = renderAboutPage('en', null);
+const ltAboutHtml = renderAboutPage('lt', null);
+const enContactHtml = renderContactPage('en', null);
+const ltContactHtml = renderContactPage('lt', null);
+const enPrivacyHtml = renderLegalPage('en', 'privacy', null);
+const ltPrivacyHtml = renderLegalPage('lt', 'privacy', null);
+const enTermsHtml = renderLegalPage('en', 'terms', null);
+const ltTermsHtml = renderLegalPage('lt', 'terms', null);
 
+// Root & canonical language homepages
 writeHtmlFile('index.html', enHomeHtml);
 writeHtmlFile('en/index.html', enHomeHtml);
 writeHtmlFile('lt/index.html', ltHomeHtml);
+writeHtmlFile('.nojekyll', '');
 
-writeHtmlFile('en/filmography/index.html', renderFilmographyPage('en', 'all', FILMS, null));
-writeHtmlFile('lt/filmografija/index.html', renderFilmographyPage('lt', 'all', FILMS, null));
+// Clean directory URLs (/en/... and /lt/...) + sibling .html mirrors (prevents GitHub Pages 301 hops and preserves query params like ?diag=1)
+writeHtmlFile('en/filmography/index.html', enFilmographyHtml);
+writeHtmlFile('en/filmography.html', enFilmographyHtml);
+writeHtmlFile('en/films.html', enFilmographyHtml);
+
+writeHtmlFile('lt/filmografija/index.html', ltFilmographyHtml);
+writeHtmlFile('lt/filmografija.html', ltFilmographyHtml);
+writeHtmlFile('lt/films.html', ltFilmographyHtml);
 
 FILMS.forEach((film) => {
-  writeHtmlFile(`en/filmography/${film.slug}/index.html`, renderFilmDetailPage('en', film, FILMS, null));
-  writeHtmlFile(`lt/filmografija/${film.slug}/index.html`, renderFilmDetailPage('lt', film, FILMS, null));
+  const enFilmHtml = renderFilmDetailPage('en', film, FILMS, null);
+  const ltFilmHtml = renderFilmDetailPage('lt', film, FILMS, null);
+  writeHtmlFile(`en/filmography/${film.slug}/index.html`, enFilmHtml);
+  writeHtmlFile(`en/filmography/${film.slug}.html`, enFilmHtml);
+  writeHtmlFile(`lt/filmografija/${film.slug}/index.html`, ltFilmHtml);
+  writeHtmlFile(`lt/filmografija/${film.slug}.html`, ltFilmHtml);
 });
 
-writeHtmlFile('en/projects/index.html', renderProjectsPage('en', null, CREATIVE_PROJECTS));
-writeHtmlFile('lt/projektai/index.html', renderProjectsPage('lt', null, CREATIVE_PROJECTS));
+writeHtmlFile('en/projects/index.html', enProjectsHtml);
+writeHtmlFile('en/projects.html', enProjectsHtml);
+writeHtmlFile('lt/projektai/index.html', ltProjectsHtml);
+writeHtmlFile('lt/projektai.html', ltProjectsHtml);
 
-['about', 'awards', 'collaboration'].forEach((sub) => {
-  writeHtmlFile(`en/${sub}/index.html`, renderAboutPage('en', null));
+['about', 'awards', 'collaboration', 'services'].forEach((sub) => {
+  if (sub !== 'services') writeHtmlFile(`en/${sub}/index.html`, enAboutHtml);
+  writeHtmlFile(`en/${sub}.html`, enAboutHtml);
 });
 ['apie', 'apdovanojimai', 'bendradarbiavimas'].forEach((sub) => {
-  writeHtmlFile(`lt/${sub}/index.html`, renderAboutPage('lt', null));
+  writeHtmlFile(`lt/${sub}/index.html`, ltAboutHtml);
+  writeHtmlFile(`lt/${sub}.html`, ltAboutHtml);
+});
+['about', 'awards', 'services'].forEach((sub) => {
+  writeHtmlFile(`lt/${sub}.html`, ltAboutHtml);
 });
 
-writeHtmlFile('en/contact/index.html', renderContactPage('en', null));
-writeHtmlFile('lt/kontaktai/index.html', renderContactPage('lt', null));
+writeHtmlFile('en/contact/index.html', enContactHtml);
+writeHtmlFile('en/contact.html', enContactHtml);
+writeHtmlFile('en/submit.html', enContactHtml);
 
-writeHtmlFile('en/privacy/index.html', renderLegalPage('en', 'privacy', null));
-writeHtmlFile('lt/privatumas/index.html', renderLegalPage('lt', 'privacy', null));
-writeHtmlFile('en/terms/index.html', renderLegalPage('en', 'terms', null));
-writeHtmlFile('lt/salygos/index.html', renderLegalPage('lt', 'terms', null));
+writeHtmlFile('lt/kontaktai/index.html', ltContactHtml);
+writeHtmlFile('lt/kontaktai.html', ltContactHtml);
+writeHtmlFile('lt/contact.html', ltContactHtml);
+writeHtmlFile('lt/submit.html', ltContactHtml);
+
+writeHtmlFile('en/privacy/index.html', enPrivacyHtml);
+writeHtmlFile('en/privacy.html', enPrivacyHtml);
+writeHtmlFile('lt/privatumas/index.html', ltPrivacyHtml);
+writeHtmlFile('lt/privatumas.html', ltPrivacyHtml);
+writeHtmlFile('lt/privacy.html', ltPrivacyHtml);
+
+writeHtmlFile('en/terms/index.html', enTermsHtml);
+writeHtmlFile('en/terms.html', enTermsHtml);
+writeHtmlFile('lt/salygos/index.html', ltTermsHtml);
+writeHtmlFile('lt/salygos.html', ltTermsHtml);
+writeHtmlFile('lt/terms.html', ltTermsHtml);
+
+writeHtmlFile('en/frozen-time.html', renderFilmDetailPage('en', FILMS[0], FILMS, null));
+writeHtmlFile('lt/frozen-time.html', renderFilmDetailPage('lt', FILMS[0], FILMS, null));
 
 // 2. Branded root 404
 writeHtmlFile('404.html', render404Page('en', null));
 
-// 3. Full HTML aliases for legacy flat .html entry points so static hosts show real content immediately
-writeHtmlFile('films.html', renderFilmographyPage('en', 'all', FILMS, null));
+// 3. Full HTML aliases for legacy root flat .html entry points
+writeHtmlFile('films.html', enFilmographyHtml);
 writeHtmlFile('frozen-time.html', renderFilmDetailPage('en', FILMS[0], FILMS, null));
-writeHtmlFile('about.html', renderAboutPage('en', null));
-writeHtmlFile('awards.html', renderAboutPage('en', null));
-writeHtmlFile('services.html', renderAboutPage('en', null));
-writeHtmlFile('contact.html', renderContactPage('en', null));
-writeHtmlFile('submit.html', renderContactPage('en', null));
-writeHtmlFile('privacy.html', renderLegalPage('en', 'privacy', null));
-writeHtmlFile('terms.html', renderLegalPage('en', 'terms', null));
+writeHtmlFile('about.html', enAboutHtml);
+writeHtmlFile('awards.html', enAboutHtml);
+writeHtmlFile('services.html', enAboutHtml);
+writeHtmlFile('contact.html', enContactHtml);
+writeHtmlFile('submit.html', enContactHtml);
+writeHtmlFile('privacy.html', enPrivacyHtml);
+writeHtmlFile('terms.html', enTermsHtml);
 
-const LEGACY_SUBDIR_REDIRECTS = [
-  ['en/films.html', '/en/filmography/', 'Filmography'],
-  ['en/about.html', '/en/about/', 'About'],
-  ['en/awards.html', '/en/awards/', 'Awards'],
-  ['en/services.html', '/en/collaboration/', 'Collaboration'],
-  ['en/contact.html', '/en/contact/', 'Contact'],
-  ['en/submit.html', '/en/contact/', 'Submit Collaboration Brief'],
-  ['en/frozen-time.html', '/en/filmography/frozen-time-what-if/', 'Frozen Time: What If'],
-  ['en/privacy.html', '/en/privacy/', 'Privacy Policy'],
-  ['en/terms.html', '/en/terms/', 'Terms of Service'],
-  ['lt/films.html', '/lt/filmografija/', 'Filmografija'],
-  ['lt/about.html', '/lt/apie/', 'Apie'],
-  ['lt/awards.html', '/lt/apdovanojimai/', 'Apdovanojimai'],
-  ['lt/services.html', '/lt/bendradarbiavimas/', 'Bendradarbiavimas'],
-  ['lt/contact.html', '/lt/kontaktai/', 'Kontaktai'],
-  ['lt/submit.html', '/lt/kontaktai/', 'Pateikti paraišką'],
-  ['lt/frozen-time.html', '/lt/filmografija/frozen-time-what-if/', 'Frozen Time: What If'],
-  ['lt/privacy.html', '/lt/privatumas/', 'Privatumo politika'],
-  ['lt/terms.html', '/lt/salygos/', 'Naudojimo sąlygos']
-];
+// Keep helper exported/referenced only if needed for non-static legacy aliases
+void renderRedirectPage;
 
-LEGACY_SUBDIR_REDIRECTS.forEach(([file, target, title]) => {
-  writeHtmlFile(file, renderRedirectPage(target, title));
-});
+console.log(`Static SSG build complete: generated full bilingual HTML across root, EN, LT routes, ${FILMS.length} films, and 404.html.`);
 
-console.log(`Static SSG build complete: generated full root index.html, legacy root pages, bilingual EN/LT routes (${FILMS.length} films), and 404.html.`);

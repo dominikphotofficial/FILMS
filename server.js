@@ -711,23 +711,34 @@ const LEGACY_REDIRECTS = {
 
 Object.entries(LEGACY_REDIRECTS).forEach(([fromPath, toPath]) => {
   app.get(fromPath, (req, res) => {
-    res.redirect(301, toPath);
+    const qIndex = req.originalUrl.indexOf('?');
+    const qs = qIndex >= 0 ? req.originalUrl.slice(qIndex) : '';
+    res.redirect(301, `${toPath}${qs}`);
   });
 });
 
 // Admin Portal (No caching for protected portal HTML)
 app.get('/admin/', (req, res) => {
-  res.redirect(301, '/admin.html');
+  const qIndex = req.originalUrl.indexOf('?');
+  const qs = qIndex >= 0 ? req.originalUrl.slice(qIndex) : '';
+  res.redirect(301, `/admin.html${qs}`);
 });
 app.get(['/admin', '/admin.html'], (req, res) => {
   res.setHeader('Cache-Control', 'no-store');
   res.sendFile(path.join(__dirname, 'admin.html'));
 });
 
-// Block private/config/rules artifacts from public HTTP access
+// Block private/config/rules/server artifacts from public HTTP access
 app.use([
   '/data',
   '/scripts',
+  '/server.js',
+  '/package.json',
+  '/package-lock.json',
+  '/bun.lock',
+  '/metadata.json',
+  '/.env',
+  '/.env.example',
   '/firestore.rules',
   '/firestore.rules.test.ts',
   '/storage.rules',
