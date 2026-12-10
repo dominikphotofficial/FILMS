@@ -216,7 +216,7 @@ function renderHeader(lang, pageKey, slug = '', queryStr = '') {
   };
 
   return `
-    <header class="site-header">
+    <header class="site-header site-header--dark">
       <div class="wrap header-inner">
         <a href="${escapeHtml(homeUrl)}" class="brand-link" aria-label="DP FILMS — ${lang === 'lt' ? 'Pradžia' : 'Home'}">
           ${SVG_WORDMARK}
@@ -268,29 +268,17 @@ function renderFooter(lang, pageKey, slug = '', queryStr = '', profile = null) {
   return `
     <footer class="site-footer theme-dark">
       <div class="wrap">
-        <div class="footer-invite grid-12">
-          <div class="col-1-8">
-            <span class="sec-kicker">${escapeHtml(f.kicker)}</span>
-            <h2 class="t-display footer-headline" style="margin-top: 14px;">${escapeHtml(f.headline)}</h2>
-            <p style="margin-top: 20px; max-width: 52ch; color: var(--ui-muted);">${escapeHtml(f.subtext)}</p>
-          </div>
-          <div class="col-9-12" style="display: flex; flex-direction: column; justify-content: flex-end; gap: 14px;">
-            <a href="${escapeHtml(routePath(lang, 'contact'))}" class="btn-swiss">${escapeHtml(f.cta)}</a>
-            <a href="mailto:${escapeHtml(contactEmail)}" class="t-mono" style="color: var(--ui-muted); text-decoration: underline; text-underline-offset: 4px;">${escapeHtml(contactEmail)}</a>
-          </div>
+        <span class="sec-kicker">${escapeHtml(f.kicker)}</span>
+        <a href="mailto:${escapeHtml(contactEmail)}" class="footer-email-hero">${escapeHtml(contactEmail)}</a>
+
+        <div class="footer-cta-row">
+          <a href="${escapeHtml(routePath(lang, 'contact'))}" class="btn-swiss">${escapeHtml(f.cta)}</a>
+          <a href="${CREATOR.photographyUrl}" target="_blank" rel="noopener noreferrer" class="btn-mono-outline">${escapeHtml(f.links.photography)}</a>
         </div>
 
         <div class="footer-cols">
           <div>
-            <a href="${escapeHtml(routePath(lang, 'home'))}" class="brand-link" style="color: var(--bg-light);" aria-label="DP FILMS">
-              ${SVG_WORDMARK}
-            </a>
-            <p class="t-mono" style="margin-top: 14px; color: var(--ui-muted);">SPACE · LIGHT · EMOTION</p>
-            <p class="t-mono" style="margin-top: 6px; color: var(--ui-muted);">LT / INTERNATIONAL</p>
-          </div>
-
-          <div>
-            <span class="sec-kicker">${escapeHtml(f.cols.nav)}</span>
+            <span class="footer-col-label">${escapeHtml(f.cols.nav)}</span>
             <ul class="footer-list">
               <li><a href="${escapeHtml(routePath(lang, 'filmography'))}">${escapeHtml(COPY[lang].nav.filmography)}</a></li>
               <li><a href="${escapeHtml(routePath(lang, 'projects'))}">${escapeHtml(COPY[lang].nav.projects)}</a></li>
@@ -300,28 +288,33 @@ function renderFooter(lang, pageKey, slug = '', queryStr = '', profile = null) {
           </div>
 
           <div>
-            <span class="sec-kicker">${escapeHtml(f.cols.works)}</span>
+            <span class="footer-col-label">${escapeHtml(f.cols.works)}</span>
             <ul class="footer-list">
-              <li><a href="${escapeHtml(routePath(lang, 'awards'))}">${escapeHtml(f.links.awards)}</a></li>
-              <li><a href="${escapeHtml(routePath(lang, 'collaboration'))}">${escapeHtml(f.links.collaboration)}</a></li>
               <li><a href="${escapeHtml(routePath(lang, 'privacy'))}">${escapeHtml(f.links.privacy)}</a></li>
               <li><a href="${escapeHtml(routePath(lang, 'terms'))}">${escapeHtml(f.links.terms)}</a></li>
+              <li><a href="${escapeHtml(routePath(lang, 'awards'))}">${escapeHtml(f.links.awards)}</a></li>
+              <li><a href="${escapeHtml(routePath(lang, 'collaboration'))}">${escapeHtml(f.links.collaboration)}</a></li>
             </ul>
           </div>
 
           <div>
-            <span class="sec-kicker">${escapeHtml(f.cols.channels)}</span>
+            <span class="footer-col-label">${escapeHtml(f.cols.channels)}</span>
             <ul class="footer-list">
+              <li><a href="${CREATOR.telegramUrl}" target="_blank" rel="noopener noreferrer">Telegram · ${CREATOR.telegramHandle} ↗</a></li>
+              <li><a href="${CREATOR.instagramUrl}" target="_blank" rel="noopener noreferrer">Instagram · ${CREATOR.instagramHandle} ↗</a></li>
+              <li><a href="${CREATOR.imdbUrl}" target="_blank" rel="noopener noreferrer">IMDb · tt42315532 ↗</a></li>
               <li><a href="mailto:${escapeHtml(contactEmail)}">${escapeHtml(contactEmail)}</a></li>
-              <li><a href="${CREATOR.instagramUrl}" target="_blank" rel="noopener noreferrer">Instagram (${CREATOR.instagramHandle}) -></a></li>
-              <li><a href="${CREATOR.telegramUrl}" target="_blank" rel="noopener noreferrer">Telegram (${CREATOR.telegramHandle}) -></a></li>
-              <li><a href="${CREATOR.photographyUrl}" target="_blank" rel="noopener noreferrer">${escapeHtml(f.links.photography)}</a></li>
             </ul>
           </div>
         </div>
 
+        <div aria-hidden="true" class="footer-wordmark-wrap">
+          <div class="footer-monumental-brand">DP FILMS</div>
+        </div>
+
         <div class="footer-bottom">
-          <span class="t-mono">${escapeHtml(f.copyright)}</span>
+          <span>${escapeHtml(f.copyright)}</span>
+          <span>films.dominikphotofficial.lt</span>
           ${renderLangSwitch(lang, pageKey, slug, queryStr)}
         </div>
       </div>
@@ -398,8 +391,20 @@ export function renderShell({
 </html>`;
 }
 
+function renderWatchAttr(film) {
+  if (film.youtubeId) return `data-youtube-id="${escapeHtml(film.youtubeId)}"`;
+  if (film.vimeoId) return `data-vimeo-id="${escapeHtml(film.vimeoId)}"`;
+  return '';
+}
+
+function renderPlatformCode(film) {
+  if (film.youtubeId) return `youtube/${escapeHtml(film.youtubeId)}`;
+  if (film.vimeoId) return `vimeo/${escapeHtml(film.vimeoId)}`;
+  return 'ARCHIVE';
+}
+
 // --------------------------------------------------------------------------
-// 1. HOMEPAGE (7 Sections, Alternating Surfaces)
+// 1. HOMEPAGE (Swiss Editorial Dark/Light/Accent/Muted Alternation)
 // --------------------------------------------------------------------------
 export function renderHomePage(lang, catalog = FILMS, profile = null, projects = CREATIVE_PROJECTS) {
   const t = COPY[lang];
@@ -410,110 +415,142 @@ export function renderHomePage(lang, catalog = FILMS, profile = null, projects =
   ).slice(0, 6);
   const firstFilm = selectedFilms[0] || catalog[0] || FILMS[0];
   const totalCount = catalog.length;
-  const allWorksText = lang === 'lt' ? `Visi darbai (${totalCount}) ->` : `Full Index (${totalCount}) ->`;
-  const heroHeadline = (lang === 'lt' ? profile?.heroHeadlineLt : profile?.heroHeadlineEn) || t.hero.headline;
+  const selectedCountStr = String(selectedFilms.length).padStart(2, '0');
+  const allWorksText = lang === 'lt'
+    ? `${selectedCountStr} iš ${totalCount} — Visi darbai →`
+    : `${selectedCountStr} of ${totalCount} — View all →`;
 
-  // Section 2: Hero Intro (#F1F0EB)
+  const customHeadline = lang === 'lt' ? profile?.heroHeadlineLt : profile?.heroHeadlineEn;
+  let headlineLead = t.hero.headlineLead;
+  let headlineTail = t.hero.headlineTail;
+  if (customHeadline && customHeadline.trim() && customHeadline.trim() !== t.hero.headline) {
+    const words = customHeadline.trim().split(/\s+/);
+    headlineLead = words[0];
+    headlineTail = words.slice(1).join(' ');
+  }
+
+  // Section 1: Monumental Screening Hero (#111313)
   const heroHtml = `
-    <section class="hero-band theme-light">
-      <div class="wrap grid-12">
-        <div class="col-1-7 hero-copy-col">
-          <div>
-            <span class="sec-kicker">${escapeHtml(t.hero.kicker)}</span>
-            <h1 class="t-display hero-headline" style="margin-top: 18px;">${escapeHtml(heroHeadline)}</h1>
-            <p class="t-editorial hero-subcopy" style="margin-top: 24px;">${escapeHtml(t.hero.substatement)}</p>
-          </div>
+    <section class="hero-screening theme-dark">
+      <div class="wrap">
+        <div class="hero-top-meta">
+          <span>Dominik Šuškevič</span>
+          <span>${escapeHtml(t.hero.roleLine)}</span>
+          <span>${escapeHtml(t.hero.practiceLine)}</span>
+          <span>${totalCount} ${escapeHtml(t.hero.filmsUnit)}</span>
+        </div>
 
-          <div style="display: flex; flex-direction: column; gap: 24px;">
+        <div class="hero-frame-stage">
+          <a href="${escapeHtml(routePath(lang, 'film', HERO_STILL.slug))}" class="hero-frame-link frame-box ratio-wide">
+            ${renderResilientImg(
+              HERO_STILL.primary,
+              HERO_STILL.fallback,
+              `${HERO_STILL.title} — YouTube Cover`,
+              'width="1280" height="720" fetchpriority="high"',
+              '(max-width: 920px) 100vw, 94vw'
+            )}
+            <div class="hero-frame-overlay-top">
+              <span>${escapeHtml(t.hero.figCaption)}</span>
+              <span>${escapeHtml(t.hero.figMeta)}</span>
+            </div>
+          </a>
+
+          <button type="button"
+                  class="hero-play-trigger"
+                  data-youtube-id="${escapeHtml(HERO_STILL.youtubeId)}"
+                  data-film-title="${escapeHtml(HERO_STILL.title)}">
+            ${escapeHtml(t.filmDetail.playPrompt)}
+          </button>
+
+          <h1 class="hero-monumental-h1">
+            ${escapeHtml(headlineLead)}${headlineTail ? `<span class="hero-monumental-h1-tail">${escapeHtml(headlineTail)}</span>` : ''}
+          </h1>
+        </div>
+
+        <div class="hero-lower-grid">
+          <div class="hero-lead-col">
+            <p class="hero-lead-text">${escapeHtml(t.hero.substatement)}</p>
             <div class="hero-ctas">
               <a href="${escapeHtml(routePath(lang, 'filmography'))}" class="btn-swiss">${escapeHtml(t.hero.ctaPrimary)}</a>
               <a href="${escapeHtml(routePath(lang, 'contact'))}" class="btn-swiss btn-swiss-outline">${escapeHtml(t.hero.ctaSecondary)}</a>
             </div>
-            <div class="hero-meta-strip">
-              ${t.hero.meta.map((m) => `
-                <div class="hero-meta-cell">
-                  <span class="t-mono t-caps">${escapeHtml(m.label)}</span>
-                  <strong>${escapeHtml(m.value)}</strong>
-                </div>
-              `).join('')}
-            </div>
           </div>
-        </div>
 
-        <div class="col-8-12 hero-media-col">
-          <div class="hero-plate">
-            <a href="${escapeHtml(routePath(lang, 'film', HERO_STILL.slug))}" class="frame-box ratio-wide" style="display:block;">
-              ${renderResilientImg(
-                HERO_STILL.primary,
-                HERO_STILL.fallback,
-                `${HERO_STILL.title} — YouTube Cover`,
-                'width="1280" height="720" fetchpriority="high"',
-                '(max-width: 920px) 100vw, 42vw'
-              )}
-            </a>
-            <div class="hero-caption t-mono">
-              <span>${escapeHtml(t.hero.figCaption)}</span>
-              <span>${escapeHtml(HERO_STILL.year)}</span>
-            </div>
-            <div class="hero-plate-footer">
-              <button type="button"
-                      class="sec-link"
-                      data-youtube-id="${escapeHtml(HERO_STILL.youtubeId)}"
-                      data-film-title="${escapeHtml(HERO_STILL.title)}">
-                ${escapeHtml(t.filmDetail.playPrompt)}
-              </button>
-              <a href="${escapeHtml(routePath(lang, 'film', HERO_STILL.slug))}" class="sec-link">${escapeHtml(t.homeSelected.openPage)}</a>
-            </div>
-          </div>
+          <dl class="hero-kpi-grid">
+            ${t.hero.meta.map((m) => `
+              <div class="hero-kpi-cell">
+                <dt>${escapeHtml(m.label)}</dt>
+                <dd>${escapeHtml(m.value)}</dd>
+              </div>
+            `).join('')}
+          </dl>
         </div>
       </div>
     </section>
+
+    <a href="${escapeHtml(routePath(lang, 'film', HERO_STILL.slug))}" class="award-ribbon">
+      <div class="wrap award-ribbon-inner">
+        <span>${escapeHtml(t.hero.awardRibbon.date)}</span>
+        <span>${escapeHtml(t.hero.awardRibbon.work)}</span>
+        <span>${escapeHtml(t.hero.awardRibbon.award)}</span>
+        <span>${escapeHtml(t.hero.awardRibbon.festival)} ↗</span>
+      </div>
+    </a>
   `;
 
-  // Section 3: Selected Filmography (#111313)
+  // Section 2: Selected Filmography (#111313)
+  const firstWatchAttr = renderWatchAttr(firstFilm);
   const selectedHtml = `
     <section class="band theme-dark" id="selected-filmography">
       <div class="wrap">
         <div class="sec-head">
-          <div>
-            <span class="sec-kicker">${escapeHtml(t.homeSelected.kicker)}</span>
-            <h2 class="t-h2" style="margin-top: 8px;">${escapeHtml(t.homeSelected.heading)}</h2>
-          </div>
+          <h2 class="t-monumental-h2">${escapeHtml(t.homeSelected.headingTop)}<br>${escapeHtml(t.homeSelected.headingBottom)}</h2>
           <a href="${escapeHtml(routePath(lang, 'filmography'))}" class="sec-link">${escapeHtml(allWorksText)}</a>
         </div>
 
-        <div class="grid-12" style="align-items: start;">
-          <div class="col-1-7 filmo-index-list" id="home-filmo-index">
-            ${selectedFilms.map((film, i) => `
-              <div class="filmo-row ${i === 0 ? 'is-active' : ''}"
-                   data-slug="${escapeHtml(film.slug)}"
-                   data-title="${escapeHtml(film.title)}"
-                   data-year="${escapeHtml(film.year)}"
-                   data-role="${escapeHtml(film.primaryRole[lang])}"
-                   data-logline="${escapeHtml(film.logline[lang])}"
-                   data-poster="${escapeHtml(film.poster.primary)}"
-                   data-fallback="${escapeHtml(film.poster.fallback)}"
-                   data-href="${escapeHtml(routePath(lang, 'film', film.slug))}">
-                <button type="button" class="filmo-row-btn" aria-expanded="${i === 0 ? 'true' : 'false'}">
-                  <span class="filmo-row-num">${escapeHtml(film.index)}</span>
-                  <span class="filmo-row-title">${escapeHtml(film.title)}</span>
-                  <span class="filmo-row-role">${escapeHtml(film.primaryRole[lang])}</span>
-                  <span class="filmo-row-year">${escapeHtml(film.year)}</span>
-                  <span class="filmo-row-arrow" aria-hidden="true">-&gt;</span>
-                </button>
-                <div class="filmo-mobile-drawer">
-                  <a href="${escapeHtml(routePath(lang, 'film', film.slug))}" class="frame-box ratio-wide" style="display:block; margin-bottom:12px;">
-                    ${renderResilientImg(film.poster.primary, film.poster.fallback, film.title, 'loading="lazy" width="1280" height="720"')}
-                  </a>
-                  <p class="t-mono" style="margin: 0 0 10px; color: var(--ui-muted);">${escapeHtml(film.primaryRole[lang])} · ${escapeHtml(film.logline[lang])}</p>
-                  <a href="${escapeHtml(routePath(lang, 'film', film.slug))}" class="sec-link">${escapeHtml(t.homeSelected.openPage)}</a>
-                </div>
-              </div>
-            `).join('')}
-          </div>
+        <div class="filmo-split-layout">
+          <ol class="filmo-index-list" id="home-filmo-index">
+            ${selectedFilms.map((film, i) => {
+              const watchAttr = renderWatchAttr(film);
+              return `
+                <li class="filmo-row ${i === 0 ? 'is-active' : ''}"
+                    data-slug="${escapeHtml(film.slug)}"
+                    data-num="${escapeHtml(film.index)}"
+                    data-title="${escapeHtml(film.title)}"
+                    data-year="${escapeHtml(film.year)}"
+                    data-place="${escapeHtml(film.location[lang])}"
+                    data-role="${escapeHtml(film.primaryRole[lang])}"
+                    ${film.youtubeId ? `data-youtube-id="${escapeHtml(film.youtubeId)}"` : ''}
+                    ${film.vimeoId ? `data-vimeo-id="${escapeHtml(film.vimeoId)}"` : ''}
+                    data-logline="${escapeHtml(film.logline[lang])}"
+                    data-poster="${escapeHtml(film.poster.primary)}"
+                    data-fallback="${escapeHtml(film.poster.fallback)}"
+                    data-href="${escapeHtml(routePath(lang, 'film', film.slug))}">
+                  <button type="button" class="filmo-row-btn" aria-expanded="${i === 0 ? 'true' : 'false'}">
+                    <span class="filmo-row-num">${escapeHtml(film.index)}</span>
+                    <span class="filmo-row-main">
+                      <span class="filmo-row-title">${escapeHtml(film.title)}</span>
+                      <span class="filmo-row-sub">${escapeHtml(film.location[lang])} · ${escapeHtml(film.primaryRole[lang])}</span>
+                    </span>
+                    <span class="filmo-row-year">${escapeHtml(film.year)}</span>
+                  </button>
+                  <div class="filmo-mobile-drawer">
+                    <a href="${escapeHtml(routePath(lang, 'film', film.slug))}" class="frame-box ratio-wide" style="display:block; margin-bottom:14px;">
+                      ${renderResilientImg(film.poster.primary, film.poster.fallback, film.title, 'loading="lazy" width="1280" height="720"')}
+                    </a>
+                    <p style="margin: 0 0 14px; font-size: 0.9375rem; line-height: 1.5; color: var(--ui-muted);">${escapeHtml(film.logline[lang])}</p>
+                    <div style="display:flex; flex-wrap:wrap; gap:12px 18px; align-items:center;">
+                      <a href="${escapeHtml(routePath(lang, 'film', film.slug))}" class="sec-link">${escapeHtml(t.homeSelected.openPage)}</a>
+                      ${watchAttr ? `<button type="button" class="btn-mono-outline" ${watchAttr} data-film-title="${escapeHtml(film.title)}">${escapeHtml(t.homeSelected.watchBtn)}</button>` : ''}
+                    </div>
+                  </div>
+                </li>
+              `;
+            }).join('')}
+          </ol>
 
-          <div class="col-8-12 filmo-sticky-stage">
-            <div class="preview-frame-wrap frame-box ratio-wide" id="pinned-preview-box">
+          <aside class="filmo-sticky-stage">
+            <div class="frame-box ratio-wide" id="pinned-preview-box">
               <img id="pinned-preview-img"
                    class="preview-img-layer"
                    src="${escapeHtml(firstFilm.poster.primary)}"
@@ -525,130 +562,174 @@ export function renderHomePage(lang, catalog = FILMS, profile = null, projects =
                    width="1280"
                    height="720">
             </div>
-            <div class="preview-meta-panel">
-              <div class="t-mono" style="display: flex; justify-content: space-between; color: var(--ui-muted);">
-                <span id="pinned-preview-role">${escapeHtml(firstFilm.primaryRole[lang])}</span>
-                <span id="pinned-preview-year">${escapeHtml(firstFilm.year)}</span>
-              </div>
-              <p id="pinned-preview-logline" style="margin: 0; font-size: 0.95rem;">${escapeHtml(firstFilm.logline[lang])}</p>
-              <div style="padding-top: 6px;">
-                <a id="pinned-preview-link" href="${escapeHtml(routePath(lang, 'film', firstFilm.slug))}" class="sec-link">${escapeHtml(t.homeSelected.openPage)}</a>
-              </div>
+
+            <div class="preview-bar">
+              <span id="pinned-preview-num">${escapeHtml(t.homeSelected.nowViewing)} · ${escapeHtml(firstFilm.index)}</span>
+              <span id="pinned-preview-yt">${renderPlatformCode(firstFilm)}</span>
             </div>
-          </div>
+
+            <h3 id="pinned-preview-title" class="preview-title-serif">${escapeHtml(firstFilm.title)}</h3>
+            <p id="pinned-preview-logline" class="preview-logline-text">${escapeHtml(firstFilm.logline[lang])}</p>
+
+            <dl class="preview-ledger">
+              <div class="preview-ledger-cell">
+                <dt>${escapeHtml(t.homeSelected.roleLabel)}</dt>
+                <dd id="pinned-preview-role">${escapeHtml(firstFilm.primaryRole[lang])}</dd>
+              </div>
+              <div class="preview-ledger-cell">
+                <dt>${escapeHtml(t.homeSelected.locationYearLabel)}</dt>
+                <dd id="pinned-preview-location-year">${escapeHtml(firstFilm.location[lang])} · ${escapeHtml(firstFilm.year)}</dd>
+              </div>
+            </dl>
+
+            <div class="preview-actions">
+              <a id="pinned-preview-link" href="${escapeHtml(routePath(lang, 'film', firstFilm.slug))}" class="btn-swiss">${escapeHtml(t.homeSelected.openPage)}</a>
+              <button type="button"
+                      id="pinned-preview-play"
+                      class="btn-mono-outline"
+                      ${firstWatchAttr}
+                      data-film-title="${escapeHtml(firstFilm.title)}"
+                      ${firstWatchAttr ? '' : 'hidden'}>
+                ${escapeHtml(t.homeSelected.watchBtn)}
+              </button>
+            </div>
+          </aside>
         </div>
       </div>
     </section>
   `;
 
-  // Section 4: Creative Projects (#F1F0EB)
+  // Section 3: Creative Projects (#F1F0EB) — Authentic Ratios
+  const topProjects = projects.slice(0, 2);
+  const tailProjects = projects.slice(2);
+  const renderProjectFigure = (proj, extraClass) => `
+    <a href="${escapeHtml(routePath(lang, 'film', proj.slug))}" class="project-piece ${extraClass}">
+      <figure style="margin: 0;">
+        <div class="frame-box ${proj.ratioClass}">
+          ${renderResilientImg(proj.image.primary, proj.image.fallback, proj.title[lang], 'loading="lazy" width="1400" height="800"')}
+        </div>
+        <figcaption class="project-figcaption">
+          <span class="project-figcaption-title">${escapeHtml(proj.title[lang])}</span>
+          <span class="t-mono" style="color: var(--accent);">${escapeHtml(proj.index)} · ${escapeHtml(proj.ratioLabel)} · ${escapeHtml(proj.meta[lang])}</span>
+        </figcaption>
+      </figure>
+    </a>
+  `;
+
   const projectsHtml = `
-    <section class="band theme-light">
+    <section class="band theme-light" id="creative-projects">
       <div class="wrap">
         <div class="sec-head">
-          <div>
-            <span class="sec-kicker">${escapeHtml(t.homeProjects.kicker)}</span>
-            <h2 class="t-h2" style="margin-top: 8px;">${escapeHtml(t.homeProjects.heading)}</h2>
-          </div>
-          <a href="${escapeHtml(routePath(lang, 'projects'))}" class="sec-link">${escapeHtml(t.homeProjects.allProjectsLink)}</a>
+          <h2 class="t-monumental-h2">${escapeHtml(t.homeProjects.headingTop)}<br>${escapeHtml(t.homeProjects.headingBottom)}</h2>
+          <span class="t-mono">${escapeHtml(t.homeProjects.ratioNote)}</span>
         </div>
 
-        <div class="projects-editorial-grid">
-          ${projects.map((proj) => `
-            <a href="${escapeHtml(routePath(lang, 'film', proj.slug))}" class="project-piece ${proj.layoutClass}">
-              <div class="frame-box ${proj.ratioClass}">
-                ${renderResilientImg(proj.image.primary, proj.image.fallback, proj.title[lang], 'loading="lazy" width="1400" height="800"')}
-              </div>
-              <div class="project-caption-bar">
-                <div>
-                  <span class="t-mono" style="color: var(--accent); margin-right: 10px;">${escapeHtml(proj.index)} · ${escapeHtml(proj.ratioLabel)}</span>
-                  <span class="project-caption-title">${escapeHtml(proj.title[lang])}</span>
-                </div>
-                <span class="t-mono">${escapeHtml(proj.meta[lang])}</span>
-              </div>
-            </a>
-          `).join('')}
+        <div class="projects-top-row">
+          ${topProjects.map((proj, idx) => renderProjectFigure(
+            proj,
+            proj.ratioClass === 'ratio-portrait' || idx === 1 ? 'project-piece--portrait' : 'project-piece--wide'
+          )).join('')}
         </div>
+
+        ${tailProjects.map((proj) => renderProjectFigure(proj, 'project-piece--offset')).join('')}
+
+        <a href="${CREATOR.photographyUrl}" target="_blank" rel="noopener noreferrer" class="portfolio-banner-link">
+          <span class="t-mono">${escapeHtml(t.homeProjects.portfolioKicker)}</span>
+          <span class="portfolio-banner-domain">portfolio.dominikphotofficial.lt →</span>
+        </a>
       </div>
     </section>
   `;
 
-  // Section 5: About the Creator (#113939 Deep Green)
+  // Section 4: About the Creator (#113939 Deep Green)
   const aboutPortraitSrc = profile?.portraitUrl || CREATOR.portrait.primary;
   const aboutQuote = (lang === 'lt' ? profile?.quoteLt : profile?.quoteEn) || t.homeAbout.quote;
   const aboutBio = (lang === 'lt' ? profile?.bioLt : profile?.bioEn) || t.homeAbout.bio;
 
   const aboutHtml = `
-    <section class="band theme-accent">
-      <div class="wrap">
-        <div class="sec-head">
-          <div>
-            <span class="sec-kicker">${escapeHtml(t.homeAbout.kicker)}</span>
-            <h2 class="t-h2" style="margin-top: 8px;">${escapeHtml(t.homeAbout.heading)}</h2>
+    <section class="band theme-accent" id="about-creator">
+      <div class="wrap about-editorial-grid">
+        <div class="about-portrait-wrap">
+          <div class="frame-box ratio-portrait">
+            ${renderResilientImg(
+              aboutPortraitSrc,
+              CREATOR.portrait.fallback,
+              'Dominik Šuškevič — Filmmaker & Cinematographer',
+              'loading="lazy" width="1200" height="1500"',
+              '(max-width: 920px) 100vw, 440px'
+            )}
           </div>
-          <a href="${escapeHtml(routePath(lang, 'about'))}" class="sec-link">${escapeHtml(t.homeAbout.readProfile)}</a>
         </div>
 
-        <div class="grid-12" style="align-items: start;">
-          <div class="col-1-5">
-            <div class="frame-box ratio-portrait">
-              ${renderResilientImg(
-                aboutPortraitSrc,
-                CREATOR.portrait.fallback,
-                'Dominik Šuškevič — Filmmaker & Cinematographer',
-                'loading="lazy" width="1200" height="1500"',
-                '(max-width: 920px) 100vw, 35vw'
-              )}
-            </div>
-          </div>
+        <div class="about-body-wrap">
+          <span class="sec-kicker">${escapeHtml(t.homeAbout.kicker)}</span>
+          <h2 class="about-display-name">Dominik<br>Šuškevič</h2>
+          <blockquote class="about-quote">${escapeHtml(aboutQuote)}</blockquote>
+          <p class="about-bio-copy">${escapeHtml(aboutBio)}</p>
 
-          <div class="col-6-12">
-            <blockquote class="about-quote">${escapeHtml(aboutQuote)}</blockquote>
-            <p style="max-width: 60ch; color: var(--bg-light); margin: 0;">${escapeHtml(aboutBio)}</p>
-
-            <dl class="about-facts">
-              ${t.homeAbout.facts.map((fact) => `
-                <div class="about-fact-row">
+          <dl class="about-facts-2col">
+            ${t.homeAbout.facts.map((fact) => {
+              const isImdb = fact.label.toUpperCase() === 'IMDb'.toUpperCase();
+              return `
+                <div class="about-facts-2col-cell">
                   <dt>${escapeHtml(fact.label)}</dt>
-                  <dd>${escapeHtml(fact.value)}</dd>
+                  <dd>${isImdb
+                    ? `<a href="${CREATOR.imdbUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline; text-underline-offset:4px;">${escapeHtml(fact.value)} ↗</a>`
+                    : escapeHtml(fact.value)}</dd>
                 </div>
-              `).join('')}
-            </dl>
+              `;
+            }).join('')}
+          </dl>
+
+          <div>
+            <a href="${escapeHtml(routePath(lang, 'about'))}" class="sec-link">${escapeHtml(t.homeAbout.readProfile)}</a>
           </div>
         </div>
       </div>
     </section>
   `;
 
-  // Section 6: Creative Disciplines (#D9DAD5 Accordion)
+  // Section 5: Creative Disciplines + Collaboration Terms (#D9DAD5 Accordion)
+  const guarantees = COPY[lang].aboutPage.guarantees;
   const disciplinesHtml = `
-    <section class="band theme-muted">
+    <section class="band theme-muted" id="disciplines">
       <div class="wrap">
-        <div class="sec-head" style="border-bottom-color: var(--bg-dark);">
-          <div>
-            <span class="sec-kicker">${escapeHtml(t.homeDisciplines.kicker)}</span>
-            <h2 class="t-h2" style="margin-top: 8px;">${escapeHtml(t.homeDisciplines.heading)}</h2>
-          </div>
-          <span class="t-mono">01 — 06</span>
+        <div class="sec-head">
+          <h2 class="t-monumental-h2">${escapeHtml(t.homeDisciplines.headingTop)}<br>${escapeHtml(t.homeDisciplines.headingBottom)}</h2>
+          <span class="t-mono">${escapeHtml(t.homeDisciplines.practicesCount)}</span>
         </div>
 
-        <div class="disciplines-list" id="disciplines-accordion">
+        <ul class="disciplines-list" id="disciplines-accordion">
           ${DISCIPLINES.map((disc, idx) => `
-            <div class="discipline-item ${idx === 0 ? 'is-open' : ''}">
+            <li class="discipline-item ${idx === 0 ? 'is-open' : ''}">
               <button type="button" class="discipline-trigger" aria-expanded="${idx === 0 ? 'true' : 'false'}" aria-controls="disc-panel-${disc.key}">
-                <span class="t-mono tabular">${escapeHtml(disc.code)}</span>
+                <span class="discipline-num">${escapeHtml(disc.code)}</span>
                 <span class="discipline-name">${escapeHtml(disc.label[lang])}</span>
-                <span class="t-mono discipline-code">${escapeHtml(disc.tag[lang])}</span>
-                <span class="discipline-plus" aria-hidden="true">+</span>
+                <span class="discipline-plus" aria-hidden="true">${idx === 0 ? '−' : '+'}</span>
               </button>
               <div class="discipline-panel" id="disc-panel-${disc.key}">
-                <p style="margin: 0; max-width: 58ch;">${escapeHtml(disc.summary[lang])}</p>
-                <a href="${escapeHtml(routePath(lang, 'filmography'))}?role=${escapeHtml(disc.key)}" class="btn-swiss btn-swiss-outline">
-                  ${escapeHtml(t.homeDisciplines.filterLinkPrefix)}
-                </a>
+                <p style="margin: 0; max-width: 58ch; font-size: 1.0625rem; line-height: 1.55;">${escapeHtml(disc.summary[lang])}</p>
+                <div class="discipline-panel-links">
+                  <span>${escapeHtml(disc.tag[lang])}</span>
+                  <a href="${escapeHtml(routePath(lang, 'filmography'))}?role=${escapeHtml(disc.key)}">${escapeHtml(t.homeDisciplines.filterLinkPrefix)}</a>
+                  <a href="${escapeHtml(routePath(lang, 'contact'))}">${escapeHtml(t.homeDisciplines.proposeLink)}</a>
+                </div>
               </div>
-            </div>
+            </li>
           `).join('')}
+        </ul>
+
+        <div class="terms-block">
+          <span class="sec-kicker">${escapeHtml(t.homeDisciplines.termsTitle)}</span>
+          <div class="terms-grid">
+            ${guarantees.map((g) => `
+              <article class="term-card">
+                <div class="term-num">${escapeHtml(g.num)}</div>
+                <h3 class="term-title">${escapeHtml(g.title)}</h3>
+                <p class="term-desc">${escapeHtml(g.desc)}</p>
+              </article>
+            `).join('')}
+          </div>
         </div>
       </div>
     </section>
@@ -700,11 +781,11 @@ export function renderFilmographyPage(lang, activeRole = 'all', catalog = FILMS,
   };
 
   const mainHtml = `
-    <section class="page-hero theme-light">
+    <section class="page-hero theme-dark">
       <div class="wrap">
         <span class="sec-kicker">${escapeHtml(t.kicker)}</span>
-        <h1 class="t-display" style="font-size: clamp(2.5rem, 6vw, 5.25rem); margin-top: 14px;">${escapeHtml(t.heading)}</h1>
-        <p class="t-editorial" style="font-size: clamp(1.1rem, 1.6vw, 1.45rem); max-width: 56ch; margin: 18px 0 0;">${escapeHtml(t.lead)}</p>
+        <h1 class="t-monumental-h2" style="margin-top: 18px;">${escapeHtml(t.heading)}</h1>
+        <p class="hero-lead-text" style="max-width: 58ch; margin-top: 22px;">${escapeHtml(t.lead)}</p>
       </div>
     </section>
 
@@ -733,9 +814,7 @@ export function renderFilmographyPage(lang, activeRole = 'all', catalog = FILMS,
 
         <div class="filmo-grid-cards" id="filmo-grid-view">
           ${catalog.map((film) => {
-            const watchAttr = film.youtubeId
-              ? `data-youtube-id="${escapeHtml(film.youtubeId)}"`
-              : (film.vimeoId ? `data-vimeo-id="${escapeHtml(film.vimeoId)}"` : '');
+            const watchAttr = renderWatchAttr(film);
             return `
             <article class="filmo-card" data-disciplines="${escapeHtml(film.disciplines.join(','))}">
               <a href="${escapeHtml(routePath(lang, 'film', film.slug))}" class="frame-box ratio-wide">
@@ -795,11 +874,29 @@ export function renderFilmographyPage(lang, activeRole = 'all', catalog = FILMS,
 // --------------------------------------------------------------------------
 // 3. INDIVIDUAL FILM DETAIL PAGE (/en/filmography/[slug] | /lt/filmografija/[slug])
 // --------------------------------------------------------------------------
+function formatDetailHeadline(title) {
+  const clean = String(title || '').trim();
+  const colonIdx = clean.indexOf(':');
+  if (colonIdx > 0 && colonIdx < clean.length - 1) {
+    const head = clean.slice(0, colonIdx + 1);
+    const tail = clean.slice(colonIdx + 1).trim();
+    return `${escapeHtml(head)}<span class="film-detail-h1-sub">${escapeHtml(tail)}</span>`;
+  }
+  const pipeIdx = clean.indexOf('|');
+  if (pipeIdx > 0 && pipeIdx < clean.length - 1) {
+    const head = clean.slice(0, pipeIdx + 1);
+    const tail = clean.slice(pipeIdx + 1).trim();
+    return `${escapeHtml(head)}<span class="film-detail-h1-sub">${escapeHtml(tail)}</span>`;
+  }
+  return escapeHtml(clean);
+}
+
 export function renderFilmDetailPage(lang, film, catalog = FILMS, profile = null) {
   const t = COPY[lang].filmDetail;
   const idx = catalog.findIndex((f) => f.slug === film.slug);
   const prevFilm = catalog[(idx - 1 + catalog.length) % catalog.length] || film;
   const nextFilm = catalog[(idx + 1) % catalog.length] || film;
+  const totalPadded = String(catalog.length).padStart(2, '0');
 
   const movieJsonLd = {
     '@context': 'https://schema.org',
@@ -810,26 +907,45 @@ export function renderFilmDetailPage(lang, film, catalog = FILMS, profile = null
     ? `https://www.youtube.com/watch?v=${encodeURIComponent(film.youtubeId)}`
     : (film.vimeoId ? `https://vimeo.com/${encodeURIComponent(film.vimeoId)}` : '');
 
+  const rolesList = Array.isArray(film.roles?.[lang]) && film.roles[lang].length
+    ? film.roles[lang]
+    : [film.primaryRole[lang]];
+
   const mainHtml = `
-    <section class="page-hero theme-light" style="padding-bottom: 36px;">
+    <div class="film-detail-top">
       <div class="wrap">
-        <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:12px; margin-bottom:24px;">
+        <div class="film-detail-crumb">
           <a href="${escapeHtml(routePath(lang, 'filmography'))}" class="sec-link">${escapeHtml(t.backLink)}</a>
-          <span class="t-mono">${escapeHtml(film.index)} · ${escapeHtml(film.date)} · ${escapeHtml(film.location[lang])}</span>
+          <span>${escapeHtml(film.index)} / ${escapeHtml(totalPadded)}</span>
         </div>
 
-        <h1 class="t-display" style="font-size: clamp(2.4rem, 6.2vw, 5.5rem);">${escapeHtml(film.title)}</h1>
-        <p class="t-editorial" style="font-size: clamp(1.15rem, 1.8vw, 1.55rem); max-width: 58ch; margin: 18px 0 0;">${escapeHtml(film.logline[lang])}</p>
+        <h1 class="film-detail-h1">${formatDetailHeadline(film.title)}</h1>
+
+        <dl class="film-detail-meta-grid">
+          <div class="film-detail-meta-cell">
+            <dt>${escapeHtml(t.labels.year)}</dt>
+            <dd>${escapeHtml(film.date)}</dd>
+          </div>
+          <div class="film-detail-meta-cell">
+            <dt>${escapeHtml(t.labels.location)}</dt>
+            <dd>${escapeHtml(film.location[lang])}</dd>
+          </div>
+          <div class="film-detail-meta-cell">
+            <dt>${escapeHtml(film.music ? t.labels.music : t.labels.roles)}</dt>
+            <dd>${escapeHtml(film.music || film.primaryRole[lang])}</dd>
+          </div>
+          <div class="film-detail-meta-cell">
+            <dt>${escapeHtml(film.imdbId ? t.labels.imdb : t.labels.format)}</dt>
+            <dd>${film.imdbId
+              ? `<a href="${escapeHtml(film.imdbId === 'tt42315532' ? CREATOR.imdbUrl : `https://www.imdb.com/title/${encodeURIComponent(film.imdbId)}/`)}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline; text-underline-offset:4px;">${escapeHtml(film.imdbId)} ↗</a>`
+              : '16:9 · Digital Archive'}</dd>
+          </div>
+        </dl>
       </div>
-    </section>
+    </div>
 
     <section class="player-stage theme-dark">
       <div class="wrap">
-        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; margin-bottom:16px;">
-          <span class="t-mono" style="color: var(--ui-muted);">${escapeHtml(film.primaryRole[lang])}</span>
-          <span class="t-mono" style="color: var(--ui-muted);">${escapeHtml(film.index)} · 16:9</span>
-        </div>
-
         <div class="player-frame ratio-wide" id="film-player-frame">
           <button type="button"
                   class="player-poster-btn"
@@ -845,68 +961,66 @@ export function renderFilmDetailPage(lang, film, catalog = FILMS, profile = null
           </button>
         </div>
 
-        ${watchExternalUrl ? `
-        <div style="display:flex; justify-content:flex-end; padding-top:14px;">
-          <a href="${escapeHtml(watchExternalUrl)}" target="_blank" rel="noopener noreferrer" class="sec-link">${escapeHtml(film.vimeoId && !film.youtubeId ? 'Open on Vimeo ->' : t.openExternal)}</a>
-        </div>` : ''}
+        <div class="player-note-row">
+          <span>${escapeHtml(t.privacyNote)}</span>
+          ${watchExternalUrl ? `
+            <a href="${escapeHtml(watchExternalUrl)}" target="_blank" rel="noopener noreferrer" class="sec-link">
+              ${escapeHtml(film.vimeoId && !film.youtubeId ? 'Open on Vimeo ↗' : t.openExternal)}
+            </a>
+          ` : ''}
+        </div>
       </div>
     </section>
 
-    <section class="band theme-light">
-      <div class="wrap grid-12">
-        <div class="col-1-5">
+    <section class="band theme-dark">
+      <div class="wrap film-credits-split">
+        <div class="film-credits-col">
           <span class="sec-kicker">${escapeHtml(t.creditsHeading)}</span>
-          <dl class="about-facts" style="border-top-color: var(--bg-dark); margin-top: 16px;">
-            <div class="about-fact-row" style="border-bottom-color: var(--line-light);">
-              <dt style="color: var(--accent);">${escapeHtml(t.labels.year)}</dt>
-              <dd style="color: var(--bg-dark);">${escapeHtml(film.date)}</dd>
-            </div>
-            <div class="about-fact-row" style="border-bottom-color: var(--line-light);">
-              <dt style="color: var(--accent);">${escapeHtml(t.labels.location)}</dt>
-              <dd style="color: var(--bg-dark);">${escapeHtml(film.location[lang])}</dd>
-            </div>
-            <div class="about-fact-row" style="border-bottom-color: var(--line-light);">
-              <dt style="color: var(--accent);">${escapeHtml(t.labels.roles)}</dt>
-              <dd style="color: var(--bg-dark);">${escapeHtml(film.roles[lang].join(' · '))}</dd>
-            </div>
-            ${film.music ? `
-              <div class="about-fact-row" style="border-bottom-color: var(--line-light);">
-                <dt style="color: var(--accent);">${escapeHtml(t.labels.music)}</dt>
-                <dd style="color: var(--bg-dark);">${escapeHtml(film.music)}</dd>
-              </div>
-            ` : ''}
-            ${film.award ? `
-              <div class="about-fact-row" style="border-bottom-color: var(--line-light);">
-                <dt style="color: var(--accent);">${escapeHtml(t.labels.award)}</dt>
-                <dd style="color: var(--bg-dark);">${escapeHtml(film.award[lang])}</dd>
-              </div>
-            ` : ''}
-            ${film.imdbId ? `
-              <div class="about-fact-row" style="border-bottom-color: var(--line-light);">
-                <dt style="color: var(--accent);">${escapeHtml(t.labels.imdb)}</dt>
-                <dd style="color: var(--bg-dark);"><a href="${escapeHtml(film.imdbId === 'tt42315532' ? CREATOR.imdbUrl : `https://www.imdb.com/title/${encodeURIComponent(film.imdbId)}/`)}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;">${escapeHtml(film.imdbId)} -></a></dd>
-              </div>
-            ` : ''}
-          </dl>
+          <table class="credits-ledger" style="margin-top: 24px;">
+            <tbody>
+              ${rolesList.map((roleLabel) => `
+                <tr>
+                  <th scope="row">${escapeHtml(roleLabel)}</th>
+                  <td>${escapeHtml(CREATOR.name)}</td>
+                </tr>
+              `).join('')}
+              ${film.music ? `
+                <tr>
+                  <th scope="row">${escapeHtml(t.labels.music)}</th>
+                  <td>${escapeHtml(film.music)}</td>
+                </tr>
+              ` : ''}
+            </tbody>
+          </table>
         </div>
 
-        <div class="col-7-12">
+        <div class="film-credits-col">
           <span class="sec-kicker">${escapeHtml(t.noteHeading)}</span>
-          <p class="t-editorial" style="font-size: clamp(1.35rem, 2.2vw, 2rem); margin: 16px 0 0;">
-            ${escapeHtml(film.editorialNote[lang])}
+          <blockquote class="director-note-serif" style="margin-top: 24px;">
+            “${escapeHtml(film.editorialNote[lang])}”
+          </blockquote>
+          <p style="margin: 24px 0 0; font-size: 1rem; line-height: 1.6; color: var(--ui-muted);">
+            ${escapeHtml(film.logline[lang])}
           </p>
         </div>
       </div>
     </section>
 
+    ${film.award ? `
+      <section class="film-award-band">
+        <div class="wrap film-award-inner">
+          <span class="sec-kicker" style="color: var(--bg-light);">${escapeHtml(t.awardPrefix)} · ${escapeHtml(film.date)}</span>
+          <h2 class="film-award-title">${escapeHtml(film.award[lang])}</h2>
+          <a href="${CREATOR.festivalUrl}" target="_blank" rel="noopener noreferrer" class="sec-link" style="color: var(--bg-light);">${escapeHtml(t.festivalLink)}</a>
+        </div>
+      </section>
+    ` : ''}
+
     ${film.stills && film.stills.length ? `
-      <section class="band theme-muted">
+      <section class="band theme-dark">
         <div class="wrap">
-          <div class="sec-head" style="border-bottom-color: var(--bg-dark);">
-            <div>
-              <span class="sec-kicker">Stills · ${escapeHtml(film.title)}</span>
-              <h2 class="t-h2" style="margin-top: 8px;">${escapeHtml(t.stillsHeading)}</h2>
-            </div>
+          <div class="sec-head">
+            <h2 class="t-monumental-h2">${escapeHtml(t.stillsHeading)}</h2>
             <span class="t-mono">01 — 0${film.stills.length}</span>
           </div>
           <div class="stills-stagger">
@@ -915,7 +1029,7 @@ export function renderFilmDetailPage(lang, film, catalog = FILMS, profile = null
                 <div class="frame-box ${st.ratio}">
                   ${renderResilientImg(st.primary, st.fallback, st.caption[lang], 'loading="lazy" width="1400" height="800"')}
                 </div>
-                <figcaption class="t-mono" style="padding-top: 10px; border-top: 1px solid var(--bg-dark); margin-top: 10px;">
+                <figcaption class="t-mono" style="padding-top: 12px; color: var(--ui-muted);">
                   ${escapeHtml(st.caption[lang])}
                 </figcaption>
               </figure>
@@ -925,16 +1039,18 @@ export function renderFilmDetailPage(lang, film, catalog = FILMS, profile = null
       </section>
     ` : ''}
 
-    <section class="band theme-light" style="padding-block: 36px;">
-      <div class="wrap" style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:16px;">
-        <a href="${escapeHtml(routePath(lang, 'film', prevFilm.slug))}" class="btn-swiss btn-swiss-outline">
-          ${escapeHtml(t.prevWork)}: ${escapeHtml(prevFilm.title)}
+    <nav class="film-prev-next-nav" aria-label="${lang === 'lt' ? 'Kiti filmai' : 'Adjacent films'}">
+      <div class="wrap film-prev-next-grid">
+        <a href="${escapeHtml(routePath(lang, 'film', prevFilm.slug))}" class="film-nav-half">
+          <span class="t-mono" style="color: var(--ui-muted);">← ${escapeHtml(t.prevWork)} · ${escapeHtml(prevFilm.index)}</span>
+          <span class="film-nav-title">${escapeHtml(prevFilm.title)}</span>
         </a>
-        <a href="${escapeHtml(routePath(lang, 'film', nextFilm.slug))}" class="btn-swiss">
-          ${escapeHtml(t.nextWork)}: ${escapeHtml(nextFilm.title)}
+        <a href="${escapeHtml(routePath(lang, 'film', nextFilm.slug))}" class="film-nav-half film-nav-half--next">
+          <span class="t-mono" style="color: var(--ui-muted);">${escapeHtml(t.nextWork)} · ${escapeHtml(nextFilm.index)} →</span>
+          <span class="film-nav-title">${escapeHtml(nextFilm.title)}</span>
         </a>
       </div>
-    </section>
+    </nav>
   `;
 
   return renderShell({
@@ -957,11 +1073,11 @@ export function renderFilmDetailPage(lang, film, catalog = FILMS, profile = null
 export function renderProjectsPage(lang, profile = null, projects = CREATIVE_PROJECTS) {
   const t = COPY[lang].projectsPage;
   const mainHtml = `
-    <section class="page-hero theme-light">
+    <section class="page-hero theme-dark">
       <div class="wrap">
         <span class="sec-kicker">${escapeHtml(t.kicker)}</span>
-        <h1 class="t-display" style="font-size: clamp(2.5rem, 6vw, 5.25rem); margin-top: 14px;">${escapeHtml(t.heading)}</h1>
-        <p class="t-editorial" style="font-size: clamp(1.1rem, 1.6vw, 1.45rem); max-width: 56ch; margin: 18px 0 0;">${escapeHtml(t.lead)}</p>
+        <h1 class="t-monumental-h2" style="margin-top: 18px;">${escapeHtml(t.heading)}</h1>
+        <p class="hero-lead-text" style="max-width: 58ch; margin-top: 22px;">${escapeHtml(t.lead)}</p>
       </div>
     </section>
 
@@ -969,16 +1085,15 @@ export function renderProjectsPage(lang, profile = null, projects = CREATIVE_PRO
       <div class="wrap projects-editorial-grid">
         ${projects.map((proj) => `
           <a href="${escapeHtml(routePath(lang, 'film', proj.slug))}" class="project-piece ${proj.layoutClass}">
-            <div class="frame-box ${proj.ratioClass}">
-              ${renderResilientImg(proj.image.primary, proj.image.fallback, proj.title[lang], 'loading="lazy" width="1400" height="800"')}
-            </div>
-            <div class="project-caption-bar">
-              <div>
-                <span class="t-mono" style="color: var(--accent); margin-right: 10px;">${escapeHtml(proj.index)} · ${escapeHtml(proj.ratioLabel)}</span>
-                <span class="project-caption-title">${escapeHtml(proj.title[lang])}</span>
+            <figure style="margin: 0;">
+              <div class="frame-box ${proj.ratioClass}">
+                ${renderResilientImg(proj.image.primary, proj.image.fallback, proj.title[lang], 'loading="lazy" width="1400" height="800"')}
               </div>
-              <span class="t-mono">${escapeHtml(proj.meta[lang])}</span>
-            </div>
+              <figcaption class="project-figcaption">
+                <span class="project-figcaption-title">${escapeHtml(proj.title[lang])}</span>
+                <span class="t-mono" style="color: var(--accent);">${escapeHtml(proj.index)} · ${escapeHtml(proj.ratioLabel)} · ${escapeHtml(proj.meta[lang])}</span>
+              </figcaption>
+            </figure>
           </a>
         `).join('')}
       </div>
@@ -989,7 +1104,7 @@ export function renderProjectsPage(lang, profile = null, projects = CREATIVE_PRO
         <div class="col-1-8">
           <span class="sec-kicker">${escapeHtml(t.photoBannerTitle)}</span>
           <h2 class="t-h2" style="margin-top: 10px;">portfolio.dominikphotofficial.lt</h2>
-          <p style="margin-top: 14px; max-width: 56ch;">${escapeHtml(t.photoBannerDesc)}</p>
+          <p style="margin-top: 14px; max-width: 56ch; color: var(--ui-muted);">${escapeHtml(t.photoBannerDesc)}</p>
         </div>
         <div class="col-9-12" style="display:flex; justify-content:flex-end;">
           <a href="${CREATOR.photographyUrl}" target="_blank" rel="noopener noreferrer" class="btn-swiss">${escapeHtml(t.photoBannerCta)}</a>
@@ -1020,32 +1135,37 @@ export function renderAboutPage(lang, profile = null) {
   const aboutQuote = (lang === 'lt' ? profile?.quoteLt : profile?.quoteEn) || h.quote;
   const aboutBio = (lang === 'lt' ? profile?.bioLt : profile?.bioEn) || h.bio;
   const mainHtml = `
-    <section class="page-hero theme-light">
+    <section class="page-hero theme-dark">
       <div class="wrap">
         <span class="sec-kicker">${escapeHtml(t.kicker)}</span>
-        <h1 class="t-display" style="font-size: clamp(2.5rem, 6vw, 5.25rem); margin-top: 14px;">${escapeHtml(displayName)}</h1>
-        <p class="t-editorial" style="font-size: clamp(1.1rem, 1.6vw, 1.45rem); max-width: 58ch; margin: 18px 0 0;">${escapeHtml(t.lead)}</p>
+        <h1 class="t-monumental-h2" style="margin-top: 18px;">${escapeHtml(displayName)}</h1>
+        <p class="hero-lead-text" style="max-width: 58ch; margin-top: 22px;">${escapeHtml(t.lead)}</p>
       </div>
     </section>
 
     <section class="band theme-accent">
-      <div class="wrap grid-12">
-        <div class="col-1-5">
+      <div class="wrap about-editorial-grid">
+        <div class="about-portrait-wrap">
           <div class="frame-box ratio-portrait">
-            ${renderResilientImg(aboutPortraitSrc, CREATOR.portrait.fallback, 'Dominik Šuškevič', 'width="1200" height="1500"', '(max-width: 920px) 100vw, 35vw')}
+            ${renderResilientImg(aboutPortraitSrc, CREATOR.portrait.fallback, 'Dominik Šuškevič', 'width="1200" height="1500"', '(max-width: 920px) 100vw, 440px')}
           </div>
         </div>
-        <div class="col-6-12">
+        <div class="about-body-wrap">
           <span class="sec-kicker">${escapeHtml(t.profileTitle)}</span>
-          <blockquote class="about-quote" style="margin-top:14px;">${escapeHtml(aboutQuote)}</blockquote>
-          <p style="max-width:60ch; color:var(--bg-light); margin:0;">${escapeHtml(aboutBio)}</p>
-          <dl class="about-facts">
-            ${h.facts.map((fact) => `
-              <div class="about-fact-row">
-                <dt>${escapeHtml(fact.label)}</dt>
-                <dd>${escapeHtml(fact.value)}</dd>
-              </div>
-            `).join('')}
+          <blockquote class="about-quote">${escapeHtml(aboutQuote)}</blockquote>
+          <p class="about-bio-copy">${escapeHtml(aboutBio)}</p>
+          <dl class="about-facts-2col">
+            ${h.facts.map((fact) => {
+              const isImdb = fact.label.toUpperCase() === 'IMDb'.toUpperCase();
+              return `
+                <div class="about-facts-2col-cell">
+                  <dt>${escapeHtml(fact.label)}</dt>
+                  <dd>${isImdb
+                    ? `<a href="${CREATOR.imdbUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline; text-underline-offset:4px;">${escapeHtml(fact.value)} ↗</a>`
+                    : escapeHtml(fact.value)}</dd>
+                </div>
+              `;
+            }).join('')}
           </dl>
         </div>
       </div>
@@ -1053,7 +1173,7 @@ export function renderAboutPage(lang, profile = null) {
 
     <section class="band theme-light">
       <div class="wrap">
-        <div class="sec-head">
+        <div class="sec-head sec-head--ruled">
           <div>
             <span class="sec-kicker">2026</span>
             <h2 class="t-h2" style="margin-top: 8px;">${escapeHtml(t.awardsTitle)}</h2>
@@ -1074,19 +1194,17 @@ export function renderAboutPage(lang, profile = null) {
 
     <section class="band theme-muted">
       <div class="wrap">
-        <div class="sec-head" style="border-bottom-color: var(--bg-dark);">
-          <div>
-            <span class="sec-kicker">${escapeHtml(t.collabTitle)}</span>
-            <h2 class="t-h2" style="margin-top: 8px;">${escapeHtml(t.collabTitle)}</h2>
-          </div>
+        <div class="sec-head">
+          <h2 class="t-monumental-h2">${escapeHtml(t.collabTitle)}</h2>
+          <span class="t-mono">01 — 0${t.guarantees.length}</span>
         </div>
-        <div class="grid-12">
-          ${t.guarantees.map((g, i) => `
-            <div class="${i % 2 === 0 ? 'col-1-6' : 'col-7-12'}" style="border-top:1px solid var(--bg-dark); padding-top:18px; margin-bottom:18px;">
-              <span class="t-mono" style="color:var(--accent);">${escapeHtml(g.num)}</span>
-              <h3 class="t-h3" style="margin:8px 0;">${escapeHtml(g.title)}</h3>
-              <p style="margin:0;">${escapeHtml(g.desc)}</p>
-            </div>
+        <div class="terms-grid">
+          ${t.guarantees.map((g) => `
+            <article class="term-card">
+              <div class="term-num">${escapeHtml(g.num)}</div>
+              <h3 class="term-title">${escapeHtml(g.title)}</h3>
+              <p class="term-desc">${escapeHtml(g.desc)}</p>
+            </article>
           `).join('')}
         </div>
       </div>
@@ -1113,11 +1231,11 @@ export function renderContactPage(lang, profile = null) {
   const f = t.labels;
   const contactEmail = profile?.publicContactEmail || CREATOR.email;
   const mainHtml = `
-    <section class="page-hero theme-light">
+    <section class="page-hero theme-dark">
       <div class="wrap">
         <span class="sec-kicker">${escapeHtml(t.kicker)}</span>
-        <h1 class="t-display" style="font-size: clamp(2.5rem, 6vw, 5.25rem); margin-top: 14px;">${escapeHtml(t.heading)}</h1>
-        <p class="t-editorial" style="font-size: clamp(1.1rem, 1.6vw, 1.45rem); max-width: 58ch; margin: 18px 0 0;">${escapeHtml(t.lead)}</p>
+        <h1 class="t-monumental-h2" style="margin-top: 18px;">${escapeHtml(t.heading)}</h1>
+        <p class="hero-lead-text" style="max-width: 58ch; margin-top: 22px;">${escapeHtml(t.lead)}</p>
       </div>
     </section>
 
@@ -1132,15 +1250,15 @@ export function renderContactPage(lang, profile = null) {
             </div>
             <div class="about-fact-row" style="border-bottom-color: var(--line-light);">
               <dt style="color: var(--accent);">Telegram</dt>
-              <dd style="color: var(--bg-dark);"><a href="${CREATOR.telegramUrl}" target="_blank" rel="noopener noreferrer">${CREATOR.telegramHandle} -></a></dd>
+              <dd style="color: var(--bg-dark);"><a href="${CREATOR.telegramUrl}" target="_blank" rel="noopener noreferrer">${CREATOR.telegramHandle} ↗</a></dd>
             </div>
             <div class="about-fact-row" style="border-bottom-color: var(--line-light);">
               <dt style="color: var(--accent);">Instagram</dt>
-              <dd style="color: var(--bg-dark);"><a href="${CREATOR.instagramUrl}" target="_blank" rel="noopener noreferrer">${CREATOR.instagramHandle} -></a></dd>
+              <dd style="color: var(--bg-dark);"><a href="${CREATOR.instagramUrl}" target="_blank" rel="noopener noreferrer">${CREATOR.instagramHandle} ↗</a></dd>
             </div>
             <div class="about-fact-row" style="border-bottom-color: var(--line-light);">
               <dt style="color: var(--accent);">Stills</dt>
-              <dd style="color: var(--bg-dark);"><a href="${CREATOR.photographyUrl}" target="_blank" rel="noopener noreferrer">portfolio.dominikphotofficial.lt -></a></dd>
+              <dd style="color: var(--bg-dark);"><a href="${CREATOR.photographyUrl}" target="_blank" rel="noopener noreferrer">portfolio.dominikphotofficial.lt ↗</a></dd>
             </div>
           </dl>
         </div>
@@ -1293,14 +1411,14 @@ export function renderLegalPage(lang, kind, profile = null) {
     description: title,
     profile,
     mainHtml: `
-      <section class="page-hero theme-light">
+      <section class="page-hero theme-dark">
         <div class="wrap">
           <span class="sec-kicker">DP FILMS · 2026</span>
-          <h1 class="t-display" style="font-size: clamp(2.2rem, 5vw, 4.25rem); margin-top: 14px;">${escapeHtml(title)}</h1>
+          <h1 class="t-monumental-h2" style="margin-top: 18px;">${escapeHtml(title)}</h1>
         </div>
       </section>
       <section class="band theme-light">
-        <div class="wrap" style="max-width: 72ch;">
+        <div class="wrap" style="max-width: 72ch; font-size: 1.0625rem; line-height: 1.65;">
           ${content}
         </div>
       </section>
@@ -1317,11 +1435,11 @@ export function render404Page(lang = 'en', profile = null) {
     description: t.body,
     profile,
     mainHtml: `
-      <section class="page-hero theme-light" style="min-height: 55vh; display:flex; align-items:center;">
+      <section class="page-hero theme-dark" style="min-height: 55vh; display:flex; align-items:center;">
         <div class="wrap">
           <span class="sec-kicker">${escapeHtml(t.kicker)}</span>
-          <h1 class="t-display" style="font-size: clamp(2.5rem, 6vw, 5rem); margin-top: 14px;">${escapeHtml(t.heading)}</h1>
-          <p style="margin: 18px 0 28px; max-width: 52ch;">${escapeHtml(t.body)}</p>
+          <h1 class="t-monumental-h2" style="margin-top: 18px;">${escapeHtml(t.heading)}</h1>
+          <p class="hero-lead-text" style="margin: 22px 0 32px; max-width: 52ch;">${escapeHtml(t.body)}</p>
           <a href="${escapeHtml(routePath(lang, 'home'))}" class="btn-swiss">${escapeHtml(t.cta)}</a>
         </div>
       </section>

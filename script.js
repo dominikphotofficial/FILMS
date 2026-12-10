@@ -129,10 +129,16 @@ function initHomeFilmographyIndex() {
 
   const rows = Array.from(list.querySelectorAll('.filmo-row'));
   const previewImg = document.getElementById('pinned-preview-img');
+  const previewNum = document.getElementById('pinned-preview-num');
+  const previewYt = document.getElementById('pinned-preview-yt');
+  const previewTitle = document.getElementById('pinned-preview-title');
   const previewRole = document.getElementById('pinned-preview-role');
   const previewYear = document.getElementById('pinned-preview-year');
+  const previewLocationYear = document.getElementById('pinned-preview-location-year');
   const previewLogline = document.getElementById('pinned-preview-logline');
   const previewLink = document.getElementById('pinned-preview-link');
+  const previewPlayBtn = document.getElementById('pinned-preview-play');
+  const viewingPrefix = previewNum?.textContent?.split('·')[0]?.trim() || (currentLang === 'lt' ? 'Dabar rodomas' : 'Now viewing');
 
   const activateRow = (row) => {
     if (!row) return;
@@ -144,16 +150,41 @@ function initHomeFilmographyIndex() {
 
     const poster = row.dataset.poster || '';
     const fallback = row.dataset.fallback || poster;
+    const num = row.dataset.num || '01';
     const title = row.dataset.title || '';
     const role = row.dataset.role || '';
     const year = row.dataset.year || '';
+    const place = row.dataset.place || '';
+    const ytId = row.dataset.youtubeId || '';
+    const vimeoId = row.dataset.vimeoId || '';
     const logline = row.dataset.logline || '';
     const href = row.dataset.href || '#';
 
+    if (previewNum) previewNum.textContent = `${viewingPrefix} · ${num}`;
+    if (previewYt) previewYt.textContent = ytId ? `youtube/${ytId}` : (vimeoId ? `vimeo/${vimeoId}` : 'ARCHIVE');
+    if (previewTitle) previewTitle.textContent = title;
     if (previewRole) previewRole.textContent = role;
     if (previewYear) previewYear.textContent = year;
+    if (previewLocationYear) previewLocationYear.textContent = place ? `${place} · ${year}` : year;
     if (previewLogline) previewLogline.textContent = logline;
     if (previewLink) previewLink.setAttribute('href', href);
+
+    if (previewPlayBtn) {
+      previewPlayBtn.setAttribute('data-film-title', title);
+      if (ytId) {
+        previewPlayBtn.setAttribute('data-youtube-id', ytId);
+        previewPlayBtn.removeAttribute('data-vimeo-id');
+        previewPlayBtn.hidden = false;
+      } else if (vimeoId) {
+        previewPlayBtn.setAttribute('data-vimeo-id', vimeoId);
+        previewPlayBtn.removeAttribute('data-youtube-id');
+        previewPlayBtn.hidden = false;
+      } else {
+        previewPlayBtn.removeAttribute('data-youtube-id');
+        previewPlayBtn.removeAttribute('data-vimeo-id');
+        previewPlayBtn.hidden = true;
+      }
+    }
 
     if (previewImg && poster && previewImg.getAttribute('src') !== poster) {
       previewImg.dataset.fbApplied = '';
@@ -222,10 +253,14 @@ function initDisciplinesAccordion() {
       items.forEach((other) => {
         other.classList.remove('is-open');
         other.querySelector('.discipline-trigger')?.setAttribute('aria-expanded', 'false');
+        const otherPlus = other.querySelector('.discipline-plus');
+        if (otherPlus) otherPlus.textContent = '+';
       });
       if (!isOpen) {
         item.classList.add('is-open');
         trigger.setAttribute('aria-expanded', 'true');
+        const plus = item.querySelector('.discipline-plus');
+        if (plus) plus.textContent = '−';
       }
     });
   });
