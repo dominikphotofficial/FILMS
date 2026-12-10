@@ -372,11 +372,11 @@ app.get(['/lt', '/lt/', '/lt/index.html'], async (req, res) => {
 
 app.get(['/en/filmography', '/en/filmography/'], async (req, res) => {
   const { films, profile } = await getLiveCmsState();
-  res.type('html').send(renderFilmographyPage('en', String(req.query.role || 'all'), films, profile));
+  res.type('html').send(renderFilmographyPage('en', String(req.query.role || 'all'), films, profile, String(req.query.year || 'all')));
 });
 app.get(['/lt/filmografija', '/lt/filmografija/'], async (req, res) => {
   const { films, profile } = await getLiveCmsState();
-  res.type('html').send(renderFilmographyPage('lt', String(req.query.role || 'all'), films, profile));
+  res.type('html').send(renderFilmographyPage('lt', String(req.query.role || 'all'), films, profile, String(req.query.year || 'all')));
 });
 
 app.get('/en/filmography/:slug', async (req, res) => {
