@@ -222,7 +222,8 @@ export const COPY = {
         consentAnd: 'and',
         submit: 'Send Application',
         successTitle: 'Application Received',
-        successBody: 'Thank you. Your submission has been recorded and delivered for review.'
+        successBody: 'Thank you. Your submission has been recorded and delivered for review.',
+        sendAnother: 'Send Another Brief'
       }
     },
     notFound: {
@@ -593,7 +594,8 @@ export const COPY = {
         consentAnd: 'ir',
         submit: 'Siųsti paraišką',
         successTitle: 'Paraiška gauta',
-        successBody: 'Ačiū. Jūsų paraiška sėkmingai išsaugota ir perduota peržiūrai.'
+        successBody: 'Ačiū. Jūsų paraiška sėkmingai išsaugota ir perduota peržiūrai.',
+        sendAnother: 'Siųsti dar vieną užklausą'
       }
     },
     notFound: {

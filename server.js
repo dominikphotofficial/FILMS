@@ -118,6 +118,15 @@ function decodeFirestoreDoc(docJson) {
   return out;
 }
 
+let lastCmsSyncMeta = {
+  lastAttemptIso: null,
+  source: 'static-fallback',
+  filmsStatus: null,
+  projectsStatus: null,
+  siteContentStatus: null,
+  error: null
+};
+
 async function queryPublishedCollection(baseDocUrl, collectionId, signal, limitCount = 100) {
   const res = await fetch(`${baseDocUrl}:runQuery`, {
     method: 'POST',
@@ -137,12 +146,19 @@ async function queryPublishedCollection(baseDocUrl, collectionId, signal, limitC
       }
     })
   });
-  if (!res.ok) return [];
+  if (!res.ok) {
+    return { docs: [], status: res.status };
+  }
   const entries = await res.json();
-  if (!Array.isArray(entries)) return [];
-  return entries
-    .map((item) => (item?.document ? decodeFirestoreDoc(item.document) : null))
-    .filter(Boolean);
+  if (!Array.isArray(entries)) {
+    return { docs: [], status: res.status };
+  }
+  return {
+    docs: entries
+      .map((item) => (item?.document ? decodeFirestoreDoc(item.document) : null))
+      .filter(Boolean),
+    status: res.status
+  };
 }
 
 async function getLiveCmsState() {
@@ -158,37 +174,56 @@ async function getLiveCmsState() {
   let films = FILMS;
   let projects = CREATIVE_PROJECTS;
   let profile = null;
+  const dbId = firebaseConfig.firestoreDatabaseId || '(default)';
+  const base = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(firebaseConfig.projectId)}/databases/${encodeURIComponent(dbId)}/documents`;
+
+  const syncMeta = {
+    lastAttemptIso: new Date().toISOString(),
+    source: 'static-fallback',
+    filmsStatus: null,
+    projectsStatus: null,
+    siteContentStatus: null,
+    error: null
+  };
 
   try {
-    const dbId = firebaseConfig.firestoreDatabaseId || '(default)';
-    const base = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(firebaseConfig.projectId)}/databases/${encodeURIComponent(dbId)}/documents`;
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 1800);
 
-    const [filmDocs, projectDocs, aboutRes] = await Promise.all([
+    const [filmResult, projectResult, aboutRes] = await Promise.all([
       queryPublishedCollection(base, 'films', controller.signal, 100),
       queryPublishedCollection(base, 'projects', controller.signal, 50),
       fetch(`${base}/siteContent/about`, { signal: controller.signal })
     ]);
     clearTimeout(timer);
 
-    if (filmDocs.length > 0) {
-      films = mergeCatalogFilms(filmDocs);
+    syncMeta.filmsStatus = filmResult.status;
+    syncMeta.projectsStatus = projectResult.status;
+    syncMeta.siteContentStatus = aboutRes.status;
+
+    if (filmResult.docs.length > 0) {
+      films = mergeCatalogFilms(filmResult.docs);
+      syncMeta.source = 'firestore';
     }
 
-    if (projectDocs.length > 0) {
-      projects = mergeCmsProjects(projectDocs);
+    if (projectResult.docs.length > 0) {
+      projects = mergeCmsProjects(projectResult.docs);
+      syncMeta.source = 'firestore';
     }
 
     if (aboutRes.ok) {
       const pJson = await aboutRes.json();
       const decoded = decodeFirestoreDoc(pJson);
-      if (decoded) profile = decoded;
+      if (decoded) {
+        profile = decoded;
+        syncMeta.source = 'firestore';
+      }
     }
-  } catch {
-    // Graceful fallback to verified static catalog on timeout or empty collection
+  } catch (err) {
+    syncMeta.error = err?.message || 'Firestore REST timeout or network failure';
   }
 
+  lastCmsSyncMeta = syncMeta;
   cmsCache = {
     expiresAt: now + 30000,
     films,
@@ -199,42 +234,209 @@ async function getLiveCmsState() {
   return { films, projects, profile };
 }
 
+async function verifyAdminBearer(req) {
+  const authHeader = String(req.headers.authorization || '');
+  const idToken = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
+  if (!idToken) {
+    return { ok: false, status: 401, error: 'Missing Bearer token' };
+  }
+
+  const lookupRes = await fetch(
+    `https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${encodeURIComponent(firebaseConfig.apiKey)}`,
+    {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ idToken })
+    }
+  );
+
+  if (!lookupRes.ok) {
+    return { ok: false, status: 401, error: 'Invalid Firebase token' };
+  }
+
+  const lookupJson = await lookupRes.json();
+  const user = Array.isArray(lookupJson.users) ? lookupJson.users[0] : null;
+  if (!user || !user.emailVerified || !isAuthorizedAdminEmail(user.email)) {
+    return { ok: false, status: 403, error: 'Unauthorized account' };
+  }
+
+  return { ok: true, user };
+}
+
 // ==========================================================================
-// Verified Admin CMS Cache Revalidation Endpoint (Firebase ID Token Verified)
+// System Diagnostics Endpoint (Non-PII Live Infrastructure Check)
+// ==========================================================================
+app.get('/api/diagnostics', async (req, res) => {
+  const startedAt = Date.now();
+  const dbId = firebaseConfig.firestoreDatabaseId || '(default)';
+  const base = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(firebaseConfig.projectId)}/databases/${encodeURIComponent(dbId)}/documents`;
+
+  const probeEndpoint = async (url, options = {}) => {
+    const t0 = Date.now();
+    const controller = new AbortController();
+    const timer = setTimeout(() => controller.abort(), 3500);
+    try {
+      const r = await fetch(url, { ...options, signal: controller.signal });
+      clearTimeout(timer);
+      const bodyText = await r.text();
+      let statusReason = '';
+      try {
+        const parsed = JSON.parse(bodyText);
+        const first = Array.isArray(parsed) ? parsed[0] : parsed;
+        statusReason = first?.error?.status || first?.error?.message || '';
+      } catch {
+        statusReason = '';
+      }
+      return {
+        ok: r.ok,
+        httpStatus: r.status,
+        ms: Date.now() - t0,
+        reason: statusReason
+      };
+    } catch (err) {
+      clearTimeout(timer);
+      return {
+        ok: false,
+        httpStatus: 0,
+        ms: Date.now() - t0,
+        reason: err?.message || 'Network/Timeout error'
+      };
+    }
+  };
+
+  const [connProbe, filmsProbe, projectsProbe, siteContentProbe] = await Promise.all([
+    probeEndpoint(`${base}/test/connection`),
+    probeEndpoint(`${base}:runQuery`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        structuredQuery: {
+          from: [{ collectionId: 'films' }],
+          where: { fieldFilter: { field: { fieldPath: 'published' }, op: 'EQUAL', value: { booleanValue: true } } },
+          limit: 1
+        }
+      })
+    }),
+    probeEndpoint(`${base}:runQuery`, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        structuredQuery: {
+          from: [{ collectionId: 'projects' }],
+          where: { fieldFilter: { field: { fieldPath: 'published' }, op: 'EQUAL', value: { booleanValue: true } } },
+          limit: 1
+        }
+      })
+    }),
+    probeEndpoint(`${base}/siteContent/about`)
+  ]);
+
+  let fallbackQueueCount = 0;
+  let fallbackWritable = false;
+  try {
+    fallbackQueueCount = getSubmissions().length;
+    fs.accessSync(SUBMISSIONS_FILE, fs.constants.W_OK);
+    fallbackWritable = true;
+  } catch {
+    fallbackWritable = false;
+  }
+
+  res.setHeader('Cache-Control', 'no-store');
+  return res.status(200).json({
+    ok: true,
+    checkedAtIso: new Date().toISOString(),
+    totalMs: Date.now() - startedAt,
+    server: {
+      nodeVersion: process.version,
+      uptimeSec: Math.round(process.uptime()),
+      cmsSync: lastCmsSyncMeta,
+      fallbackStore: {
+        writable: fallbackWritable,
+        queuedCount: fallbackQueueCount
+      }
+    },
+    firebase: {
+      projectId: firebaseConfig.projectId,
+      databaseId: dbId,
+      authDomain: firebaseConfig.authDomain,
+      storageBucket: firebaseConfig.storageBucket,
+      publicRestProbes: {
+        testConnection: connProbe,
+        filmsPublishedQuery: filmsProbe,
+        projectsPublishedQuery: projectsProbe,
+        siteContentAbout: siteContentProbe
+      }
+    }
+  });
+});
+
+// ==========================================================================
+// Verified Admin CMS Cache Revalidation, Fallback Queue & Rules Bundle
 // ==========================================================================
 app.post('/api/cms/revalidate', async (req, res) => {
   try {
-    const authHeader = String(req.headers.authorization || '');
-    const idToken = authHeader.startsWith('Bearer ') ? authHeader.slice(7).trim() : '';
-    if (!idToken) {
-      return res.status(401).json({ success: false, error: 'Missing Bearer token' });
-    }
-
-    const lookupRes = await fetch(
-      `https://identitytoolkit.googleapis.com/v1/accounts:lookup?key=${encodeURIComponent(firebaseConfig.apiKey)}`,
-      {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ idToken })
-      }
-    );
-
-    if (!lookupRes.ok) {
-      return res.status(401).json({ success: false, error: 'Invalid Firebase token' });
-    }
-
-    const lookupJson = await lookupRes.json();
-    const user = Array.isArray(lookupJson.users) ? lookupJson.users[0] : null;
-    if (!user || !user.emailVerified || !isAuthorizedAdminEmail(user.email)) {
-      return res.status(403).json({ success: false, error: 'Unauthorized account' });
+    const authCheck = await verifyAdminBearer(req);
+    if (!authCheck.ok) {
+      return res.status(authCheck.status).json({ success: false, error: authCheck.error });
     }
 
     clearCmsCache();
     await getLiveCmsState();
-    return res.status(200).json({ success: true, revalidated: true });
+    return res.status(200).json({ success: true, revalidated: true, syncMeta: lastCmsSyncMeta });
   } catch (err) {
     console.error('[CMS] Revalidate error:', err);
     return res.status(500).json({ success: false, error: 'Failed to revalidate cache' });
+  }
+});
+
+app.get('/api/cms/fallback-submissions', async (req, res) => {
+  try {
+    const authCheck = await verifyAdminBearer(req);
+    if (!authCheck.ok) {
+      return res.status(authCheck.status).json({ success: false, error: authCheck.error });
+    }
+    res.setHeader('Cache-Control', 'no-store');
+    return res.status(200).json({ success: true, items: getSubmissions() });
+  } catch (err) {
+    console.error('[CMS] Fallback list error:', err);
+    return res.status(500).json({ success: false, error: 'Failed to read fallback submissions' });
+  }
+});
+
+app.delete('/api/cms/fallback-submissions/:id', async (req, res) => {
+  try {
+    const authCheck = await verifyAdminBearer(req);
+    if (!authCheck.ok) {
+      return res.status(authCheck.status).json({ success: false, error: authCheck.error });
+    }
+    const targetId = String(req.params.id || '').trim();
+    const list = getSubmissions();
+    const next = list.filter((item) => item.id !== targetId);
+    saveSubmissions(next);
+    return res.status(200).json({ success: true, remaining: next.length });
+  } catch (err) {
+    console.error('[CMS] Fallback delete error:', err);
+    return res.status(500).json({ success: false, error: 'Failed to remove fallback submission' });
+  }
+});
+
+app.get('/api/cms/rules-bundle', async (req, res) => {
+  try {
+    const authCheck = await verifyAdminBearer(req);
+    if (!authCheck.ok) {
+      return res.status(authCheck.status).json({ success: false, error: authCheck.error });
+    }
+    const firestoreRules = fs.existsSync(path.join(__dirname, 'firestore.rules'))
+      ? fs.readFileSync(path.join(__dirname, 'firestore.rules'), 'utf-8')
+      : '';
+    const storageRules = fs.existsSync(path.join(__dirname, 'storage.rules'))
+      ? fs.readFileSync(path.join(__dirname, 'storage.rules'), 'utf-8')
+      : '';
+    res.setHeader('Cache-Control', 'no-store');
+    return res.status(200).json({ success: true, firestoreRules, storageRules });
+  } catch (err) {
+    console.error('[CMS] Rules bundle error:', err);
+    return res.status(500).json({ success: false, error: 'Failed to load rules bundle' });
   }
 });
 
@@ -263,6 +465,7 @@ app.post('/api/submit-proposal', (req, res) => {
       name,
       country: String(body.country || 'Global').trim().slice(0, 120),
       role: String(body.role || 'Other').trim().slice(0, 80),
+      category: String(body.category || 'Crew').trim().slice(0, 40),
       type: String(body.type || 'Join the Film Team').trim().slice(0, 80),
       contactType: String(body.contactType || 'Email').trim().slice(0, 40),
       handle,
@@ -270,16 +473,28 @@ app.post('/api/submit-proposal', (req, res) => {
       message,
       status: 'new',
       unread: true,
+      notes: '',
       lang: body.lang === 'lt' ? 'lt' : 'en',
       fileName: body.fileName ? String(body.fileName).slice(0, 255) : null,
       fileSizeBytes: typeof body.fileSizeBytes === 'number' ? body.fileSizeBytes : null,
+      fileMimeType: body.fileMimeType ? String(body.fileMimeType).slice(0, 120) : null,
       storagePath: body.storagePath ? String(body.storagePath).slice(0, 500) : null,
       emailNotificationQueued: Boolean(body.emailNotificationQueued),
+      firestoreError: body.firestoreError ? String(body.firestoreError).slice(0, 400) : null,
+      mailError: body.mailError ? String(body.mailError).slice(0, 400) : null,
+      storageError: body.storageError ? String(body.storageError).slice(0, 400) : null,
+      diagnosticStage: body.diagnosticStage ? String(body.diagnosticStage).slice(0, 80) : 'api-fallback',
       createdAtIso: new Date().toISOString()
     };
 
     submissions.unshift(newSubmission);
-    saveSubmissions(submissions.slice(0, 500));
+    const savedOk = saveSubmissions(submissions.slice(0, 500));
+    if (!savedOk) {
+      return res.status(500).json({
+        success: false,
+        error: 'Failed to write fallback submissions file on server'
+      });
+    }
 
     return res.status(200).json({
       success: true,

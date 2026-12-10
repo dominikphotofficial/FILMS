@@ -1497,8 +1497,10 @@ export function renderContactPage(lang, profile = null) {
             <span class="sec-kicker">OK · 200</span>
             <h2 class="t-h2" style="color: var(--bg-light);">${escapeHtml(f.successTitle)}</h2>
             <p id="form-success-desc" style="margin:0; color:var(--bg-light);">${escapeHtml(f.successBody)}</p>
-            <div>
+            <div id="form-success-diag" class="t-mono" style="font-size:0.75rem; color:rgba(241,240,235,0.85); border-top:1px solid rgba(241,240,235,0.28); padding-top:12px; display:none;"></div>
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
               <a href="${escapeHtml(routePath(lang, 'filmography'))}" class="btn-swiss">${escapeHtml(COPY[lang].nav.filmography)}</a>
+              <button type="button" id="btn-reset-form" class="btn-mono-outline">${escapeHtml(f.sendAnother)}</button>
             </div>
           </div>
         </div>

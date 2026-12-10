@@ -8,6 +8,7 @@ import {
   collection,
   doc,
   getDocFromServer,
+  setDoc,
   writeBatch,
   serverTimestamp
 } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js';
@@ -42,7 +43,15 @@ try {
   (async function testConnection() {
     try {
       await getDocFromServer(doc(db, 'test', 'connection'));
+      window.__DP_FIREBASE_STATUS__ = { ok: true, projectId: firebaseConfig.projectId, databaseId: firebaseConfig.firestoreDatabaseId || '(default)' };
     } catch (error) {
+      window.__DP_FIREBASE_STATUS__ = {
+        ok: false,
+        code: error?.code || 'unknown',
+        message: error instanceof Error ? error.message : String(error),
+        projectId: firebaseConfig.projectId,
+        databaseId: firebaseConfig.firestoreDatabaseId || '(default)'
+      };
       if (error instanceof Error && error.message.includes('the client is offline')) {
         console.error('[DP FILMS] Please check your Firebase configuration.');
       }
@@ -50,6 +59,7 @@ try {
   })();
 } catch (err) {
   console.error('[DP FILMS] Firebase init error:', err);
+  window.__DP_FIREBASE_STATUS__ = { ok: false, code: 'init-error', message: err?.message || String(err) };
 }
 
 function escapeHtml(str) {
@@ -639,6 +649,8 @@ function initSubmissionForm() {
   const alertBox = document.getElementById('form-alert-box');
   const successCard = document.getElementById('form-success-card');
   const successDesc = document.getElementById('form-success-desc');
+  const successDiag = document.getElementById('form-success-diag');
+  const resetBtn = document.getElementById('btn-reset-form');
   const fileInput = document.getElementById('input-file');
   const fileDropZone = document.getElementById('file-drop-zone');
   const fileSelectedRow = document.getElementById('file-selected-badge');
@@ -648,6 +660,44 @@ function initSubmissionForm() {
   const progressBar = document.getElementById('upload-progress-bar');
 
   let currentFile = null;
+  let bypassCooldownOnce = false;
+
+  const urlParams = new URLSearchParams(window.location.search);
+  const diagMode = urlParams.get('diag') === '1' || urlParams.get('test') === '1';
+
+  const resetFormView = () => {
+    form.reset();
+    currentFile = null;
+    if (fileInput) fileInput.value = '';
+    if (fileSelectedRow) fileSelectedRow.style.display = 'none';
+    if (progressBox) progressBox.style.display = 'none';
+    if (progressBar) progressBar.style.width = '0%';
+    if (successCard) {
+      successCard.classList.remove('visible');
+      successCard.style.display = 'none';
+    }
+    if (successDiag) {
+      successDiag.style.display = 'none';
+      successDiag.textContent = '';
+    }
+    form.style.display = 'flex';
+  };
+
+  resetBtn?.addEventListener('click', () => {
+    bypassCooldownOnce = true;
+    resetFormView();
+  });
+
+  if (diagMode) {
+    const nameEl = form.elements['name'];
+    const countryEl = form.elements['country'];
+    const handleEl = form.elements['handle'];
+    const msgEl = form.elements['message'];
+    if (nameEl && !nameEl.value) nameEl.value = '[TEST] Diagnostic Applicant';
+    if (countryEl && !countryEl.value) countryEl.value = 'Lithuania';
+    if (handleEl && !handleEl.value) handleEl.value = 'test-diag@dominikphotofficial.lt';
+    if (msgEl && !msgEl.value) msgEl.value = '[TEST] End-to-end diagnostic proposal check.';
+  }
 
   const clearAlert = () => {
     if (alertBox) {
@@ -656,27 +706,42 @@ function initSubmissionForm() {
     }
   };
 
-  const showAlert = (msg, canRetry = false) => {
+  const showAlert = (msg, { canRetry = false, allowBypassCooldown = false, diagDetail = null } = {}) => {
     if (!alertBox) return;
-    if (canRetry) {
-      alertBox.innerHTML = `
-        <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;">
-          <div style="flex:1;">
-            <strong>${currentLang === 'lt' ? 'Nepavyko išsiųsti paraiškos' : 'Submission failed'}</strong>
-            <div style="margin-top:4px;">${escapeHtml(msg)}</div>
-          </div>
-          <button type="button" id="btn-alert-retry" class="btn-swiss">
-            ${currentLang === 'lt' ? 'Bandyti dar kartą' : 'Retry'}
-          </button>
+    const diagHtml = diagDetail
+      ? `<details style="margin-top:10px;padding-top:8px;border-top:1px solid rgba(17,19,19,0.25);">
+           <summary class="t-mono" style="cursor:pointer;font-size:0.75rem;">${currentLang === 'lt' ? 'Techninė diagnostika' : 'Technical diagnostics'}</summary>
+           <pre style="margin:8px 0 0;font-family:var(--font-mono);font-size:0.72rem;white-space:pre-wrap;word-break:break-word;">${escapeHtml(JSON.stringify(diagDetail, null, 2))}</pre>
+         </details>`
+      : '';
+
+    alertBox.innerHTML = `
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;">
+        <div style="flex:1;min-width:220px;">
+          <strong>${currentLang === 'lt' ? 'Pranešimas' : 'Notice'}</strong>
+          <div style="margin-top:4px;">${escapeHtml(msg)}</div>
+          ${diagHtml}
         </div>
-      `;
-      document.getElementById('btn-alert-retry')?.addEventListener('click', () => {
-        clearAlert();
-        form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
-      });
-    } else {
-      alertBox.innerHTML = `<div>${escapeHtml(msg)}</div>`;
-    }
+        ${(canRetry || allowBypassCooldown) ? `
+          <div style="display:flex;gap:8px;flex-wrap:wrap;">
+            ${allowBypassCooldown ? `<button type="button" id="btn-alert-bypass" class="btn-swiss">${currentLang === 'lt' ? 'Siųsti vis tiek' : 'Send anyway'}</button>` : ''}
+            ${canRetry ? `<button type="button" id="btn-alert-retry" class="btn-swiss">${currentLang === 'lt' ? 'Bandyti dar kartą' : 'Retry'}</button>` : ''}
+          </div>
+        ` : ''}
+      </div>
+    `;
+
+    document.getElementById('btn-alert-retry')?.addEventListener('click', () => {
+      bypassCooldownOnce = true;
+      clearAlert();
+      form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+    });
+    document.getElementById('btn-alert-bypass')?.addEventListener('click', () => {
+      bypassCooldownOnce = true;
+      clearAlert();
+      form.requestSubmit ? form.requestSubmit() : form.dispatchEvent(new Event('submit', { cancelable: true, bubbles: true }));
+    });
+
     alertBox.style.display = 'block';
     alertBox.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'nearest' });
   };
@@ -688,6 +753,12 @@ function initSubmissionForm() {
       showAlert(currentLang === 'lt'
         ? 'Leidžiami tik .pdf, .doc, .docx arba .txt failai.'
         : 'Only .pdf, .doc, .docx, or .txt files are allowed.');
+      return;
+    }
+    if (file.size === 0) {
+      showAlert(currentLang === 'lt'
+        ? 'Pasirinktas failas yra tuščias (0 B). Pasirinkite kitą failą.'
+        : 'The selected file is empty (0 B). Please attach a valid document.');
       return;
     }
     if (file.size > 25 * 1024 * 1024) {
@@ -749,16 +820,6 @@ function initSubmissionForm() {
       return;
     }
 
-    const lastSubmit = localStorage.getItem('dp_last_submit_ts');
-    const now = Date.now();
-    if (lastSubmit && now - parseInt(lastSubmit, 10) < 45000) {
-      const waitSec = Math.ceil((45000 - (now - parseInt(lastSubmit, 10))) / 1000);
-      showAlert(currentLang === 'lt'
-        ? `Prašome palaukti ${waitSec} s prieš siunčiant kitą užklausą.`
-        : `Please wait ${waitSec}s before sending another submission.`);
-      return;
-    }
-
     const name = (form.elements['name']?.value?.trim() || '').slice(0, 120);
     const country = (form.elements['country']?.value?.trim() || 'Global').slice(0, 120);
     const role = (form.elements['role']?.value || 'Other').slice(0, 80);
@@ -768,6 +829,21 @@ function initSubmissionForm() {
     const message = (form.elements['message']?.value?.trim() || '').slice(0, 8000);
     const contactLine = `${contactType}: ${handle}`.slice(0, 250);
     const consent = Boolean(form.elements['consent']?.checked);
+
+    const isTestSubmission = diagMode || /^\[test\]/i.test(name) || /^\[test\]/i.test(message);
+    const lastSubmit = localStorage.getItem('dp_last_submit_ts');
+    const now = Date.now();
+    if (!bypassCooldownOnce && !isTestSubmission && lastSubmit && now - parseInt(lastSubmit, 10) < 15000) {
+      const waitSec = Math.ceil((15000 - (now - parseInt(lastSubmit, 10))) / 1000);
+      showAlert(
+        currentLang === 'lt'
+          ? `Prašome palaukti ${waitSec} s arba spauskite „Siųsti vis tiek“, jei testuojate.`
+          : `Please wait ${waitSec}s or click "Send anyway" if sending a test brief.`,
+        { allowBypassCooldown: true }
+      );
+      return;
+    }
+    bypassCooldownOnce = false;
 
     if (!name || !country || !handle || !message) {
       showAlert(currentLang === 'lt' ? 'Prašome užpildyti visus privalomus laukus.' : 'Please complete all required fields.');
@@ -790,6 +866,16 @@ function initSubmissionForm() {
       submitBtn.textContent = currentLang === 'lt' ? 'Siunčiama...' : 'Sending...';
     }
 
+    const diagTrace = {
+      projectId: firebaseConfig.projectId,
+      databaseId: firebaseConfig.firestoreDatabaseId || '(default)',
+      stage: 'init',
+      storageError: null,
+      batchError: null,
+      submissionOnlyError: null,
+      apiFallbackStatus: null
+    };
+
     try {
       let fileName = null;
       let fileSizeBytes = null;
@@ -798,55 +884,65 @@ function initSubmissionForm() {
       const file = currentFile || fileInput?.files?.[0];
 
       if (file) {
+        diagTrace.stage = 'storage-upload';
         fileName = (file.name || 'attachment').slice(0, 255);
         fileSizeBytes = file.size;
         if (progressBox) progressBox.style.display = 'block';
         if (progressBar) progressBar.style.width = '20%';
 
         if (!storage) {
-          throw new Error('STORAGE_UNAVAILABLE');
+          diagTrace.storageError = 'storage_not_initialized';
+          throw Object.assign(new Error('STORAGE_UNAVAILABLE'), { diagTrace });
         }
 
-        const safeName = (file.name || 'attachment').replace(/[^a-zA-Z0-9._-]/g, '_').slice(0, 180);
+        const extMatch = (file.name || '').match(/(\.[^.]+)$/);
+        const lowerExt = extMatch ? extMatch[1].toLowerCase() : '.pdf';
+        const basePart = (file.name || 'attachment').replace(/\.[^.]+$/, '').replace(/[^a-zA-Z0-9._-]/g, '_').slice(0, 150) || 'file';
+        const safeName = `${basePart}${lowerExt}`;
         const targetPath = `${STORAGE_FOLDER}/${Date.now()}_${safeName}`;
         const storageRef = ref(storage, targetPath);
 
-        await new Promise((resolve, reject) => {
-          const timeout = setTimeout(() => reject(new Error('ATTACHMENT_UPLOAD_FAILED')), 25000);
-          const task = uploadBytesResumable(storageRef, file, {
-            contentType: file.type || 'application/octet-stream',
-            customMetadata: {
-              applicantName: name,
-              applicantCountry: country,
-              applicantRole: role,
-              applicantContact: contactLine,
-              proposalType: type
-            }
-          });
-          task.on(
-            'state_changed',
-            (snapshot) => {
-              if (snapshot.totalBytes > 0 && progressBar) {
-                const pct = Math.round((snapshot.bytesTransferred / snapshot.totalBytes) * 100);
-                progressBar.style.width = `${Math.min(95, pct)}%`;
+        try {
+          await new Promise((resolve, reject) => {
+            const timeout = setTimeout(() => reject(Object.assign(new Error('Storage upload timeout (25s)'), { code: 'storage/timeout' })), 25000);
+            const task = uploadBytesResumable(storageRef, file, {
+              contentType: file.type || 'application/octet-stream',
+              customMetadata: {
+                applicantName: name,
+                applicantCountry: country,
+                applicantRole: role,
+                applicantContact: contactLine,
+                proposalType: type
               }
-            },
-            (storageErr) => {
-              clearTimeout(timeout);
-              storageUploaded = false;
-              storagePath = null;
-              console.error('[DP FILMS] Storage upload error:', storageErr?.code || storageErr?.message || storageErr);
-              reject(new Error('ATTACHMENT_UPLOAD_FAILED'));
-            },
-            () => {
-              clearTimeout(timeout);
-              if (progressBar) progressBar.style.width = '100%';
-              storageUploaded = true;
-              storagePath = targetPath;
-              resolve();
-            }
-          );
-        });
+            });
+            task.on(
+              'state_changed',
+              (snapshot) => {
+                if (snapshot.totalBytes > 0 && progressBar) {
+                  const pct = Math.round((snapshot.bytesTransferred / snapshot.totalBytes) * 100);
+                  progressBar.style.width = `${Math.min(95, pct)}%`;
+                }
+              },
+              (storageErr) => {
+                clearTimeout(timeout);
+                reject(storageErr);
+              },
+              () => {
+                clearTimeout(timeout);
+                if (progressBar) progressBar.style.width = '100%';
+                storageUploaded = true;
+                storagePath = targetPath;
+                resolve();
+              }
+            );
+          });
+        } catch (storageErr) {
+          storageUploaded = false;
+          storagePath = null;
+          diagTrace.storageError = `${storageErr?.code || 'storage/error'}: ${storageErr?.message || 'Upload failed'}`;
+          console.error('[DP FILMS] Storage upload error:', diagTrace.storageError);
+          throw Object.assign(new Error('ATTACHMENT_UPLOAD_FAILED'), { diagTrace });
+        }
       }
 
       const category = normalizeCategory(role);
@@ -872,60 +968,66 @@ function initSubmissionForm() {
       };
 
       let saved = false;
+      let savedVia = '';
       let emailQueued = false;
+      let savedSubId = '';
 
       if (db) {
+        const subRef = doc(collection(db, FIRESTORE_COLLECTION));
+        savedSubId = subRef.id;
+
+        const attachmentLine = fileName
+          ? `Attachment: ${fileName} (${Math.max(1, Math.round(fileSizeBytes / 1024))} KB)\n${storageUploaded && storagePath ? `Storage Path: ${storagePath}\nOpen in Admin: https://films.dominikphotofficial.lt/admin.html` : 'Upload Status: Pending / Not saved to Storage'}`
+          : 'Attachment: None';
+
+        const plainText = [
+          `NEW COLLABORATION BRIEF — DP FILMS`,
+          `====================================`,
+          `Submission ID: ${subRef.id}`,
+          `Full Name:     ${name}`,
+          `Country:       ${country}`,
+          `Role:          ${role} [${category}]`,
+          `Proposal Type: ${type}`,
+          `Contact Type:  ${contactType}`,
+          `Handle/Email:  ${handle}`,
+          `Language:      ${currentLang.toUpperCase()}`,
+          `Submitted:     ${new Date().toUTCString()}`,
+          attachmentLine,
+          `------------------------------------`,
+          message
+        ].join('\n').slice(0, 15000);
+
+        const htmlBody = `
+          <div style="font-family:Archivo,Arial,sans-serif;max-width:600px;margin:0 auto;padding:24px;color:#111313;background:#F1F0EB;border:1px solid #111313;">
+            <div style="border-bottom:2px solid #113939;padding-bottom:12px;margin-bottom:20px;">
+              <div style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#113939;font-weight:700;">DP FILMS — New Collaboration Brief</div>
+              <h2 style="margin:6px 0 0;font-size:20px;color:#111313;">${escapeHtml(name)} — ${escapeHtml(role)} (${escapeHtml(country)})</h2>
+            </div>
+            <p style="font-size:14px;line-height:1.6;margin:0 0 12px;">
+              <strong>Full Name:</strong> ${escapeHtml(name)}<br>
+              <strong>Country:</strong> ${escapeHtml(country)}<br>
+              <strong>Role:</strong> ${escapeHtml(role)} (${escapeHtml(category)})<br>
+              <strong>Proposal:</strong> ${escapeHtml(type)}<br>
+              <strong>Contact (${escapeHtml(contactType)}):</strong> ${escapeHtml(handle)}<br>
+              <strong>Language:</strong> ${escapeHtml(currentLang.toUpperCase())}<br>
+              <strong>Submission ID:</strong> ${escapeHtml(subRef.id)}
+              ${fileName ? `<br><strong>Attachment:</strong> ${escapeHtml(fileName)}${storageUploaded && storagePath ? ` (${escapeHtml(storagePath)}) — <a href="https://films.dominikphotofficial.lt/admin.html" style="color:#113939;">Open in Admin</a>` : ' (upload incomplete)'}` : ''}
+            </p>
+            <div style="background:#FFFFFF;border:1px solid #111313;padding:16px;font-size:14px;line-height:1.65;white-space:pre-wrap;">${escapeHtml(message)}</div>
+          </div>
+        `.slice(0, 30000);
+
+        const replyToAddress = (contactType === 'Email' && handle) ? handle : NOTIFICATION_EMAIL;
+        const mailRef = doc(collection(db, 'mail'));
+
+        // Stage 1: Atomic Firestore batch (submissions + mail queue)
+        diagTrace.stage = 'firestore-batch';
         try {
           const batch = writeBatch(db);
-          const subRef = doc(collection(db, FIRESTORE_COLLECTION));
           batch.set(subRef, {
             ...submissionDoc,
             createdAt: serverTimestamp()
           });
-
-          const attachmentLine = fileName
-            ? `Attachment: ${fileName} (${Math.max(1, Math.round(fileSizeBytes / 1024))} KB)\n${storageUploaded && storagePath ? `Storage Path: ${storagePath}\nOpen in Admin: https://films.dominikphotofficial.lt/admin.html` : 'Upload Status: Pending / Not saved to Storage'}`
-            : 'Attachment: None';
-
-          const plainText = [
-            `NEW COLLABORATION BRIEF — DP FILMS`,
-            `====================================`,
-            `Submission ID: ${subRef.id}`,
-            `Full Name:     ${name}`,
-            `Country:       ${country}`,
-            `Role:          ${role} [${category}]`,
-            `Proposal Type: ${type}`,
-            `Contact Type:  ${contactType}`,
-            `Handle/Email:  ${handle}`,
-            `Language:      ${currentLang.toUpperCase()}`,
-            `Submitted:     ${new Date().toUTCString()}`,
-            attachmentLine,
-            `------------------------------------`,
-            message
-          ].join('\n').slice(0, 15000);
-
-          const htmlBody = `
-            <div style="font-family:Archivo,Arial,sans-serif;max-width:600px;margin:0 auto;padding:24px;color:#111313;background:#F1F0EB;border:1px solid #111313;">
-              <div style="border-bottom:2px solid #113939;padding-bottom:12px;margin-bottom:20px;">
-                <div style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#113939;font-weight:700;">DP FILMS — New Collaboration Brief</div>
-                <h2 style="margin:6px 0 0;font-size:20px;color:#111313;">${escapeHtml(name)} — ${escapeHtml(role)} (${escapeHtml(country)})</h2>
-              </div>
-              <p style="font-size:14px;line-height:1.6;margin:0 0 12px;">
-                <strong>Full Name:</strong> ${escapeHtml(name)}<br>
-                <strong>Country:</strong> ${escapeHtml(country)}<br>
-                <strong>Role:</strong> ${escapeHtml(role)} (${escapeHtml(category)})<br>
-                <strong>Proposal:</strong> ${escapeHtml(type)}<br>
-                <strong>Contact (${escapeHtml(contactType)}):</strong> ${escapeHtml(handle)}<br>
-                <strong>Language:</strong> ${escapeHtml(currentLang.toUpperCase())}<br>
-                <strong>Submission ID:</strong> ${escapeHtml(subRef.id)}
-                ${fileName ? `<br><strong>Attachment:</strong> ${escapeHtml(fileName)}${storageUploaded && storagePath ? ` (${escapeHtml(storagePath)}) — <a href="https://films.dominikphotofficial.lt/admin.html" style="color:#113939;">Open in Admin</a>` : ' (upload incomplete)'}` : ''}
-              </p>
-              <div style="background:#FFFFFF;border:1px solid #111313;padding:16px;font-size:14px;line-height:1.65;white-space:pre-wrap;">${escapeHtml(message)}</div>
-            </div>
-          `.slice(0, 30000);
-
-          const replyToAddress = (contactType === 'Email' && handle) ? handle : NOTIFICATION_EMAIL;
-          const mailRef = doc(collection(db, 'mail'));
           batch.set(mailRef, {
             from: TRIGGER_EMAIL_FROM,
             to: [NOTIFICATION_EMAIL],
@@ -952,61 +1054,102 @@ function initSubmissionForm() {
 
           await batch.commit();
           saved = true;
+          savedVia = 'firestore-batch';
           emailQueued = true;
         } catch (fsErr) {
-          console.error('[DP FILMS] Firestore batch error:', fsErr);
-          submissionDoc.firestoreError = fsErr?.code || fsErr?.message || 'firestore_batch_failed';
-          submissionDoc.emailNotificationQueued = false;
+          diagTrace.batchError = `${fsErr?.code || 'error'}: ${fsErr?.message || String(fsErr)}`;
+          console.warn('[DP FILMS] Firestore atomic batch failed, retrying standalone submission write:', diagTrace.batchError);
+
+          // Stage 2: Isolated submissions write (succeeds even when mail rules are not yet published on target project)
+          diagTrace.stage = 'firestore-submission-only';
+          try {
+            await setDoc(subRef, {
+              ...submissionDoc,
+              createdAt: serverTimestamp()
+            });
+            saved = true;
+            savedVia = 'firestore-submission-only';
+            emailQueued = false;
+          } catch (subOnlyErr) {
+            diagTrace.submissionOnlyError = `${subOnlyErr?.code || 'error'}: ${subOnlyErr?.message || String(subOnlyErr)}`;
+            console.error('[DP FILMS] Standalone Firestore submission write failed:', diagTrace.submissionOnlyError);
+          }
         }
       }
 
+      // Stage 3: Emergency Local Server Fallback (/api/submit-proposal)
       if (!saved) {
+        diagTrace.stage = 'api-fallback';
         const apiRes = await fetch('/api/submit-proposal', {
           method: 'POST',
           headers: { 'Content-Type': 'application/json' },
-          body: JSON.stringify(submissionDoc)
+          body: JSON.stringify({
+            ...submissionDoc,
+            emailNotificationQueued: false,
+            firestoreError: diagTrace.submissionOnlyError || diagTrace.batchError,
+            mailError: diagTrace.batchError,
+            storageError: diagTrace.storageError,
+            diagnosticStage: diagTrace.stage
+          })
         });
+        diagTrace.apiFallbackStatus = apiRes.status;
         if (apiRes.ok) {
+          const resJson = await apiRes.json().catch(() => ({}));
           saved = true;
+          savedVia = 'server-fallback';
+          savedSubId = resJson.id || '';
         }
       }
 
       if (!saved) {
-        throw new Error('Could not complete submission.');
+        throw Object.assign(new Error('Could not complete submission across Firestore or fallback server.'), { diagTrace });
       }
 
       localStorage.setItem('dp_last_submit_ts', String(Date.now()));
       form.style.display = 'none';
       if (successDesc) {
-        successDesc.textContent = emailQueued
-          ? (currentLang === 'lt'
-            ? `Ačiū, ${name}. Jūsų paraiška (${role}) sėkmingai gauta. Dominik susisieks per 48 valandas.`
-            : `Thank you, ${name}. Your application (${role}) has been received. Dominik will review and reply within 48 hours.`)
-          : (currentLang === 'lt'
-            ? `Ačiū, ${name}. Paraiška įrašyta į vietinį serverį, tačiau el. pašto eilė nebuvo sukurta — patikimumui parašykite ${NOTIFICATION_EMAIL}.`
-            : `Thank you, ${name}. Saved locally, though cloud email queueing failed — for direct confirmation email ${NOTIFICATION_EMAIL}.`);
+        if (emailQueued) {
+          successDesc.textContent = currentLang === 'lt'
+            ? `Ačiū, ${name}. Jūsų paraiška (${role}) sėkmingai gauta į Firestore ir el. pašto eilę. Dominik atsakys per 48 valandas.`
+            : `Thank you, ${name}. Your application (${role}) was saved to Firestore and queued for email delivery. Dominik will reply within 48 hours.`;
+        } else if (savedVia === 'firestore-submission-only') {
+          successDesc.textContent = currentLang === 'lt'
+            ? `Ačiū, ${name}. Paraiška išsaugota Firestore duomenų bazėje (ID: ${savedSubId}), tačiau „mail“ kolekcijos taisyklės neleido sukurti automatinio el. laiško pranešimo.`
+            : `Thank you, ${name}. Your brief was saved to Firestore (ID: ${savedSubId}), though email queue ("mail") write was blocked by project rules.`;
+        } else {
+          successDesc.textContent = currentLang === 'lt'
+            ? `Ačiū, ${name}. Paraiška įrašyta į serverio atsarginę eilę (Firestore nepasiekiamas) — ją taip pat matysite Admin portale.`
+            : `Thank you, ${name}. Saved to the server backup queue (Firestore rules blocked cloud write) — visible inside the Admin portal.`;
+        }
       }
+
+      if (successDiag && (!emailQueued || diagMode)) {
+        successDiag.style.display = 'block';
+        successDiag.textContent = `Route: ${savedVia} · ID: ${savedSubId || 'n/a'}${diagTrace.batchError ? ` · Mail notice: ${diagTrace.batchError}` : ''}`;
+      }
+
       if (successCard) {
         successCard.classList.add('visible');
         successCard.style.display = 'flex';
       }
     } catch (err) {
       const msg = err?.message || '';
+      const detail = err?.diagTrace || diagTrace;
       let readable;
       if (msg === 'ATTACHMENT_UPLOAD_FAILED' || msg === 'STORAGE_UNAVAILABLE') {
         readable = currentLang === 'lt'
-          ? 'Nepavyko įkelti pridėto failo į saugyklą. Bandykite dar kartą arba pašalinkite failą (×) ir įklijuokite nuorodą žinutėje.'
-          : 'Could not upload your attached file to storage. Please retry, or remove the file (×) and paste a cloud link in your message.';
+          ? 'Nepavyko įkelti pridėto failo į Firebase Storage. Pašalinkite failą (×) ir pasidalinkite nuoroda žinutėje arba paskelbkite storage.rules Firebase konsolėje.'
+          : 'Could not upload your attached file to Firebase Storage. Remove the file (×) and share a link in your message, or verify storage.rules in Firebase Console.';
       } else if (!navigator.onLine || msg.includes('offline')) {
         readable = currentLang === 'lt'
           ? 'Nėra interneto ryšio. Patikrinkite ryšį ir spauskite „Bandyti dar kartą“.'
           : 'You appear to be offline. Check your connection and retry.';
       } else {
         readable = currentLang === 'lt'
-          ? `Nepavyko išsaugoti paraiškos. Bandykite dar kartą arba rašykite ${NOTIFICATION_EMAIL}.`
-          : `Could not save your application right now. Please retry or email ${NOTIFICATION_EMAIL}.`;
+          ? `Nepavyko išsaugoti paraiškos (${detail.stage}). Bandykite dar kartą arba rašykite ${NOTIFICATION_EMAIL}.`
+          : `Could not save your application (${detail.stage}). Please retry or email ${NOTIFICATION_EMAIL}.`;
       }
-      showAlert(readable, true);
+      showAlert(readable, { canRetry: true, diagDetail: detail });
     } finally {
       if (submitBtn) {
         submitBtn.disabled = false;
