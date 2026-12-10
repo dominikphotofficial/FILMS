@@ -223,6 +223,176 @@ export const COPY = {
       heading: 'This reel could not be found.',
       body: 'The requested page does not exist or moved to the updated bilingual archive.',
       cta: 'Return to Index'
+    },
+    privacyPage: {
+      kicker: 'Legal · GDPR & Data Protection',
+      title: 'Privacy Policy',
+      lead: 'How DP FILMS collects, safeguards, and deletes contact details and optional screenplay attachments submitted through films.dominikphotofficial.lt.',
+      updatedLabel: 'Effective Date',
+      updatedValue: 'May 2026',
+      jurisdictionLabel: 'Jurisdiction',
+      jurisdictionValue: 'Republic of Lithuania (EU GDPR)',
+      indexTitle: 'Document Index',
+      switchLabel: 'Read Terms of Service →',
+      sideTitle: 'Data Protection Requests',
+      sideDesc: 'Request access, correction, or immediate deletion of your submission at any time.',
+      sideCta: 'Open Contact Form →',
+      summary: [
+        { label: 'Data Controller', value: 'Dominik Šuškevič · DP FILMS (Individuali veikla)' },
+        { label: 'Legal Basis', value: 'Explicit Consent (GDPR Art. 6(1)(a))' },
+        { label: 'Storage & Infrastructure', value: 'Google Firebase (Firestore & Storage)' },
+        { label: 'Retention Period', value: 'Up to 12 months or earlier upon request' }
+      ],
+      clauses: [
+        {
+          num: '01',
+          id: 'controller',
+          title: 'Data Controller & Scope',
+          paragraphs: [
+            'This Privacy Policy applies to films.dominikphotofficial.lt and its bilingual routes (/en and /lt), operated by independent filmmaker and photographer Dominik Šuškevič under registered Individual Activity (Individuali veikla) in the Republic of Lithuania.',
+            'For all privacy inquiries, access requests, or data erasure demands, contact info@dominikphotofficial.lt directly.'
+          ]
+        },
+        {
+          num: '02',
+          id: 'collected-data',
+          title: 'Information You Provide',
+          paragraphs: [
+            'DP FILMS follows a strict data-minimization principle. Visitors can browse films, stills, and biographies without creating an account or signing in. Personal data is collected only when you voluntarily submit a collaboration brief or inquiry:',
+            'No automated profiling, credit checks, or third-party behavioral advertising cookies are run on public pages.'
+          ],
+          bullets: [
+            'Identity & location: your name and country or city.',
+            'Creative discipline & inquiry context: primary role, collaboration category, preferred reply channel, and handle or email address.',
+            'Project details: your message, logline, portfolio links, and optional script attachments (.pdf, .doc, .docx, .txt up to 25 MB).'
+          ]
+        },
+        {
+          num: '03',
+          id: 'purpose-basis',
+          title: 'Purpose & GDPR Legal Basis',
+          paragraphs: [
+            'Submitted details are processed solely to evaluate film crew applications, review creative pitches or screenplays, coordinate commercial videography commissions, and send you a submission confirmation or direct reply.',
+            'Processing relies on your explicit opt-in consent via the form checkbox under GDPR Article 6(1)(a), and where a paid commission is initiated, pre-contractual necessity under GDPR Article 6(1)(b).'
+          ]
+        },
+        {
+          num: '04',
+          id: 'processors',
+          title: 'Storage, Email Delivery & Security',
+          paragraphs: [
+            'Form entries and uploaded files are transmitted over HTTPS (TLS) and stored inside the dedicated Firebase project (dominikphotofficial-films) using Cloud Firestore and Firebase Storage with strict role-based security rules.',
+            'Automated submission notifications and receipt emails are dispatched from films@dominikphotofficial.lt. We never sell, rent, or disclose your submissions or attached scripts to external marketers or third parties.'
+          ]
+        },
+        {
+          num: '05',
+          id: 'video-embeds',
+          title: 'Privacy-Enhanced Video Playback',
+          paragraphs: [
+            'All embedded film players load on demand only when you actively click [ PLAY FILM ].',
+            'YouTube embeds use the privacy-enhanced youtube-nocookie.com domain so no tracking request is dispatched to YouTube servers during passive page browsing.'
+          ]
+        },
+        {
+          num: '06',
+          id: 'retention-rights',
+          title: 'Retention & Your GDPR Rights',
+          paragraphs: [
+            'Collaboration inquiries and script attachments are retained only as long as needed to evaluate the project, and no longer than 12 months unless a signed production agreement requires archival recordkeeping.',
+            'At any point, you may exercise your rights under EU GDPR by emailing info@dominikphotofficial.lt:'
+          ],
+          bullets: [
+            'Right of access, rectification, and data portability in a readable format.',
+            'Right to withdraw consent at any time and request permanent deletion of your entry and uploaded file.',
+            'Right to lodge a complaint with the State Data Protection Inspectorate of the Republic of Lithuania (VDAI).'
+          ]
+        }
+      ],
+      ctaHeading: 'Need to update or delete a submission?',
+      ctaBody: 'Email info@dominikphotofficial.lt or send a direct note through the studio contact page.',
+      ctaPrimary: 'Contact DP FILMS →',
+      ctaSecondary: 'Read Terms of Service'
+    },
+    termsPage: {
+      kicker: 'Legal · Copyright & Collaboration Rules',
+      title: 'Terms of Service',
+      lead: 'Clear rules governing screenplay copyright, studio collaboration agreements, commercial commissions, and use of the DP FILMS portfolio.',
+      updatedLabel: 'Effective Date',
+      updatedValue: 'May 2026',
+      jurisdictionLabel: 'Jurisdiction',
+      jurisdictionValue: 'Republic of Lithuania',
+      indexTitle: 'Document Index',
+      switchLabel: 'Read Privacy Policy →',
+      sideTitle: 'Questions Before Pitching?',
+      sideDesc: 'Need written NDA/credit clarification before sending a treatment or screenplay?',
+      sideCta: 'Inquire Directly →',
+      summary: [
+        { label: 'Publisher', value: 'Dominik Šuškevič · DP FILMS' },
+        { label: 'Author Copyright', value: '100% retained by original creator' },
+        { label: 'Production Rule', value: 'Written bilateral Deal Memo required' },
+        { label: 'Festival Clarification', value: 'Portfolio only — no festival entries accepted' }
+      ],
+      clauses: [
+        {
+          num: '01',
+          id: 'portfolio-scope',
+          title: 'Portfolio Scope & Festival Clarification',
+          paragraphs: [
+            'films.dominikphotofficial.lt is the official portfolio, filmography archive, and collaboration hub of independent filmmaker Dominik Šuškevič (DP FILMS).',
+            'While our narrative short Frozen Time: What If won 1st Place in the Student Category at Ąžuolynas International Film Festival (30 April 2026), this website does not represent the festival and does not collect or judge external festival competition entries.'
+          ]
+        },
+        {
+          num: '02',
+          id: 'author-copyright',
+          title: 'Screenplay & Idea Ownership (100% Rights)',
+          paragraphs: [
+            'Submitting a screenplay, logline, treatment, music demo, or visual concept via our contact form does not transfer copyright, moral authorship, or exploitation rights to DP FILMS.',
+            'Every author retains 100% ownership of their original material. Submitted documents are treated confidentially for evaluation only and are never produced, modified, or shared publicly without your explicit written permission.'
+          ]
+        },
+        {
+          num: '03',
+          id: 'collaboration-terms',
+          title: 'Creative Collaboration & Written Agreements',
+          paragraphs: [
+            'No creative film collaboration enters production without a clear, mutually signed written Deal Memo defining scope, shooting dates, distribution rights, and compensation or revenue terms.',
+            'Every credited collaborator receives guaranteed opening and closing screen credits across all festival and public releases, alongside calibrated high-resolution stills and film deliverables for personal showreels.'
+          ]
+        },
+        {
+          num: '04',
+          id: 'commercial-commissions',
+          title: 'Commercial Filming (Individuali veikla)',
+          paragraphs: [
+            'Paid cinematography, commercial videography, and photography services are contracted under Dominik Šuškevič’s registered Individual Activity (Individuali veikla) in Lithuania.',
+            'Project budgets, licensing scope, delivery deadlines, and revision rounds are confirmed by written quote and invoice prior to production.'
+          ]
+        },
+        {
+          num: '05',
+          id: 'site-ip',
+          title: 'Intellectual Property & Acceptable Use',
+          paragraphs: [
+            'All directed films, frame grabs, editorial photography, typography layouts, and DP FILMS branding displayed on this website remain protected by copyright held by Dominik Šuškevič and credited co-authors.',
+            'Automated scraping, hotlinking for commercial resale, impersonation, or submitting spam or unlawful files via the intake form is prohibited.'
+          ]
+        },
+        {
+          num: '06',
+          id: 'links-law',
+          title: 'External Platforms & Governing Law',
+          paragraphs: [
+            'Links to third-party platforms (YouTube, Vimeo, IMDb, Instagram, Telegram, and portfolio.dominikphotofficial.lt) are governed by the respective terms and policies of those services.',
+            'These Terms are governed by the laws of the Republic of Lithuania. For credit corrections, takedowns, or licensing requests, contact info@dominikphotofficial.lt.'
+          ]
+        }
+      ],
+      ctaHeading: 'Ready to collaborate on a film or commission?',
+      ctaBody: 'Review our privacy practices or send a brief directly to Dominik Šuškevič.',
+      ctaPrimary: 'Go to Contact Form →',
+      ctaSecondary: 'Read Privacy Policy'
     }
   },
   lt: {
@@ -417,6 +587,176 @@ export const COPY = {
       heading: 'Šio puslapio rasti nepavyko.',
       body: 'Ieškomas puslapis neegzistuoja arba buvo perkeltas į atnaujintą dvikalbį archyvą.',
       cta: 'Grįžti į pradžią'
+    },
+    privacyPage: {
+      kicker: 'Teisinė informacija · BDAR ir duomenų apsauga',
+      title: 'Privatumo politika',
+      lead: 'Kaip DP FILMS renka, saugo ir ištrina jūsų kontaktinius duomenis bei pasirinktinai prisegtus scenarijus, pateiktus per films.dominikphotofficial.lt.',
+      updatedLabel: 'Galioja nuo',
+      updatedValue: '2026 m. gegužės mėn.',
+      jurisdictionLabel: 'Jurisdikcija',
+      jurisdictionValue: 'Lietuvos Respublika (ES BDAR)',
+      indexTitle: 'Dokumento turinys',
+      switchLabel: 'Skaityti naudojimosi sąlygas →',
+      sideTitle: 'Duomenų apsaugos užklausos',
+      sideDesc: 'Bet kada galite paprašyti susipažinti su pateiktais duomenimis, juos ištaisyti arba visiškai ištrinti.',
+      sideCta: 'Atidaryti kontaktų formą →',
+      summary: [
+        { label: 'Duomenų valdytojas', value: 'Dominik Šuškevič · DP FILMS (Individuali veikla)' },
+        { label: 'Teisinis pagrindas', value: 'Aiškus sutikimas (BDAR 6 str. 1 d. a p.)' },
+        { label: 'Saugojimo aplinka', value: 'Google Firebase (Firestore ir Storage)' },
+        { label: 'Saugojimo terminas', value: 'Iki 12 mėn. arba trumpiau pagal prašymą' }
+      ],
+      clauses: [
+        {
+          num: '01',
+          id: 'controller',
+          title: 'Duomenų valdytojas ir taikymas',
+          paragraphs: [
+            'Ši privatumo politika taikoma svetainei films.dominikphotofficial.lt bei jos lietuviškoms ir angliškoms skiltims (/lt ir /en), kurias administruoja nepriklausomas kino režisierius ir fotografas Dominik Šuškevič, vykdantis individualią veiklą Lietuvoje.',
+            'Visais privatumo, prieigos prie duomenų ar jų ištrynimo klausimais rašykite tiesiogiai adresu info@dominikphotofficial.lt.'
+          ]
+        },
+        {
+          num: '02',
+          id: 'collected-data',
+          title: 'Kokius duomenis renkame',
+          paragraphs: [
+            'DP FILMS laikosi griežto duomenų minimizavimo principo. Naršyti filmus, kadrus ir biografiją galite be jokios registracijos. Asmens duomenys renkami tik tada, kai patys užpildote paraiškos ar užklausos formą:',
+            'Viešuose puslapiuose nenaudojami jokie reklaminiai sekikliai, profiliavimas ar rinkodaros slapukai.'
+          ],
+          bullets: [
+            'Tapatybė ir vieta: jūsų vardas, pavardė ir šalis ar miestas.',
+            'Kūrybinė rolė ir kontaktas: pasirinkta sritis, pasiūlymo tipas, pageidaujamas susisiekimo būdas ir el. paštas arba paskyra.',
+            'Projekto informacija: žinutė, siužeto aprašymas, darbų nuorodos ir pasirinktinis scenarijaus failas (.pdf, .doc, .docx, .txt iki 25 MB).'
+          ]
+        },
+        {
+          num: '03',
+          id: 'purpose-basis',
+          title: 'Tvarkymo tikslas ir BDAR pagrindas',
+          paragraphs: [
+            'Pateikti duomenys naudojami tik komandos paraiškoms vertinti, scenarijams ar kino idėjoms peržiūrėti, komerciniams filmavimo užsakymams derinti ir atsakymui ar paraiškos patvirtinimui išsiųsti.',
+            'Duomenys tvarkomi remiantis jūsų aiškiu sutikimu formos žymimajame langelyje (BDAR 6 str. 1 d. a p.), o sudarant paslaugų sutartį — ikisutartinių veiksmų pagrindu (BDAR 6 str. 1 d. b p.).'
+          ]
+        },
+        {
+          num: '04',
+          id: 'processors',
+          title: 'Saugojimas, el. laiškų siuntimas ir apsauga',
+          paragraphs: [
+            'Formos įrašai ir įkelti failai perduodami šifruotu HTTPS ryšiu ir saugomi dedikuotoje „Google Firebase“ aplinkoje (projektas dominikphotofficial-films: „Cloud Firestore“ ir „Firebase Storage“), apsaugotoje prieigos taisyklėmis.',
+            'Automatiniai pranešimai ir paraiškos patvirtinimai siunčiami iš films@dominikphotofficial.lt. Jūsų duomenys ar prisegti scenarijai niekada neparduodami ir neperduodami tretiesiems asmenims rinkodaros tikslais.'
+          ]
+        },
+        {
+          num: '05',
+          id: 'video-embeds',
+          title: 'Privatumą saugantis vaizdo grotuvas',
+          paragraphs: [
+            'Visi integruoti filmų grotuvai įkeliami tik tuomet, kai patys paspaudžiate [ ŽIŪRĖTI FILMĄ ].',
+            '„YouTube“ vaizdo įrašai paleidžiami per privatumą saugantį youtube-nocookie.com domeną, todėl įprastai naršant svetainę jokios užklausos į „YouTube“ serverius nesiunčiamos.'
+          ]
+        },
+        {
+          num: '06',
+          id: 'retention-rights',
+          title: 'Saugojimo terminas ir jūsų teisės',
+          paragraphs: [
+            'Paraiškos ir prisegti scenarijai saugomi tik tol, kol reikalingi bendradarbiavimui įvertinti, bet ne ilgiau kaip 12 mėnesių (nebent pasirašyta gamybos sutartis numato ilgesnę apskaitą).',
+            'Bet kuriuo metu galite pasinaudoti ES BDAR suteiktomis teisėmis parašę el. paštu info@dominikphotofficial.lt:'
+          ],
+          bullets: [
+            'Teisė susipažinti su savo duomenimis, juos ištaisyti arba gauti perkeliamu formatu.',
+            'Teisė bet kada atšaukti sutikimą ir reikalauti nedelsiant ištrinti paraišką bei prisegtą failą.',
+            'Teisė pateikti skundą Lietuvos Respublikos Valstybinei duomenų apsaugos inspekcijai (VDAI).'
+          ]
+        }
+      ],
+      ctaHeading: 'Norite atnaujinti ar ištrinti savo paraišką?',
+      ctaBody: 'Parašykite tiesiogiai adresu info@dominikphotofficial.lt arba susisiekite per kontaktų puslapį.',
+      ctaPrimary: 'Susisiekti su DP FILMS →',
+      ctaSecondary: 'Skaityti naudojimosi sąlygas'
+    },
+    termsPage: {
+      kicker: 'Teisinė informacija · Autorinės teisės ir taisyklės',
+      title: 'Naudojimosi taisyklės',
+      lead: 'Aiškios nuostatos dėl scenarijų autorinių teisių, kūrybinio bendradarbiavimo sutarčių, komercinių filmavimų ir DP FILMS svetainės naudojimo.',
+      updatedLabel: 'Galioja nuo',
+      updatedValue: '2026 m. gegužės mėn.',
+      jurisdictionLabel: 'Jurisdikcija',
+      jurisdictionValue: 'Lietuvos Respublika',
+      indexTitle: 'Dokumento turinys',
+      switchLabel: 'Skaityti privatumo politiką →',
+      sideTitle: 'Klausimai prieš siunčiant idėją?',
+      sideDesc: 'Reikia rašytinio konfidencialumo ar titrų patvirtinimo prieš pateikiant scenarijų?',
+      sideCta: 'Susisiekti tiesiogiai →',
+      summary: [
+        { label: 'Svetainės savininkas', value: 'Dominik Šuškevič · DP FILMS' },
+        { label: 'Autorinės teisės', value: '100 % lieka originaliam kūrėjui' },
+        { label: 'Gamybos sąlyga', value: 'Būtinas rašytinis abipusis susitarimas' },
+        { label: 'Festivalių pastaba', value: 'Tik asmeninis portfolio — paraiškos festivaliams nepriimamos' }
+      ],
+      clauses: [
+        {
+          num: '01',
+          id: 'portfolio-scope',
+          title: 'Svetainės paskirtis ir festivalių patikslinimas',
+          paragraphs: [
+            'films.dominikphotofficial.lt yra oficialus nepriklausomo kino kūrėjo Dominik Šuškevič (DP FILMS) darbų archyvas, portfolio ir komandos paieškos puslapis.',
+            'Nors trumpametražis filmas „Frozen Time: What If“ pelnė I vietą studentų kategorijoje „Ąžuolyno“ tarptautiniame kino festivalyje (2026 m. balandžio 30 d.), ši svetainė nėra festivalio organizatorių portalas ir nepriima paraiškų pačiam festivaliui.'
+          ]
+        },
+        {
+          num: '02',
+          id: 'author-copyright',
+          title: 'Scenarijų ir idėjų nuosavybė (100 % teisės)',
+          paragraphs: [
+            'Pateikdami scenarijų, sinopsį, idėją ar garso įrašo demo per DP FILMS kontaktinę formą, neperleidžiate jokių autorinių, turtinių ar išimtinių teisių.',
+            'Kiekvienas autorius išlaiko 100 % teisių į savo originalų kūrinį. Atsiųsta medžiaga peržiūrima konfidencialiai ir be atskiro abipusio rašytinio susitarimo nėra filmuojama, keičiama ar viešinama.'
+          ]
+        },
+        {
+          num: '03',
+          id: 'collaboration-terms',
+          title: 'Kūrybinis bendradarbiavimas ir rašytinis susitarimas',
+          paragraphs: [
+            'Joks bendras kino projektas nepradedamas be aiškaus rašytinio susitarimo, kuriame iš anksto aptariamos atsakomybės, filmavimo grafikas, platinimo teisės ir atsiskaitymo sąlygos.',
+            'Visiems prie filmo prisidėjusiems kūrėjams garantuojami oficialūs pradžios ir pabaigos titrai visuose festivalių bei viešuose rodymuose, taip pat pateikiami paruošti aukštos raiškos kadrai ir filmo failas asmeniniam portfolio.'
+          ]
+        },
+        {
+          num: '04',
+          id: 'commercial-commissions',
+          title: 'Komerciniai filmavimai (Individuali veikla)',
+          paragraphs: [
+            'Komercinės videografijos, operatoriaus (DOP) ir fotografijos paslaugos teikiamos pagal Dominik Šuškevič Lietuvoje registruotą individualią veiklą.',
+            'Kiekvieno užsakymo biudžetas, naudojimo licencija, terminai ir korekcijų apimtis suderinami raštu ir įforminami sąskaita faktūra prieš pradedant darbus.'
+          ]
+        },
+        {
+          num: '05',
+          id: 'site-ip',
+          title: 'Svetainės turinys ir leistinas naudojimas',
+          paragraphs: [
+            'Visi šioje svetainėje publikuojami filmai, kadrai, fotografijos, dizaino sprendimai ir DP FILMS ženklas yra saugomi Lietuvos ir tarptautinių autorių teisių įstatymų.',
+            'Draudžiamas automatinis turinio kopijavimas, komercinis platinimas be leidimo bei piktnaudžiavimas kontaktine forma siunčiant nepageidaujamą ar kenkėjišką turinį.'
+          ]
+        },
+        {
+          num: '06',
+          id: 'links-law',
+          title: 'Išorinės platformos ir taikoma teisė',
+          paragraphs: [
+            'Nuorodoms į išorines platformas (YouTube, Vimeo, IMDb, Instagram, Telegram, portfolio.dominikphotofficial.lt) galioja tų paslaugų teikėjų taisyklės.',
+            'Šioms taisyklėms taikoma Lietuvos Respublikos teisė. Dėl titrų patikslinimų, turinio licencijavimo ar kitų teisinių klausimų kreipkitės el. paštu info@dominikphotofficial.lt.'
+          ]
+        }
+      ],
+      ctaHeading: 'Turite scenarijų, idėją ar filmavimo užsakymą?',
+      ctaBody: 'Peržiūrėkite privatumo politiką arba pateikite pasiūlymą tiesiogiai Dominik Šuškevič.',
+      ctaPrimary: 'Pereiti į kontaktus →',
+      ctaSecondary: 'Skaityti privatumo politiką'
     }
   }
 };

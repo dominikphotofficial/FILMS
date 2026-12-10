@@ -34,7 +34,9 @@ let storage = null;
 
 try {
   app = getApps().length ? getApp() : initializeApp(firebaseConfig);
-  db = getFirestore(app, firebaseConfig.firestoreDatabaseId);
+  db = firebaseConfig.firestoreDatabaseId && firebaseConfig.firestoreDatabaseId !== '(default)'
+    ? getFirestore(app, firebaseConfig.firestoreDatabaseId)
+    : getFirestore(app);
   storage = getStorage(app);
 
   (async function testConnection() {
@@ -72,11 +74,12 @@ function initMobileOverlayMenu() {
 
   const openMenu = () => {
     lastFocus = document.activeElement;
+    overlay.scrollTop = 0;
     overlay.classList.add('is-open');
     overlay.setAttribute('aria-hidden', 'false');
     openBtn.setAttribute('aria-expanded', 'true');
     document.body.classList.add('menu-open');
-    closeBtn?.focus();
+    setTimeout(() => closeBtn?.focus({ preventScroll: true }), 40);
   };
 
   const closeMenu = () => {
@@ -85,7 +88,7 @@ function initMobileOverlayMenu() {
     openBtn.setAttribute('aria-expanded', 'false');
     document.body.classList.remove('menu-open');
     if (lastFocus && typeof lastFocus.focus === 'function') {
-      lastFocus.focus();
+      lastFocus.focus({ preventScroll: true });
     }
   };
 

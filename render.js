@@ -1391,47 +1391,107 @@ export function renderContactPage(lang, profile = null) {
 // --------------------------------------------------------------------------
 export function renderLegalPage(lang, kind, profile = null) {
   const isPrivacy = kind === 'privacy';
-  const title = isPrivacy ? COPY[lang].footer.links.privacy : COPY[lang].footer.links.terms;
+  const t = isPrivacy ? COPY[lang].privacyPage : COPY[lang].termsPage;
+  const switchKind = isPrivacy ? 'terms' : 'privacy';
+  const contactEmail = profile?.publicContactEmail || CREATOR.email;
 
-  const content = isPrivacy
-    ? (lang === 'lt'
-      ? `
-        <p>Asmens duomenis, pateiktus per <code>films.dominikphotofficial.lt</code>, valdo <strong>Dominik Šuškevič (DP FILMS)</strong>, Lietuva (${CREATOR.email}).</p>
-        <p>Renkami tik jūsų savanoriškai pateikti duomenys: vardas, šalis, pasirinkta rolė, kontaktas, žinutė ir pasirinktinis scenarijaus failas. Duomenys tvarkomi tik gavus jūsų sutikimą (BDAR 6 str. 1 d. a p.) ir saugomi „Google Firebase“ aplinkoje iki 12 mėn.</p>
-      `
-      : `
-        <p>Personal data submitted through <code>films.dominikphotofficial.lt</code> is controlled by <strong>Dominik Šuškevič (DP FILMS)</strong>, Lithuania (${CREATOR.email}).</p>
-        <p>Only information you explicitly provide (name, location, role, preferred contact, message, and optional script files) is processed under GDPR Article 6(1)(a) to review collaboration proposals and retained in Google Firebase for up to 12 months unless erased earlier upon request.</p>
-      `)
-    : (lang === 'lt'
-      ? `
-        <p>Pateikdami scenarijų ar idėją per DP FILMS, <strong>išlaikote 100 % autorinių ir turtinių teisių</strong> į savo originalų kūrinį. Joks projektas nepradedamas be abipusio rašytinio susitarimo.</p>
-        <p>Filmas <em>Frozen Time: What If</em> pelnė I vietą studentų kategorijoje „Ąžuolyno“ tarptautiniame kino festivalyje (2026 m. balandžio 30 d.). Ši svetainė yra asmeninis portfolio ir nepriima paraiškų pačiam festivaliui.</p>
-      `
-      : `
-        <p>Submitting a screenplay or treatment via DP FILMS does not transfer ownership. <strong>You retain 100% copyright and moral authorship</strong> over your original creative material; production proceeds only under a mutually signed bilateral deal memo.</p>
-        <p><em>Frozen Time: What If</em> won 1st place in the student category at Ąžuolynas International Film Festival (30 April 2026). This site is Dominik Šuškevič's personal portfolio and does not process festival competition entries.</p>
-      `);
+  const mainHtml = `
+    <section class="page-hero theme-dark">
+      <div class="wrap">
+        <span class="sec-kicker">${escapeHtml(t.kicker)}</span>
+        <h1 class="t-monumental-h2" style="margin-top: 18px;">${escapeHtml(t.title)}</h1>
+        <p class="hero-lead-text" style="max-width: 60ch; margin-top: 22px;">${escapeHtml(t.lead)}</p>
+
+        <div class="legal-meta-bar">
+          <div class="legal-meta-items">
+            <span>${escapeHtml(t.updatedLabel)}: <strong style="color:var(--bg-light); font-weight:500;">${escapeHtml(t.updatedValue)}</strong></span>
+            <span>${escapeHtml(t.jurisdictionLabel)}: <strong style="color:var(--bg-light); font-weight:500;">${escapeHtml(t.jurisdictionValue)}</strong></span>
+          </div>
+          <a href="${escapeHtml(routePath(lang, switchKind))}" class="btn-mono-outline">${escapeHtml(t.switchLabel)}</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="band theme-muted" style="padding-block: clamp(32px, 4vw, 48px);">
+      <div class="wrap">
+        <dl class="legal-summary-grid">
+          ${t.summary.map((item) => `
+            <div class="legal-summary-cell">
+              <dt>${escapeHtml(item.label)}</dt>
+              <dd>${escapeHtml(item.value)}</dd>
+            </div>
+          `).join('')}
+        </dl>
+      </div>
+    </section>
+
+    <section class="band theme-light">
+      <div class="wrap grid-12 legal-layout">
+        <aside class="col-1-4 legal-sidebar" aria-label="${escapeHtml(t.indexTitle)}">
+          <div>
+            <span class="sec-kicker">${escapeHtml(t.indexTitle)}</span>
+            <ul class="legal-toc">
+              ${t.clauses.map((c) => `
+                <li>
+                  <a href="#${escapeHtml(c.id)}" class="legal-toc-link">
+                    <span class="tabular">${escapeHtml(c.num)}</span>
+                    <span>${escapeHtml(c.title)}</span>
+                  </a>
+                </li>
+              `).join('')}
+            </ul>
+          </div>
+
+          <div class="legal-side-box">
+            <span class="sec-kicker" style="color: var(--accent);">DP FILMS · ${escapeHtml(contactEmail)}</span>
+            <strong style="font-size: 1rem; line-height: 1.3;">${escapeHtml(t.sideTitle)}</strong>
+            <p style="margin: 0; font-size: 0.9rem; line-height: 1.5; color: rgba(17, 19, 19, 0.85);">${escapeHtml(t.sideDesc)}</p>
+            <a href="${escapeHtml(routePath(lang, 'contact'))}" class="btn-swiss" style="width: 100%; margin-top: 4px;">${escapeHtml(t.sideCta)}</a>
+          </div>
+        </aside>
+
+        <div class="col-5-12 legal-clauses">
+          ${t.clauses.map((c) => `
+            <article class="legal-clause" id="${escapeHtml(c.id)}">
+              <div class="legal-clause-head">
+                <span class="legal-clause-num tabular">${escapeHtml(c.num)}</span>
+                <h2 class="legal-clause-title">${escapeHtml(c.title)}</h2>
+              </div>
+              <div class="legal-clause-body">
+                ${c.paragraphs.map((p) => `<p>${escapeHtml(p)}</p>`).join('')}
+                ${Array.isArray(c.bullets) && c.bullets.length ? `
+                  <ul class="legal-list">
+                    ${c.bullets.map((b) => `<li>${escapeHtml(b)}</li>`).join('')}
+                  </ul>
+                ` : ''}
+              </div>
+            </article>
+          `).join('')}
+        </div>
+      </div>
+    </section>
+
+    <section class="band theme-accent">
+      <div class="wrap grid-12" style="align-items: center;">
+        <div class="col-1-7">
+          <h2 class="t-h2">${escapeHtml(t.ctaHeading)}</h2>
+          <p style="margin: 14px 0 0; max-width: 56ch; color: var(--ui-muted);">${escapeHtml(t.ctaBody)}</p>
+        </div>
+        <div class="col-8-12" style="display:flex; flex-wrap:wrap; gap:12px; justify-content:flex-start;">
+          <a href="${escapeHtml(routePath(lang, 'contact'))}" class="btn-swiss">${escapeHtml(t.ctaPrimary)}</a>
+          <a href="${escapeHtml(routePath(lang, switchKind))}" class="btn-swiss btn-swiss-outline">${escapeHtml(t.ctaSecondary)}</a>
+        </div>
+      </div>
+    </section>
+  `;
 
   return renderShell({
     lang,
     pageKey: isPrivacy ? 'privacy' : 'terms',
-    title: `${title} — DP FILMS`,
-    description: title,
+    title: `${t.title} — DP FILMS`,
+    description: t.lead,
     profile,
-    mainHtml: `
-      <section class="page-hero theme-dark">
-        <div class="wrap">
-          <span class="sec-kicker">DP FILMS · 2026</span>
-          <h1 class="t-monumental-h2" style="margin-top: 18px;">${escapeHtml(title)}</h1>
-        </div>
-      </section>
-      <section class="band theme-light">
-        <div class="wrap" style="max-width: 72ch; font-size: 1.0625rem; line-height: 1.65;">
-          ${content}
-        </div>
-      </section>
-    `
+    mainHtml
   });
 }
 

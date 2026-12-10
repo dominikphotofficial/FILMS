@@ -718,7 +718,9 @@
     import { defaultMailTemplates, renderHandlebars } from './mail-templates.js';
 
     const fbApp = getApps().length ? getApp() : initializeApp(firebaseConfig);
-    const db = getFirestore(fbApp, firebaseConfig.firestoreDatabaseId);
+    const db = firebaseConfig.firestoreDatabaseId && firebaseConfig.firestoreDatabaseId !== '(default)'
+      ? getFirestore(fbApp, firebaseConfig.firestoreDatabaseId)
+      : getFirestore(fbApp);
     const auth = getAuth(fbApp);
     const storage = getStorage(fbApp);
 

@@ -1,17 +1,16 @@
 // ==========================================================================
 // DP FILMS — Firebase Configuration & Central Data Store
-// Synced with firebase-applet-config.json (including firestoreDatabaseId)
 // ==========================================================================
 
 export const firebaseConfig = {
-  projectId: "tfp-form",
-  appId: "1:542082314917:web:34889b7aa21c7eaed0d34c",
-  apiKey: "AIzaSyBxhDy4I4HZnqOAvwWE3JyjYsuy_Tg86xE",
-  authDomain: "tfp-form.firebaseapp.com",
-  firestoreDatabaseId: "ai-studio-films-b00f9360-b71a-4b64-b576-2d66f5a64921",
-  storageBucket: "tfp-form.firebasestorage.app",
-  messagingSenderId: "542082314917",
-  measurementId: "G-DHC9C90YR2"
+  apiKey: "AIzaSyAVQrRsnfshJRzvvvIpWvbq5xMaa9PNCcw",
+  authDomain: "dominikphotofficial-films.firebaseapp.com",
+  projectId: "dominikphotofficial-films",
+  storageBucket: "dominikphotofficial-films.firebasestorage.app",
+  messagingSenderId: "636850576344",
+  appId: "1:636850576344:web:d35487f55d61aeedbdb0ad",
+  measurementId: "G-C9VWR6ZEM8",
+  firestoreDatabaseId: "(default)"
 };
 
 export const FIRESTORE_COLLECTION = "submissions";
