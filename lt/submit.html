@@ -1,218 +1,319 @@
-<!DOCTYPE html>
-<html lang="lt">
-<head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Prisijunkite prie komandos — DP.FILMS</title>
-  <meta name="description" content="Pateikite scenarijų, filmo idėją arba užpildykite paraišką prisijungti prie DP.FILMS kūrybinės komandos.">
-  <link rel="canonical" href="https://films.dominikphotofficial.lt/lt/submit.html">
-  <link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/submit.html">
-  <link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/submit.html">
-  <link rel="icon" type="image/png" href="https://iili.io/fjNLbs4.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../style.css">
-</head>
-<body data-root="../">
-  <header id="main-header">
-    <div class="header-container">
-      <a href="index.html" class="logo" aria-label="DP.FILMS">
-        <span class="logo-mark"><img src="https://iili.io/fjNLbs4.png" alt="DP.FILMS" class="logo-img"></span>
-        <span class="logo-sub">Films</span>
-      </a>
-      <div class="header-right">
-        <div class="header-langs" aria-label="Kalba">
-          <a href="../submit.html">EN</a>
-          <span aria-hidden="true">/</span>
-          <a href="submit.html" class="active">LT</a>
-        </div>
-        <button type="button" class="burger" id="burger-menu" aria-label="Atidaryti meniu" aria-expanded="false" aria-controls="nav-overlay">
-          <span></span><span></span><span></span>
-        </button>
-      </div>
-    </div>
-  </header>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+    <meta http-equiv="Pragma" content="no-cache" />
+    <meta http-equiv="Expires" content="0" />
+    <title>Cookie check</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        color-scheme: light dark;
+      }
 
-  <div class="nav-overlay" id="nav-overlay" aria-hidden="true">
-    <div class="nav-panel" role="dialog" aria-modal="true" aria-label="Navigacija">
-      <div class="nav-panel-top">
-        <span class="nav-panel-label">DP.FILMS</span>
-        <button type="button" class="nav-close" id="nav-close" aria-label="Uždaryti meniu">&times;</button>
-      </div>
-      <nav class="mobile-nav" aria-label="Pagrindinė navigacija">
-        <a href="index.html" class="nav-link"><span class="nav-num">01</span><span class="nav-label-text">Pradžia</span></a>
-        <a href="films.html" class="nav-link"><span class="nav-num">02</span><span class="nav-label-text">Filmai</span></a>
-        <a href="awards.html" class="nav-link"><span class="nav-num">03</span><span class="nav-label-text">Apdovanojimai</span></a>
-        <a href="about.html" class="nav-link"><span class="nav-num">04</span><span class="nav-label-text">Apie</span></a>
-        <a href="services.html" class="nav-link"><span class="nav-num">05</span><span class="nav-label-text">Bendradarbiavimas</span></a>
-        <a href="submit.html" class="nav-link active"><span class="nav-num">06</span><span class="nav-label-text">Prisijunkite</span></a>
-        <a href="contact.html" class="nav-link nav-secondary"><span class="nav-label-text">Kontaktai</span></a>
-        <a href="privacy.html" class="nav-link nav-secondary"><span class="nav-label-text">Privatumo politika</span></a>
-        <a href="terms.html" class="nav-link nav-secondary"><span class="nav-label-text">Naudojimo sąlygos</span></a>
-      </nav>
-      <div class="nav-panel-footer">
-        <div class="nav-panel-langs">
-          <a href="../submit.html">EN</a>
-          <a href="submit.html" class="active">LT</a>
-        </div>
-        <a href="mailto:info@dominikphotofficial.lt">info@dominikphotofficial.lt</a>
-      </div>
-    </div>
-  </div>
+      body {
+        font-family: 'Inter', Helvetica, Arial, sans-serif;
+        background: light-dark(#F8F8F7, #191919);
+        color: light-dark(#1f1f1f, #e3e3e3);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        box-sizing: border-box;
+        min-height: 100vh;
+        margin: 0;
+        padding: 20px;
+        text-align: center;
+      }
 
-  <main class="page-main">
+      .container {
+        background: light-dark(#FFFFFF, #1F1F1F);
+        padding: 32px;
+        border-radius: 16px;
+        border: 1px solid light-dark(#E2E3E4, #3E3E3E);
+        max-width: min(80%, 500px);
+        width: 100%;
+        color: light-dark(#2B2D31, #D4D4D4);
+      }
+
+      h1 {
+        font-size: 20px;
+        font-weight: 500;
+        margin-top: 1rem;
+        margin-bottom: 1rem;
+        color: light-dark(#2B2D31, #D4D4D4);
+      }
+
+      p {
+        font-size: 14px;
+        color: light-dark(#2B2D31, #D4D4D4);
+        line-height: 21px;
+        margin: 0 0 1.5rem 0;
+      }
+
+      .icon {
+        margin-bottom: 1rem;
+        line-height: 0;
+      }
+
+      .button-container {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+        margin-top: 2rem;
+      }
+
+      button {
+        background-color: light-dark(#fff, #323232);
+        color: light-dark(#2B2D31, #FCFCFC);
+        border: 1px solid light-dark(#E2E3E4, #3E3E3E);
+        border-radius: 12px;
+        padding: 8px 12px;
+        font-size: 14px;
+        line-height: 21px;
+        cursor: pointer;
+        transition: background-color 0.2s;
+        font-weight: 400;
+        font-family: 'Inter', Helvetica, Arial, sans-serif;
+        width: 100%;
+      }
+
+      button:hover {
+        background-color: light-dark(#EAEAEB, #424242);
+      }
+
+      .hidden {
+        display: none;
+      }
+
+      /* Loading Spinner Animation */
+      .spinner {
+        margin: 0 auto 1.5rem auto;
+        width: 40px;
+        height: 40px;
+        border: 4px solid light-dark(#f0f0f0, #262626);
+        border-top: 4px solid light-dark(#076eff, #87a9ff); /* Blue color */
+        border-radius: 50%;
+        animation: spin 1s linear infinite;
+      }
+
+      .logo {
+        border-radius: 10px;
+        display: block;
+        margin: 0 auto 2rem auto;
+      }
+
+      .logo.hidden {
+        display: none;
+      }
+
+      @keyframes spin {
+        0% {
+          transform: rotate(0deg);
+        }
+        100% {
+          transform: rotate(360deg);
+        }
+      }
+    </style>
+  </head>
+  <body>
     <div class="container">
-      <header class="page-header-block">
-        <span class="feature-kicker">Atranka ir paraiškos</span>
-        <h1>Prisijunkite prie komandos</h1>
-        <hr class="divider">
-        <p class="page-header-lead">
-          Pateikite savo kandidatūrą arba atsiųskite trumpo metro filmo idėją. Visas paraiškas perskaitau asmeniškai per 48 valandas.
-        </p>
-      </header>
-
-      <div class="two-col-split">
-        <div class="card-surface">
-          <div id="form-alert-box" class="form-alert" style="margin-bottom: var(--sp-3);"></div>
-
-          <form id="film-proposal-form" class="form-stack">
-            <input type="text" name="website_hp" style="display: none;" tabindex="-1" autocomplete="off">
-
-            <div class="form-group">
-              <label for="input-name" class="form-label">Vardas, Pavardė *</label>
-              <input type="text" id="input-name" name="name" class="form-input" placeholder="Jūsų vardas ir pavardė" required>
-            </div>
-
-            <div class="form-grid-2">
-              <div class="form-group">
-                <label for="input-country" class="form-label">Šalis / Miestas *</label>
-                <input type="text" id="input-country" name="country" class="form-input" placeholder="pvz. Lietuva, Lenkija, JK" required>
-              </div>
-              <div class="form-group">
-                <label for="input-role" class="form-label">Jūsų rolė *</label>
-                <select id="input-role" name="role" class="form-input">
-                  <option value="Screenwriter">Scenaristas (-ė)</option>
-                  <option value="Actor">Aktorius (-ė)</option>
-                  <option value="Director">Režisierius (-ė)</option>
-                  <option value="Sound Designer / Composer">Garso režisierius / Kompozitorius</option>
-                  <option value="Crew / Producer">Techninė komanda / Prodiuseris</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="form-grid-2">
-              <div class="form-group">
-                <label for="input-type" class="form-label">Pasiūlymo tipas *</label>
-                <select id="input-type" name="type" class="form-input">
-                  <option value="Join the Film Team">Prisijungti prie komandos</option>
-                  <option value="Film Idea">Filmo idėja</option>
-                  <option value="Screenplay">Scenarijus</option>
-                  <option value="Commercial/Videography Collaboration">Komercinis bendradarbiavimas</option>
-                  <option value="Other">Kita</option>
-                </select>
-              </div>
-              <div class="form-group">
-                <label for="input-contact-type" class="form-label">Susisiekimo būdas *</label>
-                <select id="input-contact-type" name="contactType" class="form-input">
-                  <option value="Email">El. paštas</option>
-                  <option value="Telegram">Telegram</option>
-                  <option value="Instagram">Instagram</option>
-                  <option value="Phone / WhatsApp">Telefonas / WhatsApp</option>
-                </select>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label for="input-handle" class="form-label">El. paštas arba paskyra *</label>
-              <input type="text" id="input-handle" name="handle" class="form-input" placeholder="vardas@pavyzdys.lt arba @vartotojas" required>
-            </div>
-
-            <div class="form-group">
-              <label for="input-message" class="form-label">Žinutė, idėja arba darbų nuoroda *</label>
-              <textarea id="input-message" name="message" class="form-input" rows="5" placeholder="Aprašykite patirtį, siužetą arba įklijuokite nuorodą į ankstesnius darbus..." required></textarea>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label" for="input-file">Priedas (neprivaloma, .pdf / .doc / .docx / .txt iki 25 MB)</label>
-              <input type="file" id="input-file" name="file" accept=".pdf,.doc,.docx,.txt" style="display: none;">
-              <div id="file-drop-zone" class="file-drop-zone" tabindex="0" role="button">
-                Paspauskite arba įtempkite scenarijaus failą
-              </div>
-              <div id="file-selected-badge" class="file-selected-row">
-                <span id="file-name-display"></span>
-                <button type="button" id="btn-remove-file" class="file-remove-btn" aria-label="Pašalinti failą">&times;</button>
-              </div>
-              <div id="upload-progress-box" class="progress-track">
-                <div id="upload-progress-bar" class="progress-fill"></div>
-              </div>
-            </div>
-
-            <div class="consent-row">
-              <input type="checkbox" id="input-consent" name="consent" required>
-              <label for="input-consent">
-                Sutinku su mano duomenų tvarkymu pagal <a href="privacy.html" target="_blank">Privatumo politiką</a> ir <a href="terms.html" target="_blank">Naudojimo sąlygas</a>.
-              </label>
-            </div>
-
-            <button type="submit" id="form-submit-btn" class="btn-primary">Siųsti paraišką</button>
-          </form>
-
-          <div id="form-success-card" class="form-success-panel">
-            <span class="feature-kicker">Patvirtinta</span>
-            <h2>Paraiška gauta</h2>
-            <p id="form-success-desc">Ačiū! Jūsų paraiška sėkmingai išsiųsta Dominik Šuškevič.</p>
-            <a href="films.html" class="btn-secondary">Žiūrėti filmus</a>
+      <img
+        class="logo"
+        src="https://www.gstatic.com/images/branding/productlogos/ai_studio/v1/web-512dp/logo_ai_studio_color_1x_web_512dp.png"
+        alt="AI Studio Logo"
+        width="256"
+        height="256"
+      />
+      <div class="spinner"></div>
+      <div id="error-ui" class="hidden">
+        <div class="icon">
+          <svg
+            version="1.1"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="0 0 24 24"
+            width="48px"
+            height="48px"
+            fill="#D73A49"
+          >
+            <path
+              d="M12,2C6.486,2,2,6.486,2,12s4.486,10,10,10s10-4.486,10-10S17.514,2,12,2z M13,17h-2v-2h2V17z M13,13h-2V7h2V13z"
+            />
+          </svg>
+        </div>
+        <div id="stepOne" class="text-container">
+          <h1>Action required to load your app</h1>
+          <p>
+            It looks like your browser is blocking a required security cookie, which is common on
+            older versions of iOS and Safari.
+          </p>
+          <div class="button-container">
+            <button id="authInSeparateWindowButton" onclick="redirectToReturnUrl(true)">Authenticate in new window</button>
           </div>
         </div>
-
-        <aside style="display: flex; flex-direction: column; gap: var(--sp-4);">
-          <div class="card-surface">
-            <span class="feature-kicker">Eiga</span>
-            <h2 style="font-size: var(--fs-lg); margin-bottom: var(--sp-3);">Kas vyksta toliau</h2>
-            <ul class="feature-list">
-              <li>Asmeninė peržiūra per 48 valandas.</li>
-              <li>Susisiekimas jūsų nurodytu kanalu ir trumpas pokalbis.</li>
-              <li>Rašytinė bendradarbiavimo sutartis su garantuotais titrais.</li>
-              <li>100 % autorinės teisės lieka kūrėjams.</li>
-            </ul>
+        <div id="stepTwo" class="text-container hidden">
+          <h1>Action required to load your app</h1>
+          <p>
+            It looks like your browser is blocking a required security cookie, which is common on
+            older versions of iOS and Safari.
+          </p>
+          <div class="button-container">
+            <button id="interactButton" onclick="redirectToReturnUrl(false)">Close and continue</button>
           </div>
-
-          <div class="card-surface">
-            <span class="feature-kicker">Tiesioginiai kanalai</span>
-            <div class="meta-rows" style="margin-top: var(--sp-2);">
-              <div class="meta-row">
-                <span class="meta-label">El. paštas</span>
-                <span class="meta-value"><a href="mailto:info@dominikphotofficial.lt" style="text-decoration: underline;">info@dominikphotofficial.lt</a></span>
-              </div>
-              <div class="meta-row">
-                <span class="meta-label">Telegram</span>
-                <span class="meta-value"><a href="https://t.me/dominikphotofficial" target="_blank" rel="noopener noreferrer">@dominikphotofficial ↗</a></span>
-              </div>
-              <div class="meta-row">
-                <span class="meta-label">Instagram</span>
-                <span class="meta-value"><a href="https://www.instagram.com/dominikphotofficial" target="_blank" rel="noopener noreferrer">@dominikphotofficial ↗</a></span>
-              </div>
-            </div>
+        </div>
+        <div id="stepThree" class="text-container hidden">
+          <h1>Almost there!</h1>
+          <p>
+            Grant permission for the required security cookie below.
+          </p>
+          <div class="button-container">
+            <button id="grantPermissionButton" onclick="grantStorageAccess()">Grant permission</button>
           </div>
-        </aside>
-      </div>
-    </div>
-  </main>
-
-  <footer class="footer-minimal">
-    <div class="container">
-      <div class="footer-min-bottom" style="padding-top: 0;">
-        <div>&copy; 2026 Dominik Šuškevič · DP.FILMS</div>
-        <div class="footer-min-langs">
-          <a href="../submit.html">EN</a>
-          <span aria-hidden="true">/</span>
-          <a href="submit.html" class="active">LT</a>
         </div>
       </div>
     </div>
-  </footer>
+    <script>
+      const AUTH_FLOW_TEST_COOKIE_NAME = '__SECURE-aistudio_auth_flow_may_set_cookies';
+      const COOKIE_VALUE = 'true';
 
-  <script type="module" src="../script.js"></script>
-</body>
+      function getCookie(name) {
+        const cookies = document.cookie.split(';');
+        for (let i = 0; i < cookies.length; i++) {
+          let cookie = cookies[i].trim();
+          if (cookie.startsWith(name + '=')) {
+            return cookie.substring(name.length + 1);
+          }
+        }
+        return null;
+      }
+
+      function setAuthFlowTestCookie() {
+        // Set the cookie's TTL to 1 minute. This is a short lived cookie because it is only used
+        // when the user does not have an auth token or their auth token needs to be reset.
+        // Making this cookie too long-lived allows the user to get into a state where they can't
+        // mint a new auth token.
+        document.cookie = `${AUTH_FLOW_TEST_COOKIE_NAME}=${COOKIE_VALUE}; Path=/; Secure; SameSite=None; Domain=${window.location.hostname}; Partitioned; Max-Age=60;`;
+      }
+
+      /**
+       * Returns true if the test cookie is set, false otherwise.
+       */
+      function authFlowTestCookieIsSet() {
+        return getCookie(AUTH_FLOW_TEST_COOKIE_NAME) === COOKIE_VALUE;
+      }
+
+      /**
+       * Returns the return_url query param as a URL if it has the same scheme and origin as this
+       * page, or null otherwise. The auth script only sends users here with a return url on the
+       * applet's own origin, so any other url (another site, or a scheme such as javascript:,
+       * data: or blob:) is rejected.
+       */
+      function getSameOriginReturnUrl() {
+        const returnUrlStr = new URLSearchParams(window.location.search).get('return_url');
+        if (!returnUrlStr) {
+          return null;
+        }
+        let returnUrl;
+        try {
+          returnUrl = new URL(returnUrlStr);
+        } catch (err) {
+          return null;
+        }
+        if (
+          returnUrl.protocol !== window.location.protocol ||
+          returnUrl.origin !== window.location.origin
+        ) {
+          return null;
+        }
+        return returnUrl;
+      }
+
+      /**
+       * Redirects to the return url. If autoClose is true, then the return url will be opened in a
+       * new window, and it will be closed automatically when the page loads.
+       * Options:
+       *   storageAccessGranted: if true, appends __storage_access_granted=1 to
+       *   the return url so the Lua auth script can set the test cookie
+       *   server-side (needed for Safari/iOS where document.cookie is blocked).
+       */
+      async function redirectToReturnUrl(autoClose, storageAccessGranted = false) {
+        const returnUrl = getSameOriginReturnUrl();
+        if (!returnUrl) {
+          console.error('Return URL blocked: it must be on the same origin as this page');
+          return;
+        }
+
+        if (storageAccessGranted) {
+          returnUrl.searchParams.set('__storage_access_granted', '1');
+        }
+
+        if (autoClose) {
+          returnUrl.searchParams.set('__auto_close', '1');
+          const url = new URL(window.location.href);
+          url.searchParams.set('return_url', returnUrl.toString());
+          // Land on the cookie check page first, so the user can interact with it before proceeding
+          // to the return url where cookies can be set.
+          window.open(url.toString(), '_blank');
+          const hasAccess = await document.hasStorageAccess();
+          document.querySelector('#stepOne').classList.add('hidden');
+          if (!hasAccess) {
+            document.querySelector('#stepThree').classList.remove('hidden');
+          } else {
+            window.location.reload();
+          }
+        } else {
+          window.location.href = returnUrl.toString();
+        }
+      }
+
+      /**
+       * Grants the browser permission to set cookies. If successful, then it redirects to the
+       * return url.
+       */
+      async function grantStorageAccess() {
+        try {
+          await document.requestStorageAccess();
+          // Recent Safari/iOS versions block document.cookie entirely in
+          // cross-site iframes, even after requestStorageAccess(). Only
+          // server-side Set-Cookie headers work. Signal to the Lua auth script
+          // via query param so it can set the test cookie server-side.
+          redirectToReturnUrl(false, /* storageAccessGranted= */ true);
+        } catch (err) {
+          console.log('error after button click: ', err);
+        }
+      }
+
+      /**
+       * Verifies that the browser can set cookies. If it can, then it redirects to the return url.
+       * If it can't, then it shows the error UI.
+       */
+      function verifyCanSetCookies() {
+        setAuthFlowTestCookie();
+        if (authFlowTestCookieIsSet()) {
+          // Check if we are on the auto-close flow, and if so show the interact button.
+          const returnUrl = getSameOriginReturnUrl();
+          const autoClose = returnUrl !== null && returnUrl.searchParams.has('__auto_close');
+          if (autoClose) {
+            document.querySelector('#stepOne').classList.add('hidden');
+            document.querySelector('#stepTwo').classList.remove('hidden');
+          } else {
+            redirectToReturnUrl(false);
+            return;
+          }
+        }
+        // The cookie could not be set, so initiate the recovery flow.
+        document.querySelector('.logo').classList.add('hidden');
+        document.querySelector('.spinner').classList.add('hidden');
+        document.querySelector('#error-ui').classList.remove('hidden');
+      }
+
+      // Start the cookie verification process.
+      verifyCanSetCookies();
+    </script>
+  </body>
 </html>

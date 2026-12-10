@@ -43,17 +43,19 @@ export const COPY = {
       skipToMain: 'Skip to main content'
     },
     hero: {
+      trio: 'SPACE. LIGHT. EMOTION.',
+      trioSpaced: 'SPACE · LIGHT · EMOTION',
       roleLine: 'Director · DOP · Photographer',
       practiceLine: 'Lithuania · Individuali veikla 2026—',
-      filmsUnit: 'films · 2024—2026',
-      headlineLead: 'Stillness',
-      headlineTail: 'framed with precision.',
-      headline: 'Stillness framed with precision.',
-      substatement: 'Independent director, cinematographer and photographer. Works shot across Lithuania — from Cirkliškis Manor to the Šventa River and Kauno Marios.',
+      filmsUnit: 'verified works · 2024—2026',
+      headlineLead: 'Space.',
+      headlineTail: 'Light. Emotion.',
+      headline: 'Space. Light. Emotion.',
+      substatement: 'Independent director, cinematographer (DOP), and photographer from Lithuania. Creating short narrative cinema, atmospheric visual studies, and commissioned filming — open to collaborating with screenwriters, actors, directors, and sound artists worldwide.',
       meta: [
-        { label: 'Award 2026', value: '1st Place, Ąžuolynas IFF' },
-        { label: 'Practice', value: 'Individuali veikla, LT' },
-        { label: 'Disciplines', value: 'Directing · DOP · Photo' }
+        { label: 'Award 2026', value: '1st Place, Ąžuolynas IFF (Frozen Time)' },
+        { label: 'Practice', value: 'Individuali veikla, Lithuania (2026—)' },
+        { label: 'What We Do', value: 'Short Films · Camera (DOP) · Photography' }
       ],
       awardRibbon: {
         date: '2026.04.30',
@@ -61,8 +63,8 @@ export const COPY = {
         award: '1st Place — Student Category',
         festival: 'Ąžuolynas International Film Festival (KTG), Kaunas'
       },
-      ctaPrimary: 'Explore Filmography',
-      ctaSecondary: 'Collaborate',
+      ctaPrimary: 'Watch Filmography (11)',
+      ctaSecondary: 'Join Crew / Collaborate',
       figCaption: 'Fig. 01 — Frozen Time: What If',
       figMeta: '2026.04.30 · Cirkliškis Manor'
     },
@@ -72,82 +74,83 @@ export const COPY = {
       headingBottom: 'Filmography',
       heading: 'Selected Filmography',
       allWorksLink: '05 of 11 — View all →',
+      mobileTapHint: 'Tap any title below to preview frame and watch the film.',
       nowViewing: 'Now viewing',
       roleLabel: 'Role',
       locationYearLabel: 'Location · Year',
-      openPage: 'Open film →',
+      openPage: 'Open film details →',
       watchBtn: '[ PLAY FILM ]',
       yearCol: 'Year',
-      emptyHint: 'Hover or select a title to inspect frame.'
+      emptyHint: 'Select a title to inspect frame and credits.'
     },
     homeProjects: {
-      kicker: 'Asymmetric Cinema Frames',
+      kicker: 'Visual Stills & Framing',
       headingTop: 'Creative',
       headingBottom: 'Projects',
       heading: 'Creative Projects',
-      ratioNote: '03 works · shown in their real aspect ratios',
-      portfolioKicker: 'Photography portfolio',
+      ratioNote: '03 curated works · shown in their original aspect ratios (16:9 & 4:5)',
+      portfolioKicker: 'Editorial photography portfolio',
       allProjectsLink: 'All Projects →'
     },
     homeAbout: {
       kicker: 'About the creator',
       heading: 'About the Creator',
       quote: '“What matters most is not what you see, but what you feel when time stands still.”',
-      bio: 'Independent director, cinematographer (DOP) and photographer, working as a registered individual practice (Individuali veikla) in Lithuania since 2026. Creator of Frozen Time: What If — 1st Place, Student Category at Ąžuolynas International Film Festival.',
+      bio: 'Dominik Šuškevič is an independent filmmaker, cinematographer (DOP), and photographer operating DP FILMS in Lithuania under registered Individual Activity (Individuali veikla) since 2026. His narrative short Frozen Time: What If won 1st Place in the Student Category at Ąžuolynas International Film Festival (2026).',
       facts: [
-        { label: 'Brand', value: 'DP FILMS' },
-        { label: 'Based', value: 'Lithuania' },
-        { label: 'Award', value: '1st Place, Ąžuolynas IFF 2026' },
+        { label: 'Studio', value: 'DP FILMS' },
+        { label: 'Based In', value: 'Lithuania (EU)' },
+        { label: 'Recognition', value: '1st Place, Ąžuolynas IFF 2026' },
         { label: 'IMDb', value: 'tt42315532' }
       ],
-      readProfile: 'Full Profile & Awards →'
+      readProfile: 'Full Biography, Awards & Guarantees →'
     },
     homeDisciplines: {
-      kicker: 'Scope of Practice',
+      kicker: 'Scope of Work & Collaboration',
       headingTop: 'Creative',
       headingBottom: 'Disciplines',
       heading: 'Creative Disciplines',
-      practicesCount: '06 practices',
-      filterLinkPrefix: 'Filter filmography →',
+      practicesCount: '06 disciplines · Tap to expand',
+      filterLinkPrefix: 'View matching films →',
       proposeLink: 'Propose a project →',
-      termsTitle: 'Collaboration terms'
+      termsTitle: 'How Collaboration Works (4 Guarantees)'
     },
     footer: {
-      kicker: 'Screenplay, film idea, crew or commercial — write directly',
+      kicker: 'Send a screenplay, join the crew, or book filming directly',
       headline: 'Have a script, voice, or visual idea?',
       subtext: 'Open call for screenwriters, actors, directors, sound artists, and commissioned filming inquiries.',
-      cta: 'Submit a proposal',
+      cta: 'Submit Proposal / Contact',
       cols: {
-        nav: 'Navigate',
-        works: 'Legal',
-        channels: 'Direct'
+        nav: 'Navigation',
+        works: 'Information',
+        channels: 'Direct Channels'
       },
       links: {
-        awards: 'Awards',
-        collaboration: 'Collaboration',
+        awards: 'Awards & Recognition',
+        collaboration: 'Collaboration Terms',
         photography: 'Photography Portfolio →',
-        privacy: 'Privacy',
-        terms: 'Terms'
+        privacy: 'Privacy Policy',
+        terms: 'Terms of Service'
       },
       copyright: '© 2026 Dominik Šuškevič · DP FILMS'
     },
     filmographyPage: {
       title: 'Filmography Index (11 Works)',
-      kicker: 'Archive · 2024–2026',
+      kicker: 'Complete Verified Archive · 2024–2026',
       heading: 'Filmography',
-      lead: 'All directed short narrative works, atmospheric winter studies, and visual cinematography essays.',
+      lead: 'All 11 directed short narrative films, atmospheric winter studies, and visual cinematography essays — filterable by discipline.',
       filterAll: 'All Works',
       viewGrid: 'Grid',
       viewList: 'Index',
       countLabel: 'Titles Shown',
       emptyTitle: 'No direct filmography titles match this discipline filter yet.',
-      emptyBody: 'Commissioned videography and editorial photography series are archived directly via portfolio inquiries and custom collaborations.',
+      emptyBody: 'Commissioned videography and editorial photography series are arranged directly via portfolio inquiries and custom collaborations.',
       emptyCta: 'Inquire Directly →'
     },
     filmDetail: {
       backLink: '← Filmography',
       playPrompt: '[ PLAY FILM ]',
-      privacyNote: 'Player loads from youtube-nocookie.com only after you press play',
+      privacyNote: 'Video loads from youtube-nocookie.com only when you press play',
       openExternal: 'Open on YouTube ↗',
       creditsHeading: 'Credits',
       noteHeading: 'Director’s note',
@@ -167,31 +170,31 @@ export const COPY = {
       }
     },
     projectsPage: {
-      kicker: 'Raw Framing · 2024–2026',
+      kicker: 'Framing Studies · 2024–2026',
       heading: 'Creative Projects',
-      lead: 'Cinema ratios, location lighting studies, and still frames from Lithuania.',
-      photoBannerTitle: 'Editorial Photography Monograph',
-      photoBannerDesc: 'Explore environmental portraits and monochrome light studies on the companion photography archive.',
+      lead: 'Selected frames, official festival poster design, and natural-light location photography from Lithuania in original 16:9 and 4:5 ratios.',
+      photoBannerTitle: 'Editorial Photography Archive',
+      photoBannerDesc: 'Explore environmental portraits and monochrome light studies on the companion photography website.',
       photoBannerCta: 'Open Photography Portfolio →'
     },
     aboutPage: {
-      kicker: 'Biography & Guarantees',
+      kicker: 'Biography, Awards & Guarantees',
       heading: 'Dominik Šuškevič',
-      lead: 'Independent filmmaker and photographer operating DP FILMS and registered Individual Activity in Lithuania since 2026.',
+      lead: 'Independent filmmaker, cinematographer, and photographer leading DP FILMS under registered Individual Activity in Lithuania since 2026.',
       profileTitle: 'Creative Statement',
       awardsTitle: 'Festival Recognition',
       collabTitle: 'Collaboration Guarantees',
       guarantees: [
-        { num: '01', title: '100% Author Copyright', desc: 'Screenwriters and composers retain complete legal and moral ownership of their original material.' },
-        { num: '02', title: 'Guaranteed Screen Credit', desc: 'Official opening and closing titles credited across every festival run and public master release.' },
-        { num: '03', title: 'Written Deal Memo', desc: 'Clear bilateral scope, timelines, and deliverables agreed in writing prior to principal photography.' },
-        { num: '04', title: 'High-Res Master Stills', desc: 'Festival deliverables and calibrated stills provided for your personal portfolio and reel.' }
+        { num: '01', title: '100% Author Copyright', desc: 'Screenwriters and composers keep full legal and moral ownership of their original work.' },
+        { num: '02', title: 'Guaranteed Screen Credit', desc: 'Official opening and closing titles credited across all festival and public releases.' },
+        { num: '03', title: 'Written Deal Memo', desc: 'Scope, schedule, and deliverables agreed clearly in writing before filming starts.' },
+        { num: '04', title: 'High-Res Master Stills', desc: 'Exported deliverables and calibrated stills provided for your personal portfolio and reel.' }
       ]
     },
     contactPage: {
-      kicker: 'Recruitment & Commission',
+      kicker: 'Team Recruitment & Commissions',
       heading: 'Contact & Collaborate',
-      lead: 'Send a short film script, showreel, or commissioned video inquiry. Every message is reviewed personally within 48 hours.',
+      lead: 'Looking for screenwriters, actors, directors, and sound artists, or booking commercial cinematography under Individual Activity. Personal response within 48 hours.',
       channelsTitle: 'Direct Channels',
       formTitle: 'Submit Collaboration Brief',
       labels: {
@@ -234,17 +237,19 @@ export const COPY = {
       skipToMain: 'Pereiti prie turinio'
     },
     hero: {
+      trio: 'ERDVĖ. ŠVIESA. EMOCIJA.',
+      trioSpaced: 'ERDVĖ · ŠVIESA · EMOCIJA',
       roleLine: 'Režisierius · DOP · Fotografas',
       practiceLine: 'Lietuva · Individuali veikla 2026—',
-      filmsUnit: 'filmai · 2024—2026',
-      headlineLead: 'Tyla,',
-      headlineTail: 'įrėminta tikslumu.',
-      headline: 'Tyla, įrėminta tikslumu.',
-      substatement: 'Nepriklausomas kino režisierius, operatorius ir fotografas. Darbai nufilmuoti Lietuvoje — nuo Cirkliškio dvaro iki Šventos upės ir Kauno marių.',
+      filmsUnit: 'darbai · 2024—2026',
+      headlineLead: 'Erdvė.',
+      headlineTail: 'Šviesa. Emocija.',
+      headline: 'Erdvė. Šviesa. Emocija.',
+      substatement: 'Nepriklausomas kino režisierius, operatorius (DOP) ir fotografas iš Lietuvos. Kuriu trumpametražius vaidybinius filmus, vizualines studijas ir komercinius projektus — kviečiu jungtis scenaristus, aktorius, režisierius ir garso kūrėjus.',
       meta: [
-        { label: 'Įvertinimas 2026', value: 'I vieta, „Ąžuolyno“ TKF' },
-        { label: 'Veikla', value: 'Individuali veikla, LT' },
-        { label: 'Sritys', value: 'Režisūra · DOP · Foto' }
+        { label: 'Įvertinimas (2026)', value: 'I vieta, „Ąžuolyno“ TKF („Frozen Time“)' },
+        { label: 'Veiklos forma', value: 'Individuali veikla, Lietuva (nuo 2026)' },
+        { label: 'Ką kuriame', value: 'Kinas · Kinematografija · Fotografija' }
       ],
       awardRibbon: {
         date: '2026.04.30',
@@ -252,8 +257,8 @@ export const COPY = {
         award: 'I vieta — Studentų kategorija',
         festival: '„Ąžuolyno“ tarptautinis kino festivalis (KTG), Kaunas'
       },
-      ctaPrimary: 'Žiūrėti filmografiją',
-      ctaSecondary: 'Bendradarbiauti',
+      ctaPrimary: 'Žiūrėti filmografiją (11)',
+      ctaSecondary: 'Siūlyti projektą / Komanda',
       figCaption: 'Pav. 01 — Frozen Time: What If',
       figMeta: '2026.04.30 · Cirkliškio dvaras'
     },
@@ -263,70 +268,71 @@ export const COPY = {
       headingBottom: 'filmografija',
       heading: 'Atrinkta filmografija',
       allWorksLink: '05 iš 11 — Visi darbai →',
+      mobileTapHint: 'Paspauskite ant filmo pavadinimo, kad peržiūrėtumėte aprašymą ir vaizdo įrašą.',
       nowViewing: 'Dabar rodomas',
       roleLabel: 'Rolė',
       locationYearLabel: 'Vieta · Metai',
-      openPage: 'Atidaryti filmą →',
+      openPage: 'Atidaryti filmo puslapį →',
       watchBtn: '[ ŽIŪRĖTI FILMĄ ]',
       yearCol: 'Metai',
-      emptyHint: 'Užveskite arba pasirinkite pavadinimą kadrui peržiūrėti.'
+      emptyHint: 'Pasirinkite pavadinimą kadrui ir aprašymui peržiūrėti.'
     },
     homeProjects: {
-      kicker: 'Asimetriniai kino kadrai',
+      kicker: 'Kino kadrai ir proporcijos',
       headingTop: 'Kūrybiniai',
       headingBottom: 'projektai',
       heading: 'Kūrybiniai projektai',
-      ratioNote: '03 darbai · tikrosiomis proporcijomis',
-      portfolioKicker: 'Fotografijos portfolio',
+      ratioNote: '03 darbai · tikrosiomis proporcijomis (16:9 ir 4:5)',
+      portfolioKicker: 'Autorinės fotografijos portfolio',
       allProjectsLink: 'Visi projektai →'
     },
     homeAbout: {
       kicker: 'Apie kūrėją',
       heading: 'Apie kūrėją',
       quote: '„Svarbiausia ne tai, ką matai, o tai, ką jauti, kai laikas sustoja.“',
-      bio: 'Nepriklausomas režisierius, kinematografas (DOP) ir fotografas, nuo 2026 m. vykdantis individualią veiklą Lietuvoje. Filmo „Frozen Time: What If“ autorius — I vieta studentų kategorijoje „Ąžuolyno“ tarptautiniame kino festivalyje.',
+      bio: 'Dominik Šuškevič — nepriklausomas kino režisierius, kinematografas (DOP) ir fotografas, nuo 2026 m. vykdantis individualią veiklą Lietuvoje po DP FILMS ženklu. Filmas „Frozen Time: What If“ pelnė I vietą studentų kategorijoje „Ąžuolyno“ tarptautiniame kino festivalyje (2026).',
       facts: [
-        { label: 'Ženklas', value: 'DP FILMS' },
-        { label: 'Vieta', value: 'Lietuva' },
+        { label: 'Studija', value: 'DP FILMS' },
+        { label: 'Šalis', value: 'Lietuva (ES)' },
         { label: 'Įvertinimas', value: 'I vieta, „Ąžuolyno“ TKF 2026' },
         { label: 'IMDb', value: 'tt42315532' }
       ],
-      readProfile: 'Visas profilis ir įvertinimai →'
+      readProfile: 'Išsami biografija ir sąlygos →'
     },
     homeDisciplines: {
-      kicker: 'Kūrybinės kryptys',
+      kicker: 'Veiklos sritys ir sąlygos',
       headingTop: 'Kūrybinės',
       headingBottom: 'disciplinos',
       heading: 'Kūrybinės disciplinos',
-      practicesCount: '06 kryptys',
-      filterLinkPrefix: 'Filtruoti filmografiją →',
+      practicesCount: '06 kryptys · Spustelėkite išskleisti',
+      filterLinkPrefix: 'Rodyti šios srities filmus →',
       proposeLink: 'Pasiūlyti projektą →',
-      termsTitle: 'Bendradarbiavimo sąlygos'
+      termsTitle: 'Bendradarbiavimo garantijos (4 principai)'
     },
     footer: {
-      kicker: 'Scenarijus, filmo idėja, komanda ar užsakymas — rašykite tiesiogiai',
+      kicker: 'Scenarijus, filmo idėja, komanda ar filmavimo užsakymas — rašykite tiesiogiai',
       headline: 'Turite scenarijų, balsą ar vizualinę idėją?',
       subtext: 'Atviras kvietimas scenaristams, aktoriams, režisieriams, garso kūrėjams ir komerciniams užsakymams.',
-      cta: 'Pateikti paraišką',
+      cta: 'Pateikti paraišką / Kontaktai',
       cols: {
         nav: 'Navigacija',
-        works: 'Teisinė info',
-        channels: 'Tiesiogiai'
+        works: 'Informacija',
+        channels: 'Tiesioginiai kanalai'
       },
       links: {
         awards: 'Apdovanojimai',
         collaboration: 'Bendradarbiavimas',
         photography: 'Fotografijos portfolio →',
-        privacy: 'Privatumas',
-        terms: 'Sąlygos'
+        privacy: 'Privatumo politika',
+        terms: 'Naudojimo sąlygos'
       },
       copyright: '© 2026 Dominik Šuškevič · DP FILMS'
     },
     filmographyPage: {
       title: 'Filmografijos archyvas (11 darbų)',
-      kicker: 'Archyvas · 2024–2026',
+      kicker: 'Patikrintas darbų archyvas · 2024–2026',
       heading: 'Filmografija',
-      lead: 'Visi režisuoti trumpametražiai filmai, žiemos atmosferos studijos ir kinematografijos darbai.',
+      lead: 'Visi 11 režisuotų trumpametražių filmų, žiemos atmosferos studijų ir kinematografijos darbų — patogiai filtruojami pagal sritį.',
       filterAll: 'Visi darbai',
       viewGrid: 'Tinklelis',
       viewList: 'Sąrašas',
@@ -338,7 +344,7 @@ export const COPY = {
     filmDetail: {
       backLink: '← Filmografija',
       playPrompt: '[ ŽIŪRĖTI FILMĄ ]',
-      privacyNote: 'Grotuvas iš youtube-nocookie.com įkeliamas tik paspaudus paleisti',
+      privacyNote: 'Vaizdo grotuvas iš youtube-nocookie.com įkeliamas tik paspaudus paleisti',
       openExternal: 'Atidaryti YouTube ↗',
       creditsHeading: 'Kūrybiniai duomenys',
       noteHeading: 'Režisieriaus pastaba',
@@ -358,17 +364,17 @@ export const COPY = {
       }
     },
     projectsPage: {
-      kicker: 'Kino proporcijos · 2024–2026',
+      kicker: 'Kadro studijos · 2024–2026',
       heading: 'Kūrybiniai projektai',
-      lead: 'Kino kadrų proporcijos, natūralios šviesos studijos ir sustabdytos akimirkos Lietuvoje.',
+      lead: 'Atrinkti filmų kadrai, festivalio plakatas ir natūralios šviesos fotografijos iš Lietuvos tikrosiomis 16:9 ir 4:5 proporcijomis.',
       photoBannerTitle: 'Autorinės fotografijos archyvas',
       photoBannerDesc: 'Susipažinkite su minimalistiniais portretais ir šviesos serijomis fotografijos svetainėje.',
       photoBannerCta: 'Atidaryti fotografijos portfolio →'
     },
     aboutPage: {
-      kicker: 'Biografija ir garantijos',
+      kicker: 'Biografija, apdovanojimai ir garantijos',
       heading: 'Dominik Šuškevič',
-      lead: 'Nepriklausomas kino kūrėjas ir fotografas, nuo 2026 m. vykdantis individualią veiklą Lietuvoje.',
+      lead: 'Nepriklausomas kino kūrėjas ir fotografas, nuo 2026 m. vykdantis individualią veiklą Lietuvoje po DP FILMS ženklu.',
       profileTitle: 'Kūrybinis pareiškimas',
       awardsTitle: 'Festivalių įvertinimai',
       collabTitle: 'Bendradarbiavimo garantijos',
@@ -376,13 +382,13 @@ export const COPY = {
         { num: '01', title: '100 % autorinės teisės', desc: 'Scenaristai ir kompozitoriai išlaiko visas autorines bei turtines teises į savo kūrinį.' },
         { num: '02', title: 'Garantuoti titrai', desc: 'Oficialūs pradžios ir pabaigos titrai visuose festivalių ir viešuose rodymuose.' },
         { num: '03', title: 'Rašytinis susitarimas', desc: 'Aiškus darbų planas, terminai ir kreditavimas patvirtinami raštu prieš filmavimus.' },
-        { num: '04', title: 'Aukštos raiškos medžiaga', desc: 'Paruošti filmo failai ir kadrai jūsų asmeniniam portfolio bei šourylui.' }
+        { num: '04', title: 'Aukštos raiškos medžiaga', desc: 'Paruošti filmo failai ir kadrai jūsų asmeniniam portfolio bei darbų rinkiniui.' }
       ]
     },
     contactPage: {
       kicker: 'Komandos atranka ir užsakymai',
       heading: 'Kontaktai ir paraiška',
-      lead: 'Atsiųskite scenarijų, ankstesnių darbų nuorodą arba filmavimo užklausą. Kiekvieną paraišką peržiūriu asmeniškai per 48 val.',
+      lead: 'Ieškau scenaristų, aktorių, režisierių bei garso kūrėjų bendriems filmams arba vykdau komercinius filmavimus pagal individualią veiklą. Atsakau per 48 val.',
       channelsTitle: 'Tiesioginiai kanalai',
       formTitle: 'Pateikti paraišką',
       labels: {

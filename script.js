@@ -225,10 +225,14 @@ function initHomeFilmographyIndex() {
         rows.forEach((r) => {
           r.classList.remove('is-mobile-open');
           r.querySelector('.filmo-row-btn')?.setAttribute('aria-expanded', 'false');
+          const ind = r.querySelector('.filmo-row-mobile-ind');
+          if (ind) ind.textContent = '+';
         });
+        activateRow(row);
         row.classList.toggle('is-mobile-open', willOpen);
         btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
-        activateRow(row);
+        const activeInd = row.querySelector('.filmo-row-mobile-ind');
+        if (activeInd) activeInd.textContent = willOpen ? '−' : '+';
       } else if (row.dataset.href) {
         window.location.href = row.dataset.href;
       }

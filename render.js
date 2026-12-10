@@ -314,7 +314,7 @@ function renderFooter(lang, pageKey, slug = '', queryStr = '', profile = null) {
 
         <div class="footer-bottom">
           <span>${escapeHtml(f.copyright)}</span>
-          <span>films.dominikphotofficial.lt</span>
+          <span>${escapeHtml(COPY[lang].hero.trio)}</span>
           ${renderLangSwitch(lang, pageKey, slug, queryStr)}
         </div>
       </div>
@@ -343,8 +343,8 @@ export function renderShell({
   const ltAlt = `${SITE_URL}${routePath('lt', pageKey, slug)}`;
   const previewOg = ogImage ? toAbsoluteMediaUrl(ogImage) : 'https://i.ytimg.com/vi/bcLq-VXBpzI/maxresdefault.jpg';
   const defaultKeywords = safeLang === 'lt'
-    ? 'DP FILMS, Dominik Šuškevič, kino režisierius, kinematografija, Frozen Time What If, nepriklausomas kinas Lietuvoje, filmavimas'
-    : 'DP FILMS, Dominik Šuškevič, independent filmmaker, cinematography Lithuania, Frozen Time What If, director DOP, short film';
+    ? 'DP FILMS, Dominik Šuškevič, Erdvė Šviesa Emocija, kino režisierius, kinematografija, Frozen Time What If, nepriklausomas kinas Lietuvoje'
+    : 'DP FILMS, Dominik Šuškevič, Space Light Emotion, independent filmmaker, cinematography Lithuania, Frozen Time What If, director DOP, short film';
   const resolvedKeywords = keywords || defaultKeywords;
 
   return `<!DOCTYPE html>
@@ -434,10 +434,15 @@ export function renderHomePage(lang, catalog = FILMS, profile = null, projects =
     <section class="hero-screening theme-dark">
       <div class="wrap">
         <div class="hero-top-meta">
-          <span>Dominik Šuškevič</span>
+          <span>DP FILMS · Dominik Šuškevič</span>
           <span>${escapeHtml(t.hero.roleLine)}</span>
           <span>${escapeHtml(t.hero.practiceLine)}</span>
           <span>${totalCount} ${escapeHtml(t.hero.filmsUnit)}</span>
+        </div>
+
+        <div class="hero-trio-banner">
+          <span class="hero-trio-words">${escapeHtml(t.hero.trio)}</span>
+          <span class="hero-trio-location">${lang === 'lt' ? 'Nepriklausomas kinas · Lietuva' : 'Independent Cinema · Lithuania'}</span>
         </div>
 
         <div class="hero-frame-stage">
@@ -508,12 +513,15 @@ export function renderHomePage(lang, catalog = FILMS, profile = null, projects =
           <a href="${escapeHtml(routePath(lang, 'filmography'))}" class="sec-link">${escapeHtml(allWorksText)}</a>
         </div>
 
+        <p class="filmo-mobile-hint t-mono">${escapeHtml(t.homeSelected.mobileTapHint)}</p>
+
         <div class="filmo-split-layout">
           <ol class="filmo-index-list" id="home-filmo-index">
             ${selectedFilms.map((film, i) => {
               const watchAttr = renderWatchAttr(film);
+              const isFirst = i === 0;
               return `
-                <li class="filmo-row ${i === 0 ? 'is-active' : ''}"
+                <li class="filmo-row ${isFirst ? 'is-active is-mobile-open' : ''}"
                     data-slug="${escapeHtml(film.slug)}"
                     data-num="${escapeHtml(film.index)}"
                     data-title="${escapeHtml(film.title)}"
@@ -526,21 +534,22 @@ export function renderHomePage(lang, catalog = FILMS, profile = null, projects =
                     data-poster="${escapeHtml(film.poster.primary)}"
                     data-fallback="${escapeHtml(film.poster.fallback)}"
                     data-href="${escapeHtml(routePath(lang, 'film', film.slug))}">
-                  <button type="button" class="filmo-row-btn" aria-expanded="${i === 0 ? 'true' : 'false'}">
+                  <button type="button" class="filmo-row-btn" aria-expanded="${isFirst ? 'true' : 'false'}">
                     <span class="filmo-row-num">${escapeHtml(film.index)}</span>
                     <span class="filmo-row-main">
                       <span class="filmo-row-title">${escapeHtml(film.title)}</span>
                       <span class="filmo-row-sub">${escapeHtml(film.location[lang])} · ${escapeHtml(film.primaryRole[lang])}</span>
                     </span>
                     <span class="filmo-row-year">${escapeHtml(film.year)}</span>
+                    <span class="filmo-row-mobile-ind" aria-hidden="true">${isFirst ? '−' : '+'}</span>
                   </button>
                   <div class="filmo-mobile-drawer">
                     <a href="${escapeHtml(routePath(lang, 'film', film.slug))}" class="frame-box ratio-wide" style="display:block; margin-bottom:14px;">
                       ${renderResilientImg(film.poster.primary, film.poster.fallback, film.title, 'loading="lazy" width="1280" height="720"')}
                     </a>
                     <p style="margin: 0 0 14px; font-size: 0.9375rem; line-height: 1.5; color: var(--ui-muted);">${escapeHtml(film.logline[lang])}</p>
-                    <div style="display:flex; flex-wrap:wrap; gap:12px 18px; align-items:center;">
-                      <a href="${escapeHtml(routePath(lang, 'film', film.slug))}" class="sec-link">${escapeHtml(t.homeSelected.openPage)}</a>
+                    <div style="display:flex; flex-wrap:wrap; gap:10px 14px; align-items:center;">
+                      <a href="${escapeHtml(routePath(lang, 'film', film.slug))}" class="btn-swiss">${escapeHtml(t.homeSelected.openPage)}</a>
                       ${watchAttr ? `<button type="button" class="btn-mono-outline" ${watchAttr} data-film-title="${escapeHtml(film.title)}">${escapeHtml(t.homeSelected.watchBtn)}</button>` : ''}
                     </div>
                   </div>
@@ -742,8 +751,8 @@ export function renderHomePage(lang, catalog = FILMS, profile = null, projects =
       ? 'DP FILMS — Dominik Šuškevič | Erdvė. Šviesa. Emocija.'
       : 'DP FILMS — Dominik Šuškevič | Space. Light. Emotion.',
     description: lang === 'lt'
-      ? 'Nepriklausomo kino kūrėjo Dominik Šuškevič svetainė — trumpo metro kinas, kinematografija ir vizualinės studijos.'
-      : 'Independent cinema, cinematography, and visual studies by Lithuanian filmmaker Dominik Šuškevič — DP FILMS.',
+      ? 'Erdvė. Šviesa. Emocija. Nepriklausomo kino kūrėjo Dominik Šuškevič svetainė — trumpo metro kinas, kinematografija ir vizualinės studijos.'
+      : 'Space. Light. Emotion. Independent cinema, cinematography, and visual studies by Lithuanian filmmaker Dominik Šuškevič — DP FILMS.',
     jsonLd: buildOrganizationPersonGraph(lang, profile),
     profile,
     mainHtml: `${heroHtml}${selectedHtml}${projectsHtml}${aboutHtml}${disciplinesHtml}`
@@ -1181,7 +1190,7 @@ export function renderAboutPage(lang, profile = null) {
         </div>
         <div class="filmo-list-table">
           ${AWARDS_LEDGER.map((item) => `
-            <div class="filmo-list-row" style="grid-template-columns: 110px 1fr 1.2fr 1.4fr;">
+            <div class="filmo-list-row about-awards-row">
               <span class="t-mono tabular">${escapeHtml(item.year)}</span>
               <a href="${escapeHtml(routePath(lang, 'film', item.slug))}" class="t-h3" style="font-size: 1.05rem;">${escapeHtml(item.work)}</a>
               <span>${escapeHtml(item.award[lang])}</span>

@@ -1,7 +1,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { FILMS, CREATIVE_PROJECTS, SITE_URL } from '../src/catalog.js';
+import { FILMS, CREATIVE_PROJECTS, SITE_URL } from '../catalog.js';
 import {
   renderHomePage,
   renderFilmographyPage,
@@ -11,7 +11,7 @@ import {
   renderContactPage,
   renderLegalPage,
   render404Page
-} from '../src/render.js';
+} from '../render.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -36,7 +36,7 @@ function renderRedirectPage(targetPath, title) {
   <link rel="icon" type="image/svg+xml" href="/assets/dp-films-logo.svg">
   <link rel="stylesheet" href="/style.css">
 </head>
-<body class="theme-light">
+<body class="theme-dark">
   <main class="wrap" style="padding-block: 64px;">
     <p class="t-mono">Redirecting to <a href="${targetPath}" style="text-decoration: underline;">${targetPath}</a>...</p>
   </main>
@@ -46,9 +46,13 @@ function renderRedirectPage(targetPath, title) {
 `;
 }
 
-// 1. Canonical EN & LT directory pages (SSG parity with Express SSR)
-writeHtmlFile('en/index.html', renderHomePage('en', FILMS, null, CREATIVE_PROJECTS));
-writeHtmlFile('lt/index.html', renderHomePage('lt', FILMS, null, CREATIVE_PROJECTS));
+// 1. Canonical Root, EN & LT directory pages (SSG parity with Express SSR)
+const enHomeHtml = renderHomePage('en', FILMS, null, CREATIVE_PROJECTS);
+const ltHomeHtml = renderHomePage('lt', FILMS, null, CREATIVE_PROJECTS);
+
+writeHtmlFile('index.html', enHomeHtml);
+writeHtmlFile('en/index.html', enHomeHtml);
+writeHtmlFile('lt/index.html', ltHomeHtml);
 
 writeHtmlFile('en/filmography/index.html', renderFilmographyPage('en', 'all', FILMS, null));
 writeHtmlFile('lt/filmografija/index.html', renderFilmographyPage('lt', 'all', FILMS, null));
@@ -76,21 +80,21 @@ writeHtmlFile('lt/privatumas/index.html', renderLegalPage('lt', 'privacy', null)
 writeHtmlFile('en/terms/index.html', renderLegalPage('en', 'terms', null));
 writeHtmlFile('lt/salygos/index.html', renderLegalPage('lt', 'terms', null));
 
-// 2. Branded root 404 & root index redirect
+// 2. Branded root 404
 writeHtmlFile('404.html', render404Page('en', null));
-writeHtmlFile('index.html', renderRedirectPage('/en/', 'DP FILMS'));
 
-// 3. Clean redirect stubs replacing legacy static .html pages
-const LEGACY_STATIC_REDIRECTS = [
-  ['films.html', '/en/filmography/', 'Filmography'],
-  ['about.html', '/en/about/', 'About'],
-  ['awards.html', '/en/awards/', 'Awards'],
-  ['services.html', '/en/collaboration/', 'Collaboration'],
-  ['contact.html', '/en/contact/', 'Contact'],
-  ['submit.html', '/en/contact/', 'Submit Collaboration Brief'],
-  ['frozen-time.html', '/en/filmography/frozen-time-what-if/', 'Frozen Time: What If'],
-  ['privacy.html', '/en/privacy/', 'Privacy Policy'],
-  ['terms.html', '/en/terms/', 'Terms of Service'],
+// 3. Full HTML aliases for legacy flat .html entry points so static hosts show real content immediately
+writeHtmlFile('films.html', renderFilmographyPage('en', 'all', FILMS, null));
+writeHtmlFile('frozen-time.html', renderFilmDetailPage('en', FILMS[0], FILMS, null));
+writeHtmlFile('about.html', renderAboutPage('en', null));
+writeHtmlFile('awards.html', renderAboutPage('en', null));
+writeHtmlFile('services.html', renderAboutPage('en', null));
+writeHtmlFile('contact.html', renderContactPage('en', null));
+writeHtmlFile('submit.html', renderContactPage('en', null));
+writeHtmlFile('privacy.html', renderLegalPage('en', 'privacy', null));
+writeHtmlFile('terms.html', renderLegalPage('en', 'terms', null));
+
+const LEGACY_SUBDIR_REDIRECTS = [
   ['en/films.html', '/en/filmography/', 'Filmography'],
   ['en/about.html', '/en/about/', 'About'],
   ['en/awards.html', '/en/awards/', 'Awards'],
@@ -111,8 +115,8 @@ const LEGACY_STATIC_REDIRECTS = [
   ['lt/terms.html', '/lt/salygos/', 'Naudojimo sąlygos']
 ];
 
-LEGACY_STATIC_REDIRECTS.forEach(([file, target, title]) => {
+LEGACY_SUBDIR_REDIRECTS.forEach(([file, target, title]) => {
   writeHtmlFile(file, renderRedirectPage(target, title));
 });
 
-console.log(`Static SSG build complete: generated bilingual Swiss Kinetic Index pages (${FILMS.length} films) and 404.html.`);
+console.log(`Static SSG build complete: generated full root index.html, legacy root pages, bilingual EN/LT routes (${FILMS.length} films), and 404.html.`);

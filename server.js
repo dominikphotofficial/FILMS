@@ -11,8 +11,8 @@ import {
   mergeCatalogFilms,
   mergeCmsProjects,
   findFilmBySlug
-} from './src/catalog.js';
-import { routePath } from './src/i18n.js';
+} from './catalog.js';
+import { routePath } from './i18n.js';
 import {
   renderHomePage,
   renderFilmographyPage,
@@ -22,7 +22,7 @@ import {
   renderContactPage,
   renderLegalPage,
   render404Page
-} from './src/render.js';
+} from './render.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -356,8 +356,9 @@ app.get('/sitemap.xml', async (req, res) => {
 // SSR Bilingual Routes (Swiss Kinetic Index) + Static Assets
 // ==========================================================================
 
-app.get(['/', '/index.html'], (req, res) => {
-  res.redirect(302, '/en');
+app.get(['/', '/index.html'], async (req, res) => {
+  const { films, projects, profile } = await getLiveCmsState();
+  res.type('html').send(renderHomePage('en', films, profile, projects));
 });
 
 app.get(['/en', '/en/', '/en/index.html'], async (req, res) => {
