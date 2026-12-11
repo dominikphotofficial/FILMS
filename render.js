@@ -286,10 +286,14 @@ function renderHeader(lang, pageKey, slug = '', queryStr = '') {
       </nav>
 
       <div class="nav-overlay-footer">
-        ${renderLangSwitch(lang, pageKey, slug, queryStr)}
-        <a href="mailto:${CREATOR.email}">${CREATOR.email}</a>
-        <a href="${CREATOR.instagramUrl}" target="_blank" rel="noopener noreferrer">Instagram</a>
-        <a href="${CREATOR.telegramUrl}" target="_blank" rel="noopener noreferrer">Telegram</a>
+        <a href="mailto:${CREATOR.email}" class="nav-overlay-email">${CREATOR.email}</a>
+        <div class="nav-overlay-bottom-line">
+          ${renderLangSwitch(lang, pageKey, slug, queryStr)}
+          <span class="footer-dot" aria-hidden="true">·</span>
+          <a href="${CREATOR.instagramUrl}" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <span class="footer-dot" aria-hidden="true">·</span>
+          <a href="${CREATOR.telegramUrl}" target="_blank" rel="noopener noreferrer">Telegram</a>
+        </div>
       </div>
     </div>
   `.trim();
@@ -797,49 +801,18 @@ function formatWorksCountLabel(count, lang) {
   return n === 1 ? '1 work' : `${n} works`;
 }
 
-export function renderFilmographyPage(lang, activeRole = 'all', catalog = FILMS, profile = null, activeYear = 'all') {
+export function renderFilmographyPage(lang, activeRole = 'all', catalog = FILMS, profile = null, _activeYear = 'all') {
   const t = COPY[lang].filmographyPage;
   const roleKeys = ['all', ...DISCIPLINES.map((d) => d.key)];
   const safeRole = roleKeys.includes(activeRole) ? activeRole : 'all';
 
-  const yearsSet = new Set(['2024', '2025', '2026']);
-  catalog.forEach((f) => {
-    const y = String(f.year || '').trim();
-    if (/^\d{4}$/.test(y)) yearsSet.add(y);
-  });
-  const sortedYears = Array.from(yearsSet).sort((a, b) => Number(a) - Number(b));
-  const yearKeys = ['all', ...sortedYears];
-  const safeYear = yearKeys.includes(String(activeYear)) ? String(activeYear) : 'all';
-
   const params = new URLSearchParams();
   if (safeRole !== 'all') params.set('role', safeRole);
-  if (safeYear !== 'all') params.set('year', safeYear);
   const queryStr = params.toString() ? `?${params.toString()}` : '';
 
-  const stops = yearKeys.map((key) => {
-    const matchingRoleFilms = catalog.filter((f) => safeRole === 'all' || (Array.isArray(f.disciplines) && f.disciplines.includes(safeRole)));
-    const count = key === 'all'
-      ? matchingRoleFilms.length
-      : matchingRoleFilms.filter((f) => String(f.year) === key).length;
-    const maxCount = Math.max(1, catalog.length);
-    return {
-      key,
-      label: key === 'all' ? t.timelineAllShort : key,
-      fullLabel: key === 'all' ? t.timelineAll : key,
-      count,
-      countLabel: formatWorksCountLabel(count, lang),
-      barPct: Math.round((count / maxCount) * 100)
-    };
-  });
-
-  const activeStopIdx = Math.max(0, stops.findIndex((s) => s.key === safeYear));
-  const progressPct = stops.length > 1 ? (activeStopIdx / (stops.length - 1)) * 100 : 0;
-
-  const isFilmVisible = (film) => {
-    const roleMatch = safeRole === 'all' || (Array.isArray(film.disciplines) && film.disciplines.includes(safeRole));
-    const yearMatch = safeYear === 'all' || String(film.year) === safeYear;
-    return roleMatch && yearMatch;
-  };
+  const isFilmVisible = (film) => (
+    safeRole === 'all' || (Array.isArray(film.disciplines) && film.disciplines.includes(safeRole))
+  );
   const visibleTotal = catalog.filter(isFilmVisible).length;
 
   const pageTitle = lang === 'lt'
@@ -873,156 +846,49 @@ export function renderFilmographyPage(lang, activeRole = 'all', catalog = FILMS,
   };
 
   const mainHtml = `
-    <section class="page-hero theme-dark">
+    <section class="page-hero page-hero--filmography theme-dark">
       <div class="glow g1" aria-hidden="true"></div>
       <div class="glow g2" aria-hidden="true"></div>
       <div class="wrap page-hero-inner">
-        <h1 class="page-hero-h1"><span class="line l1"><span class="sheen">${escapeHtml(t.heading)}</span></span></h1>
+        <h1 class="page-hero-h1 page-hero-h1--display"><span class="line l1"><span class="hero-title-rise">${escapeHtml(t.heading)}</span></span></h1>
       </div>
     </section>
 
-    <section class="band theme-dark" style="padding-top: clamp(32px, 4vw, 56px);">
+    <section class="band theme-dark filmo-archive-band">
       <div class="wrap">
         <p class="band-intro-copy">${escapeHtml(t.lead)}</p>
 
-        <div class="filmo-control-deck">
-          <section
-            class="timeline-scrubber-panel"
-            id="filmo-timeline-panel"
-            data-label-all="${escapeHtml(t.timelineAll)}"
-            aria-label="${escapeHtml(t.timelineLabel)}"
-          >
-            <div class="timeline-head">
-              <div class="timeline-head-title">
-                <span class="sec-kicker">${escapeHtml(t.timelineLabel)}</span>
-                <div class="timeline-active-readout">
-                  <strong id="timeline-active-year" class="tabular">${escapeHtml(stops[activeStopIdx]?.fullLabel || t.timelineAll)}</strong>
-                  <span class="timeline-sep" aria-hidden="true">·</span>
-                  <span id="timeline-active-count" class="t-mono tabular">${escapeHtml(formatWorksCountLabel(visibleTotal, lang))}</span>
-                </div>
-              </div>
-
-              <div class="timeline-step-controls">
-                <span class="t-mono timeline-hint-text">${escapeHtml(t.timelineScrubHint)}</span>
-                <div class="timeline-nav-btns">
-                  <button type="button" class="timeline-step-btn" id="timeline-prev-btn" aria-label="${escapeHtml(t.timelinePrevAria)}" ${activeStopIdx <= 0 ? 'disabled' : ''}>‹</button>
-                  <button type="button" class="timeline-step-btn" id="timeline-next-btn" aria-label="${escapeHtml(t.timelineNextAria)}" ${activeStopIdx >= stops.length - 1 ? 'disabled' : ''}>›</button>
-                  <button type="button" class="timeline-reset-btn" id="timeline-reset-year" ${safeYear === 'all' ? 'hidden' : ''}>${escapeHtml(t.timelineAllShort)}</button>
-                </div>
-              </div>
-            </div>
-
-            <div class="timeline-track-shell">
-              <div class="timeline-ruler" aria-hidden="true">
-                ${Array.from({ length: 25 }).map((_, i) => `<span class="timeline-tick ${i % 8 === 0 ? 'is-major' : ''}"></span>`).join('')}
-              </div>
-              <div class="timeline-progress-track" aria-hidden="true">
-                <div class="timeline-progress-fill" id="timeline-progress-fill" style="width: ${progressPct}%;"></div>
-                <div class="timeline-playhead" id="timeline-playhead" style="left: ${progressPct}%;"></div>
-              </div>
-              <input
-                type="range"
-                id="filmo-year-range"
-                class="timeline-range-input"
-                min="0"
-                max="${Math.max(1, stops.length - 1)}"
-                step="1"
-                value="${activeStopIdx}"
-                aria-label="${escapeHtml(t.timelineLabel)}"
-                aria-valuetext="${escapeHtml(stops[activeStopIdx]?.fullLabel || t.timelineAll)}"
-              >
-            </div>
-
-            <div class="timeline-stops" id="filmo-timeline-stops" role="group" aria-label="${escapeHtml(t.timelineLabel)}">
-              ${stops.map((stop, idx) => `
-                <button
-                  type="button"
-                  class="timeline-stop-btn ${stop.key === safeYear ? 'is-active' : ''} ${stop.count === 0 ? 'is-empty-stop' : ''}"
-                  data-year="${escapeHtml(stop.key)}"
-                  data-stop-index="${idx}"
-                  aria-pressed="${stop.key === safeYear ? 'true' : 'false'}"
-                >
-                  <span class="timeline-stop-top">
-                    <span class="timeline-stop-year tabular">${escapeHtml(stop.label)}</span>
-                    <span class="timeline-stop-meta tabular" data-stop-count-for="${escapeHtml(stop.key)}">${escapeHtml(stop.countLabel)}</span>
-                  </span>
-                  <span class="timeline-stop-bar" aria-hidden="true"><span style="width: ${stop.barPct}%"></span></span>
-                </button>
-              `).join('')}
-            </div>
-          </section>
-
-          <div class="filter-toolbar">
-            <div class="filter-group" id="filmo-role-filters" role="group" aria-label="${lang === 'lt' ? 'Filtruoti pagal discipliną' : 'Filter by discipline'}">
-              <button type="button" class="filter-btn ${safeRole === 'all' ? 'is-active' : ''}" data-role="all">${escapeHtml(t.filterAll)}</button>
-              ${DISCIPLINES.map((d) => `
-                <button type="button" class="filter-btn ${safeRole === d.key ? 'is-active' : ''}" data-role="${escapeHtml(d.key)}">
-                  ${escapeHtml(d.label[lang])}
-                </button>
-              `).join('')}
-            </div>
-
-            <div class="view-toggle" role="group" aria-label="${lang === 'lt' ? 'Rodinio tipas' : 'View mode'}">
-              <button type="button" class="view-btn is-active" data-view="grid">${escapeHtml(t.viewGrid)}</button>
-              <button type="button" class="view-btn" data-view="list">${escapeHtml(t.viewList)}</button>
-            </div>
+        <div class="filter-toolbar">
+          <div class="filter-group" id="filmo-role-filters" role="group" aria-label="${lang === 'lt' ? 'Filtruoti pagal discipliną' : 'Filter by discipline'}">
+            ${t.filters.map((f) => `
+              <button type="button" class="filter-btn ${safeRole === f.key ? 'is-active' : ''}" data-role="${escapeHtml(f.key)}" aria-pressed="${safeRole === f.key ? 'true' : 'false'}">
+                ${escapeHtml(f.label)}
+              </button>
+            `).join('')}
           </div>
         </div>
 
-        <div class="filmo-status-bar t-mono">
-          <span>${escapeHtml(t.countLabel)}: <strong id="filmo-visible-count" class="tabular">${visibleTotal}</strong></span>
-          <span id="filmo-range-readout" class="tabular">${escapeHtml(safeYear === 'all' ? `${sortedYears[0]} — ${sortedYears[sortedYears.length - 1]}` : safeYear)}</span>
-        </div>
-
-        <div class="filmo-grid-cards" id="filmo-grid-view">
-          ${catalog.map((film) => {
-            const watchAttr = renderWatchAttr(film);
-            const visible = isFilmVisible(film);
-            return `
-            <article class="filmo-card" data-disciplines="${escapeHtml(film.disciplines.join(','))}" data-year="${escapeHtml(film.year)}" ${visible ? '' : 'hidden'}>
-              <a href="${escapeHtml(routePath(lang, 'film', film.slug))}" class="frame-box ratio-wide">
-                ${renderResilientImg(film.poster.primary, film.poster.fallback, film.title, 'loading="lazy" width="1280" height="720"')}
-              </a>
-              <div class="filmo-card-meta t-mono">
-                <span>${escapeHtml(film.location[lang])} · ${escapeHtml(film.primaryRole[lang])}</span>
-                <span class="tabular">${escapeHtml(film.year)}</span>
-              </div>
-              <h2 class="filmo-card-title">
-                <a href="${escapeHtml(routePath(lang, 'film', film.slug))}">${escapeHtml(film.title)}</a>
-              </h2>
-              <p class="filmo-card-logline">${escapeHtml(film.logline[lang])}</p>
-              <div class="filmo-card-actions">
-                <a href="${escapeHtml(routePath(lang, 'film', film.slug))}" class="sec-link">${escapeHtml(COPY[lang].homeSelected.openPage)}</a>
-                ${watchAttr ? `<button type="button" class="sec-link" ${watchAttr} data-film-title="${escapeHtml(film.title)}">${escapeHtml(COPY[lang].homeSelected.watchBtn)}</button>` : ''}
-              </div>
-            </article>
-          `;
-          }).join('')}
-        </div>
-
-        <div class="filmo-list-table" id="filmo-list-view" hidden>
+        <ol class="filmo-list-table" id="filmo-list-view">
           ${catalog.map((film) => {
             const visible = isFilmVisible(film);
             return `
-            <a href="${escapeHtml(routePath(lang, 'film', film.slug))}" class="filmo-list-row" data-disciplines="${escapeHtml(film.disciplines.join(','))}" data-year="${escapeHtml(film.year)}" ${visible ? '' : 'hidden'}>
-              <span class="t-mono tabular" style="color: var(--muted);">${escapeHtml(film.index)}</span>
-              <span class="filmo-list-main">
+            <li class="filmo-list-item" data-disciplines="${escapeHtml(film.disciplines.join(','))}" ${visible ? '' : 'hidden'}>
+              <a href="${escapeHtml(routePath(lang, 'film', film.slug))}" class="filmo-list-row">
+                <span class="filmo-list-num tabular">${escapeHtml(film.index)}</span>
                 <span class="filmo-list-title">${escapeHtml(film.title)}</span>
-                <span class="filmo-list-mobile-meta t-mono tabular">${escapeHtml(film.location[lang])} · ${escapeHtml(film.year)}</span>
-              </span>
-              <span class="t-mono tabular col-hide-sm" style="color: var(--muted);">${escapeHtml(film.location[lang])} · ${escapeHtml(film.year)}</span>
-              <span class="t-mono filmo-list-open" aria-hidden="true">→</span>
-            </a>
+                <span class="filmo-list-meta tabular">${escapeHtml(film.location[lang])} · ${escapeHtml(film.year)}</span>
+              </a>
+            </li>
           `;
           }).join('')}
-        </div>
+        </ol>
 
         <div id="filmo-empty-state" ${visibleTotal > 0 ? 'hidden' : ''} style="padding: 48px 0; border-top: 1px solid var(--line-dark); border-bottom: 1px solid var(--line-dark);">
           <h2 class="t-h3">${escapeHtml(t.emptyTitle)}</h2>
-          <p style="margin: 12px 0 24px; max-width: 56ch; color: var(--muted);">${escapeHtml(t.emptyBody)}</p>
+          <p style="margin: 12px 0 24px; max-width: 34em; color: var(--muted);">${escapeHtml(t.emptyBody)}</p>
           <div style="display:flex; flex-wrap:wrap; gap:12px;">
-            <button type="button" id="filmo-reset-filters-btn" class="btn-swiss">${escapeHtml(t.timelineResetFilters)}</button>
-            <a href="${escapeHtml(routePath(lang, 'contact'))}" class="btn-swiss btn-swiss-outline">${escapeHtml(t.emptyCta)}</a>
+            <button type="button" id="filmo-reset-filters-btn" class="btn-swiss">${escapeHtml(t.resetFilters)}</button>
+            <a href="${escapeHtml(routePath(lang, 'contact'))}" class="btn-swiss-outline">${escapeHtml(t.emptyCta)}</a>
           </div>
         </div>
       </div>
@@ -1082,7 +948,7 @@ export function renderFilmDetailPage(lang, film, catalog = FILMS, profile = null
       <div class="glow g2" aria-hidden="true"></div>
 
       <div class="wrap page-hero-inner">
-        <h1 class="page-hero-h1"><span class="line l1"><span class="sheen">${escapeHtml(film.title)}</span></span></h1>
+        <h1 class="page-hero-h1"><span class="line l1"><span class="hero-title-rise">${escapeHtml(film.title)}</span></span></h1>
         <p class="film-hero-meta">
           <span class="tabular">${escapeHtml(film.year)}</span>
           <span aria-hidden="true">·</span>
@@ -1240,7 +1106,7 @@ export function renderProjectsPage(lang, profile = null, projects = CREATIVE_PRO
       <div class="glow g1" aria-hidden="true"></div>
       <div class="glow g2" aria-hidden="true"></div>
       <div class="wrap page-hero-inner">
-        <h1 class="page-hero-h1"><span class="line l1"><span class="sheen">${escapeHtml(t.heading)}</span></span></h1>
+        <h1 class="page-hero-h1"><span class="line l1"><span class="hero-title-rise">${escapeHtml(t.heading)}</span></span></h1>
       </div>
     </section>
 
@@ -1346,7 +1212,7 @@ export function renderAboutPage(lang, profile = null, subPageKey = 'about') {
       <div class="glow g1" aria-hidden="true"></div>
       <div class="glow g2" aria-hidden="true"></div>
       <div class="wrap page-hero-inner">
-        <h1 class="page-hero-h1"><span class="line l1"><span class="sheen">${escapeHtml(headingBySub[safeKey])}</span></span></h1>
+        <h1 class="page-hero-h1"><span class="line l1"><span class="hero-title-rise">${escapeHtml(headingBySub[safeKey])}</span></span></h1>
       </div>
     </section>
 
@@ -1461,7 +1327,7 @@ export function renderContactPage(lang, profile = null) {
       <div class="glow g1" aria-hidden="true"></div>
       <div class="glow g2" aria-hidden="true"></div>
       <div class="wrap page-hero-inner">
-        <h1 class="page-hero-h1"><span class="line l1"><span class="sheen">${escapeHtml(t.heading)}</span></span></h1>
+        <h1 class="page-hero-h1"><span class="line l1"><span class="hero-title-rise">${escapeHtml(t.heading)}</span></span></h1>
       </div>
     </section>
 
@@ -1641,7 +1507,7 @@ export function renderLegalPage(lang, kind, profile = null) {
       <div class="glow g1" aria-hidden="true"></div>
       <div class="glow g2" aria-hidden="true"></div>
       <div class="wrap page-hero-inner">
-        <h1 class="page-hero-h1"><span class="line l1"><span class="sheen">${escapeHtml(t.title)}</span></span></h1>
+        <h1 class="page-hero-h1"><span class="line l1"><span class="hero-title-rise">${escapeHtml(t.title)}</span></span></h1>
       </div>
     </section>
 

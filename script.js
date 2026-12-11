@@ -302,62 +302,23 @@ function initDisciplinesAccordion() {
 }
 
 // --------------------------------------------------------------------------
-// 4. Filmography Archive Filtering (?role=&year=), Timeline Scrubber & View Toggle
+// 4. Filmography Archive Filtering (?role=)
 // --------------------------------------------------------------------------
-function formatClientWorksCount(count, lang) {
-  const n = Number(count) || 0;
-  if (lang === 'lt') {
-    const mod10 = n % 10;
-    const mod100 = n % 100;
-    if (mod10 === 1 && mod100 !== 11) return `${n} darbas`;
-    if (mod10 >= 2 && mod10 <= 9 && (mod100 < 10 || mod100 >= 20)) return `${n} darbai`;
-    return `${n} darbų`;
-  }
-  return n === 1 ? '1 work' : `${n} works`;
-}
-
 function initFilmographyControls() {
   const filterGroup = document.getElementById('filmo-role-filters');
-  const gridView = document.getElementById('filmo-grid-view');
   const listView = document.getElementById('filmo-list-view');
   const emptyState = document.getElementById('filmo-empty-state');
-  const countEl = document.getElementById('filmo-visible-count');
-  const rangeReadoutEl = document.getElementById('filmo-range-readout');
-  const viewBtns = Array.from(document.querySelectorAll('.view-btn[data-view]'));
-
-  const timelinePanel = document.getElementById('filmo-timeline-panel');
-  const yearRangeInput = document.getElementById('filmo-year-range');
-  const progressFill = document.getElementById('timeline-progress-fill');
-  const playhead = document.getElementById('timeline-playhead');
-  const activeYearEl = document.getElementById('timeline-active-year');
-  const activeCountEl = document.getElementById('timeline-active-count');
-  const prevYearBtn = document.getElementById('timeline-prev-btn');
-  const nextYearBtn = document.getElementById('timeline-next-btn');
-  const resetYearBtn = document.getElementById('timeline-reset-year');
   const resetAllBtn = document.getElementById('filmo-reset-filters-btn');
-  const stopBtns = Array.from(document.querySelectorAll('.timeline-stop-btn[data-year]'));
 
-  if (!filterGroup || !gridView || !listView) return;
+  if (!filterGroup || !listView) return;
 
-  const cards = Array.from(gridView.querySelectorAll('.filmo-card'));
-  const rows = Array.from(listView.querySelectorAll('.filmo-list-row'));
+  const items = Array.from(listView.querySelectorAll('.filmo-list-item'));
   const filterBtns = Array.from(filterGroup.querySelectorAll('.filter-btn'));
-  const validRoles = filterBtns.map((b) => b.dataset.role);
-  const validYears = stopBtns.map((b) => b.dataset.year);
-  const totalCatalog = cards.length || 1;
-  const allYearLabel = timelinePanel?.dataset.labelAll || (currentLang === 'lt' ? 'Visi metai (2024–2026)' : 'All Years (2024–2026)');
-  const defaultSpanLabel = (() => {
-    const yrs = validYears.filter((y) => y !== 'all');
-    return yrs.length >= 2 ? `${yrs[0]} — ${yrs[yrs.length - 1]}` : '2024 — 2026';
-  })();
+  const allowedRoles = ['all', 'directing', 'cinematography', 'editing', 'audiovisual', 'commercial', 'photography'];
 
-  let currentRole = 'all';
-  let currentYear = 'all';
-
-  const syncLanguageLinks = (role, year) => {
+  const syncLanguageLinks = (role) => {
     const p = new URLSearchParams();
     if (role && role !== 'all') p.set('role', role);
-    if (year && year !== 'all') p.set('year', year);
     const q = p.toString() ? `?${p.toString()}` : '';
     document.querySelectorAll('.lang-switch a').forEach((anchor) => {
       try {
@@ -369,39 +330,14 @@ function initFilmographyControls() {
     });
   };
 
-  const cardMatchesRole = (el, role) => {
+  const itemMatchesRole = (el, role) => {
     if (role === 'all') return true;
     const list = (el.dataset.disciplines || '').split(',').filter(Boolean);
     return list.includes(role);
   };
 
-  const cardMatchesYear = (el, year) => {
-    if (year === 'all') return true;
-    return String(el.dataset.year || '') === year;
-  };
-
-  const syncTimelineStopStats = (role) => {
-    const matchingRoleCards = cards.filter((c) => cardMatchesRole(c, role));
-    stopBtns.forEach((btn) => {
-      const y = btn.dataset.year;
-      const c = y === 'all'
-        ? matchingRoleCards.length
-        : matchingRoleCards.filter((card) => String(card.dataset.year || '') === y).length;
-      const countLabel = formatClientWorksCount(c, currentLang);
-      const countSpan = btn.querySelector(`[data-stop-count-for="${y}"]`);
-      if (countSpan) countSpan.textContent = countLabel;
-      const barSpan = btn.querySelector('.timeline-stop-bar span');
-      if (barSpan) barSpan.style.width = `${Math.round((c / totalCatalog) * 100)}%`;
-      btn.classList.toggle('is-empty-stop', c === 0);
-    });
-  };
-
-  const applyFilters = (role, year, updateHistory = true, animateReveal = false) => {
-    const safeRole = validRoles.includes(role) ? role : 'all';
-    const safeYear = validYears.includes(year) ? year : 'all';
-    currentRole = safeRole;
-    currentYear = safeYear;
-
+  const applyFilter = (role, updateHistory = true) => {
+    const safeRole = allowedRoles.includes(role) ? role : 'all';
     let visibleCount = 0;
 
     filterBtns.forEach((btn) => {
@@ -410,128 +346,33 @@ function initFilmographyControls() {
       btn.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
 
-    cards.forEach((card) => {
-      const matches = cardMatchesRole(card, safeRole) && cardMatchesYear(card, safeYear);
-      const wasHidden = card.hidden;
-      card.hidden = !matches;
-      if (matches) {
-        visibleCount += 1;
-        if (animateReveal && wasHidden && !prefersReducedMotion()) {
-          card.classList.remove('is-revealing');
-          void card.offsetWidth;
-          card.classList.add('is-revealing');
-        }
-      } else {
-        card.classList.remove('is-revealing');
-      }
+    items.forEach((item) => {
+      const matches = itemMatchesRole(item, safeRole);
+      item.hidden = !matches;
+      if (matches) visibleCount += 1;
     });
 
-    rows.forEach((row) => {
-      const matches = cardMatchesRole(row, safeRole) && cardMatchesYear(row, safeYear);
-      row.hidden = !matches;
-    });
-
-    if (countEl) countEl.textContent = String(visibleCount);
     if (emptyState) emptyState.hidden = visibleCount > 0;
-    if (rangeReadoutEl) {
-      rangeReadoutEl.textContent = safeYear === 'all' ? defaultSpanLabel : safeYear;
-    }
-
-    // Update chronological scrubber position & controls
-    const stopIdx = Math.max(0, validYears.indexOf(safeYear));
-    const maxIdx = Math.max(1, validYears.length - 1);
-    const pct = validYears.length > 1 ? (stopIdx / maxIdx) * 100 : 0;
-
-    if (yearRangeInput) {
-      yearRangeInput.value = String(stopIdx);
-      yearRangeInput.setAttribute('aria-valuetext', safeYear === 'all' ? allYearLabel : safeYear);
-    }
-    if (progressFill) progressFill.style.width = `${pct}%`;
-    if (playhead) playhead.style.left = `${pct}%`;
-    if (activeYearEl) activeYearEl.textContent = safeYear === 'all' ? allYearLabel : safeYear;
-    if (activeCountEl) activeCountEl.textContent = formatClientWorksCount(visibleCount, currentLang);
-    if (prevYearBtn) prevYearBtn.disabled = stopIdx <= 0;
-    if (nextYearBtn) nextYearBtn.disabled = stopIdx >= validYears.length - 1;
-    if (resetYearBtn) resetYearBtn.hidden = safeYear === 'all';
-
-    stopBtns.forEach((btn) => {
-      const active = btn.dataset.year === safeYear;
-      btn.classList.toggle('is-active', active);
-      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
-    });
-
-    syncTimelineStopStats(safeRole);
 
     if (updateHistory) {
       const nextUrl = new URL(window.location.href);
       if (safeRole === 'all') nextUrl.searchParams.delete('role');
       else nextUrl.searchParams.set('role', safeRole);
-
-      if (safeYear === 'all') nextUrl.searchParams.delete('year');
-      else nextUrl.searchParams.set('year', safeYear);
-
+      nextUrl.searchParams.delete('year');
       window.history.replaceState({}, '', `${nextUrl.pathname}${nextUrl.search}`);
     }
-    syncLanguageLinks(safeRole, safeYear);
+    syncLanguageLinks(safeRole);
   };
 
   filterBtns.forEach((btn) => {
-    btn.addEventListener('click', () => applyFilters(btn.dataset.role, currentYear, true, true));
+    btn.addEventListener('click', () => applyFilter(btn.dataset.role, true));
   });
 
-  stopBtns.forEach((btn) => {
-    btn.addEventListener('click', () => applyFilters(currentRole, btn.dataset.year, true, true));
-  });
-
-  if (yearRangeInput) {
-    yearRangeInput.addEventListener('input', () => {
-      const idx = Number(yearRangeInput.value);
-      const nextYear = validYears[idx] || 'all';
-      applyFilters(currentRole, nextYear, true, true);
-    });
-  }
-
-  prevYearBtn?.addEventListener('click', () => {
-    const idx = Math.max(0, validYears.indexOf(currentYear) - 1);
-    applyFilters(currentRole, validYears[idx] || 'all', true, true);
-  });
-
-  nextYearBtn?.addEventListener('click', () => {
-    const idx = Math.min(validYears.length - 1, validYears.indexOf(currentYear) + 1);
-    applyFilters(currentRole, validYears[idx] || 'all', true, true);
-  });
-
-  resetYearBtn?.addEventListener('click', () => {
-    applyFilters(currentRole, 'all', true, true);
-  });
-
-  resetAllBtn?.addEventListener('click', () => {
-    applyFilters('all', 'all', true, true);
-  });
-
-  viewBtns.forEach((btn) => {
-    btn.addEventListener('click', () => {
-      const mode = btn.dataset.view;
-      viewBtns.forEach((b) => b.classList.toggle('is-active', b === btn));
-      if (mode === 'list') {
-        gridView.hidden = true;
-        listView.hidden = false;
-      } else {
-        gridView.hidden = false;
-        listView.hidden = true;
-      }
-    });
-  });
+  resetAllBtn?.addEventListener('click', () => applyFilter('all', true));
 
   const searchParams = new URLSearchParams(window.location.search);
   const urlRole = searchParams.get('role') || 'all';
-  const urlYear = searchParams.get('year') || 'all';
-  applyFilters(
-    validRoles.includes(urlRole) ? urlRole : 'all',
-    validYears.includes(urlYear) ? urlYear : 'all',
-    false,
-    false
-  );
+  applyFilter(allowedRoles.includes(urlRole) ? urlRole : 'all', false);
 }
 
 // --------------------------------------------------------------------------

@@ -143,18 +143,15 @@ export const COPY = {
       heading: 'Filmography',
       lead: 'Short narrative films and atmospheric light studies filmed across Kaunas, Cirkliškis, Šventa, and Kauno Marios.',
       filterAll: 'All',
-      viewGrid: 'Grid',
-      viewList: 'Index',
-      countLabel: 'Films',
-      timelineLabel: 'Year',
-      timelineAll: 'All Years (2024–2026)',
-      timelineAllShort: 'All',
-      timelineScrubHint: 'Filter by year',
-      timelinePrevAria: 'Previous year',
-      timelineNextAria: 'Next year',
-      timelineResetFilters: 'Reset filters',
+      filters: [
+        { key: 'all', label: 'All' },
+        { key: 'directing', label: 'Directing' },
+        { key: 'cinematography', label: 'Cinematography' },
+        { key: 'editing', label: 'Editing' }
+      ],
+      resetFilters: 'Show all',
       emptyTitle: 'No works match this filter.',
-      emptyBody: 'Reset the year or discipline filter to browse the archive.',
+      emptyBody: 'Reset the discipline filter to view all works.',
       emptyCta: 'Inquire Directly →'
     },
     filmDetail: {
@@ -518,18 +515,15 @@ export const COPY = {
       heading: 'Filmografija',
       lead: 'Trumpi vaidybiniai filmai ir\u00A0natūralios šviesos studijos iš\u00A0Kauno, Cirkliškio, Šventos upės ir\u00A0Kauno marių.',
       filterAll: 'Visi',
-      viewGrid: 'Tinklelis',
-      viewList: 'Sąrašas',
-      countLabel: 'Filmai',
-      timelineLabel: 'Metai',
-      timelineAll: 'Visi metai (2024–2026)',
-      timelineAllShort: 'Visi',
-      timelineScrubHint: 'Pasirinkite metus',
-      timelinePrevAria: 'Ankstesni metai',
-      timelineNextAria: 'Kiti metai',
-      timelineResetFilters: 'Atstatyti filtrus',
+      filters: [
+        { key: 'all', label: 'Visi' },
+        { key: 'directing', label: 'Režisūra' },
+        { key: 'cinematography', label: 'Kinematografija' },
+        { key: 'editing', label: 'Montažas' }
+      ],
+      resetFilters: 'Rodyti visus',
       emptyTitle: 'Pagal šią atranką darbų nėra.',
-      emptyBody: 'Atstatykite filtrus, kad matytumėte visą archyvą.',
+      emptyBody: 'Atstatykite filtrą, kad matytumėte visus darbus.',
       emptyCta: 'Susisiekti tiesiogiai →'
     },
     filmDetail: {
