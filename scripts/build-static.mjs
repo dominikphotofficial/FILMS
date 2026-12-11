@@ -12,6 +12,7 @@ import {
   renderLegalPage,
   render404Page
 } from '../render.js';
+import { routePath } from '../i18n.js';
 
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = path.dirname(__filename);
@@ -59,8 +60,12 @@ const enFilmographyHtml = renderFilmographyPage('en', 'all', FILMS, null);
 const ltFilmographyHtml = renderFilmographyPage('lt', 'all', FILMS, null);
 const enProjectsHtml = renderProjectsPage('en', null, CREATIVE_PROJECTS);
 const ltProjectsHtml = renderProjectsPage('lt', null, CREATIVE_PROJECTS);
-const enAboutHtml = renderAboutPage('en', null);
-const ltAboutHtml = renderAboutPage('lt', null);
+const enAboutHtml = renderAboutPage('en', null, 'about');
+const ltAboutHtml = renderAboutPage('lt', null, 'about');
+const enAwardsHtml = renderAboutPage('en', null, 'awards');
+const ltAwardsHtml = renderAboutPage('lt', null, 'awards');
+const enCollabHtml = renderAboutPage('en', null, 'collaboration');
+const ltCollabHtml = renderAboutPage('lt', null, 'collaboration');
 const enContactHtml = renderContactPage('en', null);
 const ltContactHtml = renderContactPage('lt', null);
 const enPrivacyHtml = renderLegalPage('en', 'privacy', null);
@@ -74,7 +79,7 @@ writeHtmlFile('en/index.html', enHomeHtml);
 writeHtmlFile('lt/index.html', ltHomeHtml);
 writeHtmlFile('.nojekyll', '');
 
-// Clean directory URLs (/en/... and /lt/...) + sibling .html mirrors (prevents GitHub Pages 301 hops and preserves query params like ?diag=1)
+// Clean directory URLs (/en/... and /lt/...) + sibling .html mirrors
 writeHtmlFile('en/filmography/index.html', enFilmographyHtml);
 writeHtmlFile('en/filmography.html', enFilmographyHtml);
 writeHtmlFile('en/films.html', enFilmographyHtml);
@@ -97,17 +102,23 @@ writeHtmlFile('en/projects.html', enProjectsHtml);
 writeHtmlFile('lt/projektai/index.html', ltProjectsHtml);
 writeHtmlFile('lt/projektai.html', ltProjectsHtml);
 
-['about', 'awards', 'collaboration', 'services'].forEach((sub) => {
-  if (sub !== 'services') writeHtmlFile(`en/${sub}/index.html`, enAboutHtml);
-  writeHtmlFile(`en/${sub}.html`, enAboutHtml);
-});
-['apie', 'apdovanojimai', 'bendradarbiavimas'].forEach((sub) => {
-  writeHtmlFile(`lt/${sub}/index.html`, ltAboutHtml);
-  writeHtmlFile(`lt/${sub}.html`, ltAboutHtml);
-});
-['about', 'awards', 'services'].forEach((sub) => {
-  writeHtmlFile(`lt/${sub}.html`, ltAboutHtml);
-});
+writeHtmlFile('en/about/index.html', enAboutHtml);
+writeHtmlFile('en/about.html', enAboutHtml);
+writeHtmlFile('en/services.html', enAboutHtml);
+writeHtmlFile('en/awards/index.html', enAwardsHtml);
+writeHtmlFile('en/awards.html', enAwardsHtml);
+writeHtmlFile('en/collaboration/index.html', enCollabHtml);
+writeHtmlFile('en/collaboration.html', enCollabHtml);
+
+writeHtmlFile('lt/apie/index.html', ltAboutHtml);
+writeHtmlFile('lt/apie.html', ltAboutHtml);
+writeHtmlFile('lt/about.html', ltAboutHtml);
+writeHtmlFile('lt/services.html', ltAboutHtml);
+writeHtmlFile('lt/apdovanojimai/index.html', ltAwardsHtml);
+writeHtmlFile('lt/apdovanojimai.html', ltAwardsHtml);
+writeHtmlFile('lt/awards.html', ltAwardsHtml);
+writeHtmlFile('lt/bendradarbiavimas/index.html', ltCollabHtml);
+writeHtmlFile('lt/bendradarbiavimas.html', ltCollabHtml);
 
 writeHtmlFile('en/contact/index.html', enContactHtml);
 writeHtmlFile('en/contact.html', enContactHtml);
@@ -140,15 +151,88 @@ writeHtmlFile('404.html', render404Page('en', null));
 writeHtmlFile('films.html', enFilmographyHtml);
 writeHtmlFile('frozen-time.html', renderFilmDetailPage('en', FILMS[0], FILMS, null));
 writeHtmlFile('about.html', enAboutHtml);
-writeHtmlFile('awards.html', enAboutHtml);
+writeHtmlFile('awards.html', enAwardsHtml);
 writeHtmlFile('services.html', enAboutHtml);
 writeHtmlFile('contact.html', enContactHtml);
 writeHtmlFile('submit.html', enContactHtml);
 writeHtmlFile('privacy.html', enPrivacyHtml);
 writeHtmlFile('terms.html', enTermsHtml);
 
+// 4. Static sitemap.xml (parity with dynamic /sitemap.xml route)
+const escapeXml = (s) => String(s || '')
+  .replace(/&/g, '&amp;')
+  .replace(/</g, '&lt;')
+  .replace(/>/g, '&gt;')
+  .replace(/"/g, '&quot;')
+  .replace(/'/g, '&apos;');
+
+const sitemapPairs = [
+  { key: 'home', priority: '1.0', freq: 'weekly' },
+  { key: 'filmography', priority: '0.9', freq: 'weekly' },
+  { key: 'projects', priority: '0.85', freq: 'monthly' },
+  { key: 'about', priority: '0.85', freq: 'monthly' },
+  { key: 'awards', priority: '0.75', freq: 'monthly' },
+  { key: 'collaboration', priority: '0.75', freq: 'monthly' },
+  { key: 'contact', priority: '0.85', freq: 'weekly' },
+  { key: 'privacy', priority: '0.4', freq: 'monthly' },
+  { key: 'terms', priority: '0.4', freq: 'monthly' }
+];
+
+const sitemapUrls = [];
+sitemapPairs.forEach(({ key, priority, freq }) => {
+  const enUrl = `${SITE_URL}${routePath('en', key)}`;
+  const ltUrl = `${SITE_URL}${routePath('lt', key)}`;
+  [enUrl, ltUrl].forEach((loc) => {
+    sitemapUrls.push(`  <url>
+    <loc>${loc}</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="${enUrl}"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="${ltUrl}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="${enUrl}"/>
+    <changefreq>${freq}</changefreq>
+    <priority>${priority}</priority>
+  </url>`);
+  });
+});
+
+FILMS.forEach((film) => {
+  const enUrl = `${SITE_URL}${routePath('en', 'film', film.slug)}`;
+  const ltUrl = `${SITE_URL}${routePath('lt', 'film', film.slug)}`;
+  const prio = film.slug === 'frozen-time-what-if' ? '0.9' : '0.8';
+  const thumb = film.slug === 'frozen-time-what-if'
+    ? `${SITE_URL}/assets/og/frozen-time-what-if-og.jpg`
+    : (film.poster?.primary?.startsWith('http') ? film.poster.primary : `${SITE_URL}${film.poster?.primary || '/assets/og/dp-films-og-default.jpg'}`);
+  [
+    { loc: enUrl, lang: 'en' },
+    { loc: ltUrl, lang: 'lt' }
+  ].forEach(({ loc, lang }) => {
+    const desc = film.logline?.[lang] || film.logline?.en || film.title;
+    const videoTag = film.youtubeId
+      ? `\n    <video:video>
+      <video:thumbnail_loc>${escapeXml(thumb)}</video:thumbnail_loc>
+      <video:title>${escapeXml(film.title)}</video:title>
+      <video:description>${escapeXml(desc)}</video:description>
+      <video:player_loc>https://www.youtube.com/watch?v=${encodeURIComponent(film.youtubeId)}</video:player_loc>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>`
+      : '';
+    sitemapUrls.push(`  <url>
+    <loc>${loc}</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="${enUrl}"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="${ltUrl}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="${enUrl}"/>
+    <changefreq>monthly</changefreq>
+    <priority>${prio}</priority>${videoTag}
+  </url>`);
+  });
+});
+
+writeHtmlFile(
+  'sitemap.xml',
+  `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n${sitemapUrls.join('\n')}\n</urlset>\n`
+);
+
 // Keep helper exported/referenced only if needed for non-static legacy aliases
 void renderRedirectPage;
 
-console.log(`Static SSG build complete: generated full bilingual HTML across root, EN, LT routes, ${FILMS.length} films, and 404.html.`);
+console.log(`Static SSG build complete: generated full bilingual HTML across root, EN, LT routes, ${FILMS.length} films, sitemap.xml, and 404.html.`);
 

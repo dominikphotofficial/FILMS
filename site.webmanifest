@@ -1,0 +1,21 @@
+{
+  "name": "DP FILMS — Dominik Šuškevič",
+  "short_name": "DP FILMS",
+  "description": "Independent short films and visual studies by Lithuanian filmmaker Dominik Šuškevič.",
+  "start_url": "/en",
+  "display": "standalone",
+  "background_color": "#111313",
+  "theme_color": "#111313",
+  "icons": [
+    {
+      "src": "/assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png"
+    },
+    {
+      "src": "/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

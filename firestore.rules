@@ -295,7 +295,11 @@ service cloud.firestore {
     // 8. Startup Connection Check Document
     match /test/{docId} {
       allow get: if docId == 'connection';
-      allow list, write: if false;
+      allow create, update: if isAdmin()
+          && docId == 'connection'
+          && incoming().keys().hasOnly(['status', 'updatedAt'])
+          && incoming().status == 'ok';
+      allow list, delete: if false;
     }
   }
 }

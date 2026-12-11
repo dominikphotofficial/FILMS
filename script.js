@@ -4,6 +4,7 @@
 
 import { initializeApp, getApps, getApp } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js';
 import {
+  initializeFirestore,
   getFirestore,
   collection,
   doc,
@@ -34,27 +35,41 @@ let db = null;
 let storage = null;
 
 try {
+  const dbId = firebaseConfig.firestoreDatabaseId || '(default)';
   app = getApps().length ? getApp() : initializeApp(firebaseConfig);
-  db = firebaseConfig.firestoreDatabaseId && firebaseConfig.firestoreDatabaseId !== '(default)'
-    ? getFirestore(app, firebaseConfig.firestoreDatabaseId)
-    : getFirestore(app);
+  try {
+    db = initializeFirestore(app, { experimentalForceLongPolling: true }, dbId);
+  } catch {
+    db = dbId !== '(default)' ? getFirestore(app, dbId) : getFirestore(app);
+  }
   storage = getStorage(app);
 
   (async function testConnection() {
     try {
       await getDocFromServer(doc(db, 'test', 'connection'));
-      window.__DP_FIREBASE_STATUS__ = { ok: true, projectId: firebaseConfig.projectId, databaseId: firebaseConfig.firestoreDatabaseId || '(default)' };
+      window.__DP_FIREBASE_STATUS__ = { ok: true, transport: 'firestore-sdk', projectId: firebaseConfig.projectId, databaseId: dbId };
     } catch (error) {
+      const msg = error instanceof Error ? error.message : String(error);
+      if (navigator.onLine !== false && msg.includes('the client is offline')) {
+        try {
+          const restUrl = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(firebaseConfig.projectId)}/databases/${encodeURIComponent(dbId)}/documents/test/connection?key=${encodeURIComponent(firebaseConfig.apiKey)}`;
+          const probe = await fetch(restUrl, { method: 'GET' });
+          if (probe.ok || probe.status === 404) {
+            window.__DP_FIREBASE_STATUS__ = { ok: true, transport: 'rest-verified', projectId: firebaseConfig.projectId, databaseId: dbId };
+            return;
+          }
+        } catch {
+          // Fall through to configuration error reporting below
+        }
+        console.error('[DP FILMS] Please check your Firebase configuration.');
+      }
       window.__DP_FIREBASE_STATUS__ = {
         ok: false,
         code: error?.code || 'unknown',
-        message: error instanceof Error ? error.message : String(error),
+        message: msg,
         projectId: firebaseConfig.projectId,
-        databaseId: firebaseConfig.firestoreDatabaseId || '(default)'
+        databaseId: dbId
       };
-      if (error instanceof Error && error.message.includes('the client is offline')) {
-        console.error('[DP FILMS] Please check your Firebase configuration.');
-      }
     }
   })();
 } catch (err) {
@@ -87,32 +102,35 @@ function initMobileOverlayMenu() {
     overlay.scrollTop = 0;
     overlay.classList.add('is-open');
     overlay.setAttribute('aria-hidden', 'false');
+    openBtn.classList.add('is-open');
     openBtn.setAttribute('aria-expanded', 'true');
     document.body.classList.add('menu-open');
     setTimeout(() => closeBtn?.focus({ preventScroll: true }), 40);
   };
 
-  const closeMenu = () => {
+  const closeMenu = (restoreFocus = true) => {
     overlay.classList.remove('is-open');
     overlay.setAttribute('aria-hidden', 'true');
+    openBtn.classList.remove('is-open');
     openBtn.setAttribute('aria-expanded', 'false');
     document.body.classList.remove('menu-open');
-    if (lastFocus && typeof lastFocus.focus === 'function') {
-      lastFocus.focus({ preventScroll: true });
+    if (restoreFocus) {
+      const target = (lastFocus && typeof lastFocus.focus === 'function') ? lastFocus : openBtn;
+      target.focus({ preventScroll: true });
     }
   };
 
   openBtn.addEventListener('click', openMenu);
-  closeBtn?.addEventListener('click', closeMenu);
+  closeBtn?.addEventListener('click', () => closeMenu(true));
 
   overlay.querySelectorAll('a').forEach((link) => {
-    link.addEventListener('click', closeMenu);
+    link.addEventListener('click', () => closeMenu(false));
   });
 
   document.addEventListener('keydown', (e) => {
     if (!overlay.classList.contains('is-open')) return;
     if (e.key === 'Escape') {
-      closeMenu();
+      closeMenu(true);
       return;
     }
     if (e.key === 'Tab') {
@@ -174,7 +192,7 @@ function initHomeFilmographyIndex() {
     const href = row.dataset.href || '#';
 
     if (previewNum) previewNum.textContent = `${viewingPrefix} · ${num}`;
-    if (previewYt) previewYt.textContent = ytId ? `youtube/${ytId}` : (vimeoId ? `vimeo/${vimeoId}` : 'ARCHIVE');
+    if (previewYt) previewYt.textContent = year || '';
     if (previewTitle) previewTitle.textContent = title;
     if (previewRole) previewRole.textContent = role;
     if (previewYear) previewYear.textContent = year;
@@ -247,7 +265,7 @@ function initHomeFilmographyIndex() {
         const activeInd = row.querySelector('.filmo-row-mobile-ind');
         if (activeInd) activeInd.textContent = willOpen ? '−' : '+';
       } else if (row.dataset.href) {
-        window.location.href = row.dataset.href;
+        navigateWithFade(row.dataset.href);
       }
     });
   });
@@ -665,8 +683,42 @@ function initSubmissionForm() {
   const urlParams = new URLSearchParams(window.location.search);
   const diagMode = urlParams.get('diag') === '1' || urlParams.get('test') === '1';
 
+  const fieldErrorPairs = [
+    ['input-name', 'err-name'],
+    ['input-country', 'err-country'],
+    ['input-handle', 'err-handle'],
+    ['input-message', 'err-message'],
+    ['input-consent', 'err-consent']
+  ];
+
+  const setFieldError = (inputId, errId, msg) => {
+    const inputEl = document.getElementById(inputId);
+    const errEl = document.getElementById(errId);
+    if (inputEl) {
+      inputEl.classList.toggle('has-error', Boolean(msg));
+      if (msg) inputEl.setAttribute('aria-invalid', 'true');
+      else inputEl.removeAttribute('aria-invalid');
+    }
+    if (errEl) {
+      errEl.textContent = msg || '';
+      errEl.classList.toggle('is-visible', Boolean(msg));
+    }
+  };
+
+  const clearFieldErrors = () => {
+    fieldErrorPairs.forEach(([inputId, errId]) => setFieldError(inputId, errId, ''));
+  };
+
+  fieldErrorPairs.forEach(([inputId, errId]) => {
+    const el = document.getElementById(inputId);
+    if (!el) return;
+    const evt = el.type === 'checkbox' ? 'change' : 'input';
+    el.addEventListener(evt, () => setFieldError(inputId, errId, ''));
+  });
+
   const resetFormView = () => {
     form.reset();
+    clearFieldErrors();
     currentFile = null;
     if (fileInput) fileInput.value = '';
     if (fileSelectedRow) fileSelectedRow.style.display = 'none';
@@ -812,6 +864,7 @@ function initSubmissionForm() {
   form.addEventListener('submit', async (e) => {
     e.preventDefault();
     clearAlert();
+    clearFieldErrors();
 
     const honeypot = form.elements['website_hp']?.value;
     if (honeypot) {
@@ -821,7 +874,7 @@ function initSubmissionForm() {
     }
 
     const name = (form.elements['name']?.value?.trim() || '').slice(0, 120);
-    const country = (form.elements['country']?.value?.trim() || 'Global').slice(0, 120);
+    const country = (form.elements['country']?.value?.trim() || '').slice(0, 120);
     const role = (form.elements['role']?.value || 'Other').slice(0, 80);
     const type = (form.elements['type']?.value || 'Join the Film Team').slice(0, 80);
     const contactType = (form.elements['contactType']?.value || 'Email').slice(0, 40);
@@ -845,18 +898,44 @@ function initSubmissionForm() {
     }
     bypassCooldownOnce = false;
 
-    if (!name || !country || !handle || !message) {
-      showAlert(currentLang === 'lt' ? 'Prašome užpildyti visus privalomus laukus.' : 'Please complete all required fields.');
-      return;
-    }
+    const reqMsg = currentLang === 'lt' ? 'Užpildykite šį lauką.' : 'This field is required.';
+    let firstInvalidId = null;
 
-    if (contactType === 'Email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(handle)) {
-      showAlert(currentLang === 'lt' ? 'Įveskite teisingą el. pašto adresą.' : 'Please enter a valid email address.');
-      return;
+    if (!name) {
+      setFieldError('input-name', 'err-name', reqMsg);
+      firstInvalidId = firstInvalidId || 'input-name';
     }
-
+    if (!country) {
+      setFieldError('input-country', 'err-country', reqMsg);
+      firstInvalidId = firstInvalidId || 'input-country';
+    }
+    if (!handle) {
+      setFieldError('input-handle', 'err-handle', reqMsg);
+      firstInvalidId = firstInvalidId || 'input-handle';
+    } else if (contactType === 'Email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(handle)) {
+      setFieldError(
+        'input-handle',
+        'err-handle',
+        currentLang === 'lt' ? 'Įveskite teisingą el. pašto adresą.' : 'Enter a valid email address.'
+      );
+      firstInvalidId = firstInvalidId || 'input-handle';
+    }
+    if (!message) {
+      setFieldError('input-message', 'err-message', reqMsg);
+      firstInvalidId = firstInvalidId || 'input-message';
+    }
     if (!consent) {
-      showAlert(currentLang === 'lt' ? 'Prašome pažymėti sutikimą su privatumo politika.' : 'Please accept the Privacy Policy checkbox to proceed.');
+      setFieldError(
+        'input-consent',
+        'err-consent',
+        currentLang === 'lt' ? 'Patvirtinkite sutikimą su privatumo sąlygomis.' : 'Please accept the Privacy Notice to submit.'
+      );
+      firstInvalidId = firstInvalidId || 'input-consent';
+    }
+
+    if (firstInvalidId) {
+      const firstEl = document.getElementById(firstInvalidId);
+      firstEl?.focus();
       return;
     }
 
@@ -1176,9 +1255,143 @@ function initSubmissionForm() {
 }
 
 // --------------------------------------------------------------------------
+// 7. Smart Header (Hide on Scroll Down, Show on Scroll Up + Scrolled State)
+// --------------------------------------------------------------------------
+function initSmartHeader() {
+  const header = document.getElementById('site-header');
+  if (!header) return;
+
+  let lastY = window.scrollY || 0;
+  let ticking = false;
+
+  const updateHeader = () => {
+    const y = Math.max(0, window.scrollY || 0);
+    header.classList.toggle('is-scrolled', y > 40);
+
+    const overlayLocked = document.body.classList.contains('menu-open') || document.body.classList.contains('modal-open');
+    if (overlayLocked || y <= 80) {
+      header.classList.remove('is-hidden');
+    } else if (y > lastY + 8) {
+      header.classList.add('is-hidden');
+    } else if (y < lastY - 6) {
+      header.classList.remove('is-hidden');
+    }
+    lastY = y;
+    ticking = false;
+  };
+
+  updateHeader();
+  window.addEventListener('scroll', () => {
+    if (!ticking) {
+      window.requestAnimationFrame(updateHeader);
+      ticking = true;
+    }
+  }, { passive: true });
+}
+
+// --------------------------------------------------------------------------
+// 8. Single-Fire IntersectionObserver Scroll Reveals
+// --------------------------------------------------------------------------
+function initScrollReveals() {
+  const targets = Array.from(document.querySelectorAll('[data-reveal], [data-reveal-heading]'));
+  if (!targets.length) return;
+
+  if (prefersReducedMotion() || typeof IntersectionObserver === 'undefined') {
+    targets.forEach((el) => el.classList.add('is-in'));
+    return;
+  }
+
+  document.documentElement.classList.add('js-anim');
+  const pending = new Set(targets);
+
+  const revealEl = (el, observer) => {
+    if (!pending.has(el)) return;
+    el.classList.add('is-in');
+    pending.delete(el);
+    observer?.unobserve(el);
+  };
+
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        revealEl(entry.target, io);
+      }
+    });
+  }, {
+    threshold: 0.01,
+    rootMargin: '80px 0px 80px 0px'
+  });
+
+  targets.forEach((el) => io.observe(el));
+
+  const sweepVisible = () => {
+    if (!pending.size) return;
+    const vh = window.innerHeight || document.documentElement.clientHeight || 844;
+    pending.forEach((el) => {
+      const rect = el.getBoundingClientRect();
+      if (rect.top <= vh + 80) {
+        revealEl(el, io);
+      }
+    });
+  };
+
+  window.addEventListener('scroll', sweepVisible, { passive: true });
+  window.addEventListener('resize', sweepVisible, { passive: true });
+  window.requestAnimationFrame(sweepVisible);
+}
+
+// --------------------------------------------------------------------------
+// 9. Dark Route Transitions (Opacity over --dark, Reduced-Motion Safe)
+// --------------------------------------------------------------------------
+function navigateWithFade(href) {
+  if (!href) return;
+  if (prefersReducedMotion()) {
+    window.location.assign(href);
+    return;
+  }
+  document.body.classList.add('is-leaving');
+  window.setTimeout(() => {
+    window.location.assign(href);
+  }, 220);
+}
+
+function initPageTransitions() {
+  window.addEventListener('pageshow', () => {
+    document.body.classList.remove('is-leaving');
+  });
+
+  document.addEventListener('click', (e) => {
+    if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+    if (e.target.closest('[data-youtube-id], [data-vimeo-id]')) return;
+    const link = e.target.closest('a[href]');
+    if (!link) return;
+    if (link.hasAttribute('download') || link.target === '_blank') return;
+
+    const rawHref = link.getAttribute('href') || '';
+    if (!rawHref || rawHref.startsWith('#') || rawHref.startsWith('mailto:') || rawHref.startsWith('tel:')) return;
+
+    let url;
+    try {
+      url = new URL(link.href, window.location.origin);
+    } catch {
+      return;
+    }
+    if (url.origin !== window.location.origin) return;
+    if (url.pathname === window.location.pathname && url.search === window.location.search && url.hash) return;
+    if (url.pathname === '/admin.html' || window.location.pathname === '/admin.html') return;
+
+    e.preventDefault();
+    navigateWithFade(url.href);
+  });
+}
+
+// --------------------------------------------------------------------------
 // Boot
 // --------------------------------------------------------------------------
 document.addEventListener('DOMContentLoaded', () => {
+  initSmartHeader();
+  initScrollReveals();
+  initPageTransitions();
   initMobileOverlayMenu();
   initHomeFilmographyIndex();
   initDisciplinesAccordion();

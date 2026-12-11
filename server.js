@@ -289,6 +289,8 @@ app.get('/api/diagnostics', async (req, res) => {
       }
       return {
         ok: r.ok,
+        rulesAllowRead: r.ok || r.status === 404,
+        exists: r.ok,
         httpStatus: r.status,
         ms: Date.now() - t0,
         reason: statusReason
@@ -529,12 +531,21 @@ app.get('/sitemap.xml', async (req, res) => {
     { key: 'filmography', priority: '0.9', freq: 'weekly' },
     { key: 'projects', priority: '0.85', freq: 'monthly' },
     { key: 'about', priority: '0.85', freq: 'monthly' },
+    { key: 'awards', priority: '0.75', freq: 'monthly' },
+    { key: 'collaboration', priority: '0.75', freq: 'monthly' },
     { key: 'contact', priority: '0.85', freq: 'weekly' },
     { key: 'privacy', priority: '0.4', freq: 'monthly' },
     { key: 'terms', priority: '0.4', freq: 'monthly' }
   ];
 
   const urls = [];
+  const escapeXml = (s) => String(s || '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&apos;');
+
   staticPairs.forEach(({ key, priority, freq }) => {
     const enUrl = `${SITE_URL}${routePath('en', key)}`;
     const ltUrl = `${SITE_URL}${routePath('lt', key)}`;
@@ -543,6 +554,7 @@ app.get('/sitemap.xml', async (req, res) => {
     <loc>${loc}</loc>
     <xhtml:link rel="alternate" hreflang="en" href="${enUrl}"/>
     <xhtml:link rel="alternate" hreflang="lt" href="${ltUrl}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="${enUrl}"/>
     <changefreq>${freq}</changefreq>
     <priority>${priority}</priority>
   </url>`);
@@ -553,18 +565,35 @@ app.get('/sitemap.xml', async (req, res) => {
     const enUrl = `${SITE_URL}${routePath('en', 'film', film.slug)}`;
     const ltUrl = `${SITE_URL}${routePath('lt', 'film', film.slug)}`;
     const prio = film.slug === 'frozen-time-what-if' ? '0.9' : '0.8';
-    [enUrl, ltUrl].forEach((loc) => {
+    const thumb = film.slug === 'frozen-time-what-if'
+      ? `${SITE_URL}/assets/og/frozen-time-what-if-og.jpg`
+      : (film.poster?.primary?.startsWith('http') ? film.poster.primary : `${SITE_URL}${film.poster?.primary || '/assets/og/dp-films-og-default.jpg'}`);
+    [
+      { loc: enUrl, lang: 'en' },
+      { loc: ltUrl, lang: 'lt' }
+    ].forEach(({ loc, lang }) => {
+      const desc = film.logline?.[lang] || film.logline?.en || film.title;
+      const videoTag = film.youtubeId
+        ? `\n    <video:video>
+      <video:thumbnail_loc>${escapeXml(thumb)}</video:thumbnail_loc>
+      <video:title>${escapeXml(film.title)}</video:title>
+      <video:description>${escapeXml(desc)}</video:description>
+      <video:player_loc>https://www.youtube.com/watch?v=${encodeURIComponent(film.youtubeId)}</video:player_loc>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>`
+        : '';
       urls.push(`  <url>
     <loc>${loc}</loc>
     <xhtml:link rel="alternate" hreflang="en" href="${enUrl}"/>
     <xhtml:link rel="alternate" hreflang="lt" href="${ltUrl}"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="${enUrl}"/>
     <changefreq>monthly</changefreq>
-    <priority>${prio}</priority>
+    <priority>${prio}</priority>${videoTag}
   </url>`);
     });
   });
 
-  res.type('application/xml').send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n${urls.join('\n')}\n</urlset>\n`);
+  res.type('application/xml').send(`<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n${urls.join('\n')}\n</urlset>\n`);
 });
 
 // ==========================================================================
@@ -622,13 +651,29 @@ app.get(['/lt/projektai', '/lt/projektai/'], async (req, res) => {
   res.type('html').send(renderProjectsPage('lt', profile, projects));
 });
 
-app.get(['/en/about', '/en/about/', '/en/awards', '/en/awards/', '/en/collaboration', '/en/collaboration/'], async (req, res) => {
+app.get(['/en/about', '/en/about/'], async (req, res) => {
   const { profile } = await getLiveCmsState();
-  res.type('html').send(renderAboutPage('en', profile));
+  res.type('html').send(renderAboutPage('en', profile, 'about'));
 });
-app.get(['/lt/apie', '/lt/apie/', '/lt/apdovanojimai', '/lt/apdovanojimai/', '/lt/bendradarbiavimas', '/lt/bendradarbiavimas/'], async (req, res) => {
+app.get(['/en/awards', '/en/awards/'], async (req, res) => {
   const { profile } = await getLiveCmsState();
-  res.type('html').send(renderAboutPage('lt', profile));
+  res.type('html').send(renderAboutPage('en', profile, 'awards'));
+});
+app.get(['/en/collaboration', '/en/collaboration/'], async (req, res) => {
+  const { profile } = await getLiveCmsState();
+  res.type('html').send(renderAboutPage('en', profile, 'collaboration'));
+});
+app.get(['/lt/apie', '/lt/apie/'], async (req, res) => {
+  const { profile } = await getLiveCmsState();
+  res.type('html').send(renderAboutPage('lt', profile, 'about'));
+});
+app.get(['/lt/apdovanojimai', '/lt/apdovanojimai/'], async (req, res) => {
+  const { profile } = await getLiveCmsState();
+  res.type('html').send(renderAboutPage('lt', profile, 'awards'));
+});
+app.get(['/lt/bendradarbiavimas', '/lt/bendradarbiavimas/'], async (req, res) => {
+  const { profile } = await getLiveCmsState();
+  res.type('html').send(renderAboutPage('lt', profile, 'collaboration'));
 });
 
 app.get(['/en/contact', '/en/contact/', '/en/submit', '/en/submit/'], async (req, res) => {

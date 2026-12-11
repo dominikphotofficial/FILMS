@@ -64,8 +64,8 @@ export const FILMS = [
       lt: ['Režisierius', 'Scenarijus', 'Prodiuseris', 'Kinematografija']
     },
     award: {
-      en: '1st Place, Student Category — Ąžuolynas International Film Festival (KTG)',
-      lt: 'I vieta studentų kategorijoje — „Ąžuolyno“ tarptautinis kino festivalis (KTG)'
+      en: '1st\u00A0Place, Student Category — Ąžuolynas International Film Festival (KTG)',
+      lt: 'I\u00A0vieta studentų kategorijoje — „Ąžuolyno“ tarptautinis kino festivalis (KTG)'
     },
     poster: youtubeCover('bcLq-VXBpzI'),
     verticalPoster: {
@@ -78,8 +78,8 @@ export const FILMS = [
       lt: 'Žiemos pasakojimas apie akimirką, kai laikas sustoja, ir vidinį prisiminimų švytėjimą.'
     },
     editorialNote: {
-      en: 'What matters most is not what you see, but what you feel when time stands still. Shot around Cirkliškis Manor in natural winter light to contrast exterior coldness with inner memory.',
-      lt: 'Svarbiausia ne tai, ką matai, o tai, ką jauti, kai laikas sustoja. Nufilmuota Cirkliškio dvare natūralioje žiemos šviesoje, derinant išorės šaltį ir vidinę atmintį.'
+      en: 'What matters most is not what you see, but what you feel when time stands still. Shot around Cirkliškis Manor on a phone in natural winter light to contrast exterior coldness with inner memory.',
+      lt: 'Svarbiausia ne tai, ką matai, o tai, ką jauti, kai laikas sustoja. Nufilmuota telefonu Cirkliškio dvare natūralioje žiemos šviesoje, derinant išorės šaltį ir vidinę atmintį.'
     },
     stills: [
       {
@@ -88,7 +88,7 @@ export const FILMS = [
         fallback: '/assets/media/frozen-time-01-1200.jpg',
         ratio: 'ratio-wide',
         layout: 'still-wide',
-        caption: { en: 'FRAME 01 · MANOR GROUNDS · WINTER AMBIENT', lt: 'KADRAS 01 · DVARO TERITORIJA · ŽIEMOS ŠVIESA' }
+        caption: { en: 'Cirkliškis Manor · Winter Light', lt: 'Cirkliškio dvaras · Žiemos šviesa' }
       },
       {
         mediaKey: 'frozen-time-poster',
@@ -96,7 +96,7 @@ export const FILMS = [
         fallback: '/assets/media/frozen-time-poster-1200.jpg',
         ratio: 'ratio-portrait',
         layout: 'still-tall',
-        caption: { en: 'FRAME 02 · OFFICIAL FESTIVAL POSTER (2026)', lt: 'KADRAS 02 · OFICIALUS FESTIVALIO PLAKATAS (2026)' }
+        caption: { en: 'Festival Poster · 2026', lt: 'Festivalio plakatas · 2026' }
       },
       {
         mediaKey: 'frozen-time-04',
@@ -104,7 +104,7 @@ export const FILMS = [
         fallback: '/assets/media/frozen-time-04-1200.jpg',
         ratio: 'ratio-wide',
         layout: 'still-full',
-        caption: { en: 'FRAME 03 · FINAL SEQUENCE', lt: 'KADRAS 03 · FINALINĖ SEKA' }
+        caption: { en: 'Closing Sequence', lt: 'Finalinė seka' }
       }
     ]
   },
@@ -169,8 +169,8 @@ export const FILMS = [
       lt: 'Plačių horizontų žiemos studija prie Kauno marių.'
     },
     editorialNote: {
-      en: 'Minimalist framing where snow texture merges seamlessly into sky tone.',
-      lt: 'Minimalistinė kompozicija, jungianti sniego faktūrą ir dangaus toną.'
+      en: 'Minimalist framing where snow texture merges directly into sky tone.',
+      lt: 'Minimalistinė kompozicija, jungianti sniego faktūrą ir\u00A0dangaus toną.'
     },
     stills: []
   },
@@ -346,12 +346,12 @@ export const CREATIVE_PROJECTS = [
     ratioClass: 'ratio-wide',
     layoutClass: 'project-piece-wide',
     title: {
-      en: 'Frozen Time: What If — Frame Study',
-      lt: 'Frozen Time: What If — Kadro studija'
+      en: 'Frozen Time: What If',
+      lt: 'Frozen Time: What If'
     },
     meta: {
-      en: 'Narrative Short · 1st Place Student Award · 2026',
-      lt: 'Trumpametražis filmas · I vieta studentų kat. · 2026'
+      en: 'Cirkliškis Manor · 2026',
+      lt: 'Cirkliškio dvaras · 2026'
     },
     image: {
       mediaKey: 'frozen-time-01',
@@ -367,19 +367,19 @@ export const CREATIVE_PROJECTS = [
     ratioClass: 'ratio-portrait',
     layoutClass: 'project-piece-portrait',
     title: {
-      en: 'Frozen Time — Official Festival Poster',
-      lt: 'Frozen Time — Oficialus festivalio plakatas'
+      en: 'Ąžuolynas International Film Festival',
+      lt: '„Ąžuolyno“ tarptautinis kino festivalis'
     },
     meta: {
-      en: 'Ąžuolynas IFF Selection · 2026',
-      lt: '„Ąžuolyno“ tarptautinis kino festivalis · 2026'
+      en: '1st\u00A0Place Student Award · Poster · 2026',
+      lt: 'I\u00A0vieta studentų kategorijoje · Plakatas · 2026'
     },
     image: {
       mediaKey: 'frozen-time-poster',
       primary: '/assets/media/frozen-time-poster-1200.webp',
       fallback: '/assets/media/frozen-time-poster-1200.jpg'
     },
-    slug: 'frozen-time-what-if'
+    pageKey: 'awards'
   },
   {
     id: 'proj-azuolynas-strip',
@@ -388,19 +388,19 @@ export const CREATIVE_PROJECTS = [
     ratioClass: 'ratio-wide',
     layoutClass: 'project-piece-editorial',
     title: {
-      en: 'Kaunas — Natural Light & Shadow Study',
-      lt: 'Kaunas — Natūralios šviesos ir šešėlių studija'
+      en: 'Kaunas — Light & Shadow Photography',
+      lt: 'Kaunas — šviesos ir\u00A0šešėlių fotografija'
     },
     meta: {
-      en: 'Location Photography · Lithuania · 2025',
-      lt: 'Lokacijos fotografija · Lietuva · 2025'
+      en: 'Still Photography · Kaunas · 2025',
+      lt: 'Fotografijos studija · Kaunas · 2025'
     },
     image: {
       mediaKey: 'azuolynas-03',
       primary: '/assets/media/azuolynas-03-1200.webp',
       fallback: '/assets/media/azuolynas-03-1200.jpg'
     },
-    slug: 'frozen-time-what-if'
+    externalUrl: 'https://portfolio.dominikphotofficial.lt'
   }
 ];
 
@@ -411,58 +411,58 @@ export const DISCIPLINES = [
     label: { en: 'Film Directing', lt: 'Kino režisūra' },
     tag: { en: 'NARRATIVE · FICTION', lt: 'VAIDYBINIS · AUTORINIS' },
     summary: {
-      en: 'Visual-first narrative direction led by restrained pacing, natural light, and emotional subtext over exposition.',
-      lt: 'Vizualinė pasakojamojo kino režisūra, orientuota į tylos dinamiką, natūralią šviesą ir vidinę emociją.'
+      en: 'Visual narrative direction led by quiet pacing, natural light, and emotional subtext rather than heavy exposition.',
+      lt: 'Vizualinė kino režisūra, paremta tylos dinamika, natūralia šviesa ir\u00A0vidine emocija.'
     }
   },
   {
     code: '02',
     key: 'cinematography',
     label: { en: 'Cinematography (DOP)', lt: 'Kinematografija (DOP)' },
-    tag: { en: 'CAMERA · LIGHTING', lt: 'KAMERA · APŠVIETIMAS' },
+    tag: { en: 'CAMERA · NATURAL LIGHT', lt: 'KAMERA · NATŪRALI ŠVIESA' },
     summary: {
-      en: 'Atmospheric composition, architectural symmetry, natural ambient lighting setups, and controlled camera grammar across narrative & visual projects.',
-      lt: 'Atmosferinė kompozicija, architektūriniai kadrai ir subtili šviesotamsos kontrolė vaidybiniuose bei vizualiniuose darbuose.'
+      en: 'Atmospheric composition, architectural symmetry, and available-light framing across narrative shorts and visual studies.',
+      lt: 'Atmosferinė kompozicija, architektūriniai kadrai ir\u00A0subtili natūralios šviesotamsos kontrolė.'
     }
   },
   {
     code: '03',
     key: 'editing',
-    label: { en: 'Editing & Color', lt: 'Montažas ir spalvų korekcija' },
-    tag: { en: 'POST · RHYTHM', lt: 'POST-PRODUKCIJA · RITMAS' },
+    label: { en: 'Editing & Color', lt: 'Montažas ir\u00A0spalvų korekcija' },
+    tag: { en: 'POST · RHYTHM', lt: 'POSTPRODUKCIJA · RITMAS' },
     summary: {
-      en: 'Rhythmic narrative assembly, muted tonal color grading, and seamless transitions uniting pace with spatial mood.',
-      lt: 'Preciziškas montažo ritmas, santūri spalvų korekcija ir vientisos nuotaikos formavimas.'
+      en: 'Measured narrative assembly, restrained tonal grading, and clean pacing connecting silence with spatial mood.',
+      lt: 'Tikslus montažo ritmas, santūri spalvų korekcija ir\u00A0vientisos nuotaikos formavimas.'
     }
   },
   {
     code: '04',
     key: 'commercial',
     label: { en: 'Commercial Videography', lt: 'Komercinė videografija' },
-    tag: { en: 'INDIVIDUAL ACTIVITY 2026–', lt: 'INDIVIDUALI VEIKLA 2026–' },
+    tag: { en: 'REGISTERED PRACTICE 2026–', lt: 'INDIVIDUALI VEIKLA 2026–' },
     summary: {
-      en: 'Official contracted production services under registered Individual Activity (Individuali veikla) for cultural campaigns, brands, and creative profiles.',
-      lt: 'Oficialios filmavimo, operatoriaus ir montažo paslaugos pagal individualią veiklą kultūriniams bei komerciniams užsakymams.'
+      en: 'Official filming, cinematography, and editing commissions for cultural projects, brands, and portraits under registered independent practice in Lithuania.',
+      lt: 'Oficialios filmavimo, operatoriaus ir\u00A0montažo paslaugos pagal individualią veiklą kultūriniams bei komerciniams užsakymams.'
     }
   },
   {
     code: '05',
     key: 'photography',
-    label: { en: 'Editorial Photography', lt: 'Autorinė fotografija' },
+    label: { en: 'Still Photography', lt: 'Autorinė fotografija' },
     tag: { en: 'STILLS · PORTRAITURE', lt: 'FOTOGRAFIJA · PORTRETAI' },
     summary: {
       en: 'Minimalist environmental portraiture, manor studies, and documentary stills curated at portfolio.dominikphotofficial.lt.',
-      lt: 'Minimalistiniai portretai, aplinkos studijos ir kino užkulisiai fotografijos svetainėje portfolio.dominikphotofficial.lt.'
+      lt: 'Minimalistiniai portretai, aplinkos studijos ir\u00A0kino užkulisiai svetainėje portfolio.dominikphotofficial.lt.'
     }
   },
   {
     code: '06',
     key: 'audiovisual',
-    label: { en: 'Audiovisual Projects & Crew', lt: 'Audiovizualiniai projektai ir komanda' },
-    tag: { en: 'CO-PRODUCTIONS', lt: 'BENDRADARBIAVIMAS' },
+    label: { en: 'Audiovisual Co-Productions', lt: 'Audiovizualiniai projektai ir\u00A0komanda' },
+    tag: { en: 'CREW · COLLABORATION', lt: 'BENDRADARBIAVIMAS' },
     summary: {
-      en: 'International short film co-productions uniting screenwriters, actors, directors, and sound artists with 100% author IP retention and guaranteed credits.',
-      lt: 'Tarptautiniai bendri projektai su scenaristais, aktoriais, režisieriais ir garso kūrėjais — 100 % autorystė ir garantuoti titrai.'
+      en: 'Short film co-productions uniting screenwriters, actors, directors, and sound artists with 100% author copyright retention and guaranteed screen credit.',
+      lt: 'Bendri trumpo metro projektai su\u00A0scenaristais, aktoriais, režisieriais ir\u00A0garso kūrėjais — 100\u00A0% autorystė ir\u00A0garantuoti titrai.'
     }
   }
 ];
@@ -473,8 +473,8 @@ export const AWARDS_LEDGER = [
     work: 'Frozen Time: What If',
     slug: 'frozen-time-what-if',
     award: {
-      en: '1st Place — Student Category',
-      lt: 'I vieta — Studentų kategorija'
+      en: '1st\u00A0Place — Student Category',
+      lt: 'I\u00A0vieta — Studentų kategorija'
     },
     festival: {
       en: 'Ąžuolynas International Film Festival (KTG), Kaunas',
@@ -625,6 +625,9 @@ export function mergeCmsProjects(cmsDocs = []) {
     }
     const rm = mapRatioMeta(docData.ratioLabel);
     const imgUrl = String(docData.imageUrl || base?.image?.primary || '').trim();
+    const overrideSlug = docData.filmSlug ? String(docData.filmSlug).trim() : '';
+    const keepBaseExternal = base?.externalUrl && (!overrideSlug || overrideSlug === 'frozen-time-what-if');
+    const keepBasePageKey = base?.pageKey && (!overrideSlug || overrideSlug === 'frozen-time-what-if');
     byId.set(docData.id, {
       id: String(docData.id).trim(),
       index: String(docData.index || base?.index || '01').trim(),
@@ -644,7 +647,9 @@ export function mergeCmsProjects(cmsDocs = []) {
         primary: imgUrl,
         fallback: base?.image?.fallback || imgUrl
       },
-      slug: String(docData.filmSlug || base?.slug || 'frozen-time-what-if').trim()
+      ...(keepBaseExternal ? { externalUrl: base.externalUrl } : {}),
+      ...(keepBasePageKey ? { pageKey: base.pageKey } : {}),
+      ...(!keepBaseExternal && !keepBasePageKey ? { slug: overrideSlug || base?.slug || 'frozen-time-what-if' } : {})
     });
   });
   return Array.from(byId.values()).sort((a, b) => String(a.index).localeCompare(String(b.index), undefined, { numeric: true }));

@@ -499,6 +499,26 @@
             </div>
           </div>
 
+          <!-- Trigger Email Extension & Sender Delivery Matrix -->
+          <div class="card-surface" style="margin-bottom:20px;">
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
+              <div>
+                <span class="feature-kicker">04B · Trigger Email Extension Inspector (films@dominikphotofficial.lt)</span>
+                <h3 class="t-h3" style="margin:6px 0 4px;">Email Delivery Diagnostics &amp; Extension Queue</h3>
+                <p style="margin:0; font-size:0.86rem; max-width:74ch;">
+                  Reads live <code>delivery.state</code> and <code>delivery.error</code> written by the Firebase <strong>Trigger Email from Firestore</strong> extension on <code>mail/{docId}</code>, plus initializes optional <code>test/connection</code> and <code>siteContent/about</code> docs that currently return 404.
+                </p>
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" id="btn-seed-optional-docs" class="btn-secondary btn-sm">Initialize Optional Docs (test/connection &amp; siteContent/about)</button>
+                <a href="https://console.firebase.google.com/project/dominikphotofficial-films/extensions" target="_blank" rel="noopener noreferrer" class="btn-secondary btn-sm">Open Firebase Extensions ↗</a>
+              </div>
+            </div>
+            <div class="diag-checklist" id="diag-mail-rows" style="margin-top:14px;">
+              <div class="diag-row"><span>Run diagnostics to inspect the latest <code>mail</code> extension delivery logs.</span><span class="diag-badge">Pending</span></div>
+            </div>
+          </div>
+
           <!-- Rules Sync Assistant (Auto-highlighted when 403 Permission Denied detected) -->
           <div class="card-surface" id="diag-rules-assistant">
             <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:12px;">
@@ -915,6 +935,7 @@
   <script type="module">
     import { initializeApp, getApps, getApp } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js';
     import {
+      initializeFirestore,
       getFirestore,
       collection,
       query,
@@ -962,10 +983,16 @@
     import { FILMS, CREATIVE_PROJECTS, SELECTED_SLUGS } from './catalog.js';
     import { defaultMailTemplates, renderHandlebars } from './mail-templates.js';
 
+    const dbId = firebaseConfig.firestoreDatabaseId && firebaseConfig.firestoreDatabaseId !== '(default)'
+      ? firebaseConfig.firestoreDatabaseId
+      : '(default)';
     const fbApp = getApps().length ? getApp() : initializeApp(firebaseConfig);
-    const db = firebaseConfig.firestoreDatabaseId && firebaseConfig.firestoreDatabaseId !== '(default)'
-      ? getFirestore(fbApp, firebaseConfig.firestoreDatabaseId)
-      : getFirestore(fbApp);
+    let db;
+    try {
+      db = initializeFirestore(fbApp, { experimentalForceLongPolling: true }, dbId);
+    } catch {
+      db = dbId !== '(default)' ? getFirestore(fbApp, dbId) : getFirestore(fbApp);
+    }
     const auth = getAuth(fbApp);
     const storage = getStorage(fbApp);
 
@@ -976,7 +1003,7 @@
     const workspace = document.getElementById('admin-workspace');
 
     if (authEnv) {
-      authEnv.textContent = `Project: ${firebaseConfig.projectId} · DB: ${firebaseConfig.firestoreDatabaseId || '(default)'} · Origin: ${window.location.hostname}`;
+      authEnv.textContent = `Project: ${firebaseConfig.projectId} · DB: ${dbId} · Origin: ${window.location.hostname}`;
     }
 
     let connectionCheckResult = { ok: null, code: 'pending', message: 'Not checked yet' };
@@ -985,14 +1012,25 @@
         await getDocFromServer(doc(db, 'test', 'connection'));
         connectionCheckResult = { ok: true, code: 'ok', message: 'test/connection readable via Firestore SDK' };
       } catch (error) {
+        const msg = error instanceof Error ? error.message : String(error);
+        if (navigator.onLine !== false && msg.includes('the client is offline')) {
+          try {
+            const restUrl = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(firebaseConfig.projectId)}/databases/${encodeURIComponent(dbId)}/documents/test/connection?key=${encodeURIComponent(firebaseConfig.apiKey)}`;
+            const probe = await fetch(restUrl, { method: 'GET' });
+            if (probe.ok || probe.status === 404) {
+              connectionCheckResult = { ok: true, code: 'rest-ok', message: 'Firestore REST endpoint verified' };
+              return connectionCheckResult;
+            }
+          } catch {
+            // Fall through to configuration warning below
+          }
+          console.error('Please check your Firebase configuration.');
+        }
         connectionCheckResult = {
           ok: false,
           code: error?.code || 'error',
-          message: error instanceof Error ? error.message : String(error)
+          message: msg
         };
-        if (error instanceof Error && error.message.includes('the client is offline')) {
-          console.error('Please check your Firebase configuration.');
-        }
       }
       return connectionCheckResult;
     }
@@ -1317,7 +1355,11 @@ service cloud.firestore {
     // 8. Startup Connection Check Document
     match /test/{docId} {
       allow get: if docId == 'connection';
-      allow list, write: if false;
+      allow create, update: if isAdmin()
+          && docId == 'connection'
+          && incoming().keys().hasOnly(['status', 'updatedAt'])
+          && incoming().status == 'ok';
+      allow list, delete: if false;
     }
   }
 }`;
@@ -2020,7 +2062,8 @@ service firebase.storage {
             metaEn: p.meta.en,
             metaLt: p.meta.lt,
             imageUrl: p.image.primary,
-            filmSlug: p.slug,
+            filmSlug: p.slug || '',
+            displayTarget: p.slug || (p.pageKey ? `/${p.pageKey}` : (p.externalUrl || '')),
             published: true,
             _fromStaticFallback: true
           }));
@@ -2038,19 +2081,23 @@ service firebase.storage {
     function renderProjectsTable() {
       const tbody = document.getElementById('cms-projects-tbody');
       if (!tbody) return;
-      tbody.innerHTML = cmsProjects.map((p) => `
+      tbody.innerHTML = cmsProjects.map((p) => {
+        const baseProj = CREATIVE_PROJECTS.find((bp) => bp.id === p.id);
+        const targetLabel = p.filmSlug || p.displayTarget || baseProj?.slug || (baseProj?.pageKey ? `/${baseProj.pageKey}` : baseProj?.externalUrl) || '—';
+        return `
         <tr>
           <td class="t-mono tabular">${escapeHtml(p.index)}</td>
           <td class="t-mono">${escapeHtml(p.ratioLabel)}</td>
           <td><strong>${escapeHtml(p.titleEn)}</strong></td>
-          <td class="t-mono">${escapeHtml(p.filmSlug || '—')}</td>
+          <td class="t-mono">${escapeHtml(targetLabel)}</td>
           <td><span class="cms-status-tag ${p.published ? '' : 'is-draft'}">${p.published ? 'Published' : 'Draft'}</span></td>
           <td style="white-space:nowrap;">
             <button type="button" class="btn-secondary btn-sm btn-edit-proj" data-id="${escapeHtml(p.id)}">Edit</button>
             ${!p._fromStaticFallback ? `<button type="button" class="btn-secondary btn-sm btn-del-proj" data-id="${escapeHtml(p.id)}">Delete</button>` : ''}
           </td>
         </tr>
-      `).join('');
+      `;
+      }).join('');
 
       tbody.querySelectorAll('.btn-edit-proj').forEach((btn) => {
         btn.addEventListener('click', () => {
@@ -2092,7 +2139,7 @@ service firebase.storage {
             metaEn: p.meta.en,
             metaLt: p.meta.lt,
             imageUrl: p.image.primary,
-            filmSlug: p.slug,
+            filmSlug: p.slug || '',
             published: true,
             updatedAt: serverTimestamp()
           });
@@ -2743,24 +2790,37 @@ service firebase.storage {
       });
     }
 
+    function sortMailDocsDesc(docs) {
+      const docTs = (docSnap) => {
+        const d = docSnap.data() || {};
+        return d.createdAt?.seconds || d.delivery?.endTime?.seconds || d.delivery?.startTime?.seconds || 0;
+      };
+      return [...docs].sort((a, b) => docTs(b) - docTs(a));
+    }
+
     async function loadMailQueue() {
       const tbody = document.getElementById('mail-queue-tbody');
       if (!tbody) return;
       tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;">Loading mail queue...</td></tr>';
       try {
-        const snap = await getDocs(query(collection(db, 'mail'), orderBy('createdAt', 'desc'), limit(20)));
+        const snap = await getDocs(query(collection(db, 'mail'), limit(25)));
         if (snap.empty) {
           tbody.innerHTML = '<tr><td colspan="4" style="text-align:center;">No emails found in "mail" queue yet.</td></tr>';
           return;
         }
-        tbody.innerHTML = snap.docs.map((d) => {
+        const sortedDocs = sortMailDocsDesc(snap.docs).slice(0, 20);
+        tbody.innerHTML = sortedDocs.map((d) => {
           const m = d.data();
-          const state = m.delivery?.state || 'QUEUED';
-          const badgeClass = state === 'SUCCESS' ? 'is-ok' : (state === 'ERROR' ? 'is-fail' : 'is-warn');
-          const detail = m.delivery?.error || m.delivery?.info?.response || `Doc ID: ${d.id}`;
+          const hasDelivery = Boolean(m.delivery && typeof m.delivery === 'object');
+          const state = m.delivery?.state || 'NO_EXTENSION_RESPONSE';
+          const badgeClass = state === 'SUCCESS' ? 'is-ok' : (state === 'ERROR' || state === 'NO_EXTENSION_RESPONSE' ? 'is-fail' : 'is-warn');
+          const attempts = m.delivery?.attempts ? `Attempts: ${m.delivery.attempts} · ` : '';
+          const detail = hasDelivery
+            ? `${attempts}${m.delivery?.error || m.delivery?.info?.response || `Doc ID: ${d.id}`}`
+            : `Extension has not picked up ${d.id} (from: ${m.from || 'default'}). Check Firebase Extensions -> Trigger Email is watching "(default)" / "mail" & reconfigured after secret update.`;
           return `
             <tr>
-              <td><strong>${escapeHtml(m.message?.subject || 'Untitled')}</strong></td>
+              <td><strong>${escapeHtml(m.message?.subject || 'Untitled')}</strong><br><span class="t-mono" style="opacity:0.7;font-size:0.72rem;">From: ${escapeHtml(m.from || 'Extension default')}</span></td>
               <td class="t-mono">${escapeHtml((m.to || []).join(', '))}</td>
               <td><span class="diag-badge ${badgeClass}">${escapeHtml(state)}</span></td>
               <td class="t-mono" style="font-size:0.74rem;">${escapeHtml(String(detail))}</td>
@@ -3066,25 +3126,46 @@ service firebase.storage {
       // 2. Server Diagnostics & Public REST Probes (auto-falls back to direct browser Firestore REST probes on GitHub Pages)
       let serverDiag = null;
       const publicRows = [];
+      const classifyPublicProbe = (label, p, isOptionalDoc = false) => {
+        if (p?.ok) {
+          return {
+            label,
+            status: 'ok',
+            badge: `HTTP ${p.httpStatus} (${p.ms}ms)`,
+            detail: 'Direct unauthenticated Firestore read succeeded.'
+          };
+        }
+        if (p?.httpStatus === 404 || p?.reason === 'NOT_FOUND') {
+          return {
+            label,
+            status: 'warn',
+            badge: `HTTP 404 · DOC MISSING`,
+            detail: isOptionalDoc
+              ? `Firestore rules ALLOW public read (${p.ms}ms), but this optional document does not exist yet in "${firebaseConfig.projectId}". Click "Initialize Optional Docs" below to create it.`
+              : `Firestore rules allow access (${p.ms}ms), document not found yet.`
+          };
+        }
+        return {
+          label,
+          status: 'fail',
+          badge: `HTTP ${p?.httpStatus || 0}`,
+          detail: `Blocked (${p?.reason || 'PERMISSION_DENIED'}) — publish updated firestore.rules on "${firebaseConfig.projectId}".`
+        };
+      };
+
       try {
         const res = await fetchJsonSafe('/api/diagnostics');
         if (res.ok && res.data?.firebase) {
           isStaticHostMode = false;
           serverDiag = res.data;
           const probes = serverDiag.firebase?.publicRestProbes || {};
-          const probeMeta = [
-            ['Public Read · test/connection', probes.testConnection],
-            ['Public Query · films (published==true)', probes.filmsPublishedQuery],
-            ['Public Query · projects (published==true)', probes.projectsPublishedQuery],
-            ['Public Read · siteContent/about', probes.siteContentAbout]
-          ];
-          probeMeta.forEach(([label, p]) => {
-            publicRows.push({
-              label,
-              status: p?.ok ? 'ok' : 'fail',
-              badge: p?.ok ? `HTTP ${p.httpStatus} (${p.ms}ms)` : `HTTP ${p?.httpStatus || 0}`,
-              detail: p?.ok ? 'Public SSR / visitor read succeeded.' : `Blocked (${p?.reason || 'PERMISSION_DENIED'}) — firestore.rules may not be published on "${firebaseConfig.projectId}".`
-            });
+          [
+            ['Public Read · test/connection', probes.testConnection, true],
+            ['Public Query · films (published==true)', probes.filmsPublishedQuery, false],
+            ['Public Query · projects (published==true)', probes.projectsPublishedQuery, false],
+            ['Public Read · siteContent/about', probes.siteContentAbout, true]
+          ].forEach(([label, p, opt]) => {
+            publicRows.push(classifyPublicProbe(label, p, opt));
           });
           publicRows.push({
             label: 'Server Fallback Queue (data/submissions.json)',
@@ -3111,17 +3192,12 @@ service firebase.storage {
             probePublicRestEndpoint(`${base}/siteContent/about`)
           ]);
           [
-            ['Public Read · test/connection', connP],
-            ['Public Query · films (published==true)', filmsP],
-            ['Public Query · projects (published==true)', projP],
-            ['Public Read · siteContent/about', aboutP]
-          ].forEach(([label, p]) => {
-            publicRows.push({
-              label,
-              status: p.ok ? 'ok' : 'fail',
-              badge: p.ok ? `HTTP ${p.httpStatus} (${p.ms}ms)` : `HTTP ${p.httpStatus || 0}`,
-              detail: p.ok ? 'Direct unauthenticated Firestore read succeeded.' : `Blocked (${p.reason}) — publish firestore.rules on "${firebaseConfig.projectId}".`
-            });
+            ['Public Read · test/connection', connP, true],
+            ['Public Query · films (published==true)', filmsP, false],
+            ['Public Query · projects (published==true)', projP, false],
+            ['Public Read · siteContent/about', aboutP, true]
+          ].forEach(([label, p, opt]) => {
+            publicRows.push(classifyPublicProbe(label, p, opt));
           });
           publicRows.push({
             label: 'Hosting Runtime',
@@ -3144,7 +3220,7 @@ service firebase.storage {
       const sdkConn = await testConnection();
       adminRows.push({
         label: 'SDK getDocFromServer (test/connection)',
-        status: sdkConn.ok ? 'ok' : 'fail',
+        status: sdkConn.ok ? 'ok' : (sdkConn.code === 'not-found' ? 'warn' : 'fail'),
         badge: sdkConn.ok ? 'CONNECTED' : sdkConn.code,
         detail: sdkConn.message
       });
@@ -3162,7 +3238,7 @@ service firebase.storage {
       for (const [colName, fn] of collectionsToCheck) {
         try {
           const snap = await fn();
-          const countDesc = typeof snap.size === 'number' ? `${snap.size} docs` : (snap.exists() ? 'exists' : 'empty (valid)');
+          const countDesc = typeof snap.size === 'number' ? `${snap.size} docs` : (snap.exists() ? 'exists' : 'not seeded yet');
           adminRows.push({
             label: `Admin SDK Read · ${colName}`,
             status: 'ok',
@@ -3177,6 +3253,89 @@ service firebase.storage {
             detail: err?.message || String(err)
           });
         }
+      }
+
+      // 3B. Trigger Email Delivery Extension Live Inspector
+      const mailRows = [];
+      try {
+        const mailSnap = await getDocs(query(collection(db, 'mail'), limit(25)));
+        const recentMailDocs = sortMailDocsDesc(mailSnap.docs).slice(0, 8);
+        mailRows.push({
+          label: 'Expected Sender / Recipient',
+          status: 'ok',
+          badge: TRIGGER_EMAIL_FROM,
+          detail: `Notification recipient: ${NOTIFICATION_EMAIL} · Target Firestore collection: "mail" · Database: ${firebaseConfig.firestoreDatabaseId || '(default)'}`
+        });
+        if (!recentMailDocs.length) {
+          mailRows.push({
+            label: 'Trigger Email Queue Status',
+            status: 'warn',
+            badge: 'EMPTY',
+            detail: 'No mail documents found yet. Run "Send Live Test Proposal" above to test queue + SMTP delivery.'
+          });
+        } else {
+          let noDeliveryCount = 0;
+          let errorCount = 0;
+          let successCount = 0;
+          let latestErrorMsg = '';
+          recentMailDocs.forEach((docSnap) => {
+            const d = docSnap.data();
+            const st = d.delivery?.state;
+            if (!st) noDeliveryCount += 1;
+            else if (st === 'ERROR' || st === 'RETRY') {
+              errorCount += 1;
+              if (!latestErrorMsg && d.delivery?.error) latestErrorMsg = String(d.delivery.error);
+            } else if (st === 'SUCCESS') successCount += 1;
+          });
+          if (errorCount > 0) {
+            const errLower = latestErrorMsg.toLowerCase();
+            let remediation = 'Verify SMTP connection URI username/password and click Save/Reconfigure in Firebase Extensions.';
+            if (errLower.includes('535') || errLower.includes('auth') || errLower.includes('invalid login') || errLower.includes('credentials')) {
+              remediation = 'SMTP Auth Error (535): If using SendGrid, SMTP URI must be smtps://apikey:<API_KEY>@smtp.sendgrid.net:465; for Resend use smtps://resend:<API_KEY>@smtp.resend.com:465; for Google Workspace use smtps://films%40dominikphotofficial.lt:<16_CHAR_APP_PASSWORD>@smtp.gmail.com:465. Wait for extension reconfigure to complete.';
+            } else if (errLower.includes('550') || errLower.includes('sender') || errLower.includes('verified') || errLower.includes('domain')) {
+              remediation = 'Sender Rejected (550): Verify dominikphotofficial.lt SPF & DKIM DNS records in your SMTP provider, or set Extension Default FROM address to DP FILMS <films@dominikphotofficial.lt>.';
+            }
+            mailRows.push({
+              label: `SMTP Extension Failures (${errorCount} recent)`,
+              status: 'fail',
+              badge: 'DELIVERY ERROR',
+              detail: `Latest error: ${latestErrorMsg || 'Unknown SMTP failure'} — ${remediation}`
+            });
+          }
+          if (noDeliveryCount > 0) {
+            mailRows.push({
+              label: `Extension Did Not Trigger (${noDeliveryCount}/${recentMailDocs.length} docs)`,
+              status: 'fail',
+              badge: 'NO DELIVERY OBJECT',
+              detail: 'Documents have no "delivery" field. Confirm Trigger Email Extension is installed on project "dominikphotofficial-films", database "(default)", collection "mail", and finished updating after API key change (Blaze plan + active Secret Manager secret).'
+            });
+          }
+          if (successCount > 0 && errorCount === 0 && noDeliveryCount === 0) {
+            mailRows.push({
+              label: `Recent Trigger Email Deliveries (${successCount} sent)`,
+              status: 'ok',
+              badge: 'DELIVERY OK',
+              detail: 'All inspected mail documents show delivery.state === "SUCCESS". Check spam/quarantine or SPF/DKIM if recipient inbox missed it.'
+            });
+          }
+          recentMailDocs.slice(0, 3).forEach((docSnap) => {
+            const d = docSnap.data();
+            const st = d.delivery?.state || 'NO_EXTENSION_RESPONSE';
+            mailRows.push({
+              label: `Mail · ${(d.message?.subject || docSnap.id).slice(0, 44)}`,
+              status: st === 'SUCCESS' ? 'ok' : (st === 'ERROR' || st === 'NO_EXTENSION_RESPONSE' ? 'fail' : 'warn'),
+              badge: st,
+              detail: `To: ${(d.to || []).join(', ')} · From: ${d.from || 'extension default'}${d.delivery?.error ? ` · Err: ${d.delivery.error}` : ''}`
+            });
+          });
+        }
+      } catch (mailErr) {
+        mailRows.push({
+          label: 'Trigger Email Queue Read',
+          status: 'fail',
+          badge: mailErr?.code || 'ERROR',
+          detail: mailErr?.message || String(mailErr)
+        });
       }
 
       // Tiny Storage probe only when explicitly clicked (not quiet boot) or always read metadata safely
@@ -3204,26 +3363,25 @@ service firebase.storage {
         }
       }
 
-      if (!quiet) {
-        renderDiagRows('diag-env-rows', envRows);
-        renderDiagRows('diag-public-rows', publicRows);
-        renderDiagRows('diag-admin-rows', adminRows);
-      } else {
-        // Still populate Diagnostics DOM in background
-        renderDiagRows('diag-env-rows', envRows);
-        renderDiagRows('diag-public-rows', publicRows);
-        renderDiagRows('diag-admin-rows', adminRows);
-      }
+      renderDiagRows('diag-env-rows', envRows);
+      renderDiagRows('diag-public-rows', publicRows);
+      renderDiagRows('diag-admin-rows', adminRows);
+      renderDiagRows('diag-mail-rows', mailRows);
 
-      const allChecks = [...envRows, ...publicRows, ...adminRows];
+      const allChecks = [...envRows, ...publicRows, ...adminRows, ...mailRows];
       const passCount = allChecks.filter((c) => c.status === 'ok').length;
       const failCount = allChecks.filter((c) => c.status === 'fail').length;
+      const warnCount = allChecks.filter((c) => c.status === 'warn').length;
 
       const kpiScore = document.getElementById('kpi-health-score');
       const kpiSub = document.getElementById('kpi-health-sub');
       const diagBadge = document.getElementById('tab-badge-diag');
       if (kpiScore) kpiScore.textContent = `${passCount}/${allChecks.length}`;
-      if (kpiSub) kpiSub.textContent = failCount ? `${failCount} issue(s) found — inspect rules` : 'All systems operational';
+      if (kpiSub) {
+        kpiSub.textContent = failCount
+          ? `${failCount} error(s) found — inspect diagnostics`
+          : (warnCount ? `${warnCount} optional doc(s) unseeded` : 'All systems operational');
+      }
       if (diagBadge) {
         diagBadge.textContent = String(failCount);
         diagBadge.style.display = failCount > 0 ? 'inline-block' : 'none';
@@ -3233,8 +3391,8 @@ service firebase.storage {
       const anyPermDenied = allChecks.some((c) => c.status === 'fail' && (String(c.detail).includes('PERMISSION_DENIED') || String(c.badge).includes('403') || String(c.badge).includes('permission-denied') || String(c.badge).includes('unauthorized')));
       if (rulesSummaryEl) {
         rulesSummaryEl.textContent = anyPermDenied
-          ? `Action needed: One or more Firestore/Storage endpoints on "${firebaseConfig.projectId}" returned 403 / permission-denied. Copy and publish the rules below in Firebase Console to enable live public reads, Trigger Email notifications, and attachment uploads.`
-          : `All Firestore rules probes on "${firebaseConfig.projectId}" passed cleanly.`;
+          ? `Action needed: One or more Firestore/Storage endpoints on "${firebaseConfig.projectId}" returned 403 / permission-denied. Copy and publish the rules below in Firebase Console.`
+          : `All Firestore rules probes on "${firebaseConfig.projectId}" allow required access cleanly.`;
       }
 
       lastDiagnosticReport = {
@@ -3256,6 +3414,58 @@ service firebase.storage {
       }
       return lastDiagnosticReport;
     }
+
+    document.getElementById('btn-seed-optional-docs')?.addEventListener('click', async () => {
+      const btn = document.getElementById('btn-seed-optional-docs');
+      if (btn) {
+        btn.disabled = true;
+        btn.textContent = 'Initializing...';
+      }
+      const seeded = [];
+      try {
+        try {
+          await setDoc(doc(db, 'test', 'connection'), { status: 'ok', updatedAt: serverTimestamp() });
+          seeded.push('test/connection');
+        } catch (connErr) {
+          if (connErr?.code === 'permission-denied') {
+            throw new Error('Permission denied on test/connection — first publish the updated firestore.rules below to allow admin initialization of test/connection.');
+          }
+          throw connErr;
+        }
+        const aboutRef = doc(db, 'siteContent', 'about');
+        const aboutSnap = await getDoc(aboutRef);
+        if (!aboutSnap.exists()) {
+          await setDoc(aboutRef, {
+            name: 'Dominik Šuškevič',
+            titleEn: 'Director · DOP · Photographer',
+            titleLt: 'Režisierius · Operatorius · Fotografas',
+            publicContactEmail: 'info@dominikphotofficial.lt',
+            portraitUrl: '/assets/media/portrait-1200.webp',
+            quoteEn: '“What matters most is not what you see, but what you feel when time stands still.”',
+            quoteLt: '„Svarbiausia ne tai, ką matai, o tai, ką jauti, kai laikas sustoja.“',
+            bioEn: 'Dominik Šuškevič creates short narrative films and light studies around Kaunas, Cirkliškis, Šventa river, and Kauno Marios — shot on a phone under natural light.',
+            bioLt: 'Dominik Šuškevič kuria trumpametražius filmus ir šviesos studijas Kaune, Cirkliškyje, prie Šventos ir Kauno marių — visa tai nufilmuota telefonu natūralioje šviesoje.',
+            heroHeadlineEn: 'Space. Light. Emotion.',
+            heroHeadlineLt: 'Erdvė. Šviesa. Emocija.',
+            heroSubEn: 'Short films by Dominik Šuškevič about the light and silence of places he lived — shot on a phone.',
+            heroSubLt: 'Trumpi Dominik Šuškevič filmai apie vietų, kuriose jis gyveno, šviesą ir tylą — nufilmuoti telefonu.',
+            updatedAt: serverTimestamp()
+          });
+          seeded.push('siteContent/about');
+        } else {
+          seeded.push('siteContent/about (already existed)');
+        }
+        showBanner('ok', 'Optional Docs Initialized', `Initialized: ${seeded.join(', ')}. Diagnostics refreshed.`);
+        await runFullDiagnostics(false);
+      } catch (err) {
+        showBanner('error', 'Initialization Failed', err.message || String(err), true);
+      } finally {
+        if (btn) {
+          btn.disabled = false;
+          btn.textContent = 'Initialize Optional Docs (test/connection & siteContent/about)';
+        }
+      }
+    });
 
     document.getElementById('btn-run-diagnostics')?.addEventListener('click', () => runFullDiagnostics(false));
 
