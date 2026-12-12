@@ -1,7 +1,7 @@
 // ==========================================================================
 // DP FILMS — Bilingual Route & Copy System (EN / LT)
 // Preserves exact page and slug when switching EN <-> LT
-// Zero symbol characters in labels; UI icons rendered as inline SVGs
+// Strictly verified facts only; zero invented filler copy or emojis
 // ==========================================================================
 
 export const ROUTE_SEGMENTS = {
@@ -54,18 +54,18 @@ export const COPY = {
       headlineTail: 'Light. Emotion.',
       headline: 'Space. Light. Emotion.',
       substatement: 'Short films by Dominik\u00A0Šuškevič about the light and silence of places he\u00A0lived\u00A0— shot on a phone.',
-      awardDesktopLines: ['Frozen Time: What If, 2026', 'First Place, Junior Category\u00A0— FEST 2026'],
-      awardMobileLine: 'Frozen Time: What If · First Place, Junior Category, FEST 2026',
+      awardDesktopLines: ['Frozen Time: What If, 2026', '1st Place, Student Category\u00A0— FEST 2026'],
+      awardMobileLine: 'Frozen Time: What If · 1st Place, Student Category, FEST 2026',
       meta: [
-        { label: 'Award 2026', value: 'First Place, Junior Category, FEST 2026 (Frozen Time)' },
+        { label: 'Award 2026', value: '1st Place, Student Category, FEST 2026 (Frozen Time)' },
         { label: 'Practice', value: 'Lithuania (2026–)' },
         { label: 'Focus', value: 'Short Films · Cinematography · Stills' }
       ],
       awardRibbon: {
         date: '2026.04.30',
         work: 'Frozen Time: What If',
-        award: 'First Place\u00A0— Junior Category',
-        festival: '6th Ąžuolynas International Student Film Festival (FEST 2026), Kaunas'
+        award: '1st Place\u00A0— Student Category',
+        festival: '6th Ąžuolynas International Student Film Festival (FEST 2026), Kaunas International Gymnasium'
       },
       ctaPrimary: 'Play film',
       ctaSecondary: 'About the film',
@@ -99,8 +99,8 @@ export const COPY = {
     homeAbout: {
       kicker: 'About',
       heading: 'Dominik\u00A0Šuškevič',
-      quote: '“What matters is not what you see, but what you feel when time stops.”',
-      bio: 'Dominik\u00A0Šuškevič shoots, edits, writes, and directs short films across Kaunas, Cirkliškis, Šventa river, and Kauno Marios\u00A0— filmed on a phone under natural light. His short film Frozen Time: What If won first place in the junior category at the 6th Ąžuolynas International Student Film Festival (FEST 2026).',
+      quote: '',
+      bio: 'Dominik\u00A0Šuškevič films, edits, writes, and directs short films in Lithuania\u00A0— shot on a phone in natural light. His short film Frozen Time: What If won 1st Place in the Student Category at the 6th Ąžuolynas International Student Film Festival (FEST 2026), hosted by Kaunas International Gymnasium.',
       beginnings: 'Every film here was shot on a phone. Dominik started in 2024 with a Samsung Galaxy A34, making short videos about nature and the world around him. In 2025 he moved to an iPhone 15 and filmed the Winter series. The places are personal: Šventa, where he grew up, and Cirkliškis, where much of his family lives.',
       facts: [
         { label: 'Studio', value: 'DP\u00A0FILMS' },
@@ -146,65 +146,86 @@ export const COPY = {
       lead: 'Every film here was shot on a phone. Dominik started in 2024 with a Samsung Galaxy A34, making short videos about nature and the world around him. In 2025 he moved to an iPhone 15 and filmed the Winter series. The places are personal: Šventa, where he grew up, and Cirkliškis, where much of his family lives.',
       winterIntro: 'Winter is a series filmed on an iPhone 15 in the places that matter most to Dominik. Each film stands on its own: the same season, a different place.',
       filterAll: 'All',
+      filterRoleLabel: 'Discipline',
+      filterYearLabel: 'Year',
+      filterGenreLabel: 'Genre',
       filters: [
         { key: 'all', label: 'All' },
         { key: 'directing', label: 'Directing' },
         { key: 'cinematography', label: 'Cinematography' },
         { key: 'editing', label: 'Editing' }
       ],
+      yearFilters: [
+        { key: 'all', label: 'All years' },
+        { key: '2026', label: '2026' },
+        { key: '2025', label: '2025' },
+        { key: '2024', label: '2024' }
+      ],
+      genreFilters: [
+        { key: 'all', label: 'All genres' },
+        { key: 'short-drama', label: 'Short Drama' },
+        { key: 'visual-study', label: 'Visual Study' }
+      ],
       resetFilters: 'Show all',
       emptyTitle: 'No works match this filter.',
-      emptyBody: 'Reset the discipline filter to view all works.',
+      emptyBody: 'Reset the active filters to view all works.',
       emptyCta: 'Inquire Directly'
     },
     filmDetail: {
       backLink: 'Filmography',
       playPrompt: 'Play film',
       playShort: 'Play',
+      theaterEnter: 'Cinema mode',
+      theaterExit: 'Exit cinema mode',
       privacyNote: '',
       openExternal: 'Watch on YouTube',
-      storyHeading: 'The story',
+      storyHeading: 'Storyline',
       quoteHeading: 'Quote',
       quoteOrigLabel: 'LT',
       quoteTransLabel: 'EN',
       creditsHeading: 'Credits',
       noteHeading: 'Director’s Note',
       stillsHeading: 'Stills',
+      relatedHeading: 'Related Projects & Works',
       awardPrefix: 'Award',
-      awardBody: 'First place, junior category — 6th Ąžuolynas International Student Film Festival (FEST 2026), Kaunas. Awarded 30 April 2026. The festival theme was “What If”; films came from four continents, judged by television and international-relations experts from Italy, Serbia and Lithuania.',
+      awardBody: '1st Place, Student Category — 6th Ąžuolynas International Student Film Festival (FEST 2026), hosted by Kaunas International Gymnasium. Awarded 30 April 2026.',
       awardLinks: {
         imdb: 'IMDb (tt42315532)',
         youtube: 'YouTube',
-        festival: 'Festival chronicle'
+        festival: 'FEST 2026 Festival Page'
       },
-      festivalLink: 'Festival chronicle',
+      festivalLink: 'FEST 2026 Festival Page',
       shotOnPrefix: 'Shot on',
       prevWork: 'PREV',
       nextWork: 'NEXT',
       labels: {
         year: 'Premiere',
+        runtime: 'Runtime',
+        genre: 'Genre',
         location: 'Location',
         roles: 'Role',
         music: 'Music',
         award: 'Award',
         imdb: 'IMDb',
         format: 'Format',
-        shotOn: 'Shot on'
+        shotOn: 'Shot on',
+        festival: 'Festival'
       }
     },
     projectsPage: {
       kicker: 'Projects · 2024–2026',
       heading: 'Projects',
-      lead: 'Selected frames, festival poster artwork, and natural-light location studies photographed across Lithuania.',
+      lead: 'Selected frames, festival poster artwork, and photography from Lithuania.',
       photoBannerTitle: 'Still Photography Portfolio',
-      photoBannerDesc: 'Explore environmental portraits and monochrome light studies on the companion photography site.',
+      photoBannerDesc: 'Still photography and portraits on the companion photography website.',
       photoBannerCta: 'Open Photography Portfolio'
     },
     aboutPage: {
       kicker: 'About · Awards · Collaboration',
       heading: 'Dominik\u00A0Šuškevič',
       lead: 'Independent filmmaker, cinematographer, and photographer leading DP\u00A0FILMS in Lithuania.',
-      profileTitle: 'Statement',
+      profileTitle: 'Verified Profile',
+      timelineTitle: 'Chronology',
       awardsTitle: 'Recognition',
       collabTitle: 'Collaboration Guarantees',
       guarantees: [
@@ -364,7 +385,7 @@ export const COPY = {
           title: 'Portfolio Scope & Festival Clarification',
           paragraphs: [
             'films.dominikphotofficial.lt is the official filmography portfolio and collaboration hub of independent filmmaker Dominik\u00A0Šuškevič (DP\u00A0FILMS).',
-            'While Frozen Time: What If won first place in the junior category at the 6th Ąžuolynas International Student Film Festival (FEST 2026) on 30\u00A0April\u00A02026, this site does not represent the festival organizer and does not accept festival competition entries.'
+            'While Frozen Time: What If won 1st Place in the Student Category at the 6th Ąžuolynas International Student Film Festival (FEST 2026) hosted by Kaunas International Gymnasium on 30\u00A0April\u00A02026, this site does not represent the festival organizer and does not accept festival competition entries.'
           ]
         },
         {
@@ -441,18 +462,18 @@ export const COPY = {
       headlineTail: 'Šviesa. Emocija.',
       headline: 'Erdvė. Šviesa. Emocija.',
       substatement: 'Trumpi Dominik\u00A0Šuškevič filmai apie vietų, kuriose jis\u00A0gyveno, šviesą ir\u00A0tylą\u00A0— nufilmuoti telefonu.',
-      awardDesktopLines: ['Frozen Time: What If, 2026', 'I\u00A0vieta, jaunių kategorija\u00A0— FEST 2026'],
-      awardMobileLine: 'Frozen Time: What If · I\u00A0vieta, jaunių kategorija, FEST 2026',
+      awardDesktopLines: ['Frozen Time: What If, 2026', '1 vieta, studentų kategorija\u00A0— FEST 2026'],
+      awardMobileLine: 'Frozen Time: What If · 1 vieta, studentų kategorija, FEST 2026',
       meta: [
-        { label: 'Įvertinimas (2026)', value: 'I\u00A0vieta, jaunių kategorija, FEST 2026 („Frozen Time“)' },
+        { label: 'Įvertinimas (2026)', value: '1 vieta, studentų kategorija, FEST 2026 („Frozen Time“)' },
         { label: 'Veiklos forma', value: 'Individuali veikla, Lietuva (nuo 2026)' },
         { label: 'Kryptys', value: 'Kinas · Kinematografija · Fotografija' }
       ],
       awardRibbon: {
         date: '2026.04.30',
         work: 'Frozen Time: What If',
-        award: 'I\u00A0vieta\u00A0— Jaunių kategorija',
-        festival: '6-asis „Ąžuolyno“ tarptautinis mokinių kino festivalis (FEST 2026), Kaunas'
+        award: '1 vieta\u00A0— studentų kategorija',
+        festival: '6-asis „Ąžuolyno“ tarptautinis mokinių kino festivalis (FEST 2026), Kaunas International Gymnasium'
       },
       ctaPrimary: 'Žiūrėti filmą',
       ctaSecondary: 'Apie filmą',
@@ -486,8 +507,8 @@ export const COPY = {
     homeAbout: {
       kicker: 'Apie kūrėją',
       heading: 'Dominik\u00A0Šuškevič',
-      quote: '„Svarbiausia ne\u00A0tai, ką\u00A0matai, o\u00A0tai, ką\u00A0jauti, kai\u00A0laikas sustoja.“',
-      bio: 'Dominik\u00A0Šuškevič filmuoja, montuoja, rašo scenarijus ir\u00A0režisuoja trumpametražius filmus Kaune, Cirkliškyje, prie Šventos ir\u00A0Kauno marių\u00A0— viskas sukurta telefonu natūralioje šviesoje. Filmas „Frozen Time: What If“ pelnė I\u00A0vietą jaunių kategorijoje 6-ajame „Ąžuolyno“ tarptautiniame mokinių kino festivalyje (FEST 2026).',
+      quote: '',
+      bio: 'Dominik\u00A0Šuškevič filmuoja, montuoja, rašo scenarijus ir\u00A0režisuoja trumpametražius filmus Lietuvoje\u00A0— viskas sukurta telefonu natūralioje šviesoje. Filmas „Frozen Time: What If“ pelnė 1 vietą studentų kategorijoje 6-ajame „Ąžuolyno“ tarptautiniame mokinių kino festivalyje (FEST 2026), kurį rengė Kaunas International Gymnasium.',
       beginnings: 'Kiekvienas čia esantis filmas nufilmuotas telefonu. Dominik pradėjo 2024\u00A0m. su „Samsung Galaxy A34“, kurdamas trumpus vaizdo įrašus apie gamtą ir aplinkinį pasaulį. 2025\u00A0m. jis perėjo prie „iPhone 15“ ir nufilmavo seriją „Winter“. Šios vietos yra asmeniškos: Šventa, kur jis užaugo, ir Cirkliškis, kur gyvena didelė jo šeimos dalis.',
       facts: [
         { label: 'Studija', value: 'DP\u00A0FILMS' },
@@ -533,65 +554,86 @@ export const COPY = {
       lead: 'Kiekvienas čia esantis filmas nufilmuotas telefonu. Dominik pradėjo 2024\u00A0m. su „Samsung Galaxy A34“, kurdamas trumpus vaizdo įrašus apie gamtą ir aplinkinį pasaulį. 2025\u00A0m. jis perėjo prie „iPhone 15“ ir nufilmavo seriją „Winter“. Šios vietos yra asmeniškos: Šventa, kur jis užaugo, ir Cirkliškis, kur gyvena didelė jo šeimos dalis.',
       winterIntro: '„Winter“ — tai serija, nufilmuota „iPhone 15“ telefonu vietose, kurios Dominik reiškia daugiausia. Kiekvienas filmas yra savarankiškas: tas pats metų laikas, kita vieta.',
       filterAll: 'Visi',
+      filterRoleLabel: 'Sritis',
+      filterYearLabel: 'Metai',
+      filterGenreLabel: 'Žanras',
       filters: [
         { key: 'all', label: 'Visi' },
         { key: 'directing', label: 'Režisūra' },
         { key: 'cinematography', label: 'Kinematografija' },
         { key: 'editing', label: 'Montažas' }
       ],
+      yearFilters: [
+        { key: 'all', label: 'Visi metai' },
+        { key: '2026', label: '2026' },
+        { key: '2025', label: '2025' },
+        { key: '2024', label: '2024' }
+      ],
+      genreFilters: [
+        { key: 'all', label: 'Visi žanrai' },
+        { key: 'short-drama', label: 'Trumpametražė drama' },
+        { key: 'visual-study', label: 'Vaizdo studija' }
+      ],
       resetFilters: 'Rodyti visus',
       emptyTitle: 'Pagal šią atranką darbų nėra.',
-      emptyBody: 'Atstatykite filtrą, kad matytumėte visus darbus.',
+      emptyBody: 'Atstatykite filtrus, kad matytumėte visus darbus.',
       emptyCta: 'Susisiekti tiesiogiai'
     },
     filmDetail: {
       backLink: 'Filmografija',
       playPrompt: 'Žiūrėti filmą',
       playShort: 'Žiūrėti',
+      theaterEnter: 'Kino režimas',
+      theaterExit: 'Išeiti iš kino režimo',
       privacyNote: '',
       openExternal: 'Žiūrėti YouTube',
-      storyHeading: 'Istorija',
+      storyHeading: 'Siužetas',
       quoteHeading: 'Citata',
       quoteOrigLabel: 'LT',
       quoteTransLabel: 'EN',
       creditsHeading: 'Kūrybinė komanda',
       noteHeading: 'Režisieriaus pastaba',
       stillsHeading: 'Kadrai',
+      relatedHeading: 'Susiję projektai ir darbai',
       awardPrefix: 'Įvertinimas',
-      awardBody: 'I\u00A0vieta, jaunių kategorija — 6-asis „Ąžuolyno“ tarptautinis mokinių kino festivalis (FEST 2026), Kaunas. Apdovanota 2026\u00A0m. balandžio 30\u00A0d. Festivalio tema buvo „What If“; filmai atkeliavo iš keturių žemynų, juos vertino televizijos ir tarptautinių santykių ekspertai iš Italijos, Serbijos ir Lietuvos.',
+      awardBody: '1 vieta, studentų kategorija — 6-asis „Ąžuolyno“ tarptautinis mokinių kino festivalis (FEST 2026), Kaunas International Gymnasium. Apdovanota 2026\u00A0m. balandžio 30\u00A0d.',
       awardLinks: {
         imdb: 'IMDb (tt42315532)',
         youtube: 'YouTube',
-        festival: 'Festivalio kronika'
+        festival: 'FEST 2026 festivalio puslapis'
       },
-      festivalLink: 'Festivalio kronika',
+      festivalLink: 'FEST 2026 festivalio puslapis',
       shotOnPrefix: 'Nufilmuota',
       prevWork: 'ANKSTESNIS',
       nextWork: 'KITAS',
       labels: {
         year: 'Premjera',
+        runtime: 'Trukmė',
+        genre: 'Žanras',
         location: 'Vieta',
         roles: 'Rolė',
         music: 'Muzika',
         award: 'Apdovanojimas',
         imdb: 'IMDb',
         format: 'Formatas',
-        shotOn: 'Kamera'
+        shotOn: 'Kamera',
+        festival: 'Festivalis'
       }
     },
     projectsPage: {
       kicker: 'Projektai · 2024–2026',
       heading: 'Projektai',
-      lead: 'Atrinkti filmų kadrai, festivalio plakatas ir\u00A0natūralios šviesos fotografijos iš\u00A0Lietuvos.',
+      lead: 'Atrinkti filmų kadrai, festivalio plakatas ir\u00A0fotografijos iš\u00A0Lietuvos.',
       photoBannerTitle: 'Autorinės fotografijos portfolio',
-      photoBannerDesc: 'Minimalistiniai portretai ir\u00A0šviesos serijos fotografijos svetainėje.',
+      photoBannerDesc: 'Autorinė fotografija ir\u00A0portretai fotografijos svetainėje.',
       photoBannerCta: 'Atidaryti fotografijos portfolio'
     },
     aboutPage: {
       kicker: 'Biografija · Apdovanojimai · Sąlygos',
       heading: 'Dominik\u00A0Šuškevič',
       lead: 'Nepriklausomas kino kūrėjas ir\u00A0fotografas, Lietuvoje vykdantis veiklą po DP\u00A0FILMS ženklu.',
-      profileTitle: 'Apie kūrybą',
+      profileTitle: 'Patvirtinti faktai',
+      timelineTitle: 'Kūrybinė chronologija',
       awardsTitle: 'Įvertinimai',
       collabTitle: 'Bendradarbiavimo garantijos',
       guarantees: [
@@ -751,7 +793,7 @@ export const COPY = {
           title: 'Svetainės paskirtis ir\u00A0festivalių patikslinimas',
           paragraphs: [
             'films.dominikphotofficial.lt yra oficialus nepriklausomo kino kūrėjo Dominik\u00A0Šuškevič (DP\u00A0FILMS) darbų archyvas, portfolio ir\u00A0komandos paieškos puslapis.',
-            'Nors trumpametražis filmas „Frozen Time: What If“ pelnė I\u00A0vietą jaunių kategorijoje 6-ajame „Ąžuolyno“ tarptautiniame mokinių kino festivalyje (FEST 2026) 2026\u00A0m. balandžio 30\u00A0d., ši svetainė nėra festivalio organizatorių portalas ir\u00A0nepriima paraiškų pačiam festivaliui.'
+            'Nors trumpametražis filmas „Frozen Time: What If“ pelnė 1 vietą studentų kategorijoje 6-ajame „Ąžuolyno“ tarptautiniame mokinių kino festivalyje (FEST 2026), rengtame Kaunas International Gymnasium 2026\u00A0m. balandžio 30\u00A0d., ši svetainė nėra festivalio organizatorių portalas ir\u00A0nepriima paraiškų pačiam festivaliui.'
           ]
         },
         {

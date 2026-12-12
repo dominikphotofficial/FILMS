@@ -34,7 +34,6 @@ function renderRedirectPage(targetPath, title) {
   <title>${title} — DP FILMS</title>
   <link rel="canonical" href="${abs}">
   <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" type="image/svg+xml" href="/assets/dp-films-logo.svg">
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
   <link rel="stylesheet" href="/style.css">
@@ -208,7 +207,7 @@ FILMS.forEach((film) => {
     { loc: enUrl, lang: 'en' },
     { loc: ltUrl, lang: 'lt' }
   ].forEach(({ loc, lang }) => {
-    const desc = film.logline?.[lang] || film.logline?.en || film.title;
+    const desc = film.logline?.[lang] || film.story?.[lang] || `${film.title} (${film.year}) — ${film.primaryRole?.[lang] || 'Short film'} by Dominik Šuškevič`;
     const videoTag = film.youtubeId
       ? `\n    <video:video>
       <video:thumbnail_loc>${escapeXml(thumb)}</video:thumbnail_loc>

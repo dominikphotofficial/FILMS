@@ -29,12 +29,16 @@
     },
     "MailTrigger": {
       "title": "Trigger Email Message",
-      "description": "Email queue document consumed by Trigger Email from Firestore extension.",
+      "description": "Email queue document consumed by Trigger Email from Firestore extension (Blaze plan).",
       "type": "object",
       "properties": {
         "to": { "type": "array" },
         "from": { "type": "string", "maxLength": 120 },
         "replyTo": { "type": "string", "maxLength": 200 },
+        "notificationKind": {
+          "type": "string",
+          "enum": ["admin_alert", "visitor_confirmation", "admin_reply", "password_reset"]
+        },
         "submissionId": { "type": "string", "maxLength": 128 },
         "applicantName": { "type": "string", "maxLength": 120 },
         "applicantCountry": { "type": "string", "maxLength": 120 },
@@ -54,7 +58,7 @@
     },
     "MailTemplate": {
       "title": "Email Template",
-      "description": "Reusable email template for Trigger Email extension.",
+      "description": "Reusable HTML email template with official DP FILMS logo for Trigger Email extension.",
       "type": "object",
       "properties": {
         "id": { "type": "string", "maxLength": 128 },
@@ -62,7 +66,7 @@
         "category": { "type": "string", "maxLength": 100 },
         "subject": { "type": "string", "maxLength": 250 },
         "text": { "type": "string", "maxLength": 15000 },
-        "html": { "type": "string", "maxLength": 30000 },
+        "html": { "type": "string", "maxLength": 40000 },
         "updatedAt": { "type": "string" }
       },
       "required": ["name", "subject", "html"]
@@ -75,15 +79,21 @@
         "slug": { "type": "string", "minLength": 1, "maxLength": 120, "pattern": "^[a-z0-9\\-]+$" },
         "index": { "type": "string", "minLength": 1, "maxLength": 10 },
         "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "titleLt": { "type": "string", "maxLength": 160 },
         "year": { "type": "string", "minLength": 4, "maxLength": 20 },
         "date": { "type": "string", "minLength": 4, "maxLength": 30 },
         "locationEn": { "type": "string", "maxLength": 120 },
         "locationLt": { "type": "string", "maxLength": 120 },
         "roleEn": { "type": "string", "minLength": 1, "maxLength": 160 },
         "roleLt": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "runtimeEn": { "type": "string", "maxLength": 60 },
+        "runtimeLt": { "type": "string", "maxLength": 60 },
+        "genreEn": { "type": "string", "maxLength": 80 },
+        "genreLt": { "type": "string", "maxLength": 80 },
         "youtubeId": { "type": "string", "maxLength": 64 },
         "vimeoId": { "type": "string", "maxLength": 64 },
         "imdbId": { "type": "string", "maxLength": 32 },
+        "festivalUrl": { "type": "string", "maxLength": 500 },
         "music": { "type": "string", "maxLength": 160 },
         "disciplines": { "type": "array" },
         "awardEn": { "type": "string", "maxLength": 240 },
@@ -125,8 +135,8 @@
       "required": ["id", "index", "ratioLabel", "titleEn", "titleLt", "imageUrl", "published"]
     },
     "SiteContent": {
-      "title": "CMS Public Editorial Settings",
-      "description": "Verified public editorial copy (hero, about quote, bio, portrait, public contact email).",
+      "title": "CMS Public Editorial & Brand Settings",
+      "description": "Verified public editorial copy (about, brand, contacts, awards).",
       "type": "object",
       "properties": {
         "name": { "type": "string", "maxLength": 120 },
@@ -134,6 +144,7 @@
         "titleLt": { "type": "string", "maxLength": 160 },
         "publicContactEmail": { "type": "string", "maxLength": 160 },
         "portraitUrl": { "type": "string", "maxLength": 2000 },
+        "logoUrl": { "type": "string", "maxLength": 2000 },
         "quoteEn": { "type": "string", "maxLength": 600 },
         "quoteLt": { "type": "string", "maxLength": 600 },
         "bioEn": { "type": "string", "maxLength": 2000 },
@@ -142,9 +153,28 @@
         "heroHeadlineLt": { "type": "string", "maxLength": 160 },
         "heroSubEn": { "type": "string", "maxLength": 500 },
         "heroSubLt": { "type": "string", "maxLength": 500 },
+        "instagramHandle": { "type": "string", "maxLength": 80 },
+        "instagramUrl": { "type": "string", "maxLength": 300 },
+        "telegramHandle": { "type": "string", "maxLength": 80 },
+        "telegramUrl": { "type": "string", "maxLength": 300 },
+        "photographyUrl": { "type": "string", "maxLength": 300 },
+        "imdbUrl": { "type": "string", "maxLength": 300 },
+        "festivalUrl": { "type": "string", "maxLength": 300 },
+        "awardsLedger": { "type": "array" },
+        "timeline": { "type": "array" },
         "updatedAt": { "type": "string" }
+      }
+    },
+    "AdminConfig": {
+      "title": "Owner UID Lock Configuration",
+      "description": "Single owner UID pin document managed inside Admin CMS.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128 },
+        "email": { "type": "string", "minLength": 3, "maxLength": 180 },
+        "lockedAt": { "type": "string" }
       },
-      "required": ["name", "publicContactEmail"]
+      "required": ["uid", "email"]
     },
     "TeamMember": {
       "title": "Production Collaborator",
@@ -184,7 +214,11 @@
     },
     "/siteContent/{docId}": {
       "schema": "SiteContent",
-      "description": "Publicly readable editorial profile and about copy."
+      "description": "Publicly readable editorial, brand, contacts, and awards settings."
+    },
+    "/adminConfig/{docId}": {
+      "schema": "AdminConfig",
+      "description": "Admin-only UID lock configuration."
     },
     "/team/{memberId}": {
       "schema": "TeamMember",

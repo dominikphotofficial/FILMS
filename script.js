@@ -1,5 +1,5 @@
 // ==========================================================================
-// DP FILMS — Swiss Kinetic Index Client Controller + Firebase Submissions
+// DP FILMS — Swiss Kinetic Index Client Controller + Firebase Live CMS & Mail
 // ==========================================================================
 
 import { initializeApp, getApps, getApp } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js';
@@ -8,7 +8,11 @@ import {
   getFirestore,
   collection,
   doc,
+  getDoc,
   getDocFromServer,
+  getDocs,
+  query,
+  where,
   setDoc,
   writeBatch,
   serverTimestamp
@@ -25,6 +29,10 @@ import {
   NOTIFICATION_EMAIL,
   TRIGGER_EMAIL_FROM
 } from './firebase-config.js';
+import {
+  buildAdminNotificationMail,
+  buildVisitorConfirmationMail
+} from './mail-templates.js';
 
 const currentLang = document.documentElement.lang === 'lt' ? 'lt' : 'en';
 const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -59,7 +67,7 @@ try {
             return;
           }
         } catch {
-          // Fall through to configuration error reporting below
+          // Fall through to status record
         }
         console.error('[DP FILMS] Please check your Firebase configuration.');
       }
@@ -186,8 +194,7 @@ function initHomeFilmographyIndex() {
   const activateRow = (row) => {
     if (!row) return;
     rows.forEach((r) => {
-      const isCurrent = r === row;
-      r.classList.toggle('is-active', isCurrent);
+      r.classList.toggle('is-active', r === row);
     });
 
     const poster = row.dataset.poster || '';
@@ -214,7 +221,10 @@ function initHomeFilmographyIndex() {
     if (previewRole) previewRole.textContent = role;
     if (previewYear) previewYear.textContent = year;
     if (previewLocationYear) previewLocationYear.textContent = place ? `${place} · ${year}` : year;
-    if (previewLogline) previewLogline.textContent = logline;
+    if (previewLogline) {
+      previewLogline.textContent = logline;
+      previewLogline.hidden = !logline;
+    }
     if (previewLink) previewLink.setAttribute('href', href);
 
     if (previewPlayBtn) {
@@ -317,23 +327,41 @@ function initDisciplinesAccordion() {
 }
 
 // --------------------------------------------------------------------------
-// 4. Filmography Archive Filtering (?role=)
+// 4. Filmography Archive Multi-Filter (?role=&year=&genre=) + Hover Preview
 // --------------------------------------------------------------------------
 function initFilmographyControls() {
-  const filterGroup = document.getElementById('filmo-role-filters');
+  const roleGroup = document.getElementById('filmo-role-filters');
+  const yearGroup = document.getElementById('filmo-year-filters');
+  const genreGroup = document.getElementById('filmo-genre-filters');
   const listView = document.getElementById('filmo-list-view');
   const emptyState = document.getElementById('filmo-empty-state');
   const resetAllBtn = document.getElementById('filmo-reset-filters-btn');
+  const hoverBox = document.getElementById('filmo-hover-preview');
+  const hoverImg = document.getElementById('filmo-hover-img');
+  const hoverCaption = document.getElementById('filmo-hover-caption');
 
-  if (!filterGroup || !listView) return;
+  if (!roleGroup || !listView) return;
 
   const items = Array.from(listView.querySelectorAll('.filmo-list-item'));
-  const filterBtns = Array.from(filterGroup.querySelectorAll('.filter-btn'));
-  const allowedRoles = ['all', 'directing', 'cinematography', 'editing', 'audiovisual', 'commercial', 'photography'];
+  const roleBtns = Array.from(roleGroup.querySelectorAll('.filter-btn'));
+  const yearBtns = yearGroup ? Array.from(yearGroup.querySelectorAll('.filter-btn')) : [];
+  const genreBtns = genreGroup ? Array.from(genreGroup.querySelectorAll('.filter-btn')) : [];
 
-  const syncLanguageLinks = (role) => {
+  const allowedRoles = roleBtns.map((b) => b.dataset.role).filter(Boolean);
+  const allowedYears = yearBtns.map((b) => b.dataset.year).filter(Boolean);
+  const allowedGenres = genreBtns.map((b) => b.dataset.genre).filter(Boolean);
+
+  const state = {
+    role: 'all',
+    year: 'all',
+    genre: 'all'
+  };
+
+  const syncLanguageLinks = () => {
     const p = new URLSearchParams();
-    if (role && role !== 'all') p.set('role', role);
+    if (state.role !== 'all') p.set('role', state.role);
+    if (state.year !== 'all') p.set('year', state.year);
+    if (state.genre !== 'all') p.set('genre', state.genre);
     const q = p.toString() ? `?${p.toString()}` : '';
     document.querySelectorAll('.lang-switch a').forEach((anchor) => {
       try {
@@ -345,51 +373,163 @@ function initFilmographyControls() {
     });
   };
 
-  const itemMatchesRole = (el, role) => {
-    if (role === 'all') return true;
-    const list = (el.dataset.disciplines || '').split(',').filter(Boolean);
-    return list.includes(role);
-  };
-
-  const applyFilter = (role, updateHistory = true) => {
-    const safeRole = allowedRoles.includes(role) ? role : 'all';
+  const applyFilters = (updateHistory = true) => {
     let visibleCount = 0;
 
-    filterBtns.forEach((btn) => {
-      const active = btn.dataset.role === safeRole;
+    roleBtns.forEach((btn) => {
+      const active = btn.dataset.role === state.role;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    yearBtns.forEach((btn) => {
+      const active = btn.dataset.year === state.year;
+      btn.classList.toggle('is-active', active);
+      btn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    genreBtns.forEach((btn) => {
+      const active = btn.dataset.genre === state.genre;
       btn.classList.toggle('is-active', active);
       btn.setAttribute('aria-pressed', active ? 'true' : 'false');
     });
 
     items.forEach((item) => {
-      const matches = itemMatchesRole(item, safeRole);
-      item.hidden = !matches;
-      if (matches) visibleCount += 1;
+      const disciplines = (item.dataset.disciplines || '').split(',').filter(Boolean);
+      const okRole = state.role === 'all' || disciplines.includes(state.role);
+      const okYear = state.year === 'all' || String(item.dataset.year || '') === state.year;
+      const okGenre = state.genre === 'all' || String(item.dataset.genre || 'visual-study') === state.genre;
+      const visible = okRole && okYear && okGenre;
+      item.hidden = !visible;
+      if (visible) visibleCount += 1;
     });
 
     if (emptyState) emptyState.hidden = visibleCount > 0;
+    if (visibleCount === 0 && hoverBox) {
+      hoverBox.classList.remove('is-visible');
+    }
 
     if (updateHistory) {
       const nextUrl = new URL(window.location.href);
-      if (safeRole === 'all') nextUrl.searchParams.delete('role');
-      else nextUrl.searchParams.set('role', safeRole);
-      nextUrl.searchParams.delete('year');
+      if (state.role === 'all') nextUrl.searchParams.delete('role');
+      else nextUrl.searchParams.set('role', state.role);
+      if (state.year === 'all') nextUrl.searchParams.delete('year');
+      else nextUrl.searchParams.set('year', state.year);
+      if (state.genre === 'all') nextUrl.searchParams.delete('genre');
+      else nextUrl.searchParams.set('genre', state.genre);
       window.history.replaceState({}, '', `${nextUrl.pathname}${nextUrl.search}`);
     }
-    syncLanguageLinks(safeRole);
+    syncLanguageLinks();
   };
 
-  filterBtns.forEach((btn) => {
-    btn.addEventListener('click', () => applyFilter(btn.dataset.role, true));
+  roleBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.role = btn.dataset.role || 'all';
+      applyFilters(true);
+    });
   });
 
-  resetAllBtn?.addEventListener('click', () => applyFilter('all', true));
+  yearBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.year = btn.dataset.year || 'all';
+      applyFilters(true);
+    });
+  });
 
-  const searchParams = new URLSearchParams(window.location.search);
-  const urlRole = searchParams.get('role') || 'all';
-  applyFilter(allowedRoles.includes(urlRole) ? urlRole : 'all', false);
+  genreBtns.forEach((btn) => {
+    btn.addEventListener('click', () => {
+      state.genre = btn.dataset.genre || 'all';
+      applyFilters(true);
+    });
+  });
+
+  resetAllBtn?.addEventListener('click', () => {
+    state.role = 'all';
+    state.year = 'all';
+    state.genre = 'all';
+    applyFilters(true);
+  });
+
+  if (hoverBox && hoverImg && hoverCaption) {
+    const showPreviewForItem = (item) => {
+      if (window.innerWidth <= 1024 || item.hidden) return;
+      const poster = item.dataset.poster || '';
+      const fallback = item.dataset.fallback || poster;
+      const title = item.dataset.title || '';
+      const year = item.dataset.year || '';
+      if (!poster) return;
+      hoverImg.onerror = () => {
+        if (fallback && hoverImg.src !== fallback && !hoverImg.dataset.fbApplied) {
+          hoverImg.dataset.fbApplied = '1';
+          hoverImg.src = fallback;
+        }
+      };
+      hoverImg.dataset.fbApplied = '';
+      hoverImg.src = poster;
+      hoverImg.alt = title;
+      hoverCaption.textContent = year ? `${title} · ${year}` : title;
+      hoverBox.classList.add('is-visible');
+    };
+
+    items.forEach((item) => {
+      item.addEventListener('pointerenter', () => showPreviewForItem(item));
+      item.addEventListener('focusin', () => showPreviewForItem(item));
+    });
+
+    listView.addEventListener('pointerleave', () => {
+      hoverBox.classList.remove('is-visible');
+    });
+  }
+
+  const sp = new URLSearchParams(window.location.search);
+  const urlRole = sp.get('role') || 'all';
+  const urlYear = sp.get('year') || 'all';
+  const urlGenre = sp.get('genre') || 'all';
+  state.role = allowedRoles.includes(urlRole) ? urlRole : 'all';
+  state.year = allowedYears.includes(urlYear) ? urlYear : 'all';
+  state.genre = allowedGenres.includes(urlGenre) ? urlGenre : 'all';
+  applyFilters(false);
 }
 
+// --------------------------------------------------------------------------
+// 4B. Theater Mode on Individual Film Pages
+// --------------------------------------------------------------------------
+function initTheaterMode() {
+  const toggleBtn = document.getElementById('film-theater-toggle');
+  const backdrop = document.getElementById('theater-backdrop');
+  if (!toggleBtn) return;
+
+  const enterLabel = toggleBtn.dataset.labelEnter || 'Theater Mode';
+  const exitLabel = toggleBtn.dataset.labelExit || 'Exit Theater';
+  const spanEl = toggleBtn.querySelector('span') || toggleBtn;
+
+  const setTheater = (active) => {
+    document.body.classList.toggle('is-theater-mode', active);
+    toggleBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
+    spanEl.textContent = active ? exitLabel : enterLabel;
+    if (active) {
+      document.getElementById('film-player-frame')?.scrollIntoView({
+        behavior: prefersReducedMotion() ? 'auto' : 'smooth',
+        block: 'center'
+      });
+    }
+  };
+
+  toggleBtn.addEventListener('click', () => {
+    setTheater(!document.body.classList.contains('is-theater-mode'));
+  });
+
+  backdrop?.addEventListener('click', () => setTheater(false));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && document.body.classList.contains('is-theater-mode')) {
+      const lightboxOpen = document.getElementById('video-overlay')?.classList.contains('open');
+      if (!lightboxOpen) setTheater(false);
+    }
+  });
+}
+
+// --------------------------------------------------------------------------
+// 5. YouTube / Vimeo Lightbox Player
+// --------------------------------------------------------------------------
 export function createYouTubeLightbox(options = {}) {
   const lang = options.lang === 'lt' ? 'lt' : 'en';
   let overlay = document.getElementById('video-overlay');
@@ -601,7 +741,7 @@ function initSubmissionForm() {
   const showAlert = (msg, { canRetry = false, allowBypassCooldown = false, diagDetail = null } = {}) => {
     if (!alertBox) return;
     const diagHtml = diagDetail
-      ? `<details style="margin-top:10px;padding-top:8px;border-top:1px solid rgba(17,19,19,0.25);">
+      ? `<details style="margin-top:10px;padding-top:8px;border-top:1px solid rgba(241,240,235,0.25);">
            <summary class="t-mono" style="cursor:pointer;font-size:0.75rem;">${currentLang === 'lt' ? 'Techninė diagnostika' : 'Technical diagnostics'}</summary>
            <pre style="margin:8px 0 0;font-family:var(--font-mono);font-size:0.72rem;white-space:pre-wrap;word-break:break-word;">${escapeHtml(JSON.stringify(diagDetail, null, 2))}</pre>
          </details>`
@@ -895,108 +1035,126 @@ function initSubmissionForm() {
         const subRef = doc(collection(db, FIRESTORE_COLLECTION));
         savedSubId = subRef.id;
 
-        const attachmentLine = fileName
-          ? `Attachment: ${fileName} (${Math.max(1, Math.round(fileSizeBytes / 1024))} KB)\n${storageUploaded && storagePath ? `Storage Path: ${storagePath}\nOpen in Admin: https://films.dominikphotofficial.lt/admin.html` : 'Upload Status: Pending / Not saved to Storage'}`
-          : 'Attachment: None';
-
-        const plainText = [
-          `NEW COLLABORATION BRIEF — DP FILMS`,
-          `====================================`,
-          `Submission ID: ${subRef.id}`,
-          `Full Name:     ${name}`,
-          `Country:       ${country}`,
-          `Role:          ${role} [${category}]`,
-          `Proposal Type: ${type}`,
-          `Contact Type:  ${contactType}`,
-          `Handle/Email:  ${handle}`,
-          `Language:      ${currentLang.toUpperCase()}`,
-          `Submitted:     ${new Date().toUTCString()}`,
-          attachmentLine,
-          `------------------------------------`,
-          message
-        ].join('\n').slice(0, 15000);
-
-        const htmlBody = `
-          <div style="font-family:Archivo,Arial,sans-serif;max-width:600px;margin:0 auto;padding:24px;color:#111313;background:#F1F0EB;border:1px solid #111313;">
-            <div style="border-bottom:2px solid #113939;padding-bottom:12px;margin-bottom:20px;">
-              <div style="font-size:11px;letter-spacing:0.18em;text-transform:uppercase;color:#113939;font-weight:700;">DP FILMS — New Collaboration Brief</div>
-              <h2 style="margin:6px 0 0;font-size:20px;color:#111313;">${escapeHtml(name)} — ${escapeHtml(role)} (${escapeHtml(country)})</h2>
-            </div>
-            <p style="font-size:14px;line-height:1.6;margin:0 0 12px;">
-              <strong>Full Name:</strong> ${escapeHtml(name)}<br>
-              <strong>Country:</strong> ${escapeHtml(country)}<br>
-              <strong>Role:</strong> ${escapeHtml(role)} (${escapeHtml(category)})<br>
-              <strong>Proposal:</strong> ${escapeHtml(type)}<br>
-              <strong>Contact (${escapeHtml(contactType)}):</strong> ${escapeHtml(handle)}<br>
-              <strong>Language:</strong> ${escapeHtml(currentLang.toUpperCase())}<br>
-              <strong>Submission ID:</strong> ${escapeHtml(subRef.id)}
-              ${fileName ? `<br><strong>Attachment:</strong> ${escapeHtml(fileName)}${storageUploaded && storagePath ? ` (${escapeHtml(storagePath)}) — <a href="https://films.dominikphotofficial.lt/admin.html" style="color:#113939;">Open in Admin</a>` : ' (upload incomplete)'}` : ''}
-            </p>
-            <div style="background:#FFFFFF;border:1px solid #111313;padding:16px;font-size:14px;line-height:1.65;white-space:pre-wrap;">${escapeHtml(message)}</div>
-          </div>
-        `.slice(0, 30000);
-
         const replyToAddress = (contactType === 'Email' && handle) ? handle : NOTIFICATION_EMAIL;
-        const mailRef = doc(collection(db, 'mail'));
+        const adminMsg = buildAdminNotificationMail({
+          name,
+          country,
+          role,
+          category,
+          type,
+          contactType,
+          handle,
+          message,
+          submissionId: subRef.id,
+          fileName,
+          fileSizeBytes,
+          storageUploaded,
+          storagePath,
+          lang: currentLang
+        });
 
-        // Stage 1: Atomic Firestore batch (submissions + mail queue)
-        diagTrace.stage = 'firestore-batch';
+        const adminMailRef = doc(collection(db, 'mail'));
+        const adminMailPayload = {
+          from: TRIGGER_EMAIL_FROM,
+          to: [NOTIFICATION_EMAIL],
+          replyTo: replyToAddress,
+          notificationKind: 'admin_alert',
+          submissionId: subRef.id,
+          applicantName: name,
+          applicantCountry: country,
+          applicantRole: role,
+          proposalType: type,
+          applicantContactType: contactType,
+          applicantHandle: handle,
+          applicantContact: contactLine,
+          applicantMessage: message,
+          fileName: fileName || null,
+          storagePath: storageUploaded ? storagePath : null,
+          lang: currentLang,
+          message: adminMsg,
+          createdAt: serverTimestamp()
+        };
+
+        const wantsVisitorMail = contactType === 'Email' && /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(handle);
+
+        // Stage 1: Atomic Firestore batch (submission + admin alert + visitor confirmation when Email)
+        diagTrace.stage = wantsVisitorMail ? 'firestore-batch-dual-mail' : 'firestore-batch';
         try {
           const batch = writeBatch(db);
           batch.set(subRef, {
             ...submissionDoc,
             createdAt: serverTimestamp()
           });
-          batch.set(mailRef, {
-            from: TRIGGER_EMAIL_FROM,
-            to: [NOTIFICATION_EMAIL],
-            replyTo: replyToAddress,
-            submissionId: subRef.id,
-            applicantName: name,
-            applicantCountry: country,
-            applicantRole: role,
-            proposalType: type,
-            applicantContactType: contactType,
-            applicantHandle: handle,
-            applicantContact: contactLine,
-            applicantMessage: message,
-            fileName: fileName || null,
-            storagePath: storageUploaded ? storagePath : null,
-            lang: currentLang,
-            message: {
-              subject: `New film team application: ${name} (${role}, ${country})`.slice(0, 250),
-              text: plainText,
-              html: htmlBody
-            },
-            createdAt: serverTimestamp()
-          });
+          batch.set(adminMailRef, adminMailPayload);
+          if (wantsVisitorMail) {
+            const visitorMsg = buildVisitorConfirmationMail({
+              name,
+              role,
+              country,
+              proposalType: type,
+              submissionId: subRef.id,
+              lang: currentLang
+            });
+            const visitorMailRef = doc(collection(db, 'mail'));
+            batch.set(visitorMailRef, {
+              from: TRIGGER_EMAIL_FROM,
+              to: [handle],
+              replyTo: NOTIFICATION_EMAIL,
+              notificationKind: 'visitor_confirmation',
+              submissionId: subRef.id,
+              applicantName: name,
+              proposalType: type,
+              lang: currentLang,
+              message: visitorMsg,
+              createdAt: serverTimestamp()
+            });
+          }
 
           await batch.commit();
           saved = true;
-          savedVia = 'firestore-batch';
+          savedVia = wantsVisitorMail ? 'firestore-batch-dual-mail' : 'firestore-batch';
           emailQueued = true;
         } catch (fsErr) {
           diagTrace.batchError = `${fsErr?.code || 'error'}: ${fsErr?.message || String(fsErr)}`;
-          console.warn('[DP FILMS] Firestore atomic batch failed, retrying standalone submission write:', diagTrace.batchError);
 
-          // Stage 2: Isolated submissions write (succeeds even when mail rules are not yet published on target project)
-          diagTrace.stage = 'firestore-submission-only';
-          try {
-            await setDoc(subRef, {
-              ...submissionDoc,
-              createdAt: serverTimestamp()
-            });
-            saved = true;
-            savedVia = 'firestore-submission-only';
-            emailQueued = false;
-          } catch (subOnlyErr) {
-            diagTrace.submissionOnlyError = `${subOnlyErr?.code || 'error'}: ${subOnlyErr?.message || String(subOnlyErr)}`;
-            console.error('[DP FILMS] Standalone Firestore submission write failed:', diagTrace.submissionOnlyError);
+          // Stage 1B: If dual-mail failed on older deployed rules, try submission + admin notification only
+          if (wantsVisitorMail) {
+            try {
+              diagTrace.stage = 'firestore-batch-admin-only';
+              const fallbackBatch = writeBatch(db);
+              fallbackBatch.set(subRef, { ...submissionDoc, createdAt: serverTimestamp() });
+              const legacyAdminPayload = { ...adminMailPayload };
+              delete legacyAdminPayload.notificationKind;
+              fallbackBatch.set(doc(collection(db, 'mail')), legacyAdminPayload);
+              await fallbackBatch.commit();
+              saved = true;
+              savedVia = 'firestore-batch-admin-only';
+              emailQueued = true;
+            } catch {
+              // Proceed to Stage 2 standalone submission
+            }
+          }
+
+          if (!saved) {
+            console.warn('[DP FILMS] Firestore atomic batch failed, retrying standalone submission write:', diagTrace.batchError);
+            diagTrace.stage = 'firestore-submission-only';
+            try {
+              await setDoc(subRef, {
+                ...submissionDoc,
+                createdAt: serverTimestamp()
+              });
+              saved = true;
+              savedVia = 'firestore-submission-only';
+              emailQueued = false;
+            } catch (subOnlyErr) {
+              diagTrace.submissionOnlyError = `${subOnlyErr?.code || 'error'}: ${subOnlyErr?.message || String(subOnlyErr)}`;
+              console.error('[DP FILMS] Standalone Firestore submission write failed:', diagTrace.submissionOnlyError);
+            }
           }
         }
       }
 
-      // Stage 3: Emergency Local Server Fallback (/api/submit-proposal — active on Node/Express hosts)
+      // Stage 3: Emergency Local Server Fallback (/api/submit-proposal)
       if (!saved) {
         diagTrace.stage = 'api-fallback';
         try {
@@ -1038,16 +1196,16 @@ function initSubmissionForm() {
       if (successDesc) {
         if (emailQueued) {
           successDesc.textContent = currentLang === 'lt'
-            ? `Ačiū, ${name}. Jūsų paraiška (${role}) sėkmingai gauta į Firestore ir el. pašto eilę. Dominik atsakys per 48 valandas.`
+            ? `Ačiū, ${name}. Jūsų paraiška (${role}) sėkmingai išsaugota Firestore ir įtraukta į el. pašto eilę. Dominik atsakys per 48 valandas.`
             : `Thank you, ${name}. Your application (${role}) was saved to Firestore and queued for email delivery. Dominik will reply within 48 hours.`;
         } else if (savedVia === 'firestore-submission-only') {
           successDesc.textContent = currentLang === 'lt'
-            ? `Ačiū, ${name}. Paraiška išsaugota Firestore duomenų bazėje (ID: ${savedSubId}), tačiau „mail“ kolekcijos taisyklės neleido sukurti automatinio el. laiško pranešimo.`
+            ? `Ačiū, ${name}. Paraiška išsaugota Firestore duomenų bazėje (ID: ${savedSubId}), tačiau „mail“ kolekcijos taisyklės neleido sukurti el. laiško eilės.`
             : `Thank you, ${name}. Your brief was saved to Firestore (ID: ${savedSubId}), though email queue ("mail") write was blocked by project rules.`;
         } else {
           successDesc.textContent = currentLang === 'lt'
-            ? `Ačiū, ${name}. Paraiška įrašyta į serverio atsarginę eilę (Firestore nepasiekiamas) — ją taip pat matysite Admin portale.`
-            : `Thank you, ${name}. Saved to the server backup queue (Firestore rules blocked cloud write) — visible inside the Admin portal.`;
+            ? `Ačiū, ${name}. Paraiška įrašyta į serverio atsarginę eilę — ją matysite Admin portale.`
+            : `Thank you, ${name}. Saved to the server backup queue — visible inside the Admin portal.`;
         }
       }
 
@@ -1095,7 +1253,143 @@ function initSubmissionForm() {
 }
 
 // --------------------------------------------------------------------------
-// 7. Smart Header (Hide on Scroll Down, Show on Scroll Up + Scrolled State)
+// 7. Live CMS Hydration (Brand Logo, Contacts, About, Timeline, Awards, Films)
+// Keeps Static Builds in sync with Admin Firestore changes without rebuilding
+// --------------------------------------------------------------------------
+function safeExternalHref(url) {
+  const s = String(url || '').trim();
+  if (!s) return '';
+  if (s.startsWith('/') || /^https?:\/\//i.test(s) || s.startsWith('mailto:')) return s;
+  return '';
+}
+
+async function hydrateFromFirestore() {
+  if (!db) return;
+  const pageKey = document.body?.dataset?.page || '';
+
+  try {
+    const [aboutSnap, brandSnap, contactsSnap, awardsSnap] = await Promise.all([
+      getDoc(doc(db, 'siteContent', 'about')).catch(() => null),
+      getDoc(doc(db, 'siteContent', 'brand')).catch(() => null),
+      getDoc(doc(db, 'siteContent', 'contacts')).catch(() => null),
+      getDoc(doc(db, 'siteContent', 'awards')).catch(() => null)
+    ]);
+
+    const brand = brandSnap?.exists?.() ? brandSnap.data() : null;
+    const contacts = contactsSnap?.exists?.() ? contactsSnap.data() : null;
+    const about = aboutSnap?.exists?.() ? aboutSnap.data() : null;
+    const awardsDoc = awardsSnap?.exists?.() ? awardsSnap.data() : null;
+
+    if (brand?.logoUrl) {
+      const safeLogo = safeExternalHref(brand.logoUrl);
+      if (safeLogo) {
+        document.querySelectorAll('[data-brand-logo]').forEach((img) => {
+          img.setAttribute('src', safeLogo);
+        });
+      }
+    }
+
+    if (contacts) {
+      if (contacts.publicContactEmail) {
+        const cleanEmail = String(contacts.publicContactEmail).trim();
+        document.querySelectorAll('[data-contact-email]').forEach((a) => {
+          a.setAttribute('href', `mailto:${cleanEmail}`);
+          a.textContent = cleanEmail;
+        });
+      }
+      const socialBindings = [
+        ['[data-social-instagram]', contacts.instagramUrl, contacts.instagramHandle],
+        ['[data-social-telegram]', contacts.telegramUrl, contacts.telegramHandle],
+        ['[data-social-photography]', contacts.photographyUrl, null],
+        ['[data-social-imdb]', contacts.imdbUrl, null]
+      ];
+      socialBindings.forEach(([sel, href, label]) => {
+        const safeHref = safeExternalHref(href);
+        if (!safeHref) return;
+        document.querySelectorAll(sel).forEach((a) => {
+          a.setAttribute('href', safeHref);
+          if (label && a.querySelector('span')) {
+            a.querySelector('span').textContent = label;
+          }
+        });
+      });
+    }
+
+    if (about) {
+      const heroSub = currentLang === 'lt' ? about.heroSubLt : about.heroSubEn;
+      const heroSubEl = document.getElementById('hero-substatement-el');
+      if (heroSub && heroSubEl) heroSubEl.textContent = heroSub;
+
+      const bio = currentLang === 'lt' ? about.bioLt : about.bioEn;
+      ['home-about-bio', 'about-page-bio'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (bio && el) el.textContent = bio;
+      });
+
+      const quote = currentLang === 'lt' ? about.quoteLt : about.quoteEn;
+      ['home-about-quote', 'about-page-quote'].forEach((id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        if (quote) {
+          el.textContent = quote;
+          el.hidden = false;
+        }
+      });
+
+      if (Array.isArray(about.timeline) && about.timeline.length) {
+        const tlList = document.getElementById('about-timeline-list');
+        if (tlList) {
+          tlList.innerHTML = about.timeline.map((entry) => `
+            <li class="timeline-row">
+              <span class="timeline-year t-mono tabular">${escapeHtml(entry.year || '')}</span>
+              <div class="timeline-body">
+                <h3 class="timeline-title">${escapeHtml((currentLang === 'lt' ? entry.titleLt : entry.titleEn) || entry.title?.[currentLang] || '')}</h3>
+                <p class="timeline-detail">${escapeHtml((currentLang === 'lt' ? entry.detailLt : entry.detailEn) || entry.detail?.[currentLang] || '')}</p>
+              </div>
+            </li>
+          `).join('');
+        }
+      }
+    }
+
+    const ledger = awardsDoc?.awardsLedger || about?.awardsLedger;
+    if (Array.isArray(ledger) && ledger.length) {
+      const awardsList = document.getElementById('about-awards-list');
+      if (awardsList) {
+        const filmBase = currentLang === 'lt' ? '/lt/filmografija/' : '/en/filmography/';
+        awardsList.innerHTML = ledger.map((item) => `
+          <div class="filmo-list-item filmo-list-item--static">
+            <a href="${escapeHtml(`${filmBase}${encodeURIComponent(item.slug || 'frozen-time-what-if')}`)}" class="filmo-list-row about-awards-row">
+              <span class="t-mono tabular" style="color: var(--muted);">${escapeHtml(item.year || '')}</span>
+              <span class="filmo-list-title">${escapeHtml(item.work || '')}</span>
+              <span style="color: var(--light);">${escapeHtml((currentLang === 'lt' ? item.awardLt : item.awardEn) || item.award?.[currentLang] || '')}</span>
+              <span class="t-mono" style="color: var(--muted); display:inline-flex; align-items:center; gap:8px;"><span>${escapeHtml((currentLang === 'lt' ? item.festivalLt : item.festivalEn) || item.festival?.[currentLang] || '')}</span>${SVG_ICONS.arrowUpRight}</span>
+            </a>
+          </div>
+        `).join('');
+      }
+    }
+
+    // Also keep current Film Detail page aligned if its CMS film doc has live updates
+    if (pageKey === 'film' && document.body?.dataset?.slug) {
+      const filmSlug = document.body.dataset.slug;
+      const filmSnap = await getDocs(
+        query(collection(db, 'films'), where('slug', '==', filmSlug), where('published', '==', true))
+      ).catch(() => null);
+      const liveFilm = filmSnap?.docs?.[0]?.data?.();
+      if (liveFilm) {
+        const awardEl = document.querySelector('.film-hero-award');
+        const awardText = currentLang === 'lt' ? liveFilm.awardLt : liveFilm.awardEn;
+        if (awardEl && awardText) awardEl.textContent = awardText;
+      }
+    }
+  } catch {
+    // Live CMS hydration is non-blocking; static SSR HTML remains complete
+  }
+}
+
+// --------------------------------------------------------------------------
+// 8. Smart Header (Hide on Scroll Down, Show on Scroll Up + Scrolled State)
 // --------------------------------------------------------------------------
 function initSmartHeader() {
   const header = document.getElementById('site-header');
@@ -1130,7 +1424,7 @@ function initSmartHeader() {
 }
 
 // --------------------------------------------------------------------------
-// 8. Single-Fire IntersectionObserver Scroll Reveals
+// 9. Single-Fire IntersectionObserver Scroll Reveals
 // --------------------------------------------------------------------------
 function initScrollReveals() {
   const targets = Array.from(document.querySelectorAll('[data-reveal], [data-reveal-heading]'));
@@ -1181,7 +1475,7 @@ function initScrollReveals() {
 }
 
 // --------------------------------------------------------------------------
-// 9. Dark Route Transitions (Opacity over --dark, Reduced-Motion Safe)
+// 10. Dark Route Transitions (Opacity over --dark, Reduced-Motion Safe)
 // --------------------------------------------------------------------------
 function navigateWithFade(href) {
   if (!href) return;
@@ -1236,6 +1530,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initHomeFilmographyIndex();
   initDisciplinesAccordion();
   initFilmographyControls();
+  initTheaterMode();
   window.DPYouTubeLightbox = createYouTubeLightbox({ lang: currentLang });
   initSubmissionForm();
+  hydrateFromFirestore();
 });

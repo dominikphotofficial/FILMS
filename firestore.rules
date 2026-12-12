@@ -26,15 +26,16 @@ service cloud.firestore {
       return request.auth != null;
     }
 
-    // Strict Google OAuth Admin Gate:
-    // Requires verified email matching owner account or @dominikphotofficial.lt Google Workspace domain.
+    // Strict Single-Owner Admin Gate:
+    // Removes domain wildcards; enforces verified owner email AND optional pinned UID (/adminConfig/owner).
     function isAdmin() {
       return isSignedIn()
           && request.auth.token.email_verified == true
           && request.auth.token.email is string
+          && request.auth.token.email == 'dominikphotofficial.lt@gmail.com'
           && (
-            request.auth.token.email == 'dominikphotofficial.lt@gmail.com'
-            || request.auth.token.email.matches('^[^@]+@dominikphotofficial\\.lt$')
+            !exists(/databases/$(database)/documents/adminConfig/owner)
+            || get(/databases/$(database)/documents/adminConfig/owner).data.uid == request.auth.uid
           );
     }
 
@@ -86,15 +87,26 @@ service cloud.firestore {
           && (!('notes' in data) || (data.notes is string && data.notes.size() <= 5000));
     }
 
+    function isValidMailMessagePayload(msg) {
+      return msg is map
+          && msg.keys().hasAll(['subject', 'text', 'html'])
+          && msg.keys().hasOnly(['subject', 'text', 'html'])
+          && msg.subject is string && msg.subject.size() > 0 && msg.subject.size() <= 250
+          && msg.text is string && msg.text.size() > 0 && msg.text.size() <= 15000
+          && msg.html is string && msg.html.size() > 0 && msg.html.size() <= 40000;
+    }
+
+    // Public Mail Rule 1: Admin notification for an atomically created submission
     function isValidPublicAdminNotification(data) {
       return data.keys().hasAll(['to', 'message', 'submissionId', 'applicantName', 'applicantContact', 'applicantMessage'])
           && data.keys().hasOnly([
-            'from', 'to', 'replyTo', 'submissionId',
+            'from', 'to', 'replyTo', 'notificationKind', 'submissionId',
             'applicantName', 'applicantCountry', 'applicantRole', 'proposalType',
             'applicantContactType', 'applicantHandle', 'applicantContact', 'applicantMessage',
             'fileName', 'storagePath', 'lang', 'message', 'createdAt'
           ])
           && !('template' in data)
+          && (!('notificationKind' in data) || data.notificationKind == 'admin_alert')
           && data.to is list
           && data.to.size() == 1
           && data.to[0] == 'info@dominikphotofficial.lt'
@@ -120,21 +132,58 @@ service cloud.firestore {
           && (!('fileName' in data) || data.fileName == null || (data.fileName is string && data.fileName.size() <= 255))
           && (!('storagePath' in data) || data.storagePath == null || (data.storagePath is string && data.storagePath.size() <= 500))
           && (!('lang' in data) || data.lang in ['en', 'lt'])
-          && data.message is map
-          && data.message.keys().hasAll(['subject', 'text', 'html'])
-          && data.message.keys().hasOnly(['subject', 'text', 'html'])
-          && data.message.subject is string && data.message.subject.size() > 0 && data.message.subject.size() <= 250
-          && data.message.text is string && data.message.text.size() > 0 && data.message.text.size() <= 15000
-          && data.message.html is string && data.message.html.size() > 0 && data.message.html.size() <= 30000
+          && isValidMailMessagePayload(data.message)
           && (!('createdAt' in data) || data.createdAt == request.time);
+    }
+
+    // Public Mail Rule 2: Auto-confirmation ONLY to the verified handle inside the atomically created submission when contactType == 'Email'
+    function isValidPublicVisitorConfirmation(data) {
+      return data.keys().hasAll(['to', 'from', 'replyTo', 'notificationKind', 'submissionId', 'applicantName', 'message'])
+          && data.keys().hasOnly([
+            'from', 'to', 'replyTo', 'notificationKind', 'submissionId',
+            'applicantName', 'proposalType', 'lang', 'message', 'createdAt'
+          ])
+          && !('template' in data)
+          && data.notificationKind == 'visitor_confirmation'
+          && data.from == 'DP FILMS <films@dominikphotofficial.lt>'
+          && data.replyTo == 'info@dominikphotofficial.lt'
+          && isValidId(data.submissionId)
+          && existsAfter(/databases/$(database)/documents/submissions/$(data.submissionId))
+          && getAfter(/databases/$(database)/documents/submissions/$(data.submissionId)).data.contactType == 'Email'
+          && data.to is list
+          && data.to.size() == 1
+          && data.to[0] is string
+          && data.to[0] == getAfter(/databases/$(database)/documents/submissions/$(data.submissionId)).data.handle
+          && data.applicantName is string && data.applicantName.size() > 0 && data.applicantName.size() <= 120
+          && (!('proposalType' in data) || (data.proposalType is string && data.proposalType.size() <= 80))
+          && (!('lang' in data) || data.lang in ['en', 'lt'])
+          && isValidMailMessagePayload(data.message)
+          && (!('createdAt' in data) || data.createdAt == request.time);
+    }
+
+    function isValidAdminMailCreate(data) {
+      return data.keys().hasAll(['to', 'message'])
+          && data.keys().hasOnly([
+            'from', 'to', 'replyTo', 'notificationKind', 'submissionId',
+            'applicantName', 'lang', 'message', 'createdAt', 'status'
+          ])
+          && !('template' in data)
+          && data.to is list && data.to.size() >= 1 && data.to.size() <= 5
+          && data.to[0] is string && data.to[0].size() >= 3 && data.to[0].size() <= 200
+          && (!('notificationKind' in data) || data.notificationKind in ['admin_alert', 'visitor_confirmation', 'admin_reply', 'password_reset'])
+          && (!('submissionId' in data) || isValidId(data.submissionId))
+          && (!('applicantName' in data) || (data.applicantName is string && data.applicantName.size() <= 120))
+          && (!('lang' in data) || data.lang in ['en', 'lt'])
+          && isValidMailMessagePayload(data.message);
     }
 
     function isValidFilm(data) {
       return data.keys().hasAll(['slug', 'index', 'title', 'year', 'roleEn', 'roleLt', 'published'])
           && data.keys().hasOnly([
-            'slug', 'index', 'title', 'year', 'date',
+            'slug', 'index', 'title', 'titleLt', 'year', 'date',
             'locationEn', 'locationLt', 'roleEn', 'roleLt',
-            'youtubeId', 'vimeoId', 'imdbId', 'music',
+            'runtimeEn', 'runtimeLt', 'genreEn', 'genreLt',
+            'youtubeId', 'vimeoId', 'imdbId', 'festivalUrl', 'music',
             'disciplines', 'awardEn', 'awardLt',
             'posterUrl', 'loglineEn', 'loglineLt',
             'noteEn', 'noteLt', 'shotOn',
@@ -144,6 +193,7 @@ service cloud.firestore {
           && data.slug is string && data.slug.size() > 0 && data.slug.size() <= 120 && data.slug.matches('^[a-z0-9\\-]+$')
           && data.index is string && data.index.size() > 0 && data.index.size() <= 10
           && data.title is string && data.title.size() > 0 && data.title.size() <= 160
+          && (!('titleLt' in data) || (data.titleLt is string && data.titleLt.size() <= 160))
           && data.year is string && data.year.size() >= 4 && data.year.size() <= 20
           && data.roleEn is string && data.roleEn.size() > 0 && data.roleEn.size() <= 160
           && data.roleLt is string && data.roleLt.size() > 0 && data.roleLt.size() <= 160
@@ -151,9 +201,14 @@ service cloud.firestore {
           && (!('date' in data) || (data.date is string && data.date.size() <= 30))
           && (!('locationEn' in data) || (data.locationEn is string && data.locationEn.size() <= 120))
           && (!('locationLt' in data) || (data.locationLt is string && data.locationLt.size() <= 120))
+          && (!('runtimeEn' in data) || (data.runtimeEn is string && data.runtimeEn.size() <= 60))
+          && (!('runtimeLt' in data) || (data.runtimeLt is string && data.runtimeLt.size() <= 60))
+          && (!('genreEn' in data) || (data.genreEn is string && data.genreEn.size() <= 80))
+          && (!('genreLt' in data) || (data.genreLt is string && data.genreLt.size() <= 80))
           && (!('youtubeId' in data) || (data.youtubeId is string && data.youtubeId.size() <= 64))
           && (!('vimeoId' in data) || (data.vimeoId is string && data.vimeoId.size() <= 64))
           && (!('imdbId' in data) || (data.imdbId is string && data.imdbId.size() <= 32))
+          && (!('festivalUrl' in data) || (data.festivalUrl is string && data.festivalUrl.size() <= 500))
           && (!('music' in data) || (data.music is string && data.music.size() <= 160))
           && (!('disciplines' in data) || (data.disciplines is list && data.disciplines.size() <= 6 && (data.disciplines.size() == 0 || data.disciplines[0] is string)))
           && (!('awardEn' in data) || (data.awardEn is string && data.awardEn.size() <= 240))
@@ -193,19 +248,22 @@ service cloud.firestore {
           && (!('updatedAt' in data) || data.updatedAt == request.time);
     }
 
-    function isValidSiteContent(data) {
-      return data.keys().hasAll(['name', 'publicContactEmail'])
+    function isValidSiteContent(docId, data) {
+      return docId in ['about', 'brand', 'contacts', 'awards']
           && data.keys().hasOnly([
             'name', 'titleEn', 'titleLt', 'publicContactEmail',
-            'portraitUrl', 'quoteEn', 'quoteLt', 'bioEn', 'bioLt',
+            'portraitUrl', 'logoUrl', 'quoteEn', 'quoteLt', 'bioEn', 'bioLt',
             'heroHeadlineEn', 'heroHeadlineLt', 'heroSubEn', 'heroSubLt',
-            'updatedAt'
+            'instagramHandle', 'instagramUrl', 'telegramHandle', 'telegramUrl',
+            'photographyUrl', 'imdbUrl', 'festivalUrl',
+            'awardsLedger', 'timeline', 'updatedAt'
           ])
-          && data.name is string && data.name.size() > 0 && data.name.size() <= 120
-          && data.publicContactEmail is string && data.publicContactEmail.size() > 3 && data.publicContactEmail.size() <= 160
+          && (!('name' in data) || (data.name is string && data.name.size() <= 120))
+          && (!('publicContactEmail' in data) || (data.publicContactEmail is string && data.publicContactEmail.size() <= 160))
           && (!('titleEn' in data) || (data.titleEn is string && data.titleEn.size() <= 160))
           && (!('titleLt' in data) || (data.titleLt is string && data.titleLt.size() <= 160))
           && (!('portraitUrl' in data) || (data.portraitUrl is string && data.portraitUrl.size() <= 2000))
+          && (!('logoUrl' in data) || (data.logoUrl is string && data.logoUrl.size() <= 2000))
           && (!('quoteEn' in data) || (data.quoteEn is string && data.quoteEn.size() <= 600))
           && (!('quoteLt' in data) || (data.quoteLt is string && data.quoteLt.size() <= 600))
           && (!('bioEn' in data) || (data.bioEn is string && data.bioEn.size() <= 2000))
@@ -214,6 +272,15 @@ service cloud.firestore {
           && (!('heroHeadlineLt' in data) || (data.heroHeadlineLt is string && data.heroHeadlineLt.size() <= 160))
           && (!('heroSubEn' in data) || (data.heroSubEn is string && data.heroSubEn.size() <= 500))
           && (!('heroSubLt' in data) || (data.heroSubLt is string && data.heroSubLt.size() <= 500))
+          && (!('instagramHandle' in data) || (data.instagramHandle is string && data.instagramHandle.size() <= 80))
+          && (!('instagramUrl' in data) || (data.instagramUrl is string && data.instagramUrl.size() <= 300))
+          && (!('telegramHandle' in data) || (data.telegramHandle is string && data.telegramHandle.size() <= 80))
+          && (!('telegramUrl' in data) || (data.telegramUrl is string && data.telegramUrl.size() <= 300))
+          && (!('photographyUrl' in data) || (data.photographyUrl is string && data.photographyUrl.size() <= 300))
+          && (!('imdbUrl' in data) || (data.imdbUrl is string && data.imdbUrl.size() <= 300))
+          && (!('festivalUrl' in data) || (data.festivalUrl is string && data.festivalUrl.size() <= 300))
+          && (!('awardsLedger' in data) || (data.awardsLedger is list && data.awardsLedger.size() <= 30 && (data.awardsLedger.size() == 0 || data.awardsLedger[0] is map)))
+          && (!('timeline' in data) || (data.timeline is list && data.timeline.size() <= 20 && (data.timeline.size() == 0 || data.timeline[0] is map)))
           && (!('updatedAt' in data) || data.updatedAt == request.time);
     }
 
@@ -233,7 +300,7 @@ service cloud.firestore {
           && data.keys().hasOnly(['id', 'name', 'category', 'subject', 'text', 'html', 'updatedAt'])
           && data.name is string && data.name.size() > 0 && data.name.size() <= 100
           && data.subject is string && data.subject.size() > 0 && data.subject.size() <= 250
-          && data.html is string && data.html.size() > 0 && data.html.size() <= 30000
+          && data.html is string && data.html.size() > 0 && data.html.size() <= 40000
           && (!('id' in data) || (data.id is string && data.id.size() <= 128))
           && (!('category' in data) || (data.category is string && data.category.size() <= 100))
           && (!('text' in data) || (data.text is string && data.text.size() <= 15000))
@@ -250,12 +317,17 @@ service cloud.firestore {
       allow delete: if isAdmin() && isValidId(submissionId);
     }
 
-    // 2. Trigger Email Queue
+    // 2. Trigger Email Queue (Blaze Plan Extension)
     match /mail/{mailId} {
-      allow create: if isValidId(mailId) && (isValidPublicAdminNotification(incoming()) || isAdmin());
+      allow create: if isValidId(mailId) && (
+        isValidPublicAdminNotification(incoming())
+        || isValidPublicVisitorConfirmation(incoming())
+        || (isAdmin() && isValidAdminMailCreate(incoming()))
+      );
       allow get, delete: if isAdmin() && isValidId(mailId);
       allow list: if isAdmin();
-      allow update: if isAdmin() && isValidId(mailId);
+      allow update: if isAdmin() && isValidId(mailId)
+          && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'delivery', 'updatedAt']);
     }
 
     // 3. Reusable Email Templates
@@ -283,22 +355,34 @@ service cloud.firestore {
       allow delete: if isAdmin() && isValidId(projectId);
     }
 
-    // 6. CMS Public Editorial Settings (non-PII)
+    // 6. CMS Public Editorial, Brand, Contacts & Awards Settings (non-PII)
     match /siteContent/{docId} {
-      allow get: if isValidId(docId);
+      allow get: if isValidId(docId) && docId in ['about', 'brand', 'contacts', 'awards'];
       allow list: if isAdmin();
-      allow create, update: if isAdmin() && isValidId(docId) && isValidSiteContent(incoming());
+      allow create, update: if isAdmin() && isValidId(docId) && isValidSiteContent(docId, incoming());
       allow delete: if isAdmin() && isValidId(docId);
     }
 
-    // 7. Production Collaborators Directory (PII Isolated to Admin)
+    // 7. Owner UID Lock Configuration
+    match /adminConfig/{docId} {
+      allow get: if isAdmin() && docId == 'owner';
+      allow create, update: if isAdmin()
+          && docId == 'owner'
+          && incoming().keys().hasAll(['uid', 'email'])
+          && incoming().keys().hasOnly(['uid', 'email', 'lockedAt'])
+          && incoming().uid == request.auth.uid
+          && incoming().email == request.auth.token.email;
+      allow list, delete: if false;
+    }
+
+    // 8. Production Collaborators Directory (PII Isolated to Admin)
     match /team/{memberId} {
       allow get, delete: if isAdmin() && isValidId(memberId);
       allow list: if isAdmin();
       allow create, update: if isAdmin() && isValidId(memberId) && isValidTeamMember(incoming());
     }
 
-    // 8. Startup Connection Check Document
+    // 9. Startup Connection Check Document
     match /test/{docId} {
       allow get: if docId == 'connection';
       allow create, update: if isAdmin()

@@ -1,6 +1,6 @@
 // ==========================================================================
 // DP FILMS — Single-Source Bilingual Filmography, Projects & Disciplines Catalog
-// Verified film IDs, YouTube IDs, real YouTube covers, & authentic user stills only
+// Verified film IDs, YouTube IDs, real covers, and strictly factual metadata
 // ==========================================================================
 
 export const SITE_URL = 'https://films.dominikphotofficial.lt';
@@ -19,6 +19,7 @@ export function youtubeCover(youtubeId) {
 export const CREATOR = {
   name: 'Dominik Šuškevič',
   brand: 'DP FILMS',
+  logoUrl: '/assets/dp-films-logo.png',
   email: 'info@dominikphotofficial.lt',
   instagramHandle: '@dominikphotofficial',
   instagramUrl: 'https://www.instagram.com/dominikphotofficial',
@@ -26,7 +27,7 @@ export const CREATOR = {
   telegramUrl: 'https://t.me/dominikphotofficial',
   photographyUrl: 'https://portfolio.dominikphotofficial.lt',
   imdbUrl: 'https://www.imdb.com/title/tt42315532/?ref_=ext_shr_lnk',
-  festivalUrl: 'https://azuolynasinternationalfilmfestival.github.io/',
+  festivalUrl: 'https://www.azuolynasfilmfestival.lt/en/azuolynas-fest-2026.html',
   portrait: {
     mediaKey: 'portrait',
     primary: '/assets/media/portrait-1200.webp',
@@ -51,10 +52,18 @@ export const FILMS = [
     year: '2026',
     date: '2026-01',
     location: { en: 'Cirkliškis Manor, LT', lt: 'Cirkliškio dvaras, LT' },
+    runtime: { en: '3 minutes', lt: '3 min.' },
+    genre: { en: 'Short Drama', lt: 'Trumpametražė drama' },
+    genreKey: 'short-drama',
     shotOn: 'iPhone 15',
+    shotOnNote: {
+      en: 'Shot on a phone in natural winter light',
+      lt: 'Nufilmuota telefonu natūralioje žiemos šviesoje'
+    },
     youtubeId: 'bcLq-VXBpzI',
     imdbId: 'tt42315532',
-    music: 'Never Felt So Alone',
+    festivalUrl: 'https://www.azuolynasfilmfestival.lt/en/azuolynas-fest-2026.html',
+    music: 'Never Felt So Alone — Labrinth',
     disciplines: ['directing', 'cinematography', 'editing', 'audiovisual'],
     primaryRole: {
       en: 'Directing · Screenwriting · Filming · Editing',
@@ -65,24 +74,12 @@ export const FILMS = [
       lt: ['Režisūra', 'Scenarijus', 'Filmavimas', 'Montažas']
     },
     award: {
-      en: 'First place, junior category — 6th Ąžuolynas International Student Film Festival (FEST 2026), Kaunas',
-      lt: 'I vieta, jaunių kategorija — 6-asis „Ąžuolyno“ tarptautinis mokinių kino festivalis (FEST 2026), Kaunas'
+      en: '1st Place, Student Category — 6th Ąžuolynas International Student Film Festival (FEST 2026), Kaunas International Gymnasium',
+      lt: '1 vieta, studentų kategorija — 6-asis „Ąžuolyno“ tarptautinis mokinių kino festivalis (FEST 2026), Kaunas International Gymnasium'
     },
     story: {
-      en: [
-        'Filmed in January 2026 around Cirkliškis Manor, Frozen Time grew out of the same winter footage as Winter | Cirkliškis, rebuilt into a film.',
-        'What if eternal cold settled in and the city stopped? People would still have their memories. Time with family and being in nature keep you warm from within. The tree near the end stands for memories blooming in the heart.',
-        'The music, “Never Felt So Alone”, is a song loved by someone close to Dominik.'
-      ].join('\n\n'),
-      lt: [
-        'Nufilmuotas 2026\u00A0m. sausį Cirkliškio dvaro apylinkėse, filmas „Frozen Time“ išaugo iš tos pačios žiemos medžiagos kaip ir „Winter | Cirkliškis“, perkurto į vientisą filmą.',
-        'Kas būtų, jei įsivyrautų amžinas šaltis ir visas miestas sustotų? Žmonėms vis tiek liktų jų prisiminimai. Laikas su šeima ir buvimas gamtoje šildo iš vidaus. Medis pabaigoje simbolizuoja širdyje žydinčius prisiminimus.',
-        'Muzika „Never Felt So Alone“ — tai daina, kurią labai mėgsta vienas Dominik artimų žmonių.'
-      ].join('\n\n')
-    },
-    quote: {
-      lt: '„Svarbiausia ne tai, ką matai, o tai, ką jauti, kai laikas sustoja.“',
-      en: '“What matters is not what you see, but what you feel when time stops.”'
+      en: 'What if winter never ended? Frozen Time is a short student film about a world where cold becomes permanent and time feels still. Through personal memories, meaningful places, and people, the film explores how warmth can exist even in endless winter. It reflects the idea that true warmth comes from within—through memories of friends, family, and nature—and invites the viewer to interpret the story in their own way.',
+      lt: 'Kas būtų, jei žiema niekada nesibaigtų? „Frozen Time“ — tai trumpametražis mokinių filmas apie pasaulį, kuriame šaltis tampa nuolatiniu, o laikas atrodo sustojęs. Per asmeninius prisiminimus, svarbias vietas ir žmones filmas tyrinėja, kaip šiluma gali egzistuoti net ir amžinoje žiemoje. Jis atskleidžia mintį, kad tikroji šiluma kyla iš vidaus — per draugų, šeimos ir gamtos prisiminimus — ir kviečia žiūrovą pačiam interpretuoti šią istoriją.'
     },
     poster: youtubeCover('bcLq-VXBpzI'),
     verticalPoster: {
@@ -90,14 +87,8 @@ export const FILMS = [
       primary: '/assets/media/frozen-time-poster-1200.webp',
       fallback: '/assets/media/frozen-time-poster-1200.jpg'
     },
-    logline: {
-      en: 'A winter narrative exploring stillness, memory, and what remains visible when time stops.',
-      lt: 'Žiemos pasakojimas apie akimirką, kai laikas sustoja, ir vidinį prisiminimų švytėjimą.'
-    },
-    editorialNote: {
-      en: 'Shot around Cirkliškis Manor on an iPhone 15 in natural winter light to contrast exterior coldness with inner memory.',
-      lt: 'Nufilmuota „iPhone 15“ telefonu Cirkliškio dvare natūralioje žiemos šviesoje, derinant išorės šaltį ir vidinę atmintį.'
-    },
+    logline: { en: '', lt: '' },
+    editorialNote: { en: '', lt: '' },
     stills: [
       {
         mediaKey: 'frozen-time-01',
@@ -121,7 +112,7 @@ export const FILMS = [
         fallback: '/assets/media/frozen-time-04-1200.jpg',
         ratio: 'ratio-wide',
         layout: 'still-full',
-        caption: { en: 'Closing Sequence', lt: 'Finalinė seka' }
+        caption: { en: 'Frozen Time: What If — Frame', lt: 'Frozen Time: What If — Kadras' }
       }
     ]
   },
@@ -132,6 +123,8 @@ export const FILMS = [
     year: '2025',
     date: '2025',
     location: { en: 'Cirkliškis, LT', lt: 'Cirkliškis, LT' },
+    genre: { en: 'Visual Study', lt: 'Vaizdo studija' },
+    genreKey: 'visual-study',
     shotOn: 'iPhone 15',
     youtubeId: 'UHx5LrClink',
     disciplines: ['cinematography', 'editing', 'audiovisual'],
@@ -150,14 +143,8 @@ export const FILMS = [
       ].join('\n\n')
     },
     poster: youtubeCover('UHx5LrClink'),
-    logline: {
-      en: 'Atmospheric winter cinematography study examining frost, historic stone, and solitary scale.',
-      lt: 'Atmosferinė žiemos kinematografijos studija Cirkliškio apylinkėse.'
-    },
-    editorialNote: {
-      en: 'Captured exclusively under overcast Baltic winter light with restrained camera movement and long ambient holds.',
-      lt: 'Nufilmuota natūralioje apniukusioje žiemos šviesoje su minimaliu kameros judesiu.'
-    },
+    logline: { en: '', lt: '' },
+    editorialNote: { en: '', lt: '' },
     stills: []
   },
   {
@@ -167,6 +154,8 @@ export const FILMS = [
     year: '2025',
     date: '2025',
     location: { en: 'Šventa River, LT', lt: 'Šventa, LT' },
+    genre: { en: 'Visual Study', lt: 'Vaizdo studija' },
+    genreKey: 'visual-study',
     shotOn: 'iPhone 15',
     youtubeId: 'XRJbHKVramA',
     disciplines: ['cinematography', 'editing'],
@@ -183,14 +172,8 @@ export const FILMS = [
       ].join('\n\n')
     },
     poster: youtubeCover('XRJbHKVramA'),
-    logline: {
-      en: 'Cold riverbanks, shifting ice patterns, and late afternoon horizon light at Šventa.',
-      lt: 'Žiemos vaizdo studija prie Šventos upės ir miškų ribos.'
-    },
-    editorialNote: {
-      en: 'Focused on natural exposure transitions as dusk settles along freezing water.',
-      lt: 'Eksponuojama natūrali prieblandos kaita virš užšąlančio vandens.'
-    },
+    logline: { en: '', lt: '' },
+    editorialNote: { en: '', lt: '' },
     stills: []
   },
   {
@@ -200,20 +183,16 @@ export const FILMS = [
     year: '2025',
     date: '2025',
     location: { en: 'Kauno Marios, LT', lt: 'Kauno marios, LT' },
+    genre: { en: 'Visual Study', lt: 'Vaizdo studija' },
+    genreKey: 'visual-study',
     shotOn: 'iPhone 15',
     youtubeId: 'z02gKOaMJxw',
     disciplines: ['cinematography', 'audiovisual'],
     primaryRole: { en: 'Filming · Editing · Screenwriting', lt: 'Filmavimas · Montažas · Scenarijus' },
     roles: { en: ['Filming', 'Editing', 'Screenwriting'], lt: ['Filmavimas', 'Montažas', 'Scenarijus'] },
     poster: youtubeCover('z02gKOaMJxw'),
-    logline: {
-      en: 'Wide architectural horizon compositions across frozen Kauno Marios.',
-      lt: 'Plačių horizontų žiemos studija prie Kauno marių.'
-    },
-    editorialNote: {
-      en: 'Minimalist framing where snow texture merges directly into sky tone.',
-      lt: 'Minimalistinė kompozicija, jungianti sniego faktūrą ir\u00A0dangaus toną.'
-    },
+    logline: { en: '', lt: '' },
+    editorialNote: { en: '', lt: '' },
     stills: []
   },
   {
@@ -223,20 +202,16 @@ export const FILMS = [
     year: '2025',
     date: '2025',
     location: { en: 'Lithuania', lt: 'Lietuva' },
+    genre: { en: 'Visual Study', lt: 'Vaizdo studija' },
+    genreKey: 'visual-study',
     shotOn: 'iPhone 15',
     youtubeId: 'auGtquFMqBg',
     disciplines: ['cinematography', 'editing'],
     primaryRole: { en: 'Filming · Editing · Screenwriting', lt: 'Filmavimas · Montažas · Scenarijus' },
     roles: { en: ['Filming', 'Editing', 'Screenwriting'], lt: ['Filmavimas', 'Montažas', 'Scenarijus'] },
     poster: youtubeCover('auGtquFMqBg'),
-    logline: {
-      en: 'Vertical pine trunks, frost silence, and diffused woodland contrast.',
-      lt: 'Žiemos miško šviesos ir vertikalių faktūrų studija.'
-    },
-    editorialNote: {
-      en: 'Paced around wind stillness and organic texture inside dense winter forest.',
-      lt: 'Rami dinamika tarp medžių kamienų ir žiemos tylos.'
-    },
+    logline: { en: '', lt: '' },
+    editorialNote: { en: '', lt: '' },
     stills: []
   },
   {
@@ -245,21 +220,17 @@ export const FILMS = [
     title: 'The Village (Kaimas)',
     year: '2024',
     date: '2024',
-    location: { en: 'Rural Lithuania', lt: 'Lietuvos kaimas' },
+    location: { en: 'Lithuania', lt: 'Lietuva' },
+    genre: { en: 'Visual Study', lt: 'Vaizdo studija' },
+    genreKey: 'visual-study',
     shotOn: 'Samsung Galaxy A34',
     youtubeId: 'VIl8znMZYEA',
     disciplines: ['cinematography', 'audiovisual'],
     primaryRole: { en: 'Filming · Editing · Screenwriting', lt: 'Filmavimas · Montažas · Scenarijus' },
     roles: { en: ['Filming', 'Editing', 'Screenwriting'], lt: ['Filmavimas', 'Montažas', 'Scenarijus'] },
     poster: youtubeCover('VIl8znMZYEA'),
-    logline: {
-      en: 'Observational study of quiet countryside geometry and wooden vernacular craft.',
-      lt: 'Dokumentinio stiliaus Lietuvos kaimo aplinkos ir architektūros vaizdo studija.'
-    },
-    editorialNote: {
-      en: 'An observational visual portrait of rural stillness without narration.',
-      lt: 'Vizualinis pasakojimas apie kaimo kasdienybę be diktoriaus teksto.'
-    },
+    logline: { en: '', lt: '' },
+    editorialNote: { en: '', lt: '' },
     stills: []
   },
   {
@@ -269,20 +240,16 @@ export const FILMS = [
     year: '2024',
     date: '2024',
     location: { en: 'Lithuania', lt: 'Lietuva' },
+    genre: { en: 'Visual Study', lt: 'Vaizdo studija' },
+    genreKey: 'visual-study',
     shotOn: 'Samsung Galaxy A34',
     youtubeId: 'qbA6W_XckMI',
     disciplines: ['cinematography', 'editing'],
     primaryRole: { en: 'Filming · Editing · Screenwriting', lt: 'Filmavimas · Montažas · Scenarijus' },
     roles: { en: ['Filming', 'Editing', 'Screenwriting'], lt: ['Filmavimas', 'Montažas', 'Scenarijus'] },
     poster: youtubeCover('qbA6W_XckMI'),
-    logline: {
-      en: 'A compact rhythmic short visual piece centered on motion and perspective.',
-      lt: 'Trumpas dinamiškas vaizdo kūrinys apie judesį ir perspektyvą.'
-    },
-    editorialNote: {
-      en: 'Compact study experimenting with spatial transitions.',
-      lt: 'Trumpa montažo ir judesio perėjimų studija.'
-    },
+    logline: { en: '', lt: '' },
+    editorialNote: { en: '', lt: '' },
     stills: []
   },
   {
@@ -292,20 +259,16 @@ export const FILMS = [
     year: '2024',
     date: '2024',
     location: { en: 'Lithuania', lt: 'Lietuva' },
+    genre: { en: 'Visual Study', lt: 'Vaizdo studija' },
+    genreKey: 'visual-study',
     shotOn: 'Samsung Galaxy A34',
     youtubeId: 'ROSzuN4vsiE',
     disciplines: ['cinematography'],
     primaryRole: { en: 'Filming · Editing · Screenwriting', lt: 'Filmavimas · Montažas · Scenarijus' },
     roles: { en: ['Filming', 'Editing', 'Screenwriting'], lt: ['Filmavimas', 'Montažas', 'Scenarijus'] },
     poster: youtubeCover('ROSzuN4vsiE'),
-    logline: {
-      en: 'Color, foliage, and natural ambient motion study.',
-      lt: 'Natūralios gamtos šviesos ir spalvos vaizdo darbas.'
-    },
-    editorialNote: {
-      en: 'Captured purely with available daylight.',
-      lt: 'Filmuota tik natūralioje dienos šviesoje.'
-    },
+    logline: { en: '', lt: '' },
+    editorialNote: { en: '', lt: '' },
     stills: []
   },
   {
@@ -315,20 +278,16 @@ export const FILMS = [
     year: '2024',
     date: '2024',
     location: { en: 'Kaunas, LT', lt: 'Kaunas, LT' },
+    genre: { en: 'Visual Study', lt: 'Vaizdo studija' },
+    genreKey: 'visual-study',
     shotOn: 'Samsung Galaxy A34',
     youtubeId: 'buw2uCYHTfA',
     disciplines: ['cinematography', 'editing', 'audiovisual'],
     primaryRole: { en: 'Filming · Editing · Screenwriting', lt: 'Filmavimas · Montažas · Scenarijus' },
     roles: { en: ['Filming', 'Editing', 'Screenwriting'], lt: ['Filmavimas', 'Montažas', 'Scenarijus'] },
     poster: youtubeCover('buw2uCYHTfA'),
-    logline: {
-      en: 'Sharp interior thresholds, exit framing, and rhythmic architectural shadows.',
-      lt: 'Trumpas vizualinis darbas apie perėjimus, erdves ir šviesos ribas.'
-    },
-    editorialNote: {
-      en: 'Exploring graphic doorways and directional shadow contrast.',
-      lt: 'Tiriama grafinė architektūros geometrija ir šešėlių kontrastas.'
-    },
+    logline: { en: '', lt: '' },
+    editorialNote: { en: '', lt: '' },
     stills: []
   },
   {
@@ -338,43 +297,39 @@ export const FILMS = [
     year: '2024',
     date: '2024',
     location: { en: 'Cirkliškis, LT', lt: 'Cirkliškis, LT' },
+    genre: { en: 'Visual Study', lt: 'Vaizdo studija' },
+    genreKey: 'visual-study',
     shotOn: 'Samsung Galaxy A34',
     youtubeId: 'U9eYg2HCX08',
     disciplines: ['cinematography'],
     primaryRole: { en: 'Filming · Editing · Screenwriting', lt: 'Filmavimas · Montažas · Scenarijus' },
     roles: { en: ['Filming', 'Editing', 'Screenwriting'], lt: ['Filmavimas', 'Montažas', 'Scenarijus'] },
     poster: youtubeCover('U9eYg2HCX08'),
-    logline: {
-      en: 'Architectural and manor grounds study filmed at Cirkliškis.',
-      lt: 'Architektūrinė dvaro ir parko aplinkos studija Cirkliškyje.'
-    },
-    editorialNote: {
-      en: 'Foundational scouting and framing study preceding Frozen Time: What If.',
-      lt: 'Ankstyvoji vietovės šviesos studija, įkvėpusi būsimus darbus.'
-    },
+    logline: { en: '', lt: '' },
+    editorialNote: { en: '', lt: '' },
     stills: []
   },
   {
     index: '11',
     slug: 'ruduo-prie-gimnazijos-2024',
     title: 'Ruduo Prie Gimnazijos',
+    titleLocalized: {
+      en: 'Ruduo Prie Gimnazijos (Autumn at the Gymnasium)',
+      lt: 'Ruduo Prie Gimnazijos'
+    },
     year: '2024',
     date: '2024',
     location: { en: 'Kaunas, LT', lt: 'Kaunas, LT' },
+    genre: { en: 'Visual Study', lt: 'Vaizdo studija' },
+    genreKey: 'visual-study',
     shotOn: 'Samsung Galaxy A34',
     youtubeId: '779CwbrvWpA',
     disciplines: ['cinematography', 'editing'],
     primaryRole: { en: 'Filming · Editing · Screenwriting', lt: 'Filmavimas · Montažas · Scenarijus' },
     roles: { en: ['Filming', 'Editing', 'Screenwriting'], lt: ['Filmavimas', 'Montažas', 'Scenarijus'] },
     poster: youtubeCover('779CwbrvWpA'),
-    logline: {
-      en: 'Low autumn sun across gymnasium grounds and warm ochre foliage.',
-      lt: 'Rudens šviesos ir tylos studija prie Kauno gimnazijos.'
-    },
-    editorialNote: {
-      en: 'Compact seasonal reflection focused on warm natural highlights.',
-      lt: 'Trumpas sezono atspindys su šilta natūralia šviesa.'
-    },
+    logline: { en: '', lt: '' },
+    editorialNote: { en: '', lt: '' },
     stills: []
   }
 ];
@@ -420,8 +375,8 @@ export const CREATIVE_PROJECTS = [
       lt: '6-asis „Ąžuolyno“ tarptautinis mokinių kino festivalis (FEST 2026)'
     },
     meta: {
-      en: 'First Place, Junior Category · Poster · 2026',
-      lt: 'I vieta, jaunių kategorija · Plakatas · 2026'
+      en: '1st Place, Student Category · Poster · 2026',
+      lt: '1 vieta, studentų kategorija · Plakatas · 2026'
     },
     image: {
       mediaKey: 'frozen-time-poster',
@@ -460,18 +415,18 @@ export const DISCIPLINES = [
     label: { en: 'Film Directing', lt: 'Kino režisūra' },
     tag: { en: 'NARRATIVE · FICTION', lt: 'VAIDYBINIS · AUTORINIS' },
     summary: {
-      en: 'Visual narrative direction led by quiet pacing, natural light, and emotional subtext rather than heavy exposition.',
-      lt: 'Vizualinė kino režisūra, paremta tylos dinamika, natūralia šviesa ir\u00A0vidine emocija.'
+      en: 'Short narrative directing grounded in atmosphere, memory, and personal locations.',
+      lt: 'Trumpo metro vaidybinio kino režisūra, paremta atmosfera, prisiminimais ir asmeninėmis vietomis.'
     }
   },
   {
     code: '02',
     key: 'cinematography',
     label: { en: 'Cinematography (DOP)', lt: 'Kinematografija (DOP)' },
-    tag: { en: 'CAMERA · NATURAL LIGHT', lt: 'KAMERA · NATŪRALI ŠVIESA' },
+    tag: { en: 'PHONE · NATURAL LIGHT', lt: 'TELEFONAS · NATŪRALI ŠVIESA' },
     summary: {
-      en: 'Atmospheric composition, architectural symmetry, and available-light framing across narrative shorts and visual studies.',
-      lt: 'Atmosferinė kompozicija, architektūriniai kadrai ir\u00A0subtili natūralios šviesotamsos kontrolė.'
+      en: 'Filmed on a phone in natural light across Lithuania.',
+      lt: 'Filmuojama telefonu natūralioje šviesoje visoje Lietuvoje.'
     }
   },
   {
@@ -480,8 +435,8 @@ export const DISCIPLINES = [
     label: { en: 'Editing & Color', lt: 'Montažas ir\u00A0spalvų korekcija' },
     tag: { en: 'POST · RHYTHM', lt: 'POSTPRODUKCIJA · RITMAS' },
     summary: {
-      en: 'Measured narrative assembly, restrained tonal grading, and clean pacing connecting silence with spatial mood.',
-      lt: 'Tikslus montažo ritmas, santūri spalvų korekcija ir\u00A0vientisos nuotaikos formavimas.'
+      en: 'Editing and visual assembly shaped around quiet pacing and tonal mood.',
+      lt: 'Montažas ir vizualinis pasakojimas, paremtas ramiu ritmu bei spalvine nuotaika.'
     }
   },
   {
@@ -490,8 +445,8 @@ export const DISCIPLINES = [
     label: { en: 'Commercial Videography', lt: 'Komercinė videografija' },
     tag: { en: 'REGISTERED PRACTICE 2026–', lt: 'INDIVIDUALI VEIKLA 2026–' },
     summary: {
-      en: 'Official filming, cinematography, and editing commissions for cultural projects, brands, and portraits under registered independent practice in Lithuania.',
-      lt: 'Oficialios filmavimo, operatoriaus ir\u00A0montažo paslaugos pagal individualią veiklą kultūriniams bei komerciniams užsakymams.'
+      en: 'Filming, cinematography, and editing commissions in Lithuania under registered independent practice.',
+      lt: 'Filmavimo, operatoriaus ir\u00A0montažo užsakymai Lietuvoje pagal individualią veiklą.'
     }
   },
   {
@@ -500,8 +455,8 @@ export const DISCIPLINES = [
     label: { en: 'Still Photography', lt: 'Autorinė fotografija' },
     tag: { en: 'STILLS · PORTRAITURE', lt: 'FOTOGRAFIJA · PORTRETAI' },
     summary: {
-      en: 'Minimalist environmental portraiture, manor studies, and documentary stills curated at portfolio.dominikphotofficial.lt.',
-      lt: 'Minimalistiniai portretai, aplinkos studijos ir\u00A0kino užkulisiai svetainėje portfolio.dominikphotofficial.lt.'
+      en: 'Still photography and portraits presented at portfolio.dominikphotofficial.lt.',
+      lt: 'Autorinė fotografija ir\u00A0portretai svetainėje portfolio.dominikphotofficial.lt.'
     }
   },
   {
@@ -522,15 +477,60 @@ export const AWARDS_LEDGER = [
     work: 'Frozen Time: What If',
     slug: 'frozen-time-what-if',
     award: {
-      en: 'First place, junior category',
-      lt: 'I vieta, jaunių kategorija'
+      en: '1st Place, Student Category',
+      lt: '1 vieta, studentų kategorija'
     },
     festival: {
-      en: '6th Ąžuolynas International Student Film Festival (FEST 2026), Kaunas',
-      lt: '6-asis „Ąžuolyno“ tarptautinis mokinių kino festivalis (FEST 2026), Kaunas'
+      en: '6th Ąžuolynas International Student Film Festival (FEST 2026), Kaunas International Gymnasium',
+      lt: '6-asis „Ąžuolyno“ tarptautinis mokinių kino festivalis (FEST 2026), Kaunas International Gymnasium'
+    },
+    festivalUrl: CREATOR.festivalUrl
+  }
+];
+
+export const CREATIVE_TIMELINE = [
+  {
+    year: '2024',
+    title: {
+      en: 'First Short Videos — Samsung Galaxy A34',
+      lt: 'Pirmieji trumpi filmai — Samsung Galaxy A34'
+    },
+    detail: {
+      en: 'Began filming short videos about nature and places across Lithuania (The Village, Mikio Kelionė, Nature Video, EXIT, Cirkliškis, Ruduo Prie Gimnazijos).',
+      lt: 'Pradėjo kurti trumpus filmus apie gamtą ir vietas Lietuvoje („The Village“, „Mikio Kelionė“, „Nature Video“, „EXIT“, „Cirkliškis“, „Ruduo Prie Gimnazijos“).'
+    }
+  },
+  {
+    year: '2025',
+    title: {
+      en: 'Winter Series — iPhone 15',
+      lt: 'Serija „Winter“ — iPhone 15'
+    },
+    detail: {
+      en: 'Moved to an iPhone 15 and filmed the Winter series in Šventa, Cirkliškis, Kauno Marios, and Lithuanian forests.',
+      lt: 'Perėjo prie „iPhone 15“ ir nufilmavo seriją „Winter“ Šventoje, Cirkliškyje, prie Kauno marių ir Lietuvos miškuose.'
+    }
+  },
+  {
+    year: '2026',
+    title: {
+      en: 'Frozen Time: What If & FEST 2026',
+      lt: '„Frozen Time: What If“ ir FEST 2026'
+    },
+    detail: {
+      en: 'Released Frozen Time: What If (3 minutes, Short Drama) — awarded 1st Place, Student Category at 6th Ąžuolynas International Student Film Festival (FEST 2026), hosted by Kaunas International Gymnasium.',
+      lt: 'Pristatytas filmas „Frozen Time: What If“ (3 min., trumpametražė drama), pelnęs 1 vietą studentų kategorijoje 6-ajame „Ąžuolyno“ tarptautiniame mokinių kino festivalyje (FEST 2026).'
     }
   }
 ];
+
+export function filmDisplayTitle(film, lang = 'en') {
+  if (!film) return '';
+  if (lang === 'lt') {
+    return film.titleLocalized?.lt || film.titleLt || film.title;
+  }
+  return film.titleLocalized?.en || film.title;
+}
 
 function extractMediaKeyFromUrl(url) {
   const clean = String(url || '').trim();
@@ -607,33 +607,46 @@ export function normalizeCmsFilm(docData, fallbackIdx = 99) {
     ? (base?.date || '2026-01')
     : rawDate;
 
-  const rawAwardEn = String(docData.awardEn || '').trim();
-  const rawAwardLt = String(docData.awardLt || '').trim();
-  const upgradeAwardEn = (raw) => {
-    if (!raw || /student category|ktg/i.test(raw)) return base?.award?.en || raw;
-    return raw;
-  };
-  const upgradeAwardLt = (raw) => {
-    if (!raw || /studentų|ktg/i.test(raw)) return base?.award?.lt || raw;
-    return raw;
-  };
+  const rawAwardEn = String(docData.awardEn || base?.award?.en || '').trim();
+  const rawAwardLt = String(docData.awardLt || base?.award?.lt || '').trim();
+
+  const titleEn = String(docData.title).trim();
+  const titleLt = String(docData.titleLt || base?.titleLocalized?.lt || titleEn).trim();
+  const runtimeEn = String(docData.runtimeEn || base?.runtime?.en || '').trim();
+  const runtimeLt = String(docData.runtimeLt || base?.runtime?.lt || runtimeEn).trim();
+  const genreEn = String(docData.genreEn || base?.genre?.en || '').trim();
+  const genreLt = String(docData.genreLt || base?.genre?.lt || genreEn).trim();
+
+  const genreKey = /drama/i.test(genreEn)
+    ? 'short-drama'
+    : (base?.genreKey || 'visual-study');
 
   return {
     ...(base || {}),
     index: String(docData.index || base?.index || String(fallbackIdx).padStart(2, '0')).trim(),
     slug,
     aliases: base?.aliases || [],
-    title: String(docData.title).trim(),
+    title: titleEn,
+    titleLt,
+    titleLocalized: {
+      en: base?.titleLocalized?.en || titleEn,
+      lt: titleLt
+    },
     year: String(docData.year || base?.year || '2026').trim(),
     date: normalizedDate,
     location: {
       en: String(docData.locationEn || base?.location?.en || 'Lithuania').trim(),
       lt: String(docData.locationLt || base?.location?.lt || 'Lietuva').trim()
     },
+    runtime: (runtimeEn || runtimeLt) ? { en: runtimeEn || runtimeLt, lt: runtimeLt || runtimeEn } : undefined,
+    genre: (genreEn || genreLt) ? { en: genreEn || genreLt, lt: genreLt || genreEn } : undefined,
+    genreKey,
     shotOn: shotOn || undefined,
+    shotOnNote: base?.shotOnNote || undefined,
     youtubeId: ytId,
     vimeoId: docData.vimeoId ? String(docData.vimeoId).trim() : (base?.vimeoId || ''),
     imdbId: docData.imdbId ? String(docData.imdbId).trim() : (base?.imdbId || ''),
+    festivalUrl: String(docData.festivalUrl || base?.festivalUrl || '').trim() || undefined,
     music: docData.music ? String(docData.music).trim() : (base?.music || ''),
     disciplines,
     primaryRole: { en: roleEn, lt: roleLt },
@@ -641,10 +654,10 @@ export function normalizeCmsFilm(docData, fallbackIdx = 99) {
       en: roleEn.split(/[·,/]/).map((s) => s.trim()).filter(Boolean),
       lt: roleLt.split(/[·,/]/).map((s) => s.trim()).filter(Boolean)
     },
-    award: (rawAwardEn || rawAwardLt || base?.award)
+    award: (rawAwardEn || rawAwardLt)
       ? {
-          en: upgradeAwardEn(rawAwardEn) || upgradeAwardLt(rawAwardLt),
-          lt: upgradeAwardLt(rawAwardLt) || upgradeAwardEn(rawAwardEn)
+          en: rawAwardEn || rawAwardLt,
+          lt: rawAwardLt || rawAwardEn
         }
       : undefined,
     story: (storyEn || storyLt)
@@ -665,12 +678,12 @@ export function normalizeCmsFilm(docData, fallbackIdx = 99) {
       fallback: posterFallback
     },
     logline: {
-      en: String(docData.loglineEn || base?.logline?.en || '').trim(),
-      lt: String(docData.loglineLt || base?.logline?.lt || docData.loglineEn || '').trim()
+      en: String(docData.loglineEn || '').trim(),
+      lt: String(docData.loglineLt || docData.loglineEn || '').trim()
     },
     editorialNote: {
-      en: String(docData.noteEn || base?.editorialNote?.en || docData.loglineEn || '').trim(),
-      lt: String(docData.noteLt || base?.editorialNote?.lt || docData.loglineLt || '').trim()
+      en: String(docData.noteEn || '').trim(),
+      lt: String(docData.noteLt || docData.noteEn || '').trim()
     },
     stills: normalizedStills,
     featuredOnHome: typeof docData.featuredOnHome === 'boolean'

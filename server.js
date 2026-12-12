@@ -190,10 +190,13 @@ async function getLiveCmsState() {
     const controller = new AbortController();
     const timer = setTimeout(() => controller.abort(), 1800);
 
-    const [filmResult, projectResult, aboutRes] = await Promise.all([
+    const [filmResult, projectResult, aboutRes, brandRes, contactsRes, awardsRes] = await Promise.all([
       queryPublishedCollection(base, 'films', controller.signal, 100),
       queryPublishedCollection(base, 'projects', controller.signal, 50),
-      fetch(`${base}/siteContent/about`, { signal: controller.signal })
+      fetch(`${base}/siteContent/about`, { signal: controller.signal }),
+      fetch(`${base}/siteContent/brand`, { signal: controller.signal }),
+      fetch(`${base}/siteContent/contacts`, { signal: controller.signal }),
+      fetch(`${base}/siteContent/awards`, { signal: controller.signal })
     ]);
     clearTimeout(timer);
 
@@ -211,13 +214,21 @@ async function getLiveCmsState() {
       syncMeta.source = 'firestore';
     }
 
-    if (aboutRes.ok) {
-      const pJson = await aboutRes.json();
-      const decoded = decodeFirestoreDoc(pJson);
-      if (decoded) {
-        profile = decoded;
-        syncMeta.source = 'firestore';
+    const mergedProfile = {};
+    let hasSiteContent = false;
+    for (const resp of [aboutRes, brandRes, contactsRes, awardsRes]) {
+      if (resp.ok) {
+        const docJson = await resp.json();
+        const decoded = decodeFirestoreDoc(docJson);
+        if (decoded && typeof decoded === 'object') {
+          Object.assign(mergedProfile, decoded);
+          hasSiteContent = true;
+        }
       }
+    }
+    if (hasSiteContent) {
+      profile = mergedProfile;
+      syncMeta.source = 'firestore';
     }
   } catch (err) {
     syncMeta.error = err?.message || 'Firestore REST timeout or network failure';
@@ -572,7 +583,7 @@ app.get('/sitemap.xml', async (req, res) => {
       { loc: enUrl, lang: 'en' },
       { loc: ltUrl, lang: 'lt' }
     ].forEach(({ loc, lang }) => {
-      const desc = film.logline?.[lang] || film.logline?.en || film.title;
+      const desc = film.logline?.[lang] || film.story?.[lang] || `${film.title} (${film.year}) — ${film.primaryRole?.[lang] || 'Short film'} by Dominik Šuškevič`;
       const videoTag = film.youtubeId
         ? `\n    <video:video>
       <video:thumbnail_loc>${escapeXml(thumb)}</video:thumbnail_loc>
@@ -616,11 +627,11 @@ app.get(['/lt', '/lt/', '/lt/index.html'], async (req, res) => {
 
 app.get(['/en/filmography', '/en/filmography/'], async (req, res) => {
   const { films, profile } = await getLiveCmsState();
-  res.type('html').send(renderFilmographyPage('en', String(req.query.role || 'all'), films, profile, String(req.query.year || 'all')));
+  res.type('html').send(renderFilmographyPage('en', String(req.query.role || 'all'), films, profile, String(req.query.year || 'all'), String(req.query.genre || 'all')));
 });
 app.get(['/lt/filmografija', '/lt/filmografija/'], async (req, res) => {
   const { films, profile } = await getLiveCmsState();
-  res.type('html').send(renderFilmographyPage('lt', String(req.query.role || 'all'), films, profile, String(req.query.year || 'all')));
+  res.type('html').send(renderFilmographyPage('lt', String(req.query.role || 'all'), films, profile, String(req.query.year || 'all'), String(req.query.genre || 'all')));
 });
 
 app.get('/en/filmography/:slug', async (req, res) => {

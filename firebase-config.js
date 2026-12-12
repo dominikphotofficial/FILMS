@@ -1,5 +1,6 @@
 // ==========================================================================
 // DP FILMS — Firebase Configuration & Central Data Store
+// Single Production Project: dominikphotofficial-films ((default) database)
 // ==========================================================================
 
 export const firebaseConfig = {
@@ -16,15 +17,25 @@ export const firebaseConfig = {
 export const FIRESTORE_COLLECTION = "submissions";
 export const STORAGE_FOLDER = "submissions";
 export const CMS_STILLS_FOLDER = "cms_stills";
+export const CMS_BRAND_FOLDER = "cms_brand";
+export const SITE_CONTENT_DOCS = ["about", "brand", "contacts", "awards"];
 export const ADMIN_EMAIL = "dominikphotofficial.lt@gmail.com";
-export const ADMIN_WORKSPACE_DOMAIN = "dominikphotofficial.lt";
+// Optional hard UID pin; once pinned in Firestore (/adminConfig/owner), both Firestore Rules and Admin UI verify UID match.
+export const PINNED_OWNER_UID = "";
 export const NOTIFICATION_EMAIL = "info@dominikphotofficial.lt";
 export const TRIGGER_EMAIL_FROM = "DP FILMS <films@dominikphotofficial.lt>";
 
 export function isAuthorizedAdminEmail(email) {
   const clean = String(email || "").trim().toLowerCase();
   if (!clean) return false;
-  return clean === ADMIN_EMAIL.toLowerCase() || clean.endsWith(`@${ADMIN_WORKSPACE_DOMAIN}`);
+  return clean === ADMIN_EMAIL.toLowerCase();
+}
+
+export function isAuthorizedAdminUser(user) {
+  if (!user || !user.emailVerified) return false;
+  if (!isAuthorizedAdminEmail(user.email)) return false;
+  if (PINNED_OWNER_UID && user.uid !== PINNED_OWNER_UID) return false;
+  return true;
 }
 
 export const OperationType = {

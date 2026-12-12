@@ -7,7 +7,6 @@
   <meta name="description" content="Protected CMS, submission inbox, mail queue inspector, and live Firebase diagnostics portal for DP FILMS.">
   <meta name="robots" content="noindex, nofollow">
   <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" type="image/svg+xml" href="/assets/dp-films-logo.svg">
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
   <link rel="stylesheet" href="/style.css">
@@ -44,10 +43,11 @@
     <div class="container">
       <!-- Google OAuth Gate -->
       <section id="admin-auth-gate" class="container-narrow card-surface" style="margin-block: 48px; text-align: center;">
-        <span class="feature-kicker">Protected Google OAuth Gate</span>
+        <img src="/assets/dp-films-logo.png" alt="DP FILMS" width="56" height="56" style="display:block; margin: 0 auto 14px; width:56px; height:56px; object-fit:contain; background:#FFFFFF; border:1px solid var(--line-light); padding:4px;">
+        <span class="feature-kicker">Single-Owner Google Auth Gate</span>
         <h1 class="t-h2" style="margin: 12px 0 14px;">DP FILMS CMS</h1>
         <p id="auth-gate-message" style="max-width: 54ch; margin: 0 auto 20px;">
-          Verifying administrator session. Access is restricted to verified <strong>@dominikphotofficial.lt</strong> Google Workspace accounts and the studio owner account.
+          Verifying administrator session. Access is strictly locked to the verified owner account (<strong>dominikphotofficial.lt@gmail.com</strong>) and pinned UID.
         </p>
         <div id="auth-gate-env" class="notice-box t-mono" style="max-width: 58ch; margin: 0 auto 20px; text-align: left; font-size: 0.74rem;">
           Checking runtime project configuration...
@@ -68,6 +68,8 @@
           </div>
           <div style="display: flex; align-items: center; gap: 10px; flex-wrap: wrap;">
             <span id="admin-user-email" class="t-mono" style="color: var(--accent);"></span>
+            <span id="admin-lock-badge" class="diag-badge">UID: Checking</span>
+            <button type="button" id="btn-lock-owner-uid" class="btn-secondary btn-sm">Lock Access to My UID</button>
             <button type="button" id="btn-refresh-all" class="btn-secondary btn-sm">Refresh Data</button>
             <a href="/en/contact?diag=1" target="_blank" rel="noopener noreferrer" class="btn-secondary btn-sm">Test Contact Form</a>
             <a href="/en" target="_blank" rel="noopener noreferrer" class="btn-secondary btn-sm">View Live Site</a>
@@ -184,12 +186,12 @@
           </div>
         </div>
 
-        <!-- 3. EDITORIAL PROFILE, ABOUT & COLLABORATORS -->
+        <!-- 3. EDITORIAL PROFILE, BRAND, CONTACTS, AWARDS & COLLABORATORS -->
         <div id="view-editorial" style="display: none;">
-          <div class="two-col-split">
+          <div class="two-col-split" style="margin-bottom: 24px;">
             <div class="card-surface">
               <span class="feature-kicker">Firestore · siteContent/about</span>
-              <h2 class="t-h3" style="margin: 6px 0 18px;">Editorial Profile &amp; About</h2>
+              <h2 class="t-h3" style="margin: 6px 0 18px;">Editorial Profile, About &amp; Timeline</h2>
               <form id="admin-profile-form" class="form-stack">
                 <div class="form-grid-2">
                   <div>
@@ -231,13 +233,23 @@
                     <input type="text" id="prof-hero-lt" class="form-input" value="Erdvė. Šviesa. Emocija." maxlength="160">
                   </div>
                 </div>
-                <div>
-                  <label class="form-label" for="prof-quote-en">Newsreader Italic Quote (EN)</label>
-                  <textarea id="prof-quote-en" class="form-input" rows="2" maxlength="600">“What matters is not what you see, but what you feel when time stops.”</textarea>
+                <div class="form-grid-2">
+                  <div>
+                    <label class="form-label" for="prof-hero-sub-en">Hero Substatement (EN)</label>
+                    <textarea id="prof-hero-sub-en" class="form-input" rows="2" maxlength="500"></textarea>
+                  </div>
+                  <div>
+                    <label class="form-label" for="prof-hero-sub-lt">Hero Substatement (LT)</label>
+                    <textarea id="prof-hero-sub-lt" class="form-input" rows="2" maxlength="500"></textarea>
+                  </div>
                 </div>
                 <div>
-                  <label class="form-label" for="prof-quote-lt">Newsreader Italic Quote (LT)</label>
-                  <textarea id="prof-quote-lt" class="form-input" rows="2" maxlength="600">„Svarbiausia ne tai, ką matai, o tai, ką jauti, kai laikas sustoja.“</textarea>
+                  <label class="form-label" for="prof-quote-en">Verified Director Quote (EN — leave blank to omit)</label>
+                  <textarea id="prof-quote-en" class="form-input" rows="2" maxlength="600" placeholder="Optional verified quote only"></textarea>
+                </div>
+                <div>
+                  <label class="form-label" for="prof-quote-lt">Verified Director Quote (LT — leave blank to omit)</label>
+                  <textarea id="prof-quote-lt" class="form-input" rows="2" maxlength="600" placeholder="Optional verified quote only"></textarea>
                 </div>
                 <div>
                   <label class="form-label" for="prof-bio-en">Creator Bio (EN)</label>
@@ -247,6 +259,13 @@
                   <label class="form-label" for="prof-bio-lt">Creator Bio (LT)</label>
                   <textarea id="prof-bio-lt" class="form-input" rows="3" maxlength="2000"></textarea>
                 </div>
+                <div>
+                  <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+                    <span class="form-label" style="margin:0;">Creative Timeline Milestones (EN / LT)</span>
+                    <button type="button" id="btn-add-timeline-row" class="btn-secondary btn-sm">Add Milestone</button>
+                  </div>
+                  <div id="prof-timeline-rows" class="cms-stills-list"></div>
+                </div>
                 <div style="display: flex; align-items: center; gap: 14px; flex-wrap:wrap;">
                   <button type="submit" id="btn-save-profile" class="btn-primary btn-sm">Save Editorial Content</button>
                   <span id="prof-status" class="t-mono" style="color: var(--accent);"></span>
@@ -254,37 +273,122 @@
               </form>
             </div>
 
-            <div class="card-surface">
-              <span class="feature-kicker">Admin-Only Directory · team</span>
-              <h2 class="t-h3" style="margin: 6px 0 18px;">Production Collaborators</h2>
-              <form id="form-add-collaborator" class="form-stack" style="margin-bottom: 20px;">
-                <div class="form-grid-2">
-                  <input type="text" id="collab-name" class="form-input" placeholder="Full Name" maxlength="120" required>
-                  <input type="email" id="collab-email" class="form-input" placeholder="Email Address" maxlength="180" required>
-                </div>
-                <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-                  <select id="collab-role" class="form-input" style="flex: 1;">
-                    <option value="Screenwriter">Screenwriter</option>
-                    <option value="Actor">Actor / Performer</option>
-                    <option value="Co-Director">Co-Director</option>
-                    <option value="Sound Designer">Sound Designer</option>
-                    <option value="Crew / Producer">Crew / Producer</option>
-                  </select>
-                  <button type="submit" class="btn-primary btn-sm">Add Member</button>
-                </div>
-              </form>
-              <div class="table-scroll-wrap">
-                <table class="admin-table">
-                  <thead>
-                    <tr>
-                      <th>Name &amp; Email</th>
-                      <th>Role</th>
-                      <th>Action</th>
-                    </tr>
-                  </thead>
-                  <tbody id="team-tbody"></tbody>
-                </table>
+            <div class="form-stack" style="gap: 24px;">
+              <div class="card-surface">
+                <span class="feature-kicker">Firestore · siteContent/brand</span>
+                <h2 class="t-h3" style="margin: 6px 0 14px;">Official Brand Logo</h2>
+                <form id="admin-brand-form" class="form-stack">
+                  <div>
+                    <label class="form-label" for="brand-logo-url">Logo URL (/assets/dp-films-logo.png or Storage)</label>
+                    <div class="cms-upload-row">
+                      <img id="brand-logo-preview" class="cms-inline-thumb" src="/assets/dp-films-logo.png" alt="Logo preview" style="width:48px; height:48px; object-fit:contain; background:#FFFFFF; padding:3px;">
+                      <input type="text" id="brand-logo-url" class="form-input" value="/assets/dp-films-logo.png" maxlength="2000" required>
+                      <input type="file" id="brand-logo-file" accept="image/png,image/jpeg,image/webp,image/x-icon" style="display:none;">
+                      <button type="button" id="btn-upload-brand-logo" class="btn-secondary btn-sm">Upload PNG</button>
+                    </div>
+                    <span id="brand-logo-upload-status" class="t-mono" style="display:block; margin-top:6px; color:var(--accent);"></span>
+                  </div>
+                  <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+                    <button type="submit" id="btn-save-brand" class="btn-primary btn-sm">Save Brand Logo</button>
+                    <span id="brand-save-status" class="t-mono" style="color:var(--accent);"></span>
+                  </div>
+                </form>
               </div>
+
+              <div class="card-surface">
+                <span class="feature-kicker">Firestore · siteContent/contacts</span>
+                <h2 class="t-h3" style="margin: 6px 0 14px;">Contacts &amp; External Links</h2>
+                <form id="admin-contacts-form" class="form-stack">
+                  <div>
+                    <label class="form-label" for="cont-email">Public Contact Email *</label>
+                    <input type="email" id="cont-email" class="form-input" value="info@dominikphotofficial.lt" maxlength="160" required>
+                  </div>
+                  <div class="form-grid-2">
+                    <div>
+                      <label class="form-label" for="cont-ig-handle">Instagram Handle</label>
+                      <input type="text" id="cont-ig-handle" class="form-input" value="@dominikphotofficial" maxlength="80">
+                    </div>
+                    <div>
+                      <label class="form-label" for="cont-ig-url">Instagram URL</label>
+                      <input type="url" id="cont-ig-url" class="form-input" value="https://www.instagram.com/dominikphotofficial" maxlength="300">
+                    </div>
+                  </div>
+                  <div class="form-grid-2">
+                    <div>
+                      <label class="form-label" for="cont-tg-handle">Telegram Handle</label>
+                      <input type="text" id="cont-tg-handle" class="form-input" value="@dominikphotofficial" maxlength="80">
+                    </div>
+                    <div>
+                      <label class="form-label" for="cont-tg-url">Telegram URL</label>
+                      <input type="url" id="cont-tg-url" class="form-input" value="https://t.me/dominikphotofficial" maxlength="300">
+                    </div>
+                  </div>
+                  <div class="form-grid-2">
+                    <div>
+                      <label class="form-label" for="cont-photo-url">Photography Portfolio URL</label>
+                      <input type="url" id="cont-photo-url" class="form-input" value="https://portfolio.dominikphotofficial.lt" maxlength="300">
+                    </div>
+                    <div>
+                      <label class="form-label" for="cont-imdb-url">IMDb Link</label>
+                      <input type="url" id="cont-imdb-url" class="form-input" value="https://www.imdb.com/title/tt42315532/?ref_=ext_shr_lnk" maxlength="300">
+                    </div>
+                  </div>
+                  <div>
+                    <label class="form-label" for="cont-festival-url">Primary Festival URL</label>
+                    <input type="url" id="cont-festival-url" class="form-input" value="https://www.azuolynasfilmfestival.lt/en/azuolynas-fest-2026.html" maxlength="300">
+                  </div>
+                  <div style="display:flex; align-items:center; gap:12px; flex-wrap:wrap;">
+                    <button type="submit" id="btn-save-contacts" class="btn-primary btn-sm">Save Contacts</button>
+                    <span id="contacts-save-status" class="t-mono" style="color:var(--accent);"></span>
+                  </div>
+                </form>
+              </div>
+
+              <div class="card-surface">
+                <span class="feature-kicker">Firestore · siteContent/awards</span>
+                <h2 class="t-h3" style="margin: 6px 0 14px;">Awards Ledger</h2>
+                <form id="admin-awards-form" class="form-stack">
+                  <div id="awards-ledger-rows" class="cms-stills-list"></div>
+                  <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+                    <button type="button" id="btn-add-award-row" class="btn-secondary btn-sm">Add Award Row</button>
+                    <button type="submit" id="btn-save-awards" class="btn-primary btn-sm">Save Awards Ledger</button>
+                    <span id="awards-save-status" class="t-mono" style="color:var(--accent);"></span>
+                  </div>
+                </form>
+              </div>
+            </div>
+          </div>
+
+          <div class="card-surface">
+            <span class="feature-kicker">Admin-Only Directory · team</span>
+            <h2 class="t-h3" style="margin: 6px 0 18px;">Production Collaborators</h2>
+            <form id="form-add-collaborator" class="form-stack" style="margin-bottom: 20px;">
+              <div class="form-grid-2">
+                <input type="text" id="collab-name" class="form-input" placeholder="Full Name" maxlength="120" required>
+                <input type="email" id="collab-email" class="form-input" placeholder="Email Address" maxlength="180" required>
+              </div>
+              <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                <select id="collab-role" class="form-input" style="flex: 1;">
+                  <option value="Screenwriter">Screenwriter</option>
+                  <option value="Actor">Actor / Performer</option>
+                  <option value="Co-Director">Co-Director</option>
+                  <option value="Sound Designer">Sound Designer</option>
+                  <option value="Crew / Producer">Crew / Producer</option>
+                </select>
+                <button type="submit" class="btn-primary btn-sm">Add Member</button>
+              </div>
+            </form>
+            <div class="table-scroll-wrap">
+              <table class="admin-table">
+                <thead>
+                  <tr>
+                    <th>Name &amp; Email</th>
+                    <th>Role</th>
+                    <th>Action</th>
+                  </tr>
+                </thead>
+                <tbody id="team-tbody"></tbody>
+              </table>
             </div>
           </div>
         </div>
@@ -577,18 +681,23 @@
 
         <div class="form-grid-2">
           <div>
-            <label class="form-label" for="film-title">Film Title *</label>
+            <label class="form-label" for="film-title">Film Title (EN) *</label>
             <input type="text" id="film-title" class="form-input" maxlength="160" required>
           </div>
-          <div class="form-grid-2">
-            <div>
-              <label class="form-label" for="film-year">Year *</label>
-              <input type="text" id="film-year" class="form-input" placeholder="2026" maxlength="20" required>
-            </div>
-            <div>
-              <label class="form-label" for="film-date">Release Date</label>
-              <input type="text" id="film-date" class="form-input" placeholder="2026.04.30" maxlength="30">
-            </div>
+          <div>
+            <label class="form-label" for="film-title-lt">Film Title (LT)</label>
+            <input type="text" id="film-title-lt" class="form-input" placeholder="Optional Lithuanian display title" maxlength="160">
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div>
+            <label class="form-label" for="film-year">Year *</label>
+            <input type="text" id="film-year" class="form-input" placeholder="2026" maxlength="20" required>
+          </div>
+          <div>
+            <label class="form-label" for="film-date">Release Date</label>
+            <input type="text" id="film-date" class="form-input" placeholder="2026.04.30" maxlength="30">
           </div>
         </div>
 
@@ -600,6 +709,28 @@
           <div>
             <label class="form-label" for="film-role-lt">Primary Role (LT) *</label>
             <input type="text" id="film-role-lt" class="form-input" placeholder="Režisierius · Operatorius" maxlength="160" required>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div>
+            <label class="form-label" for="film-runtime-en">Runtime (EN)</label>
+            <input type="text" id="film-runtime-en" class="form-input" placeholder="3 minutes" maxlength="60">
+          </div>
+          <div>
+            <label class="form-label" for="film-runtime-lt">Runtime (LT)</label>
+            <input type="text" id="film-runtime-lt" class="form-input" placeholder="3 min." maxlength="60">
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div>
+            <label class="form-label" for="film-genre-en">Genre (EN)</label>
+            <input type="text" id="film-genre-en" class="form-input" placeholder="Short Drama / Visual Study" maxlength="80">
+          </div>
+          <div>
+            <label class="form-label" for="film-genre-lt">Genre (LT)</label>
+            <input type="text" id="film-genre-lt" class="form-input" placeholder="Trumpametražė drama / Vaizdo studija" maxlength="80">
           </div>
         </div>
 
@@ -632,13 +763,19 @@
           </div>
           <div>
             <label class="form-label" for="film-music">Music / Sound Credit</label>
-            <input type="text" id="film-music" class="form-input" maxlength="160">
+            <input type="text" id="film-music" class="form-input" placeholder="Track — Artist" maxlength="160">
           </div>
         </div>
 
-        <div>
-          <label class="form-label" for="film-shot-on">Shot On</label>
-          <input type="text" id="film-shot-on" class="form-input" placeholder="iPhone 15 / Samsung Galaxy A34" maxlength="120">
+        <div class="form-grid-2">
+          <div>
+            <label class="form-label" for="film-shot-on">Shot On</label>
+            <input type="text" id="film-shot-on" class="form-input" placeholder="iPhone 15 / Samsung Galaxy A34" maxlength="120">
+          </div>
+          <div>
+            <label class="form-label" for="film-festival-url">Festival Page URL</label>
+            <input type="url" id="film-festival-url" class="form-input" placeholder="https://www.azuolynasfilmfestival.lt/..." maxlength="500">
+          </div>
         </div>
 
         <div class="form-grid-2">
@@ -949,8 +1086,11 @@
   <footer class="footer-minimal">
     <div class="container">
       <div class="footer-min-bottom">
-        <div>&copy; 2026 Dominik Šuškevič · DP FILMS CMS</div>
-        <div>Google Workspace OAuth Protected · @dominikphotofficial.lt</div>
+        <div style="display:flex; align-items:center; gap:10px;">
+          <img src="/assets/dp-films-logo.png" alt="DP FILMS" width="24" height="24" style="width:24px; height:24px; object-fit:contain; background:#FFFFFF; padding:2px; border:1px solid var(--line-light);">
+          <span>&copy; 2026 Dominik Šuškevič · DP FILMS CMS</span>
+        </div>
+        <div>Single-Owner Google Auth &amp; UID Pin · dominikphotofficial.lt@gmail.com</div>
       </div>
     </div>
   </footer>
@@ -996,15 +1136,24 @@
       FIRESTORE_COLLECTION,
       STORAGE_FOLDER,
       CMS_STILLS_FOLDER,
+      CMS_BRAND_FOLDER,
+      SITE_CONTENT_DOCS,
       ADMIN_EMAIL,
       NOTIFICATION_EMAIL,
       TRIGGER_EMAIL_FROM,
       isAuthorizedAdminEmail,
+      isAuthorizedAdminUser,
       OperationType,
       handleFirestoreError
     } from './firebase-config.js';
-    import { FILMS, CREATIVE_PROJECTS, SELECTED_SLUGS } from './catalog.js';
-    import { defaultMailTemplates, renderHandlebars } from './mail-templates.js';
+    import { FILMS, CREATIVE_PROJECTS, SELECTED_SLUGS, AWARDS_LEDGER, CREATIVE_TIMELINE, CREATOR } from './catalog.js';
+    import {
+      defaultMailTemplates,
+      renderHandlebars,
+      wrapBrandedEmailHtml,
+      buildAdminNotificationMail,
+      EMAIL_LOGO_URL
+    } from './mail-templates.js';
 
     const dbId = firebaseConfig.firestoreDatabaseId && firebaseConfig.firestoreDatabaseId !== '(default)'
       ? firebaseConfig.firestoreDatabaseId
@@ -1080,6 +1229,7 @@
     let lastDiagTestIds = { subId: null, mailId: null, storagePath: null };
     let rulesBundleCache = null;
     let isStaticHostMode = false;
+    let ownerUidLock = null;
 
     const FALLBACK_FIRESTORE_RULES = `rules_version = '2';
 service cloud.firestore {
@@ -1109,15 +1259,16 @@ service cloud.firestore {
       return request.auth != null;
     }
 
-    // Strict Google OAuth Admin Gate:
-    // Requires verified email matching owner account or @dominikphotofficial.lt Google Workspace domain.
+    // Strict Single-Owner Admin Gate:
+    // Removes domain wildcards; enforces verified owner email AND optional pinned UID (/adminConfig/owner).
     function isAdmin() {
       return isSignedIn()
           && request.auth.token.email_verified == true
           && request.auth.token.email is string
+          && request.auth.token.email == 'dominikphotofficial.lt@gmail.com'
           && (
-            request.auth.token.email == 'dominikphotofficial.lt@gmail.com'
-            || request.auth.token.email.matches('^[^@]+@dominikphotofficial\\\\.lt$')
+            !exists(/databases/$(database)/documents/adminConfig/owner)
+            || get(/databases/$(database)/documents/adminConfig/owner).data.uid == request.auth.uid
           );
     }
 
@@ -1169,15 +1320,26 @@ service cloud.firestore {
           && (!('notes' in data) || (data.notes is string && data.notes.size() <= 5000));
     }
 
+    function isValidMailMessagePayload(msg) {
+      return msg is map
+          && msg.keys().hasAll(['subject', 'text', 'html'])
+          && msg.keys().hasOnly(['subject', 'text', 'html'])
+          && msg.subject is string && msg.subject.size() > 0 && msg.subject.size() <= 250
+          && msg.text is string && msg.text.size() > 0 && msg.text.size() <= 15000
+          && msg.html is string && msg.html.size() > 0 && msg.html.size() <= 40000;
+    }
+
+    // Public Mail Rule 1: Admin notification for an atomically created submission
     function isValidPublicAdminNotification(data) {
       return data.keys().hasAll(['to', 'message', 'submissionId', 'applicantName', 'applicantContact', 'applicantMessage'])
           && data.keys().hasOnly([
-            'from', 'to', 'replyTo', 'submissionId',
+            'from', 'to', 'replyTo', 'notificationKind', 'submissionId',
             'applicantName', 'applicantCountry', 'applicantRole', 'proposalType',
             'applicantContactType', 'applicantHandle', 'applicantContact', 'applicantMessage',
             'fileName', 'storagePath', 'lang', 'message', 'createdAt'
           ])
           && !('template' in data)
+          && (!('notificationKind' in data) || data.notificationKind == 'admin_alert')
           && data.to is list
           && data.to.size() == 1
           && data.to[0] == 'info@dominikphotofficial.lt'
@@ -1203,21 +1365,58 @@ service cloud.firestore {
           && (!('fileName' in data) || data.fileName == null || (data.fileName is string && data.fileName.size() <= 255))
           && (!('storagePath' in data) || data.storagePath == null || (data.storagePath is string && data.storagePath.size() <= 500))
           && (!('lang' in data) || data.lang in ['en', 'lt'])
-          && data.message is map
-          && data.message.keys().hasAll(['subject', 'text', 'html'])
-          && data.message.keys().hasOnly(['subject', 'text', 'html'])
-          && data.message.subject is string && data.message.subject.size() > 0 && data.message.subject.size() <= 250
-          && data.message.text is string && data.message.text.size() > 0 && data.message.text.size() <= 15000
-          && data.message.html is string && data.message.html.size() > 0 && data.message.html.size() <= 30000
+          && isValidMailMessagePayload(data.message)
           && (!('createdAt' in data) || data.createdAt == request.time);
+    }
+
+    // Public Mail Rule 2: Auto-confirmation ONLY to the verified handle inside the atomically created submission when contactType == 'Email'
+    function isValidPublicVisitorConfirmation(data) {
+      return data.keys().hasAll(['to', 'from', 'replyTo', 'notificationKind', 'submissionId', 'applicantName', 'message'])
+          && data.keys().hasOnly([
+            'from', 'to', 'replyTo', 'notificationKind', 'submissionId',
+            'applicantName', 'proposalType', 'lang', 'message', 'createdAt'
+          ])
+          && !('template' in data)
+          && data.notificationKind == 'visitor_confirmation'
+          && data.from == 'DP FILMS <films@dominikphotofficial.lt>'
+          && data.replyTo == 'info@dominikphotofficial.lt'
+          && isValidId(data.submissionId)
+          && existsAfter(/databases/$(database)/documents/submissions/$(data.submissionId))
+          && getAfter(/databases/$(database)/documents/submissions/$(data.submissionId)).data.contactType == 'Email'
+          && data.to is list
+          && data.to.size() == 1
+          && data.to[0] is string
+          && data.to[0] == getAfter(/databases/$(database)/documents/submissions/$(data.submissionId)).data.handle
+          && data.applicantName is string && data.applicantName.size() > 0 && data.applicantName.size() <= 120
+          && (!('proposalType' in data) || (data.proposalType is string && data.proposalType.size() <= 80))
+          && (!('lang' in data) || data.lang in ['en', 'lt'])
+          && isValidMailMessagePayload(data.message)
+          && (!('createdAt' in data) || data.createdAt == request.time);
+    }
+
+    function isValidAdminMailCreate(data) {
+      return data.keys().hasAll(['to', 'message'])
+          && data.keys().hasOnly([
+            'from', 'to', 'replyTo', 'notificationKind', 'submissionId',
+            'applicantName', 'lang', 'message', 'createdAt', 'status'
+          ])
+          && !('template' in data)
+          && data.to is list && data.to.size() >= 1 && data.to.size() <= 5
+          && data.to[0] is string && data.to[0].size() >= 3 && data.to[0].size() <= 200
+          && (!('notificationKind' in data) || data.notificationKind in ['admin_alert', 'visitor_confirmation', 'admin_reply', 'password_reset'])
+          && (!('submissionId' in data) || isValidId(data.submissionId))
+          && (!('applicantName' in data) || (data.applicantName is string && data.applicantName.size() <= 120))
+          && (!('lang' in data) || data.lang in ['en', 'lt'])
+          && isValidMailMessagePayload(data.message);
     }
 
     function isValidFilm(data) {
       return data.keys().hasAll(['slug', 'index', 'title', 'year', 'roleEn', 'roleLt', 'published'])
           && data.keys().hasOnly([
-            'slug', 'index', 'title', 'year', 'date',
+            'slug', 'index', 'title', 'titleLt', 'year', 'date',
             'locationEn', 'locationLt', 'roleEn', 'roleLt',
-            'youtubeId', 'vimeoId', 'imdbId', 'music',
+            'runtimeEn', 'runtimeLt', 'genreEn', 'genreLt',
+            'youtubeId', 'vimeoId', 'imdbId', 'festivalUrl', 'music',
             'disciplines', 'awardEn', 'awardLt',
             'posterUrl', 'loglineEn', 'loglineLt',
             'noteEn', 'noteLt', 'shotOn',
@@ -1227,6 +1426,7 @@ service cloud.firestore {
           && data.slug is string && data.slug.size() > 0 && data.slug.size() <= 120 && data.slug.matches('^[a-z0-9\\\\-]+$')
           && data.index is string && data.index.size() > 0 && data.index.size() <= 10
           && data.title is string && data.title.size() > 0 && data.title.size() <= 160
+          && (!('titleLt' in data) || (data.titleLt is string && data.titleLt.size() <= 160))
           && data.year is string && data.year.size() >= 4 && data.year.size() <= 20
           && data.roleEn is string && data.roleEn.size() > 0 && data.roleEn.size() <= 160
           && data.roleLt is string && data.roleLt.size() > 0 && data.roleLt.size() <= 160
@@ -1234,9 +1434,14 @@ service cloud.firestore {
           && (!('date' in data) || (data.date is string && data.date.size() <= 30))
           && (!('locationEn' in data) || (data.locationEn is string && data.locationEn.size() <= 120))
           && (!('locationLt' in data) || (data.locationLt is string && data.locationLt.size() <= 120))
+          && (!('runtimeEn' in data) || (data.runtimeEn is string && data.runtimeEn.size() <= 60))
+          && (!('runtimeLt' in data) || (data.runtimeLt is string && data.runtimeLt.size() <= 60))
+          && (!('genreEn' in data) || (data.genreEn is string && data.genreEn.size() <= 80))
+          && (!('genreLt' in data) || (data.genreLt is string && data.genreLt.size() <= 80))
           && (!('youtubeId' in data) || (data.youtubeId is string && data.youtubeId.size() <= 64))
           && (!('vimeoId' in data) || (data.vimeoId is string && data.vimeoId.size() <= 64))
           && (!('imdbId' in data) || (data.imdbId is string && data.imdbId.size() <= 32))
+          && (!('festivalUrl' in data) || (data.festivalUrl is string && data.festivalUrl.size() <= 500))
           && (!('music' in data) || (data.music is string && data.music.size() <= 160))
           && (!('disciplines' in data) || (data.disciplines is list && data.disciplines.size() <= 6 && (data.disciplines.size() == 0 || data.disciplines[0] is string)))
           && (!('awardEn' in data) || (data.awardEn is string && data.awardEn.size() <= 240))
@@ -1276,19 +1481,22 @@ service cloud.firestore {
           && (!('updatedAt' in data) || data.updatedAt == request.time);
     }
 
-    function isValidSiteContent(data) {
-      return data.keys().hasAll(['name', 'publicContactEmail'])
+    function isValidSiteContent(docId, data) {
+      return docId in ['about', 'brand', 'contacts', 'awards']
           && data.keys().hasOnly([
             'name', 'titleEn', 'titleLt', 'publicContactEmail',
-            'portraitUrl', 'quoteEn', 'quoteLt', 'bioEn', 'bioLt',
+            'portraitUrl', 'logoUrl', 'quoteEn', 'quoteLt', 'bioEn', 'bioLt',
             'heroHeadlineEn', 'heroHeadlineLt', 'heroSubEn', 'heroSubLt',
-            'updatedAt'
+            'instagramHandle', 'instagramUrl', 'telegramHandle', 'telegramUrl',
+            'photographyUrl', 'imdbUrl', 'festivalUrl',
+            'awardsLedger', 'timeline', 'updatedAt'
           ])
-          && data.name is string && data.name.size() > 0 && data.name.size() <= 120
-          && data.publicContactEmail is string && data.publicContactEmail.size() > 3 && data.publicContactEmail.size() <= 160
+          && (!('name' in data) || (data.name is string && data.name.size() <= 120))
+          && (!('publicContactEmail' in data) || (data.publicContactEmail is string && data.publicContactEmail.size() <= 160))
           && (!('titleEn' in data) || (data.titleEn is string && data.titleEn.size() <= 160))
           && (!('titleLt' in data) || (data.titleLt is string && data.titleLt.size() <= 160))
           && (!('portraitUrl' in data) || (data.portraitUrl is string && data.portraitUrl.size() <= 2000))
+          && (!('logoUrl' in data) || (data.logoUrl is string && data.logoUrl.size() <= 2000))
           && (!('quoteEn' in data) || (data.quoteEn is string && data.quoteEn.size() <= 600))
           && (!('quoteLt' in data) || (data.quoteLt is string && data.quoteLt.size() <= 600))
           && (!('bioEn' in data) || (data.bioEn is string && data.bioEn.size() <= 2000))
@@ -1297,6 +1505,15 @@ service cloud.firestore {
           && (!('heroHeadlineLt' in data) || (data.heroHeadlineLt is string && data.heroHeadlineLt.size() <= 160))
           && (!('heroSubEn' in data) || (data.heroSubEn is string && data.heroSubEn.size() <= 500))
           && (!('heroSubLt' in data) || (data.heroSubLt is string && data.heroSubLt.size() <= 500))
+          && (!('instagramHandle' in data) || (data.instagramHandle is string && data.instagramHandle.size() <= 80))
+          && (!('instagramUrl' in data) || (data.instagramUrl is string && data.instagramUrl.size() <= 300))
+          && (!('telegramHandle' in data) || (data.telegramHandle is string && data.telegramHandle.size() <= 80))
+          && (!('telegramUrl' in data) || (data.telegramUrl is string && data.telegramUrl.size() <= 300))
+          && (!('photographyUrl' in data) || (data.photographyUrl is string && data.photographyUrl.size() <= 300))
+          && (!('imdbUrl' in data) || (data.imdbUrl is string && data.imdbUrl.size() <= 300))
+          && (!('festivalUrl' in data) || (data.festivalUrl is string && data.festivalUrl.size() <= 300))
+          && (!('awardsLedger' in data) || (data.awardsLedger is list && data.awardsLedger.size() <= 30 && (data.awardsLedger.size() == 0 || data.awardsLedger[0] is map)))
+          && (!('timeline' in data) || (data.timeline is list && data.timeline.size() <= 20 && (data.timeline.size() == 0 || data.timeline[0] is map)))
           && (!('updatedAt' in data) || data.updatedAt == request.time);
     }
 
@@ -1316,7 +1533,7 @@ service cloud.firestore {
           && data.keys().hasOnly(['id', 'name', 'category', 'subject', 'text', 'html', 'updatedAt'])
           && data.name is string && data.name.size() > 0 && data.name.size() <= 100
           && data.subject is string && data.subject.size() > 0 && data.subject.size() <= 250
-          && data.html is string && data.html.size() > 0 && data.html.size() <= 30000
+          && data.html is string && data.html.size() > 0 && data.html.size() <= 40000
           && (!('id' in data) || (data.id is string && data.id.size() <= 128))
           && (!('category' in data) || (data.category is string && data.category.size() <= 100))
           && (!('text' in data) || (data.text is string && data.text.size() <= 15000))
@@ -1333,12 +1550,17 @@ service cloud.firestore {
       allow delete: if isAdmin() && isValidId(submissionId);
     }
 
-    // 2. Trigger Email Queue
+    // 2. Trigger Email Queue (Blaze Plan Extension)
     match /mail/{mailId} {
-      allow create: if isValidId(mailId) && (isValidPublicAdminNotification(incoming()) || isAdmin());
+      allow create: if isValidId(mailId) && (
+        isValidPublicAdminNotification(incoming())
+        || isValidPublicVisitorConfirmation(incoming())
+        || (isAdmin() && isValidAdminMailCreate(incoming()))
+      );
       allow get, delete: if isAdmin() && isValidId(mailId);
       allow list: if isAdmin();
-      allow update: if isAdmin() && isValidId(mailId);
+      allow update: if isAdmin() && isValidId(mailId)
+          && incoming().diff(existing()).affectedKeys().hasOnly(['status', 'delivery', 'updatedAt']);
     }
 
     // 3. Reusable Email Templates
@@ -1366,22 +1588,34 @@ service cloud.firestore {
       allow delete: if isAdmin() && isValidId(projectId);
     }
 
-    // 6. CMS Public Editorial Settings (non-PII)
+    // 6. CMS Public Editorial, Brand, Contacts & Awards Settings (non-PII)
     match /siteContent/{docId} {
-      allow get: if isValidId(docId);
+      allow get: if isValidId(docId) && docId in ['about', 'brand', 'contacts', 'awards'];
       allow list: if isAdmin();
-      allow create, update: if isAdmin() && isValidId(docId) && isValidSiteContent(incoming());
+      allow create, update: if isAdmin() && isValidId(docId) && isValidSiteContent(docId, incoming());
       allow delete: if isAdmin() && isValidId(docId);
     }
 
-    // 7. Production Collaborators Directory (PII Isolated to Admin)
+    // 7. Owner UID Lock Configuration
+    match /adminConfig/{docId} {
+      allow get: if isAdmin() && docId == 'owner';
+      allow create, update: if isAdmin()
+          && docId == 'owner'
+          && incoming().keys().hasAll(['uid', 'email'])
+          && incoming().keys().hasOnly(['uid', 'email', 'lockedAt'])
+          && incoming().uid == request.auth.uid
+          && incoming().email == request.auth.token.email;
+      allow list, delete: if false;
+    }
+
+    // 8. Production Collaborators Directory (PII Isolated to Admin)
     match /team/{memberId} {
       allow get, delete: if isAdmin() && isValidId(memberId);
       allow list: if isAdmin();
       allow create, update: if isAdmin() && isValidId(memberId) && isValidTeamMember(incoming());
     }
 
-    // 8. Startup Connection Check Document
+    // 9. Startup Connection Check Document
     match /test/{docId} {
       allow get: if docId == 'connection';
       allow create, update: if isAdmin()
@@ -1396,14 +1630,12 @@ service cloud.firestore {
     const FALLBACK_STORAGE_RULES = `rules_version = '2';
 service firebase.storage {
   match /b/{bucket}/o {
+
     function isAdmin() {
       return request.auth != null
           && request.auth.token.email_verified == true
           && request.auth.token.email is string
-          && (
-            request.auth.token.email == 'dominikphotofficial.lt@gmail.com'
-            || request.auth.token.email.matches('^[^@]+@dominikphotofficial\\\\.lt$')
-          );
+          && request.auth.token.email == 'dominikphotofficial.lt@gmail.com';
     }
 
     match /submissions/{fileName} {
@@ -1424,6 +1656,17 @@ service firebase.storage {
           && request.resource.size < 15 * 1024 * 1024
           && request.resource.contentType.matches('image/.*')
           && fileName.size() <= 500;
+      allow delete: if isAdmin();
+    }
+
+    match /cms_brand/{fileName} {
+      allow read: if true;
+      allow create, update: if isAdmin()
+          && request.resource != null
+          && request.resource.size > 0
+          && request.resource.size < 5 * 1024 * 1024
+          && request.resource.contentType.matches('image/(png|jpeg|webp|x-icon|vnd\\\\.microsoft\\\\.icon)')
+          && fileName.size() <= 250;
       allow delete: if isAdmin();
     }
   }
@@ -1617,21 +1860,121 @@ service firebase.storage {
       });
     }
 
-    // Strict Google OAuth Guard (@dominikphotofficial.lt or owner email)
-    onAuthStateChanged(auth, (user) => {
-      if (user && user.email && user.emailVerified && isAuthorizedAdminEmail(user.email)) {
+    async function uploadBrandLogoFile(file, onProgress) {
+      if (!file) throw new Error('No file selected');
+      const allowed = ['image/png', 'image/jpeg', 'image/webp', 'image/x-icon', 'image/vnd.microsoft.icon'];
+      if (!allowed.includes(file.type)) throw new Error('Only PNG, JPEG, WEBP, or ICO brand images are allowed');
+      if (file.size === 0) throw new Error('Image file is empty');
+      if (file.size > 5 * 1024 * 1024) throw new Error('Brand logo must be under 5 MB');
+      const safeName = file.name.replace(/[^a-zA-Z0-9._-]/g, '_').slice(0, 140);
+      const path = `${CMS_BRAND_FOLDER}/${Date.now()}_${safeName}`;
+      const sRef = storageRefFn(storage, path);
+      return new Promise((resolve, reject) => {
+        const task = uploadBytesResumable(sRef, file, { contentType: file.type });
+        task.on(
+          'state_changed',
+          (snap) => {
+            if (snap.totalBytes > 0 && onProgress) {
+              onProgress(Math.round((snap.bytesTransferred / snap.totalBytes) * 100));
+            }
+          },
+          (err) => reject(err),
+          async () => {
+            try {
+              resolve(await getDownloadURL(sRef));
+            } catch (dlErr) {
+              reject(dlErr);
+            }
+          }
+        );
+      });
+    }
+
+    async function refreshOwnerUidLock(user) {
+      const lockBadge = document.getElementById('admin-lock-badge');
+      const lockBtn = document.getElementById('btn-lock-owner-uid');
+      if (!user) return { ok: false, locked: false, uid: null };
+      try {
+        const snap = await getDoc(doc(db, 'adminConfig', 'owner'));
+        if (snap.exists()) {
+          ownerUidLock = snap.data();
+          const matches = ownerUidLock.uid === user.uid;
+          if (lockBadge) {
+            lockBadge.textContent = matches ? `UID LOCKED (${user.uid.slice(0, 6)}…)` : 'UID MISMATCH';
+            lockBadge.className = `diag-badge ${matches ? 'is-ok' : 'is-fail'}`;
+          }
+          if (lockBtn) {
+            lockBtn.textContent = matches ? 'UID Locked to Owner' : 'Re-Lock Owner UID';
+            lockBtn.disabled = matches;
+          }
+          return { ok: matches, locked: true, uid: ownerUidLock.uid };
+        }
+        ownerUidLock = null;
+        if (lockBadge) {
+          lockBadge.textContent = 'UID UNLOCKED';
+          lockBadge.className = 'diag-badge is-warn';
+        }
+        if (lockBtn) {
+          lockBtn.textContent = 'Lock Access to My UID';
+          lockBtn.disabled = false;
+        }
+        return { ok: true, locked: false, uid: user.uid };
+      } catch (err) {
+        if (lockBadge) {
+          lockBadge.textContent = 'UID CHECK ERR';
+          lockBadge.className = 'diag-badge is-warn';
+        }
+        return { ok: true, locked: false, uid: user.uid, error: err?.message };
+      }
+    }
+
+    document.getElementById('btn-lock-owner-uid')?.addEventListener('click', async () => {
+      const user = auth.currentUser;
+      if (!user || !isAuthorizedAdminUser(user)) return;
+      const confirmed = await openConfirmModal(
+        'Lock Admin Access to Your Firebase UID',
+        `Pin Firestore & Admin access strictly to email "${user.email}" and UID "${user.uid}"? Only this Google account UID will be able to access CMS and submissions.`
+      );
+      if (!confirmed) return;
+      try {
+        await setDoc(doc(db, 'adminConfig', 'owner'), {
+          uid: user.uid,
+          email: user.email,
+          lockedAt: serverTimestamp()
+        });
+        await refreshOwnerUidLock(user);
+        showBanner('ok', 'Owner UID Locked', `Pinned adminConfig/owner strictly to UID ${user.uid}.`);
+        runFullDiagnostics(true);
+      } catch (err) {
+        reportAdminError(err, OperationType.WRITE, 'adminConfig/owner');
+      }
+    });
+
+    // Strict Single-Owner Google Auth Guard (dominikphotofficial.lt@gmail.com + optional /adminConfig/owner UID pin)
+    onAuthStateChanged(auth, async (user) => {
+      if (user && isAuthorizedAdminUser(user)) {
+        const lockState = await refreshOwnerUidLock(user);
+        if (lockState.locked && !lockState.ok) {
+          authMsg.textContent = `Access denied: Admin access is pinned to UID ${lockState.uid}. Your UID (${user.uid}) does not match.`;
+          authActions.style.display = 'flex';
+          workspace.style.display = 'none';
+          authGate.style.display = 'block';
+          return;
+        }
         authGate.style.display = 'none';
         workspace.style.display = 'block';
         document.getElementById('admin-user-email').textContent = user.email;
         bootDashboard();
       } else if (user && user.email) {
-        authMsg.textContent = `Access denied for ${user.email}. Only verified @dominikphotofficial.lt Google Workspace accounts or ${ADMIN_EMAIL} are permitted.`;
+        authMsg.textContent = `Access denied for ${user.email}. Only the verified owner account (${ADMIN_EMAIL}) is permitted.`;
         authActions.style.display = 'flex';
         workspace.style.display = 'none';
+        authGate.style.display = 'block';
       } else {
-        authMsg.textContent = 'Sign in with an authorized @dominikphotofficial.lt Google Workspace account to manage filmography, projects, stills, submissions, and diagnostics.';
+        authMsg.textContent = `Sign in with the verified owner Google account (${ADMIN_EMAIL}) to manage filmography, projects, brand logo, contacts, awards, and diagnostics.`;
         authActions.style.display = 'flex';
         workspace.style.display = 'none';
+        authGate.style.display = 'block';
       }
     });
 
@@ -1719,15 +2062,21 @@ service firebase.storage {
             slug: f.slug,
             index: f.index,
             title: f.title,
+            titleLt: f.titleLocalized?.lt || f.title,
             year: f.year,
             date: f.date,
             locationEn: f.location?.en || '',
             locationLt: f.location?.lt || '',
             roleEn: f.primaryRole?.en || '',
             roleLt: f.primaryRole?.lt || '',
+            runtimeEn: f.runtime?.en || '',
+            runtimeLt: f.runtime?.lt || '',
+            genreEn: f.genre?.en || '',
+            genreLt: f.genre?.lt || '',
             youtubeId: f.youtubeId || '',
             vimeoId: f.vimeoId || '',
             imdbId: f.imdbId || '',
+            festivalUrl: f.festivalUrl || '',
             music: f.music || '',
             disciplines: f.disciplines || [],
             awardEn: f.award?.en || '',
@@ -1838,15 +2187,21 @@ service firebase.storage {
             slug: f.slug,
             index: f.index,
             title: f.title,
+            titleLt: f.titleLocalized?.lt || f.title,
             year: f.year,
             date: f.date || f.year,
             locationEn: f.location?.en || '',
             locationLt: f.location?.lt || '',
             roleEn: f.primaryRole?.en || '',
             roleLt: f.primaryRole?.lt || '',
+            runtimeEn: f.runtime?.en || '',
+            runtimeLt: f.runtime?.lt || '',
+            genreEn: f.genre?.en || '',
+            genreLt: f.genre?.lt || '',
             youtubeId: f.youtubeId || '',
             vimeoId: f.vimeoId || '',
             imdbId: f.imdbId || '',
+            festivalUrl: f.festivalUrl || '',
             music: f.music || '',
             disciplines: f.disciplines || [],
             awardEn: f.award?.en || '',
@@ -1949,15 +2304,21 @@ service firebase.storage {
       slugEl.readOnly = Boolean(editingFilmSlug);
       document.getElementById('film-index').value = film?.index || String(cmsFilms.length + 1).padStart(2, '0');
       document.getElementById('film-title').value = film?.title || '';
+      document.getElementById('film-title-lt').value = film?.titleLt || '';
       document.getElementById('film-year').value = film?.year || '2026';
       document.getElementById('film-date').value = film?.date || '2026';
       document.getElementById('film-role-en').value = film?.roleEn || '';
       document.getElementById('film-role-lt').value = film?.roleLt || '';
+      document.getElementById('film-runtime-en').value = film?.runtimeEn || '';
+      document.getElementById('film-runtime-lt').value = film?.runtimeLt || '';
+      document.getElementById('film-genre-en').value = film?.genreEn || '';
+      document.getElementById('film-genre-lt').value = film?.genreLt || '';
       document.getElementById('film-loc-en').value = film?.locationEn || 'Lithuania';
       document.getElementById('film-loc-lt').value = film?.locationLt || 'Lietuva';
       document.getElementById('film-youtube').value = film?.youtubeId || '';
       document.getElementById('film-vimeo').value = film?.vimeoId || '';
       document.getElementById('film-imdb').value = film?.imdbId || '';
+      document.getElementById('film-festival-url').value = film?.festivalUrl || '';
       document.getElementById('film-music').value = film?.music || '';
       document.getElementById('film-award-en').value = film?.awardEn || '';
       document.getElementById('film-award-lt').value = film?.awardLt || '';
@@ -2047,15 +2408,21 @@ service firebase.storage {
         slug,
         index: document.getElementById('film-index').value.trim().slice(0, 10),
         title: document.getElementById('film-title').value.trim().slice(0, 160),
+        titleLt: document.getElementById('film-title-lt').value.trim().slice(0, 160),
         year: document.getElementById('film-year').value.trim().slice(0, 20),
         date: document.getElementById('film-date').value.trim().slice(0, 30),
         locationEn: document.getElementById('film-loc-en').value.trim().slice(0, 120),
         locationLt: document.getElementById('film-loc-lt').value.trim().slice(0, 120),
         roleEn: document.getElementById('film-role-en').value.trim().slice(0, 160),
         roleLt: document.getElementById('film-role-lt').value.trim().slice(0, 160),
+        runtimeEn: document.getElementById('film-runtime-en').value.trim().slice(0, 60),
+        runtimeLt: document.getElementById('film-runtime-lt').value.trim().slice(0, 60),
+        genreEn: document.getElementById('film-genre-en').value.trim().slice(0, 80),
+        genreLt: document.getElementById('film-genre-lt').value.trim().slice(0, 80),
         youtubeId: document.getElementById('film-youtube').value.trim().slice(0, 64),
         vimeoId: document.getElementById('film-vimeo').value.trim().slice(0, 64),
         imdbId: document.getElementById('film-imdb').value.trim().slice(0, 32),
+        festivalUrl: document.getElementById('film-festival-url').value.trim().slice(0, 500),
         music: document.getElementById('film-music').value.trim().slice(0, 160),
         disciplines,
         awardEn: document.getElementById('film-award-en').value.trim().slice(0, 240),
@@ -2291,13 +2658,82 @@ service firebase.storage {
     });
 
     // ----------------------------------------------------------------------
-    // 3. EDITORIAL PROFILE & TEAM (Firestore siteContent/about & team)
+    // 3. EDITORIAL PROFILE, BRAND, CONTACTS, AWARDS & TEAM
     // ----------------------------------------------------------------------
+    function addTimelineRowToEditor(entry = { year: '', title: { en: '', lt: '' }, detail: { en: '', lt: '' } }) {
+      const container = document.getElementById('prof-timeline-rows');
+      if (!container || container.children.length >= 20) return;
+      const yearVal = entry.year || '';
+      const tEn = entry.title?.en ?? entry.titleEn ?? '';
+      const tLt = entry.title?.lt ?? entry.titleLt ?? '';
+      const dEn = entry.detail?.en ?? entry.detailEn ?? '';
+      const dLt = entry.detail?.lt ?? entry.detailLt ?? '';
+      const row = document.createElement('div');
+      row.className = 'cms-still-row timeline-edit-row';
+      row.innerHTML = `
+        <div style="display:flex; gap:10px; align-items:center;">
+          <input type="text" class="form-input tl-year" placeholder="2026" value="${escapeHtml(yearVal)}" maxlength="20" style="max-width:110px;">
+          <input type="text" class="form-input tl-title-en" placeholder="Milestone Title (EN)" value="${escapeHtml(tEn)}" maxlength="160">
+          <input type="text" class="form-input tl-title-lt" placeholder="Milestone Title (LT)" value="${escapeHtml(tLt)}" maxlength="160">
+          <button type="button" class="btn-secondary btn-sm btn-remove-tl">Remove</button>
+        </div>
+        <div class="form-grid-2">
+          <textarea class="form-input tl-detail-en" rows="2" placeholder="Detail (EN)" maxlength="600">${escapeHtml(dEn)}</textarea>
+          <textarea class="form-input tl-detail-lt" rows="2" placeholder="Detail (LT)" maxlength="600">${escapeHtml(dLt)}</textarea>
+        </div>
+      `;
+      row.querySelector('.btn-remove-tl')?.addEventListener('click', () => row.remove());
+      container.appendChild(row);
+    }
+
+    function addAwardRowToEditor(item = { year: '', work: '', slug: 'frozen-time-what-if', award: { en: '', lt: '' }, festival: { en: '', lt: '' }, festivalUrl: '' }) {
+      const container = document.getElementById('awards-ledger-rows');
+      if (!container || container.children.length >= 30) return;
+      const aEn = item.award?.en ?? item.awardEn ?? '';
+      const aLt = item.award?.lt ?? item.awardLt ?? '';
+      const fEn = item.festival?.en ?? item.festivalEn ?? '';
+      const fLt = item.festival?.lt ?? item.festivalLt ?? '';
+      const row = document.createElement('div');
+      row.className = 'cms-still-row award-edit-row';
+      row.innerHTML = `
+        <div class="form-grid-2">
+          <input type="text" class="form-input aw-year" placeholder="2026.04.30" value="${escapeHtml(item.year || '')}" maxlength="30">
+          <input type="text" class="form-input aw-work" placeholder="Film Title" value="${escapeHtml(item.work || '')}" maxlength="160">
+        </div>
+        <div class="form-grid-2">
+          <input type="text" class="form-input aw-slug" placeholder="frozen-time-what-if" value="${escapeHtml(item.slug || '')}" maxlength="120">
+          <input type="url" class="form-input aw-url" placeholder="Festival URL" value="${escapeHtml(item.festivalUrl || '')}" maxlength="300">
+        </div>
+        <div class="form-grid-2">
+          <input type="text" class="form-input aw-award-en" placeholder="Award (EN)" value="${escapeHtml(aEn)}" maxlength="240">
+          <input type="text" class="form-input aw-award-lt" placeholder="Award (LT)" value="${escapeHtml(aLt)}" maxlength="240">
+        </div>
+        <div class="form-grid-2">
+          <input type="text" class="form-input aw-fest-en" placeholder="Festival (EN)" value="${escapeHtml(fEn)}" maxlength="240">
+          <div style="display:flex; gap:8px;">
+            <input type="text" class="form-input aw-fest-lt" placeholder="Festival (LT)" value="${escapeHtml(fLt)}" maxlength="240">
+            <button type="button" class="btn-secondary btn-sm btn-remove-aw">Remove</button>
+          </div>
+        </div>
+      `;
+      row.querySelector('.btn-remove-aw')?.addEventListener('click', () => row.remove());
+      container.appendChild(row);
+    }
+
     async function loadEditorialAndTeam() {
+      const tlContainer = document.getElementById('prof-timeline-rows');
+      const awContainer = document.getElementById('awards-ledger-rows');
+
       try {
-        const snap = await getDoc(doc(db, 'siteContent', 'about'));
-        if (snap.exists()) {
-          const d = snap.data();
+        const [aboutSnap, brandSnap, contactsSnap, awardsSnap] = await Promise.all([
+          getDoc(doc(db, 'siteContent', 'about')),
+          getDoc(doc(db, 'siteContent', 'brand')).catch(() => null),
+          getDoc(doc(db, 'siteContent', 'contacts')).catch(() => null),
+          getDoc(doc(db, 'siteContent', 'awards')).catch(() => null)
+        ]);
+
+        if (aboutSnap.exists()) {
+          const d = aboutSnap.data();
           if (d.name) document.getElementById('prof-name').value = d.name;
           if (d.publicContactEmail) document.getElementById('prof-contact').value = d.publicContactEmail;
           if (d.titleEn) document.getElementById('prof-title-en').value = d.titleEn;
@@ -2309,13 +2745,53 @@ service firebase.storage {
           }
           if (d.heroHeadlineEn) document.getElementById('prof-hero-en').value = d.heroHeadlineEn;
           if (d.heroHeadlineLt) document.getElementById('prof-hero-lt').value = d.heroHeadlineLt;
-          if (d.quoteEn) document.getElementById('prof-quote-en').value = d.quoteEn;
-          if (d.quoteLt) document.getElementById('prof-quote-lt').value = d.quoteLt;
-          if (d.bioEn) document.getElementById('prof-bio-en').value = d.bioEn;
-          if (d.bioLt) document.getElementById('prof-bio-lt').value = d.bioLt;
+          if (d.heroSubEn !== undefined) document.getElementById('prof-hero-sub-en').value = d.heroSubEn || '';
+          if (d.heroSubLt !== undefined) document.getElementById('prof-hero-sub-lt').value = d.heroSubLt || '';
+          document.getElementById('prof-quote-en').value = d.quoteEn || '';
+          document.getElementById('prof-quote-lt').value = d.quoteLt || '';
+          if (d.bioEn !== undefined) document.getElementById('prof-bio-en').value = d.bioEn || '';
+          if (d.bioLt !== undefined) document.getElementById('prof-bio-lt').value = d.bioLt || '';
+
+          if (tlContainer) {
+            tlContainer.innerHTML = '';
+            const tl = Array.isArray(d.timeline) && d.timeline.length ? d.timeline : CREATIVE_TIMELINE;
+            tl.forEach((entry) => addTimelineRowToEditor(entry));
+          }
+        } else if (tlContainer) {
+          tlContainer.innerHTML = '';
+          CREATIVE_TIMELINE.forEach((entry) => addTimelineRowToEditor(entry));
+        }
+
+        if (brandSnap?.exists?.()) {
+          const b = brandSnap.data();
+          if (b.logoUrl) {
+            document.getElementById('brand-logo-url').value = b.logoUrl;
+            const prev = document.getElementById('brand-logo-preview');
+            if (prev) prev.src = b.logoUrl;
+          }
+        }
+
+        if (contactsSnap?.exists?.()) {
+          const c = contactsSnap.data();
+          if (c.publicContactEmail) document.getElementById('cont-email').value = c.publicContactEmail;
+          if (c.instagramHandle) document.getElementById('cont-ig-handle').value = c.instagramHandle;
+          if (c.instagramUrl) document.getElementById('cont-ig-url').value = c.instagramUrl;
+          if (c.telegramHandle) document.getElementById('cont-tg-handle').value = c.telegramHandle;
+          if (c.telegramUrl) document.getElementById('cont-tg-url').value = c.telegramUrl;
+          if (c.photographyUrl) document.getElementById('cont-photo-url').value = c.photographyUrl;
+          if (c.imdbUrl) document.getElementById('cont-imdb-url').value = c.imdbUrl;
+          if (c.festivalUrl) document.getElementById('cont-festival-url').value = c.festivalUrl;
+        }
+
+        if (awContainer) {
+          awContainer.innerHTML = '';
+          const awList = (awardsSnap?.exists?.() && Array.isArray(awardsSnap.data().awardsLedger) && awardsSnap.data().awardsLedger.length)
+            ? awardsSnap.data().awardsLedger
+            : AWARDS_LEDGER;
+          awList.forEach((item) => addAwardRowToEditor(item));
         }
       } catch (err) {
-        reportAdminError(err, OperationType.GET, 'siteContent/about');
+        reportAdminError(err, OperationType.GET, 'siteContent');
       }
 
       try {
@@ -2326,6 +2802,9 @@ service firebase.storage {
       }
       renderTeamTable();
     }
+
+    document.getElementById('btn-add-timeline-row')?.addEventListener('click', () => addTimelineRowToEditor());
+    document.getElementById('btn-add-award-row')?.addEventListener('click', () => addAwardRowToEditor());
 
     document.getElementById('prof-portrait')?.addEventListener('input', (e) => {
       const prev = document.getElementById('prof-portrait-preview');
@@ -2351,11 +2830,134 @@ service firebase.storage {
       }
     });
 
+    document.getElementById('brand-logo-url')?.addEventListener('input', (e) => {
+      const prev = document.getElementById('brand-logo-preview');
+      if (prev && e.target.value.trim()) prev.src = e.target.value.trim();
+    });
+
+    document.getElementById('btn-upload-brand-logo')?.addEventListener('click', () => document.getElementById('brand-logo-file')?.click());
+    document.getElementById('brand-logo-file')?.addEventListener('change', async (e) => {
+      const file = e.target.files?.[0];
+      const status = document.getElementById('brand-logo-upload-status');
+      if (!file) return;
+      try {
+        const url = await uploadBrandLogoFile(file, (pct) => {
+          if (status) status.textContent = `Uploading logo: ${pct}%`;
+        });
+        document.getElementById('brand-logo-url').value = url;
+        const prev = document.getElementById('brand-logo-preview');
+        if (prev) prev.src = url;
+        if (status) status.textContent = 'Logo uploaded to Firebase Storage (cms_brand).';
+      } catch (err) {
+        if (status) status.textContent = `Upload failed: ${err.message}`;
+        reportAdminError(err, OperationType.WRITE, `storage/${CMS_BRAND_FOLDER}`);
+      }
+    });
+
+    document.getElementById('admin-brand-form')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const statusEl = document.getElementById('brand-save-status');
+      const logoUrl = document.getElementById('brand-logo-url').value.trim().slice(0, 2000);
+      try {
+        await setDoc(doc(db, 'siteContent', 'brand'), {
+          logoUrl,
+          updatedAt: serverTimestamp()
+        });
+        await revalidateServerCache();
+        if (statusEl) {
+          statusEl.textContent = 'Saved';
+          setTimeout(() => { statusEl.textContent = ''; }, 2500);
+        }
+        showBanner('ok', 'Brand Logo Saved', 'Updated siteContent/brand across the live site.');
+      } catch (err) {
+        reportAdminError(err, OperationType.WRITE, 'siteContent/brand');
+      }
+    });
+
+    document.getElementById('admin-contacts-form')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const statusEl = document.getElementById('contacts-save-status');
+      try {
+        await setDoc(doc(db, 'siteContent', 'contacts'), {
+          publicContactEmail: document.getElementById('cont-email').value.trim().slice(0, 160),
+          instagramHandle: document.getElementById('cont-ig-handle').value.trim().slice(0, 80),
+          instagramUrl: document.getElementById('cont-ig-url').value.trim().slice(0, 300),
+          telegramHandle: document.getElementById('cont-tg-handle').value.trim().slice(0, 80),
+          telegramUrl: document.getElementById('cont-tg-url').value.trim().slice(0, 300),
+          photographyUrl: document.getElementById('cont-photo-url').value.trim().slice(0, 300),
+          imdbUrl: document.getElementById('cont-imdb-url').value.trim().slice(0, 300),
+          festivalUrl: document.getElementById('cont-festival-url').value.trim().slice(0, 300),
+          updatedAt: serverTimestamp()
+        });
+        await revalidateServerCache();
+        if (statusEl) {
+          statusEl.textContent = 'Saved';
+          setTimeout(() => { statusEl.textContent = ''; }, 2500);
+        }
+        showBanner('ok', 'Contacts Saved', 'Updated siteContent/contacts across all pages.');
+      } catch (err) {
+        reportAdminError(err, OperationType.WRITE, 'siteContent/contacts');
+      }
+    });
+
+    document.getElementById('admin-awards-form')?.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const statusEl = document.getElementById('awards-save-status');
+      const awardsLedger = Array.from(document.querySelectorAll('#awards-ledger-rows .award-edit-row'))
+        .map((row) => ({
+          year: row.querySelector('.aw-year')?.value.trim() || '',
+          work: row.querySelector('.aw-work')?.value.trim() || '',
+          slug: row.querySelector('.aw-slug')?.value.trim() || 'frozen-time-what-if',
+          festivalUrl: row.querySelector('.aw-url')?.value.trim() || '',
+          award: {
+            en: row.querySelector('.aw-award-en')?.value.trim() || '',
+            lt: row.querySelector('.aw-award-lt')?.value.trim() || ''
+          },
+          festival: {
+            en: row.querySelector('.aw-fest-en')?.value.trim() || '',
+            lt: row.querySelector('.aw-fest-lt')?.value.trim() || ''
+          }
+        }))
+        .filter((x) => x.work || x.award.en || x.award.lt)
+        .slice(0, 30);
+
+      try {
+        await setDoc(doc(db, 'siteContent', 'awards'), {
+          awardsLedger,
+          updatedAt: serverTimestamp()
+        });
+        await revalidateServerCache();
+        if (statusEl) {
+          statusEl.textContent = 'Saved';
+          setTimeout(() => { statusEl.textContent = ''; }, 2500);
+        }
+        showBanner('ok', 'Awards Saved', `Saved ${awardsLedger.length} entry/entries to siteContent/awards.`);
+      } catch (err) {
+        reportAdminError(err, OperationType.WRITE, 'siteContent/awards');
+      }
+    });
+
     document.getElementById('admin-profile-form')?.addEventListener('submit', async (e) => {
       e.preventDefault();
       const statusEl = document.getElementById('prof-status');
       const btn = document.getElementById('btn-save-profile');
       if (btn) btn.disabled = true;
+
+      const timeline = Array.from(document.querySelectorAll('#prof-timeline-rows .timeline-edit-row'))
+        .map((row) => ({
+          year: row.querySelector('.tl-year')?.value.trim() || '',
+          title: {
+            en: row.querySelector('.tl-title-en')?.value.trim() || '',
+            lt: row.querySelector('.tl-title-lt')?.value.trim() || ''
+          },
+          detail: {
+            en: row.querySelector('.tl-detail-en')?.value.trim() || '',
+            lt: row.querySelector('.tl-detail-lt')?.value.trim() || ''
+          }
+        }))
+        .filter((t) => t.year || t.title.en || t.title.lt)
+        .slice(0, 20);
+
       try {
         await setDoc(doc(db, 'siteContent', 'about'), {
           name: document.getElementById('prof-name').value.trim().slice(0, 120),
@@ -2365,10 +2967,13 @@ service firebase.storage {
           portraitUrl: document.getElementById('prof-portrait').value.trim().slice(0, 2000),
           heroHeadlineEn: document.getElementById('prof-hero-en').value.trim().slice(0, 160),
           heroHeadlineLt: document.getElementById('prof-hero-lt').value.trim().slice(0, 160),
+          heroSubEn: document.getElementById('prof-hero-sub-en').value.trim().slice(0, 500),
+          heroSubLt: document.getElementById('prof-hero-sub-lt').value.trim().slice(0, 500),
           quoteEn: document.getElementById('prof-quote-en').value.trim().slice(0, 600),
           quoteLt: document.getElementById('prof-quote-lt').value.trim().slice(0, 600),
           bioEn: document.getElementById('prof-bio-en').value.trim().slice(0, 2000),
           bioLt: document.getElementById('prof-bio-lt').value.trim().slice(0, 2000),
+          timeline,
           updatedAt: serverTimestamp()
         });
         await revalidateServerCache();
@@ -2967,12 +3572,20 @@ service firebase.storage {
       const fb = document.getElementById('send-email-feedback');
       const subject = document.getElementById('send-email-subject').value.trim();
       const text = document.getElementById('send-email-text').value;
-      const html = `<div style="font-family:Archivo,Arial,sans-serif;padding:24px;white-space:pre-wrap;">${escapeHtml(text)}</div>`;
+      const bodyHtml = `<div style="white-space:pre-wrap;font-size:15px;line-height:1.65;">${escapeHtml(text)}</div>`;
+      const html = wrapBrandedEmailHtml({
+        eyebrow: 'Admin Reply Preview',
+        heading: escapeHtml(subject),
+        bodyHtml,
+        lang: currentEmailItem?.lang === 'lt' ? 'lt' : 'en',
+        logoUrl: EMAIL_LOGO_URL
+      }).slice(0, 38000);
       try {
         await addDoc(collection(db, 'mail'), {
           from: TRIGGER_EMAIL_FROM,
           to: [ADMIN_EMAIL],
           replyTo: NOTIFICATION_EMAIL,
+          notificationKind: 'admin_reply',
           message: { subject: `[TEST] ${subject}`, text, html },
           createdAt: serverTimestamp()
         });
@@ -2994,14 +3607,25 @@ service firebase.storage {
       }
       const subject = document.getElementById('send-email-subject').value.trim();
       const text = document.getElementById('send-email-text').value;
-      const html = `<div style="font-family:Archivo,Arial,sans-serif;max-width:600px;margin:0 auto;padding:24px;border:1px solid #111313;line-height:1.65;white-space:pre-wrap;">${escapeHtml(text)}</div>`;
+      const replyLang = currentEmailItem?.lang === 'lt' ? 'lt' : 'en';
+      const bodyHtml = `<div style="white-space:pre-wrap;font-size:15px;line-height:1.65;">${escapeHtml(text)}</div>`;
+      const html = wrapBrandedEmailHtml({
+        eyebrow: replyLang === 'lt' ? 'DP FILMS · Atsakymas' : 'DP FILMS · Studio Reply',
+        heading: escapeHtml(subject),
+        bodyHtml,
+        lang: replyLang,
+        logoUrl: EMAIL_LOGO_URL
+      }).slice(0, 38000);
       try {
         await addDoc(collection(db, 'mail'), {
           from: TRIGGER_EMAIL_FROM,
           to: [toAddr],
           replyTo: NOTIFICATION_EMAIL,
-          message: { subject, text, html },
+          notificationKind: 'admin_reply',
           submissionId: currentEmailItem.id,
+          applicantName: String(currentEmailItem.name || '').slice(0, 120),
+          lang: replyLang,
+          message: { subject, text, html },
           createdAt: serverTimestamp()
         });
         if (fb) fb.textContent = `Queued to ${toAddr}.`;
@@ -3226,7 +3850,7 @@ service firebase.storage {
           isStaticHostMode = true;
           const dbId = encodeURIComponent(firebaseConfig.firestoreDatabaseId || '(default)');
           const base = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(firebaseConfig.projectId)}/databases/${dbId}/documents`;
-          const [connP, filmsP, projP, aboutP] = await Promise.all([
+          const [connP, filmsP, projP, aboutP, brandP, contactsP, awardsP] = await Promise.all([
             probePublicRestEndpoint(`${base}/test/connection`),
             probePublicRestEndpoint(`${base}:runQuery`, {
               method: 'POST',
@@ -3238,13 +3862,19 @@ service firebase.storage {
               headers: { 'Content-Type': 'application/json' },
               body: JSON.stringify({ structuredQuery: { from: [{ collectionId: 'projects' }], where: { fieldFilter: { field: { fieldPath: 'published' }, op: 'EQUAL', value: { booleanValue: true } } }, limit: 1 } })
             }),
-            probePublicRestEndpoint(`${base}/siteContent/about`)
+            probePublicRestEndpoint(`${base}/siteContent/about`),
+            probePublicRestEndpoint(`${base}/siteContent/brand`),
+            probePublicRestEndpoint(`${base}/siteContent/contacts`),
+            probePublicRestEndpoint(`${base}/siteContent/awards`)
           ]);
           [
             ['Public Read · test/connection', connP, true],
             ['Public Query · films (published==true)', filmsP, false],
             ['Public Query · projects (published==true)', projP, false],
-            ['Public Read · siteContent/about', aboutP, true]
+            ['Public Read · siteContent/about', aboutP, true],
+            ['Public Read · siteContent/brand', brandP, true],
+            ['Public Read · siteContent/contacts', contactsP, true],
+            ['Public Read · siteContent/awards', awardsP, true]
           ].forEach(([label, p, opt]) => {
             publicRows.push(classifyPublicProbe(label, p, opt));
           });
@@ -3278,6 +3908,10 @@ service firebase.storage {
         ['films', () => getDocs(query(collection(db, 'films'), limit(25)))],
         ['projects', () => getDocs(query(collection(db, 'projects'), limit(25)))],
         ['siteContent/about', () => getDoc(doc(db, 'siteContent', 'about'))],
+        ['siteContent/brand', () => getDoc(doc(db, 'siteContent', 'brand'))],
+        ['siteContent/contacts', () => getDoc(doc(db, 'siteContent', 'contacts'))],
+        ['siteContent/awards', () => getDoc(doc(db, 'siteContent', 'awards'))],
+        ['adminConfig/owner', () => getDoc(doc(db, 'adminConfig', 'owner'))],
         ['team', () => getDocs(query(collection(db, 'team'), limit(25)))],
         ['submissions', () => getDocs(query(collection(db, FIRESTORE_COLLECTION), limit(25)))],
         ['mailTemplates', () => getDocs(query(collection(db, 'mailTemplates'), limit(25)))],
@@ -3486,24 +4120,60 @@ service firebase.storage {
         if (!aboutSnap.exists()) {
           await setDoc(aboutRef, {
             name: 'Dominik Šuškevič',
-            titleEn: 'Director · DOP · Photographer',
-            titleLt: 'Režisierius · Operatorius · Fotografas',
+            titleEn: 'Filmmaker & Photographer',
+            titleLt: 'Kino kūrėjas ir fotografas',
             publicContactEmail: 'info@dominikphotofficial.lt',
             portraitUrl: '/assets/media/portrait-1200.webp',
-            quoteEn: '“What matters is not what you see, but what you feel when time stops.”',
-            quoteLt: '„Svarbiausia ne tai, ką matai, o tai, ką jauti, kai laikas sustoja.“',
-            bioEn: 'Dominik Šuškevič creates short narrative films and light studies around Kaunas, Cirkliškis, Šventa river, and Kauno Marios — shot on a phone under natural light.',
-            bioLt: 'Dominik Šuškevič kuria trumpametražius filmus ir šviesos studijas Kaune, Cirkliškyje, prie Šventos ir Kauno marių — visa tai nufilmuota telefonu natūralioje šviesoje.',
+            quoteEn: '',
+            quoteLt: '',
+            bioEn: 'Dominik Šuškevič is a young Lithuanian filmmaker and photographer based in Lithuania. Filming on a phone in natural light, he works across Cirkliškis, Šventa, Kauno Marios, and Kaunas.',
+            bioLt: 'Dominik Šuškevič — jaunas Lietuvos kino kūrėjas ir fotografas. Filmuodamas telefonu natūralioje šviesoje, jis kuria Cirkliškyje, Šventoje, prie Kauno marių ir Kaune.',
             heroHeadlineEn: 'Space. Light. Emotion.',
             heroHeadlineLt: 'Erdvė. Šviesa. Emocija.',
             heroSubEn: 'Short films by Dominik Šuškevič about the light and silence of places he lived — shot on a phone.',
             heroSubLt: 'Trumpi Dominik Šuškevič filmai apie vietų, kuriose jis gyveno, šviesą ir tylą — nufilmuoti telefonu.',
+            timeline: CREATIVE_TIMELINE,
             updatedAt: serverTimestamp()
           });
           seeded.push('siteContent/about');
         } else {
           seeded.push('siteContent/about (already existed)');
         }
+
+        const brandRef = doc(db, 'siteContent', 'brand');
+        if (!(await getDoc(brandRef)).exists()) {
+          await setDoc(brandRef, {
+            logoUrl: CREATOR.logoUrl,
+            updatedAt: serverTimestamp()
+          });
+          seeded.push('siteContent/brand');
+        }
+
+        const contactsRef = doc(db, 'siteContent', 'contacts');
+        if (!(await getDoc(contactsRef)).exists()) {
+          await setDoc(contactsRef, {
+            publicContactEmail: CREATOR.email,
+            instagramHandle: CREATOR.instagramHandle,
+            instagramUrl: CREATOR.instagramUrl,
+            telegramHandle: CREATOR.telegramHandle,
+            telegramUrl: CREATOR.telegramUrl,
+            photographyUrl: CREATOR.photographyUrl,
+            imdbUrl: CREATOR.imdbUrl,
+            festivalUrl: CREATOR.festivalUrl,
+            updatedAt: serverTimestamp()
+          });
+          seeded.push('siteContent/contacts');
+        }
+
+        const awardsRef = doc(db, 'siteContent', 'awards');
+        if (!(await getDoc(awardsRef)).exists()) {
+          await setDoc(awardsRef, {
+            awardsLedger: AWARDS_LEDGER,
+            updatedAt: serverTimestamp()
+          });
+          seeded.push('siteContent/awards');
+        }
+
         showBanner('ok', 'Optional Docs Initialized', `Initialized: ${seeded.join(', ')}. Diagnostics refreshed.`);
         await runFullDiagnostics(false);
       } catch (err) {
@@ -3584,10 +4254,27 @@ service firebase.storage {
         fileUrl: null,
         createdAt: serverTimestamp()
       };
+      const diagMailContent = buildAdminNotificationMail({
+        name,
+        country: 'Lithuania',
+        role: 'Crew / Producer',
+        category: 'Crew',
+        type: 'Other',
+        contactType: 'Email',
+        handle: email,
+        message: '[TEST] Automated admin diagnostic submission.',
+        submissionId: subRef.id,
+        fileName: uploadedPath ? 'diag_probe.txt' : null,
+        storageUploaded: Boolean(uploadedPath),
+        storagePath: uploadedPath,
+        lang: 'en',
+        logoUrl: EMAIL_LOGO_URL
+      });
       const mailPayload = {
         from: TRIGGER_EMAIL_FROM,
         to: [NOTIFICATION_EMAIL],
         replyTo: email,
+        notificationKind: 'admin_alert',
         submissionId: subRef.id,
         applicantName: name,
         applicantCountry: 'Lithuania',
@@ -3600,11 +4287,7 @@ service firebase.storage {
         fileName: uploadedPath ? 'diag_probe.txt' : null,
         storagePath: uploadedPath,
         lang: 'en',
-        message: {
-          subject: `[TEST] DP FILMS Diagnostic: ${name}`,
-          text: `Diagnostic test submission ID: ${subRef.id}`,
-          html: `<p>Diagnostic test submission ID: <strong>${escapeHtml(subRef.id)}</strong></p>`
-        },
+        message: diagMailContent,
         createdAt: serverTimestamp()
       };
 

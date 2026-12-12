@@ -6,10 +6,7 @@ service firebase.storage {
       return request.auth != null
           && request.auth.token.email_verified == true
           && request.auth.token.email is string
-          && (
-            request.auth.token.email == 'dominikphotofficial.lt@gmail.com'
-            || request.auth.token.email.matches('^[^@]+@dominikphotofficial\\.lt$')
-          );
+          && request.auth.token.email == 'dominikphotofficial.lt@gmail.com';
     }
 
     match /submissions/{fileName} {
@@ -30,6 +27,17 @@ service firebase.storage {
           && request.resource.size < 15 * 1024 * 1024
           && request.resource.contentType.matches('image/.*')
           && fileName.size() <= 500;
+      allow delete: if isAdmin();
+    }
+
+    match /cms_brand/{fileName} {
+      allow read: if true;
+      allow create, update: if isAdmin()
+          && request.resource != null
+          && request.resource.size > 0
+          && request.resource.size < 5 * 1024 * 1024
+          && request.resource.contentType.matches('image/(png|jpeg|webp|x-icon|vnd\\.microsoft\\.icon)')
+          && fileName.size() <= 250;
       allow delete: if isAdmin();
     }
   }
