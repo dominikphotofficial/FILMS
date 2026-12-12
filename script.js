@@ -86,6 +86,14 @@ function escapeHtml(str) {
     .replace(/'/g, '&#39;');
 }
 
+const SVG_ICONS = {
+  play: '<svg class="icon-svg icon-svg--play" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M6 4.5L20 12L6 19.5Z"/></svg>',
+  arrowUpRight: '<svg class="icon-svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7M9 7H17V15"/></svg>',
+  close: '<svg class="icon-svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg>',
+  plus: '<svg class="icon-svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M12 5V19M5 12H19"/></svg>',
+  minus: '<svg class="icon-svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M5 12H19"/></svg>'
+};
+
 // --------------------------------------------------------------------------
 // 1. Mobile Overlay Menu with Focus Trap
 // --------------------------------------------------------------------------
@@ -104,6 +112,7 @@ function initMobileOverlayMenu() {
     overlay.setAttribute('aria-hidden', 'false');
     openBtn.classList.add('is-open');
     openBtn.setAttribute('aria-expanded', 'true');
+    document.documentElement.classList.add('menu-open');
     document.body.classList.add('menu-open');
     setTimeout(() => closeBtn?.focus({ preventScroll: true }), 40);
   };
@@ -113,6 +122,7 @@ function initMobileOverlayMenu() {
     overlay.setAttribute('aria-hidden', 'true');
     openBtn.classList.remove('is-open');
     openBtn.setAttribute('aria-expanded', 'false');
+    document.documentElement.classList.remove('menu-open');
     document.body.classList.remove('menu-open');
     if (restoreFocus) {
       const target = (lastFocus && typeof lastFocus.focus === 'function') ? lastFocus : openBtn;
@@ -160,23 +170,24 @@ function initHomeFilmographyIndex() {
 
   const rows = Array.from(list.querySelectorAll('.filmo-row'));
   const previewImg = document.getElementById('pinned-preview-img');
+  const previewImgLink = document.getElementById('pinned-preview-img-link');
   const previewNum = document.getElementById('pinned-preview-num');
   const previewYt = document.getElementById('pinned-preview-yt');
-  const previewTitle = document.getElementById('pinned-preview-title');
+  const previewTitleLink = document.getElementById('pinned-preview-title-link');
+  const previewTitleFallback = document.getElementById('pinned-preview-title');
   const previewRole = document.getElementById('pinned-preview-role');
   const previewYear = document.getElementById('pinned-preview-year');
   const previewLocationYear = document.getElementById('pinned-preview-location-year');
   const previewLogline = document.getElementById('pinned-preview-logline');
   const previewLink = document.getElementById('pinned-preview-link');
   const previewPlayBtn = document.getElementById('pinned-preview-play');
-  const viewingPrefix = previewNum?.textContent?.split('·')[0]?.trim() || (currentLang === 'lt' ? 'Dabar rodomas' : 'Now viewing');
+  const viewingPrefix = previewNum?.textContent?.split('·')[0]?.trim() || (currentLang === 'lt' ? 'Pasirinkta' : 'Selected');
 
   const activateRow = (row) => {
     if (!row) return;
     rows.forEach((r) => {
       const isCurrent = r === row;
       r.classList.toggle('is-active', isCurrent);
-      r.querySelector('.filmo-row-btn')?.setAttribute('aria-expanded', isCurrent ? 'true' : 'false');
     });
 
     const poster = row.dataset.poster || '';
@@ -193,7 +204,13 @@ function initHomeFilmographyIndex() {
 
     if (previewNum) previewNum.textContent = `${viewingPrefix} · ${num}`;
     if (previewYt) previewYt.textContent = year || '';
-    if (previewTitle) previewTitle.textContent = title;
+    if (previewTitleLink) {
+      previewTitleLink.textContent = title;
+      previewTitleLink.setAttribute('href', href);
+    } else if (previewTitleFallback) {
+      previewTitleFallback.textContent = title;
+    }
+    if (previewImgLink) previewImgLink.setAttribute('href', href);
     if (previewRole) previewRole.textContent = role;
     if (previewYear) previewYear.textContent = year;
     if (previewLocationYear) previewLocationYear.textContent = place ? `${place} · ${year}` : year;
@@ -235,8 +252,8 @@ function initHomeFilmographyIndex() {
   };
 
   rows.forEach((row) => {
-    const btn = row.querySelector('.filmo-row-btn');
-    if (!btn) return;
+    const titleLink = row.querySelector('.filmo-row-btn');
+    const mobileToggle = row.querySelector('.filmo-row-mobile-ind');
 
     row.addEventListener('pointerenter', () => {
       if (window.innerWidth > 920) {
@@ -244,29 +261,27 @@ function initHomeFilmographyIndex() {
       }
     });
 
-    btn.addEventListener('focus', () => {
+    titleLink?.addEventListener('focus', () => {
       if (window.innerWidth > 920) {
         activateRow(row);
       }
     });
 
-    btn.addEventListener('click', () => {
-      if (window.innerWidth <= 920) {
-        const willOpen = !row.classList.contains('is-mobile-open');
-        rows.forEach((r) => {
-          r.classList.remove('is-mobile-open');
-          r.querySelector('.filmo-row-btn')?.setAttribute('aria-expanded', 'false');
-          const ind = r.querySelector('.filmo-row-mobile-ind');
-          if (ind) ind.textContent = '+';
-        });
-        activateRow(row);
-        row.classList.toggle('is-mobile-open', willOpen);
-        btn.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
-        const activeInd = row.querySelector('.filmo-row-mobile-ind');
-        if (activeInd) activeInd.textContent = willOpen ? '−' : '+';
-      } else if (row.dataset.href) {
-        navigateWithFade(row.dataset.href);
-      }
+    mobileToggle?.addEventListener('click', (e) => {
+      e.preventDefault();
+      const willOpen = !row.classList.contains('is-mobile-open');
+      rows.forEach((r) => {
+        r.classList.remove('is-mobile-open');
+        const tgl = r.querySelector('.filmo-row-mobile-ind');
+        if (tgl) {
+          tgl.setAttribute('aria-expanded', 'false');
+          tgl.innerHTML = SVG_ICONS.plus;
+        }
+      });
+      activateRow(row);
+      row.classList.toggle('is-mobile-open', willOpen);
+      mobileToggle.setAttribute('aria-expanded', willOpen ? 'true' : 'false');
+      mobileToggle.innerHTML = willOpen ? SVG_ICONS.minus : SVG_ICONS.plus;
     });
   });
 }
@@ -289,13 +304,13 @@ function initDisciplinesAccordion() {
         other.classList.remove('is-open');
         other.querySelector('.discipline-trigger')?.setAttribute('aria-expanded', 'false');
         const otherPlus = other.querySelector('.discipline-plus');
-        if (otherPlus) otherPlus.textContent = '+';
+        if (otherPlus) otherPlus.innerHTML = SVG_ICONS.plus;
       });
       if (!isOpen) {
         item.classList.add('is-open');
         trigger.setAttribute('aria-expanded', 'true');
         const plus = item.querySelector('.discipline-plus');
-        if (plus) plus.textContent = '−';
+        if (plus) plus.innerHTML = SVG_ICONS.minus;
       }
     });
   });
@@ -375,27 +390,6 @@ function initFilmographyControls() {
   applyFilter(allowedRoles.includes(urlRole) ? urlRole : 'all', false);
 }
 
-// --------------------------------------------------------------------------
-// 5. Individual Film Detail Player & Ratio Switcher + Lightbox
-// --------------------------------------------------------------------------
-function initFilmDetailPlayer() {
-  const frame = document.getElementById('film-player-frame');
-  const posterBtn = document.getElementById('film-poster-trigger');
-
-  if (posterBtn && frame) {
-    posterBtn.addEventListener('click', () => {
-      const ytId = posterBtn.getAttribute('data-inline-youtube');
-      const vimeoId = posterBtn.getAttribute('data-inline-vimeo');
-      const title = posterBtn.getAttribute('data-film-title') || 'DP FILMS';
-      if (ytId) {
-        frame.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${encodeURIComponent(ytId)}?autoplay=1&rel=0&modestbranding=1" title="${escapeHtml(title)}" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>`;
-      } else if (vimeoId) {
-        frame.innerHTML = `<iframe src="https://player.vimeo.com/video/${encodeURIComponent(vimeoId)}?autoplay=1&dnt=1" title="${escapeHtml(title)}" allow="autoplay; fullscreen; picture-in-picture" allowfullscreen></iframe>`;
-      }
-    });
-  }
-}
-
 export function createYouTubeLightbox(options = {}) {
   const lang = options.lang === 'lt' ? 'lt' : 'en';
   let overlay = document.getElementById('video-overlay');
@@ -412,10 +406,12 @@ export function createYouTubeLightbox(options = {}) {
         <span class="t-mono" id="video-overlay-title">DP FILMS</span>
         <div style="display:flex; align-items:center; gap:16px;">
           <a href="#" target="_blank" rel="noopener noreferrer" class="sec-link" id="video-overlay-yt">
-            ${lang === 'lt' ? 'Atidaryti YouTube ->' : 'Open on YouTube ->'}
+            <span>${lang === 'lt' ? 'Atidaryti YouTube' : 'Open on YouTube'}</span>
+            ${SVG_ICONS.arrowUpRight}
           </a>
           <button type="button" class="nav-overlay-close" id="video-overlay-close">
-            ${lang === 'lt' ? 'Uždaryti' : 'Close'}
+            ${SVG_ICONS.close}
+            <span>${lang === 'lt' ? 'Uždaryti' : 'Close'}</span>
           </button>
         </div>
       </div>
@@ -438,9 +434,10 @@ export function createYouTubeLightbox(options = {}) {
       ytLink.href = provider === 'vimeo'
         ? `https://vimeo.com/${encodeURIComponent(videoId)}`
         : `https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}`;
-      ytLink.textContent = provider === 'vimeo'
-        ? (lang === 'lt' ? 'Atidaryti Vimeo ->' : 'Open on Vimeo ->')
-        : (lang === 'lt' ? 'Atidaryti YouTube ->' : 'Open on YouTube ->');
+      const label = provider === 'vimeo'
+        ? (lang === 'lt' ? 'Atidaryti Vimeo' : 'Open on Vimeo')
+        : (lang === 'lt' ? 'Atidaryti YouTube' : 'Open on YouTube');
+      ytLink.innerHTML = `<span>${escapeHtml(label)}</span>${SVG_ICONS.arrowUpRight}`;
     }
     if (stage) {
       stage.innerHTML = provider === 'vimeo'
@@ -449,17 +446,19 @@ export function createYouTubeLightbox(options = {}) {
     }
     overlay.classList.add('open');
     overlay.setAttribute('aria-hidden', 'false');
+    document.documentElement.classList.add('modal-open');
     document.body.classList.add('modal-open');
-    closeBtn?.focus();
+    closeBtn?.focus({ preventScroll: true });
   };
 
   const close = () => {
     overlay.classList.remove('open');
     overlay.setAttribute('aria-hidden', 'true');
     if (stage) stage.innerHTML = '';
+    document.documentElement.classList.remove('modal-open');
     document.body.classList.remove('modal-open');
     if (lastFocus && typeof lastFocus.focus === 'function') {
-      lastFocus.focus();
+      lastFocus.focus({ preventScroll: true });
     }
   };
 
@@ -467,7 +466,7 @@ export function createYouTubeLightbox(options = {}) {
     overlay.dataset.bound = '1';
     closeBtn?.addEventListener('click', close);
     overlay.addEventListener('click', (e) => {
-      if (e.target === overlay) close();
+      if (e.target === overlay || e.target === stage) close();
     });
     document.addEventListener('keydown', (e) => {
       if (!overlay.classList.contains('open')) return;
@@ -1069,16 +1068,16 @@ function initSubmissionForm() {
       let readable;
       if (msg === 'ATTACHMENT_UPLOAD_FAILED' || msg === 'STORAGE_UNAVAILABLE') {
         readable = currentLang === 'lt'
-          ? 'Nepavyko įkelti pridėto failo į Firebase Storage. Pašalinkite failą (×) ir pasidalinkite nuoroda žinutėje arba paskelbkite storage.rules Firebase konsolėje.'
-          : 'Could not upload your attached file to Firebase Storage. Remove the file (×) and share a link in your message, or verify storage.rules in Firebase Console.';
+          ? 'Nepavyko įkelti pridėto failo į Firebase Storage. Pašalinkite failą ir pasidalinkite nuoroda žinutėje arba paskelbkite storage.rules Firebase konsolėje.'
+          : 'Could not upload your attached file to Firebase Storage. Remove the file and share a link in your message, or verify storage.rules in Firebase Console.';
       } else if (!navigator.onLine || msg.includes('offline')) {
         readable = currentLang === 'lt'
           ? 'Nėra interneto ryšio. Patikrinkite ryšį ir spauskite „Bandyti dar kartą“.'
           : 'You appear to be offline. Check your connection and retry.';
       } else if (permDenied) {
         readable = currentLang === 'lt'
-          ? `Firebase taisyklės projekte „${firebaseConfig.projectId}“ dar neleidžia viešo įrašymo. Atidarykite /admin.html → Diagnostics ir nukopijuokite firestore.rules, arba rašykite ${NOTIFICATION_EMAIL}.`
-          : `Firebase rules on "${firebaseConfig.projectId}" rejected this write. Open /admin.html → Diagnostics to publish firestore.rules, or email ${NOTIFICATION_EMAIL}.`;
+          ? `Firebase taisyklės projekte „${firebaseConfig.projectId}“ dar neleidžia viešo įrašymo. Atidarykite /admin.html Diagnostics ir nukopijuokite firestore.rules, arba rašykite ${NOTIFICATION_EMAIL}.`
+          : `Firebase rules on "${firebaseConfig.projectId}" rejected this write. Open /admin.html Diagnostics to publish firestore.rules, or email ${NOTIFICATION_EMAIL}.`;
       } else {
         readable = currentLang === 'lt'
           ? `Nepavyko išsaugoti paraiškos (${detail.stage}). Bandykite dar kartą arba rašykite ${NOTIFICATION_EMAIL}.`
@@ -1237,7 +1236,6 @@ document.addEventListener('DOMContentLoaded', () => {
   initHomeFilmographyIndex();
   initDisciplinesAccordion();
   initFilmographyControls();
-  initFilmDetailPlayer();
   window.DPYouTubeLightbox = createYouTubeLightbox({ lang: currentLang });
   initSubmissionForm();
 });

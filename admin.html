@@ -6,7 +6,10 @@
   <title>CMS Studio &amp; Diagnostics — DP FILMS</title>
   <meta name="description" content="Protected CMS, submission inbox, mail queue inspector, and live Firebase diagnostics portal for DP FILMS.">
   <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="/assets/dp-films-logo.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
   <link rel="stylesheet" href="/style.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
 </head>
@@ -14,15 +17,8 @@
   <header class="site-header">
     <div class="wrap header-inner">
       <a href="/en" class="brand-link" aria-label="DP FILMS — Home">
-        <svg class="brand-svg" viewBox="0 0 138 24" fill="none" aria-hidden="true">
-          <path d="M2 3H10.6C16.1 3 19.6 6.4 19.6 12C19.6 17.6 16.1 21 10.6 21H2V3ZM6.5 6.7V17.3H10.3C13.4 17.3 15.1 15.3 15.1 12C15.1 8.7 13.4 6.7 10.3 6.7H6.5Z" fill="currentColor"/>
-          <path d="M23.5 3H32.5C37.1 3 39.8 5.4 39.8 9.2C39.8 13 37.1 15.4 32.5 15.4H28V21H23.5V3ZM28 6.6V11.8H32.1C34.2 11.8 35.3 10.8 35.3 9.2C35.3 7.6 34.2 6.6 32.1 6.6H28Z" fill="currentColor"/>
-          <path d="M51 3H65.5V6.8H55.5V10.4H64V14.1H55.5V21H51V3Z" fill="currentColor"/>
-          <path d="M69.5 3H74V21H69.5V3Z" fill="currentColor"/>
-          <path d="M79.5 3H84V17.1H93.2V21H79.5V3Z" fill="currentColor"/>
-          <path d="M97 3H102.3L106.7 14.3L111.1 3H116.4V21H112.2V9.8L108 20.6H105.4L101.2 9.8V21H97V3Z" fill="currentColor"/>
-          <path d="M120.2 15.5H124.5C124.7 17.1 126 17.9 128.1 17.9C130 17.9 131.2 17.1 131.2 15.8C131.2 14.4 130.1 13.9 127.4 13.3C123.7 12.5 120.9 11.3 120.9 7.9C120.9 4.7 123.6 2.7 127.7 2.7C131.9 2.7 134.7 4.7 135 8.1H130.7C130.4 6.7 129.3 6 127.6 6C125.9 6 125 6.7 125 7.7C125 8.9 126.1 9.4 128.8 10C132.7 10.8 135.4 12 135.4 15.5C135.4 19 132.5 21.3 128 21.3C123.3 21.3 120.5 19.1 120.2 15.5Z" fill="currentColor"/>
-        </svg>
+        <img src="/assets/dp-films-logo.png" alt="" class="brand-mark-img" width="24" height="24">
+        <span>DP FILMS</span>
       </a>
       <nav class="desktop-nav" aria-label="CMS navigation">
         <a href="/en" class="nav-item-link">Home</a>
@@ -87,7 +83,7 @@
           </div>
           <div style="display:flex; gap:8px; align-items:center;">
             <button type="button" id="admin-banner-diag" class="btn-secondary btn-sm" style="display:none;">Open Diagnostics</button>
-            <button type="button" id="admin-banner-close" class="nav-close" aria-label="Dismiss notice">&times;</button>
+            <button type="button" id="admin-banner-close" class="nav-close" aria-label="Dismiss notice"><svg class="icon-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg></button>
           </div>
         </div>
 
@@ -133,7 +129,7 @@
             </div>
             <div style="display: flex; gap: 10px; flex-wrap: wrap;">
               <button type="button" id="btn-seed-films" class="btn-secondary btn-sm">Sync Verified Catalog (11)</button>
-              <button type="button" id="btn-new-film" class="btn-primary btn-sm">+ Add Film</button>
+              <button type="button" id="btn-new-film" class="btn-primary btn-sm"><svg class="icon-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M12 5V19M5 12H19"/></svg> Add Film</button>
             </div>
           </div>
 
@@ -165,7 +161,7 @@
             </p>
             <div style="display: flex; gap: 10px; flex-wrap: wrap;">
               <button type="button" id="btn-seed-projects" class="btn-secondary btn-sm">Sync Verified Projects (3)</button>
-              <button type="button" id="btn-new-project" class="btn-primary btn-sm">+ Add Frame</button>
+              <button type="button" id="btn-new-project" class="btn-primary btn-sm"><svg class="icon-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M12 5V19M5 12H19"/></svg> Add Frame</button>
             </div>
           </div>
 
@@ -237,7 +233,7 @@
                 </div>
                 <div>
                   <label class="form-label" for="prof-quote-en">Newsreader Italic Quote (EN)</label>
-                  <textarea id="prof-quote-en" class="form-input" rows="2" maxlength="600">“What matters most is not what you see, but what you feel when time stands still.”</textarea>
+                  <textarea id="prof-quote-en" class="form-input" rows="2" maxlength="600">“What matters is not what you see, but what you feel when time stops.”</textarea>
                 </div>
                 <div>
                   <label class="form-label" for="prof-quote-lt">Newsreader Italic Quote (LT)</label>
@@ -382,7 +378,7 @@
             </p>
             <div style="display: flex; gap: 10px; flex-wrap: wrap;">
               <button type="button" id="btn-seed-templates" class="btn-secondary btn-sm">Install Default Templates</button>
-              <button type="button" id="btn-new-template" class="btn-primary btn-sm">+ New Template</button>
+              <button type="button" id="btn-new-template" class="btn-primary btn-sm"><svg class="icon-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M12 5V19M5 12H19"/></svg> New Template</button>
             </div>
           </div>
 
@@ -511,7 +507,7 @@
               </div>
               <div style="display:flex; gap:8px; flex-wrap:wrap;">
                 <button type="button" id="btn-seed-optional-docs" class="btn-secondary btn-sm">Initialize Optional Docs (test/connection &amp; siteContent/about)</button>
-                <a href="https://console.firebase.google.com/project/dominikphotofficial-films/extensions" target="_blank" rel="noopener noreferrer" class="btn-secondary btn-sm">Open Firebase Extensions ↗</a>
+                <a href="https://console.firebase.google.com/project/dominikphotofficial-films/extensions" target="_blank" rel="noopener noreferrer" class="btn-secondary btn-sm">Open Firebase Extensions <svg class="icon-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg></a>
               </div>
             </div>
             <div class="diag-checklist" id="diag-mail-rows" style="margin-top:14px;">
@@ -530,8 +526,8 @@
                 </p>
               </div>
               <div style="display:flex; gap:8px; flex-wrap:wrap;">
-                <a id="link-fb-firestore-rules" href="https://console.firebase.google.com/project/dominikphotofficial-films/firestore/rules" target="_blank" rel="noopener noreferrer" class="btn-secondary btn-sm">Open Firestore Rules Console ↗</a>
-                <a id="link-fb-auth-domains" href="https://console.firebase.google.com/project/dominikphotofficial-films/authentication/settings" target="_blank" rel="noopener noreferrer" class="btn-secondary btn-sm">Auth Authorized Domains ↗</a>
+                <a id="link-fb-firestore-rules" href="https://console.firebase.google.com/project/dominikphotofficial-films/firestore/rules" target="_blank" rel="noopener noreferrer" class="btn-secondary btn-sm">Open Firestore Rules Console <svg class="icon-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg></a>
+                <a id="link-fb-auth-domains" href="https://console.firebase.google.com/project/dominikphotofficial-films/authentication/settings" target="_blank" rel="noopener noreferrer" class="btn-secondary btn-sm">Auth Authorized Domains <svg class="icon-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg></a>
               </div>
             </div>
 
@@ -565,7 +561,7 @@
           <span class="feature-kicker">Structured Filmography Record</span>
           <h2 class="t-h3" id="film-modal-title" style="margin-top: 4px;">Edit Film</h2>
         </div>
-        <button type="button" class="nav-close" data-close-modal="modal-edit-film" aria-label="Close">&times;</button>
+        <button type="button" class="nav-close" data-close-modal="modal-edit-film" aria-label="Close"><svg class="icon-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg></button>
       </div>
       <form id="form-save-film" class="form-stack">
         <div class="form-grid-2">
@@ -640,6 +636,11 @@
           </div>
         </div>
 
+        <div>
+          <label class="form-label" for="film-shot-on">Shot On</label>
+          <input type="text" id="film-shot-on" class="form-input" placeholder="iPhone 15 / Samsung Galaxy A34" maxlength="120">
+        </div>
+
         <div class="form-grid-2">
           <div>
             <label class="form-label" for="film-award-en">Festival Award (EN)</label>
@@ -696,10 +697,32 @@
           </div>
         </div>
 
+        <div class="form-grid-2">
+          <div>
+            <label class="form-label" for="film-story-en">Behind the Film / Story (EN)</label>
+            <textarea id="film-story-en" class="form-input" rows="4" maxlength="6000"></textarea>
+          </div>
+          <div>
+            <label class="form-label" for="film-story-lt">Behind the Film / Story (LT)</label>
+            <textarea id="film-story-lt" class="form-input" rows="4" maxlength="6000"></textarea>
+          </div>
+        </div>
+
+        <div class="form-grid-2">
+          <div>
+            <label class="form-label" for="film-quote-en">Film Quote (EN)</label>
+            <textarea id="film-quote-en" class="form-input" rows="2" maxlength="600"></textarea>
+          </div>
+          <div>
+            <label class="form-label" for="film-quote-lt">Film Quote (LT)</label>
+            <textarea id="film-quote-lt" class="form-input" rows="2" maxlength="600"></textarea>
+          </div>
+        </div>
+
         <div>
           <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
             <span class="form-label" style="margin:0;">Selected Stills Gallery (up to 12 frames)</span>
-            <button type="button" id="btn-add-still-row" class="btn-secondary btn-sm">+ Add Still Frame</button>
+            <button type="button" id="btn-add-still-row" class="btn-secondary btn-sm"><svg class="icon-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M12 5V19M5 12H19"/></svg> Add Still Frame</button>
           </div>
           <div id="film-stills-container" class="cms-stills-list"></div>
         </div>
@@ -729,7 +752,7 @@
     <div class="admin-modal-dialog">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid var(--bg-dark); padding-bottom: 12px;">
         <h2 class="t-h3">Edit Creative Project Frame</h2>
-        <button type="button" class="nav-close" data-close-modal="modal-edit-project" aria-label="Close">&times;</button>
+        <button type="button" class="nav-close" data-close-modal="modal-edit-project" aria-label="Close"><svg class="icon-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg></button>
       </div>
       <form id="form-save-project" class="form-stack">
         <div class="form-grid-2">
@@ -808,7 +831,7 @@
     <div class="admin-modal-dialog">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px;">
         <h2 class="t-h3">Send Email via Trigger Email</h2>
-        <button type="button" class="nav-close" data-close-modal="modal-send-email" aria-label="Close">&times;</button>
+        <button type="button" class="nav-close" data-close-modal="modal-send-email" aria-label="Close"><svg class="icon-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg></button>
       </div>
       <form id="form-send-email" class="form-stack">
         <div class="form-grid-2">
@@ -846,7 +869,7 @@
     <div class="admin-modal-dialog">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px;">
         <h2 class="t-h3">Edit Email Template</h2>
-        <button type="button" class="nav-close" data-close-modal="modal-edit-template" aria-label="Close">&times;</button>
+        <button type="button" class="nav-close" data-close-modal="modal-edit-template" aria-label="Close"><svg class="icon-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg></button>
       </div>
       <form id="form-save-template" class="form-stack">
         <div class="form-grid-2">
@@ -897,7 +920,7 @@
     <div class="admin-modal-dialog">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 18px;">
         <h2 class="t-h3">Collaboration Deal Memo</h2>
-        <button type="button" class="nav-close" data-close-modal="modal-agreement" aria-label="Close">&times;</button>
+        <button type="button" class="nav-close" data-close-modal="modal-agreement" aria-label="Close"><svg class="icon-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg></button>
       </div>
       <div id="agreement-printable" class="card-surface" style="margin-bottom: 18px;"></div>
       <div style="display: flex; justify-content: space-between; align-items: center; gap: 10px; flex-wrap: wrap;">
@@ -1197,7 +1220,8 @@ service cloud.firestore {
             'youtubeId', 'vimeoId', 'imdbId', 'music',
             'disciplines', 'awardEn', 'awardLt',
             'posterUrl', 'loglineEn', 'loglineLt',
-            'noteEn', 'noteLt', 'stills',
+            'noteEn', 'noteLt', 'shotOn',
+            'storyEn', 'storyLt', 'quoteEn', 'quoteLt', 'stills',
             'published', 'featuredOnHome', 'updatedAt'
           ])
           && data.slug is string && data.slug.size() > 0 && data.slug.size() <= 120 && data.slug.matches('^[a-z0-9\\\\-]+$')
@@ -1222,6 +1246,11 @@ service cloud.firestore {
           && (!('loglineLt' in data) || (data.loglineLt is string && data.loglineLt.size() <= 600))
           && (!('noteEn' in data) || (data.noteEn is string && data.noteEn.size() <= 2500))
           && (!('noteLt' in data) || (data.noteLt is string && data.noteLt.size() <= 2500))
+          && (!('shotOn' in data) || (data.shotOn is string && data.shotOn.size() <= 120))
+          && (!('storyEn' in data) || (data.storyEn is string && data.storyEn.size() <= 6000))
+          && (!('storyLt' in data) || (data.storyLt is string && data.storyLt.size() <= 6000))
+          && (!('quoteEn' in data) || (data.quoteEn is string && data.quoteEn.size() <= 600))
+          && (!('quoteLt' in data) || (data.quoteLt is string && data.quoteLt.size() <= 600))
           && (!('stills' in data) || (data.stills is list && data.stills.size() <= 12 && (data.stills.size() == 0 || data.stills[0] is map)))
           && (!('featuredOnHome' in data) || data.featuredOnHome is bool)
           && (!('updatedAt' in data) || data.updatedAt == request.time);
@@ -1614,7 +1643,7 @@ service firebase.storage {
       } catch (err) {
         const code = err?.code || '';
         const domainHint = code === 'auth/unauthorized-domain'
-          ? ` Domain "${window.location.hostname}" must be added in Firebase Console → Authentication → Settings → Authorized domains for project "${firebaseConfig.projectId}".`
+          ? ` Domain "${window.location.hostname}" must be added in Firebase Console / Authentication / Settings / Authorized domains for project "${firebaseConfig.projectId}".`
           : '';
         authMsg.textContent = `Sign-in error (${code || 'auth'}): ${err.message}${domainHint}`;
       }
@@ -1708,6 +1737,11 @@ service firebase.storage {
             loglineLt: f.logline?.lt || '',
             noteEn: f.editorialNote?.en || '',
             noteLt: f.editorialNote?.lt || '',
+            shotOn: f.shotOn || '',
+            storyEn: f.story?.en || '',
+            storyLt: f.story?.lt || '',
+            quoteEn: f.quote?.en || '',
+            quoteLt: f.quote?.lt || '',
             stills: (f.stills || []).map((s) => ({
               url: s.primary,
               ratio: s.ratio === 'ratio-scope' ? '2.39:1' : (s.ratio === 'ratio-portrait' ? '4:5' : '16:9'),
@@ -1822,6 +1856,11 @@ service firebase.storage {
             loglineLt: f.logline?.lt || '',
             noteEn: f.editorialNote?.en || '',
             noteLt: f.editorialNote?.lt || '',
+            shotOn: f.shotOn || '',
+            storyEn: f.story?.en || '',
+            storyLt: f.story?.lt || '',
+            quoteEn: f.quote?.en || '',
+            quoteLt: f.quote?.lt || '',
             stills: (f.stills || []).slice(0, 12).map((s) => ({
               url: s.primary,
               ratio: s.ratio === 'ratio-scope' ? '2.39:1' : (s.ratio === 'ratio-portrait' ? '4:5' : '16:9'),
@@ -1934,6 +1973,11 @@ service firebase.storage {
       document.getElementById('film-logline-lt').value = film?.loglineLt || '';
       document.getElementById('film-note-en').value = film?.noteEn || '';
       document.getElementById('film-note-lt').value = film?.noteLt || '';
+      document.getElementById('film-shot-on').value = film?.shotOn || '';
+      document.getElementById('film-story-en').value = film?.storyEn || '';
+      document.getElementById('film-story-lt').value = film?.storyLt || '';
+      document.getElementById('film-quote-en').value = film?.quoteEn || '';
+      document.getElementById('film-quote-lt').value = film?.quoteLt || '';
       document.getElementById('film-published').checked = film ? film.published !== false : true;
       document.getElementById('film-featured').checked = Boolean(film?.featuredOnHome);
       document.getElementById('film-save-feedback').textContent = '';
@@ -2021,6 +2065,11 @@ service firebase.storage {
         loglineLt: document.getElementById('film-logline-lt').value.trim().slice(0, 600),
         noteEn: document.getElementById('film-note-en').value.trim().slice(0, 2500),
         noteLt: document.getElementById('film-note-lt').value.trim().slice(0, 2500),
+        shotOn: document.getElementById('film-shot-on').value.trim().slice(0, 120),
+        storyEn: document.getElementById('film-story-en').value.trim().slice(0, 6000),
+        storyLt: document.getElementById('film-story-lt').value.trim().slice(0, 6000),
+        quoteEn: document.getElementById('film-quote-en').value.trim().slice(0, 600),
+        quoteLt: document.getElementById('film-quote-lt').value.trim().slice(0, 600),
         stills,
         published: document.getElementById('film-published').checked,
         featuredOnHome: document.getElementById('film-featured').checked,
@@ -2572,7 +2621,7 @@ service firebase.storage {
           getDownloadURL(storageRefFn(storage, item.storagePath))
             .then((url) => {
               if (selectedId !== item.id) return;
-              slot.innerHTML = `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline;">${escapeHtml(item.fileName)} -></a>`;
+              slot.innerHTML = `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer" style="color:var(--accent);text-decoration:underline;display:inline-flex;align-items:center;gap:6px;">${escapeHtml(item.fileName)} <svg class="icon-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7M17 7H8M17 7V16"/></svg></a>`;
             })
             .catch((err) => {
               if (selectedId !== item.id) return;
@@ -2597,7 +2646,7 @@ service firebase.storage {
           const data = d.data();
           const state = data.delivery?.state || 'QUEUED';
           const errDetail = data.delivery?.error ? `<div style="margin-top:4px;color:#8a2121;">${escapeHtml(String(data.delivery.error))}</div>` : '';
-          return `<div style="padding:8px 0;border-bottom:1px solid var(--line-light);"><strong>${escapeHtml(data.message?.subject || 'Email')}</strong> -> ${escapeHtml((data.to || []).join(', '))} (<strong>${escapeHtml(state)}</strong>)${errDetail}</div>`;
+          return `<div style="padding:8px 0;border-bottom:1px solid var(--line-light);"><strong>${escapeHtml(data.message?.subject || 'Email')}</strong> to ${escapeHtml((data.to || []).join(', '))} (<strong>${escapeHtml(state)}</strong>)${errDetail}</div>`;
         }).join('');
       } catch (err) {
         box.textContent = `Unable to load delivery status (${err?.code || 'error'}): ${err.message}`;
@@ -2817,7 +2866,7 @@ service firebase.storage {
           const attempts = m.delivery?.attempts ? `Attempts: ${m.delivery.attempts} · ` : '';
           const detail = hasDelivery
             ? `${attempts}${m.delivery?.error || m.delivery?.info?.response || `Doc ID: ${d.id}`}`
-            : `Extension has not picked up ${d.id} (from: ${m.from || 'default'}). Check Firebase Extensions -> Trigger Email is watching "(default)" / "mail" & reconfigured after secret update.`;
+            : `Extension has not picked up ${d.id} (from: ${m.from || 'default'}). Check Firebase Extensions (Trigger Email) is watching "(default)" / "mail" & reconfigured after secret update.`;
           return `
             <tr>
               <td><strong>${escapeHtml(m.message?.subject || 'Untitled')}</strong><br><span class="t-mono" style="opacity:0.7;font-size:0.72rem;">From: ${escapeHtml(m.from || 'Extension default')}</span></td>
@@ -3060,7 +3109,7 @@ service firebase.storage {
       const bundle = await loadRulesBundle();
       if (!bundle?.firestoreRules) return;
       navigator.clipboard.writeText(bundle.firestoreRules)
-        .then(() => showBanner('ok', 'Copied firestore.rules', `Paste into Firebase Console → Firestore Database → Rules for "${firebaseConfig.projectId}", then click Publish.`))
+        .then(() => showBanner('ok', 'Copied firestore.rules', `Paste into Firebase Console / Firestore Database / Rules for "${firebaseConfig.projectId}", then click Publish.`))
         .catch(() => {});
     });
 
@@ -3068,7 +3117,7 @@ service firebase.storage {
       const bundle = await loadRulesBundle();
       if (!bundle?.storageRules) return;
       navigator.clipboard.writeText(bundle.storageRules)
-        .then(() => showBanner('ok', 'Copied storage.rules', `Paste into Firebase Console → Storage → Rules for "${firebaseConfig.projectId}", then click Publish.`))
+        .then(() => showBanner('ok', 'Copied storage.rules', `Paste into Firebase Console / Storage / Rules for "${firebaseConfig.projectId}", then click Publish.`))
         .catch(() => {});
     });
 
@@ -3441,7 +3490,7 @@ service firebase.storage {
             titleLt: 'Režisierius · Operatorius · Fotografas',
             publicContactEmail: 'info@dominikphotofficial.lt',
             portraitUrl: '/assets/media/portrait-1200.webp',
-            quoteEn: '“What matters most is not what you see, but what you feel when time stands still.”',
+            quoteEn: '“What matters is not what you see, but what you feel when time stops.”',
             quoteLt: '„Svarbiausia ne tai, ką matai, o tai, ką jauti, kai laikas sustoja.“',
             bioEn: 'Dominik Šuškevič creates short narrative films and light studies around Kaunas, Cirkliškis, Šventa river, and Kauno Marios — shot on a phone under natural light.',
             bioLt: 'Dominik Šuškevič kuria trumpametražius filmus ir šviesos studijas Kaune, Cirkliškyje, prie Šventos ir Kauno marių — visa tai nufilmuota telefonu natūralioje šviesoje.',

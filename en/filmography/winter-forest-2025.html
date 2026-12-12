@@ -30,6 +30,7 @@
   <meta name="twitter:image:alt" content="Winter | Forest — DP FILMS">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="/assets/dp-films-logo.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   <link rel="preload" as="image" href="https://i.ytimg.com/vi/auGtquFMqBg/maxresdefault.jpg" fetchpriority="high">
@@ -44,7 +45,8 @@
   <header class="site-header site-header--dark " id="site-header">
       <div class="header-cinema-inner">
         <a href="/en" class="brand-wordmark" aria-label="DP FILMS — Home">
-          DP FILMS
+          <img src="/assets/dp-films-logo.png" alt="" class="brand-mark-img" width="24" height="24">
+          <span>DP FILMS</span>
         </a>
 
         <nav class="desktop-nav" aria-label="Primary navigation">
@@ -76,7 +78,8 @@
 
       <div class="nav-overlay-top">
         <a href="/en" class="brand-wordmark" aria-label="DP FILMS">
-          DP FILMS
+          <img src="/assets/dp-films-logo.png" alt="" class="brand-mark-img" width="24" height="24">
+          <span>DP FILMS</span>
         </a>
         <button type="button" class="mobile-menu-trigger is-open" id="mobile-menu-close" aria-label="Close">
           <span class="hamburger-line hamburger-line--long" aria-hidden="true"></span>
@@ -113,14 +116,18 @@
       </nav>
 
       <div class="nav-overlay-footer">
-        <div class="lang-switch" aria-label="Language selector">
+        <a href="mailto:info@dominikphotofficial.lt" class="nav-overlay-email">info@dominikphotofficial.lt</a>
+        <div class="nav-overlay-bottom-line">
+          <div class="lang-switch" aria-label="Language selector">
       <a href="/en/filmography/winter-forest-2025" class="is-active" hreflang="en" aria-current="page">EN</a>
       <span aria-hidden="true">/</span>
       <a href="/lt/filmografija/winter-forest-2025" class="" hreflang="lt">LT</a>
     </div>
-        <a href="mailto:info@dominikphotofficial.lt">info@dominikphotofficial.lt</a>
-        <a href="https://www.instagram.com/dominikphotofficial" target="_blank" rel="noopener noreferrer">Instagram</a>
-        <a href="https://t.me/dominikphotofficial" target="_blank" rel="noopener noreferrer">Telegram</a>
+          <span class="footer-dot" aria-hidden="true">·</span>
+          <a href="https://www.instagram.com/dominikphotofficial" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <span class="footer-dot" aria-hidden="true">·</span>
+          <a href="https://t.me/dominikphotofficial" target="_blank" rel="noopener noreferrer">Telegram</a>
+        </div>
       </div>
     </div>
   <main id="main-content">
@@ -143,13 +150,14 @@
       <div class="glow g2" aria-hidden="true"></div>
 
       <div class="wrap page-hero-inner">
-        <h1 class="page-hero-h1"><span class="line l1"><span class="sheen">Winter | Forest</span></span></h1>
+        <h1 class="page-hero-h1"><span class="line l1"><span class="hero-title-rise">Winter | Forest</span></span></h1>
         <p class="film-hero-meta">
           <span class="tabular">2025</span>
           <span aria-hidden="true">·</span>
           <span>Lithuania</span>
           <span aria-hidden="true">·</span>
-          <span>Cinematography</span>
+          <span>Filming · Editing · Screenwriting</span>
+          <span aria-hidden="true">·</span><span>Shot on iPhone 15</span>
         </p>
       </div>
     </section>
@@ -157,17 +165,16 @@
     <section class="player-stage theme-dark">
       <div class="wrap">
         <div style="margin-bottom: 18px;">
-          <a href="/en/filmography" class="sec-link">← Filmography</a>
+          <a href="/en/filmography" class="sec-link"><svg class="icon-svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M20 12H4M10 6L4 12L10 18"/></svg><span>Filmography</span></a>
         </div>
 
         <div class="player-frame ratio-wide" id="film-player-frame">
           <button type="button"
                   class="player-poster-btn"
                   id="film-poster-trigger"
-                  data-inline-youtube="auGtquFMqBg"
-                  
+                  data-youtube-id="auGtquFMqBg"
                   data-film-title="Winter | Forest"
-                  aria-label="[ PLAY ] — Winter | Forest">
+                  aria-label="Play film — Winter | Forest">
             <img src="https://i.ytimg.com/vi/auGtquFMqBg/maxresdefault.jpg"
          data-fallback="https://i.ytimg.com/vi/auGtquFMqBg/hqdefault.jpg"
          alt="Winter | Forest"
@@ -179,21 +186,23 @@
       <span>Winter | Forest</span>
     </div>
             <span class="player-play-overlay">
-              <span class="player-play-label">[ PLAY ]</span>
+              <span class="player-play-label"><svg class="icon-svg icon-svg--play" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M6 4.5L20 12L6 19.5Z"/></svg><span>Play film</span></span>
             </span>
           </button>
         </div>
-
-        
-          <div class="player-note-row">
-            <span></span>
-            <a href="https://www.youtube.com/watch?v=auGtquFMqBg" target="_blank" rel="noopener noreferrer" class="sec-link">
-              Watch on YouTube ↗
-            </a>
-          </div>
-        
       </div>
     </section>
+
+    
+      <section class="band theme-dark film-story-band">
+        <div class="wrap film-story-wrap" data-reveal>
+          
+          <p class="film-story-series">Winter is a series filmed on an iPhone 15 in the places that matter most to Dominik. Each film stands on its own: the same season, a different place.</p>
+          
+          
+        </div>
+      </section>
+    
 
     <section class="band theme-dark">
       <div class="wrap film-credits-split">
@@ -203,8 +212,24 @@
             <tbody>
               
                 <tr>
-                  <th scope="row">Cinematography</th>
+                  <th scope="row">Filming</th>
                   <td>Dominik Šuškevič</td>
+                </tr>
+              
+                <tr>
+                  <th scope="row">Editing</th>
+                  <td>Dominik Šuškevič</td>
+                </tr>
+              
+                <tr>
+                  <th scope="row">Screenwriting</th>
+                  <td>Dominik Šuškevič</td>
+                </tr>
+              
+              
+                <tr>
+                  <th scope="row">Shot on</th>
+                  <td>iPhone 15</td>
                 </tr>
               
               
@@ -232,13 +257,13 @@
     <nav class="film-prev-next-nav" aria-label="Adjacent films">
       <a href="/en/filmography/winter-kauno-marios-2025" class="film-nav-row">
         <div class="wrap film-nav-row-inner">
-          <span class="film-nav-dir">← PREV</span>
+          <span class="film-nav-dir" style="display:inline-flex;align-items:center;gap:8px;"><svg class="icon-svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M20 12H4M10 6L4 12L10 18"/></svg><span>PREV</span></span>
           <span class="film-nav-title">Winter | Kauno Marios</span>
         </div>
       </a>
       <a href="/en/filmography/the-village-kaimas-2024" class="film-nav-row">
         <div class="wrap film-nav-row-inner">
-          <span class="film-nav-dir">NEXT →</span>
+          <span class="film-nav-dir" style="display:inline-flex;align-items:center;gap:8px;"><span>NEXT</span><svg class="icon-svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M4 12H20M14 6L20 12L14 18"/></svg></span>
           <span class="film-nav-title">The Village (Kaimas)</span>
         </div>
       </a>

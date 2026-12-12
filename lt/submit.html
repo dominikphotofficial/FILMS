@@ -30,6 +30,7 @@
   <meta name="twitter:image:alt" content="DP FILMS — Dominik Šuškevič">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="/assets/dp-films-logo.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   
@@ -44,7 +45,8 @@
   <header class="site-header site-header--dark " id="site-header">
       <div class="header-cinema-inner">
         <a href="/lt" class="brand-wordmark" aria-label="DP FILMS — Pradžia">
-          DP FILMS
+          <img src="/assets/dp-films-logo.png" alt="" class="brand-mark-img" width="24" height="24">
+          <span>DP FILMS</span>
         </a>
 
         <nav class="desktop-nav" aria-label="Pagrindinė navigacija">
@@ -76,7 +78,8 @@
 
       <div class="nav-overlay-top">
         <a href="/lt" class="brand-wordmark" aria-label="DP FILMS">
-          DP FILMS
+          <img src="/assets/dp-films-logo.png" alt="" class="brand-mark-img" width="24" height="24">
+          <span>DP FILMS</span>
         </a>
         <button type="button" class="mobile-menu-trigger is-open" id="mobile-menu-close" aria-label="Uždaryti">
           <span class="hamburger-line hamburger-line--long" aria-hidden="true"></span>
@@ -113,14 +116,18 @@
       </nav>
 
       <div class="nav-overlay-footer">
-        <div class="lang-switch" aria-label="Kalbos pasirinkimas">
+        <a href="mailto:info@dominikphotofficial.lt" class="nav-overlay-email">info@dominikphotofficial.lt</a>
+        <div class="nav-overlay-bottom-line">
+          <div class="lang-switch" aria-label="Kalbos pasirinkimas">
       <a href="/en/contact" class="" hreflang="en">EN</a>
       <span aria-hidden="true">/</span>
       <a href="/lt/kontaktai" class="is-active" hreflang="lt" aria-current="page">LT</a>
     </div>
-        <a href="mailto:info@dominikphotofficial.lt">info@dominikphotofficial.lt</a>
-        <a href="https://www.instagram.com/dominikphotofficial" target="_blank" rel="noopener noreferrer">Instagram</a>
-        <a href="https://t.me/dominikphotofficial" target="_blank" rel="noopener noreferrer">Telegram</a>
+          <span class="footer-dot" aria-hidden="true">·</span>
+          <a href="https://www.instagram.com/dominikphotofficial" target="_blank" rel="noopener noreferrer">Instagram</a>
+          <span class="footer-dot" aria-hidden="true">·</span>
+          <a href="https://t.me/dominikphotofficial" target="_blank" rel="noopener noreferrer">Telegram</a>
+        </div>
       </div>
     </div>
   <main id="main-content">
@@ -129,7 +136,7 @@
       <div class="glow g1" aria-hidden="true"></div>
       <div class="glow g2" aria-hidden="true"></div>
       <div class="wrap page-hero-inner">
-        <h1 class="page-hero-h1"><span class="line l1"><span class="sheen">Kontaktai</span></span></h1>
+        <h1 class="page-hero-h1"><span class="line l1"><span class="hero-title-rise">Kontaktai</span></span></h1>
       </div>
     </section>
 
@@ -145,15 +152,15 @@
             </div>
             <div class="about-fact-row">
               <dt>Telegram</dt>
-              <dd><a href="https://t.me/dominikphotofficial" target="_blank" rel="noopener noreferrer">@dominikphotofficial ↗</a></dd>
+              <dd><a href="https://t.me/dominikphotofficial" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;"><span>@dominikphotofficial</span><svg class="icon-svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7M9 7H17V15"/></svg></a></dd>
             </div>
             <div class="about-fact-row">
               <dt>Instagram</dt>
-              <dd><a href="https://www.instagram.com/dominikphotofficial" target="_blank" rel="noopener noreferrer">@dominikphotofficial ↗</a></dd>
+              <dd><a href="https://www.instagram.com/dominikphotofficial" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;"><span>@dominikphotofficial</span><svg class="icon-svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7M9 7H17V15"/></svg></a></dd>
             </div>
             <div class="about-fact-row">
               <dt>Photography</dt>
-              <dd><a href="https://portfolio.dominikphotofficial.lt" target="_blank" rel="noopener noreferrer">portfolio.dominikphotofficial.lt ↗</a></dd>
+              <dd><a href="https://portfolio.dominikphotofficial.lt" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;"><span>portfolio.dominikphotofficial.lt</span><svg class="icon-svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7M9 7H17V15"/></svg></a></dd>
             </div>
           </dl>
         </div>
@@ -231,7 +238,7 @@
               </div>
               <div id="file-selected-badge" class="file-selected-row">
                 <span id="file-name-display"></span>
-                <button type="button" id="btn-remove-file" aria-label="Pašalinti failą" style="font-size:18px; min-width:32px; min-height:32px; color:var(--light);">&times;</button>
+                <button type="button" id="btn-remove-file" aria-label="Pašalinti failą" style="display:inline-flex;align-items:center;justify-content:center;min-width:32px;min-height:32px;color:var(--light);"><svg class="icon-svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg></button>
               </div>
               <div id="upload-progress-box" class="progress-track">
                 <div id="upload-progress-bar" class="progress-fill"></div>

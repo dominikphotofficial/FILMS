@@ -137,7 +137,8 @@ service cloud.firestore {
             'youtubeId', 'vimeoId', 'imdbId', 'music',
             'disciplines', 'awardEn', 'awardLt',
             'posterUrl', 'loglineEn', 'loglineLt',
-            'noteEn', 'noteLt', 'stills',
+            'noteEn', 'noteLt', 'shotOn',
+            'storyEn', 'storyLt', 'quoteEn', 'quoteLt', 'stills',
             'published', 'featuredOnHome', 'updatedAt'
           ])
           && data.slug is string && data.slug.size() > 0 && data.slug.size() <= 120 && data.slug.matches('^[a-z0-9\\-]+$')
@@ -162,6 +163,11 @@ service cloud.firestore {
           && (!('loglineLt' in data) || (data.loglineLt is string && data.loglineLt.size() <= 600))
           && (!('noteEn' in data) || (data.noteEn is string && data.noteEn.size() <= 2500))
           && (!('noteLt' in data) || (data.noteLt is string && data.noteLt.size() <= 2500))
+          && (!('shotOn' in data) || (data.shotOn is string && data.shotOn.size() <= 120))
+          && (!('storyEn' in data) || (data.storyEn is string && data.storyEn.size() <= 6000))
+          && (!('storyLt' in data) || (data.storyLt is string && data.storyLt.size() <= 6000))
+          && (!('quoteEn' in data) || (data.quoteEn is string && data.quoteEn.size() <= 600))
+          && (!('quoteLt' in data) || (data.quoteLt is string && data.quoteLt.size() <= 600))
           && (!('stills' in data) || (data.stills is list && data.stills.size() <= 12 && (data.stills.size() == 0 || data.stills[0] is map)))
           && (!('featuredOnHome' in data) || data.featuredOnHome is bool)
           && (!('updatedAt' in data) || data.updatedAt == request.time);

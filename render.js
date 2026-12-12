@@ -24,6 +24,43 @@ export function escapeHtml(str) {
     .replace(/'/g, '&#39;');
 }
 
+function svgIcon(name, className = '') {
+  const extra = className ? ` ${className}` : '';
+  switch (name) {
+    case 'play':
+      return `<svg class="icon-svg icon-svg--play${extra}" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M6 4.5L20 12L6 19.5Z"/></svg>`;
+    case 'arrow-right':
+      return `<svg class="icon-svg${extra}" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M4 12H20M14 6L20 12L14 18"/></svg>`;
+    case 'arrow-left':
+      return `<svg class="icon-svg${extra}" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M20 12H4M10 6L4 12L10 18"/></svg>`;
+    case 'arrow-up-right':
+      return `<svg class="icon-svg${extra}" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7M9 7H17V15"/></svg>`;
+    case 'close':
+      return `<svg class="icon-svg${extra}" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg>`;
+    case 'menu':
+      return `<svg class="icon-svg${extra}" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M3 7H21M3 12H21M3 17H21"/></svg>`;
+    case 'chevron-left':
+      return `<svg class="icon-svg${extra}" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M15 6L9 12L15 18"/></svg>`;
+    case 'chevron-right':
+      return `<svg class="icon-svg${extra}" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M9 6L15 12L9 18"/></svg>`;
+    case 'plus':
+      return `<svg class="icon-svg${extra}" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M12 5V19M5 12H19"/></svg>`;
+    case 'minus':
+      return `<svg class="icon-svg${extra}" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M5 12H19"/></svg>`;
+    default:
+      return '';
+  }
+}
+
+function firstSentence(text, maxLen = 160) {
+  const clean = String(text || '').replace(/\s+/g, ' ').trim();
+  if (!clean) return '';
+  const match = clean.match(/^.+?[.!?](?=\s|$)/);
+  const sentence = match ? match[0].trim() : clean;
+  if (sentence.length <= maxLen) return sentence;
+  return `${sentence.slice(0, maxLen - 3).trimEnd()}...`;
+}
+
 function safeJsonLd(data) {
   return JSON.stringify(data)
     .replace(/</g, '\\u003c')
@@ -66,7 +103,7 @@ function buildWebsiteAndPersonNodes(lang, profile = null) {
       '@id': `${SITE_URL}/#organization`,
       name: 'DP FILMS',
       url: SITE_URL,
-      logo: `${SITE_URL}/assets/dp-films-logo.svg`,
+      logo: `${SITE_URL}/assets/dp-films-logo.png`,
       email: contactEmail,
       founder: { '@id': `${SITE_URL}/#person` },
       sameAs: [
@@ -88,7 +125,7 @@ function buildWebsiteAndPersonNodes(lang, profile = null) {
         : (profile?.titleEn || 'Filmmaker, Director, Cinematographer & Photographer'),
       nationality: 'LT',
       worksFor: { '@id': `${SITE_URL}/#organization` },
-      award: '1st Place, Student Category — Ąžuolynas International Film Festival (2026)',
+      award: 'First place, junior category — 6th Ąžuolynas International Student Film Festival (FEST 2026)',
       sameAs: [
         CREATOR.instagramUrl,
         CREATOR.telegramUrl,
@@ -105,14 +142,15 @@ function buildMovieNode(film, lang) {
   const ogImg = resolveFilmOgImage(film);
   const uploadIso = /^\d{4}\.\d{2}\.\d{2}$/.test(String(film.date || ''))
     ? String(film.date).replace(/\./g, '-')
-    : `${film.year}-01-01`;
+    : (/^\d{4}-\d{2}$/.test(String(film.date || '')) ? String(film.date) : `${film.year}-01-01`);
+  const storyText = film.story?.[lang] || film.story?.en || '';
 
   const movie = {
     '@type': 'Movie',
     '@id': `${filmUrl}#movie`,
     name: film.title,
     url: filmUrl,
-    dateCreated: uploadIso,
+    dateCreated: film.slug === 'frozen-time-what-if' ? '2026-01' : uploadIso,
     description: film.logline?.[lang] || film.logline?.en || '',
     image: ogImg,
     inLanguage: lang,
@@ -125,6 +163,9 @@ function buildMovieNode(film, lang) {
     }
   };
 
+  if (storyText) {
+    movie.abstract = storyText;
+  }
   if (film.award?.[lang] || film.award?.en) {
     movie.award = film.award[lang] || film.award.en;
   }
@@ -237,7 +278,8 @@ function renderHeader(lang, pageKey, slug = '', queryStr = '') {
     <header class="site-header site-header--dark ${isHome ? 'site-header--hero-overlay' : ''}" id="site-header">
       <div class="header-cinema-inner">
         <a href="${escapeHtml(homeUrl)}" class="brand-wordmark" aria-label="DP FILMS — ${lang === 'lt' ? 'Pradžia' : 'Home'}">
-          DP FILMS
+          <img src="/assets/dp-films-logo.png" alt="" class="brand-mark-img" width="24" height="24">
+          <span>DP FILMS</span>
         </a>
 
         <nav class="desktop-nav" aria-label="${lang === 'lt' ? 'Pagrindinė navigacija' : 'Primary navigation'}">
@@ -264,7 +306,8 @@ function renderHeader(lang, pageKey, slug = '', queryStr = '') {
 
       <div class="nav-overlay-top">
         <a href="${escapeHtml(homeUrl)}" class="brand-wordmark" aria-label="DP FILMS">
-          DP FILMS
+          <img src="/assets/dp-films-logo.png" alt="" class="brand-mark-img" width="24" height="24">
+          <span>DP FILMS</span>
         </a>
         <button type="button" class="mobile-menu-trigger is-open" id="mobile-menu-close" aria-label="${escapeHtml(t.closeBtn)}">
           <span class="hamburger-line hamburger-line--long" aria-hidden="true"></span>
@@ -389,6 +432,7 @@ export function renderShell({
   <meta name="twitter:image:alt" content="${escapeHtml(ogImageAlt)}">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/svg+xml" href="/assets/dp-films-logo.svg">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
   <link rel="manifest" href="/site.webmanifest">
   ${preloadImage ? `<link rel="preload" as="image" href="${escapeHtml(preloadImage)}" fetchpriority="high">` : ''}
@@ -490,13 +534,16 @@ export function renderHomePage(lang, catalog = FILMS, profile = null, projects =
             <p class="hero-cinema-lead fade">${escapeHtml(t.hero.substatement)}</p>
 
             <div class="hero-cinema-actions fade2">
-              <a href="${escapeHtml(featuredFilmUrl)}" class="btn-cinema-primary">
-                <svg aria-hidden="true" width="12" height="14" viewBox="0 0 12 14"><path d="M0 0L12 7L0 14Z" fill="currentColor"></path></svg>
+              <button type="button"
+                      class="btn-cinema-primary"
+                      ${firstWatchAttr || `data-youtube-id="${escapeHtml(HERO_STILL.youtubeId)}"`}
+                      data-film-title="${escapeHtml(firstFilm.title)}">
+                ${svgIcon('play')}
                 <span>${escapeHtml(t.hero.ctaPrimary)}</span>
-              </a>
-              <a href="${escapeHtml(routePath(lang, 'filmography'))}" class="btn-cinema-ghost">
+              </button>
+              <a href="${escapeHtml(featuredFilmUrl)}" class="btn-cinema-ghost">
                 <span>${escapeHtml(t.hero.ctaSecondary)}</span>
-                <span aria-hidden="true">→</span>
+                ${svgIcon('arrow-right')}
               </a>
             </div>
 
@@ -508,6 +555,7 @@ export function renderHomePage(lang, catalog = FILMS, profile = null, projects =
   `;
 
   // Section 2: Selected Filmography (#111313)
+  const firstFilmHref = routePath(lang, 'film', firstFilm.slug);
   const selectedHtml = `
     <section class="band theme-dark" id="selected-filmography">
       <div class="wrap">
@@ -516,7 +564,7 @@ export function renderHomePage(lang, catalog = FILMS, profile = null, projects =
             <span class="reveal-mask"><span class="reveal-rise">${escapeHtml(t.homeSelected.headingTop)}</span></span>
             <span class="reveal-mask"><span class="reveal-rise">${escapeHtml(t.homeSelected.headingBottom)}</span></span>
           </h2>
-          <a href="${escapeHtml(routePath(lang, 'filmography'))}" class="sec-link" data-reveal>${escapeHtml(t.homeSelected.allWorksLink)}</a>
+          <a href="${escapeHtml(routePath(lang, 'filmography'))}" class="sec-link" data-reveal><span>${escapeHtml(t.homeSelected.allWorksLink)}</span>${svgIcon('arrow-right')}</a>
         </div>
 
         <p class="filmo-mobile-hint t-mono">${escapeHtml(t.homeSelected.mobileTapHint)}</p>
@@ -525,6 +573,7 @@ export function renderHomePage(lang, catalog = FILMS, profile = null, projects =
           <ol class="filmo-index-list" id="home-filmo-index">
             ${selectedFilms.map((film, i) => {
               const watchAttr = renderWatchAttr(film);
+              const filmHref = routePath(lang, 'film', film.slug);
               const isFirst = i === 0;
               return `
                 <li class="filmo-row ${isFirst ? 'is-active is-mobile-open' : ''}"
@@ -539,26 +588,30 @@ export function renderHomePage(lang, catalog = FILMS, profile = null, projects =
                     data-logline="${escapeHtml(film.logline[lang])}"
                     data-poster="${escapeHtml(film.poster.primary)}"
                     data-fallback="${escapeHtml(film.poster.fallback)}"
-                    data-href="${escapeHtml(routePath(lang, 'film', film.slug))}">
-                  <button type="button" class="filmo-row-btn" aria-expanded="${isFirst ? 'true' : 'false'}">
-                    <span class="filmo-row-num">${escapeHtml(film.index)}</span>
-                    <span class="filmo-row-main">
-                      <span class="filmo-row-title">${escapeHtml(film.title)}</span>
-                      <span class="filmo-row-sub">${escapeHtml(film.location[lang])} · ${escapeHtml(film.year)}</span>
-                    </span>
-                    <span class="filmo-row-end">
-                      <span class="filmo-row-cue" aria-hidden="true">${watchAttr ? escapeHtml(t.homeSelected.watchBtn) : '→'}</span>
-                      <span class="filmo-row-mobile-ind" aria-hidden="true">${isFirst ? '−' : '+'}</span>
-                    </span>
-                  </button>
+                    data-href="${escapeHtml(filmHref)}">
+                  <div class="filmo-row-head">
+                    <a href="${escapeHtml(filmHref)}" class="filmo-row-btn">
+                      <span class="filmo-row-num">${escapeHtml(film.index)}</span>
+                      <span class="filmo-row-main">
+                        <span class="filmo-row-title">${escapeHtml(film.title)}</span>
+                        <span class="filmo-row-sub">${escapeHtml(film.location[lang])} · ${escapeHtml(film.year)}</span>
+                      </span>
+                    </a>
+                    <button type="button"
+                            class="filmo-row-mobile-ind"
+                            aria-expanded="${isFirst ? 'true' : 'false'}"
+                            aria-label="${escapeHtml(film.title)} — ${escapeHtml(t.homeSelected.openPage)}">
+                      ${isFirst ? svgIcon('minus') : svgIcon('plus')}
+                    </button>
+                  </div>
                   <div class="filmo-mobile-drawer">
-                    <a href="${escapeHtml(routePath(lang, 'film', film.slug))}" class="frame-box ratio-wide" style="display:block; margin-bottom:14px;">
+                    <a href="${escapeHtml(filmHref)}" class="frame-box ratio-wide" style="display:block; margin-bottom:14px;">
                       ${renderResilientImg(film.poster.primary, film.poster.fallback, film.title, 'loading="lazy" width="1280" height="720"')}
                     </a>
                     <p style="margin: 0 0 16px; font-size: 16px; line-height: 1.55; color: var(--muted);">${escapeHtml(film.logline[lang])}</p>
                     <div class="preview-actions" style="margin-top: 0;">
-                      <a href="${escapeHtml(routePath(lang, 'film', film.slug))}" class="btn-swiss">${escapeHtml(t.homeSelected.openPage)}</a>
-                      ${watchAttr ? `<button type="button" class="btn-mono-outline" ${watchAttr} data-film-title="${escapeHtml(film.title)}">${escapeHtml(t.homeSelected.watchBtn)}</button>` : ''}
+                      <a href="${escapeHtml(filmHref)}" class="btn-swiss"><span>${escapeHtml(t.homeSelected.openPage)}</span>${svgIcon('arrow-right')}</a>
+                      ${watchAttr ? `<button type="button" class="btn-mono-outline" ${watchAttr} data-film-title="${escapeHtml(film.title)}">${svgIcon('play')}<span>${escapeHtml(t.homeSelected.watchBtn)}</span></button>` : ''}
                     </div>
                   </div>
                 </li>
@@ -567,7 +620,7 @@ export function renderHomePage(lang, catalog = FILMS, profile = null, projects =
           </ol>
 
           <aside class="filmo-sticky-stage">
-            <div class="frame-box ratio-wide" id="pinned-preview-box">
+            <a id="pinned-preview-img-link" href="${escapeHtml(firstFilmHref)}" class="frame-box ratio-wide" style="display:block;">
               <img id="pinned-preview-img"
                    class="preview-img-layer"
                    src="${escapeHtml(firstFilm.poster.primary)}"
@@ -581,9 +634,9 @@ export function renderHomePage(lang, catalog = FILMS, profile = null, projects =
               <div class="frame-fallback" aria-hidden="true">
                 <span>${escapeHtml(firstFilm.title)}</span>
               </div>
-            </div>
+            </a>
 
-            <h3 id="pinned-preview-title" class="preview-title-serif">${escapeHtml(firstFilm.title)}</h3>
+            <h3 id="pinned-preview-title" class="preview-title-serif"><a id="pinned-preview-title-link" href="${escapeHtml(firstFilmHref)}">${escapeHtml(firstFilm.title)}</a></h3>
             <p id="pinned-preview-logline" class="preview-logline-text">${escapeHtml(firstFilm.logline[lang])}</p>
 
             <dl class="preview-ledger">
@@ -598,14 +651,15 @@ export function renderHomePage(lang, catalog = FILMS, profile = null, projects =
             </dl>
 
             <div class="preview-actions">
-              <a id="pinned-preview-link" href="${escapeHtml(routePath(lang, 'film', firstFilm.slug))}" class="btn-swiss">${escapeHtml(t.homeSelected.openPage)}</a>
+              <a id="pinned-preview-link" href="${escapeHtml(firstFilmHref)}" class="btn-swiss"><span>${escapeHtml(t.homeSelected.openPage)}</span>${svgIcon('arrow-right')}</a>
               <button type="button"
                       id="pinned-preview-play"
                       class="btn-mono-outline"
                       ${firstWatchAttr}
                       data-film-title="${escapeHtml(firstFilm.title)}"
                       ${firstWatchAttr ? '' : 'hidden'}>
-                ${escapeHtml(t.homeSelected.watchBtn)}
+                ${svgIcon('play')}
+                <span>${escapeHtml(t.homeSelected.watchBtn)}</span>
               </button>
             </div>
           </aside>
@@ -628,7 +682,7 @@ export function renderHomePage(lang, catalog = FILMS, profile = null, projects =
             ${renderResilientImg(proj.image.primary, proj.image.fallback, proj.title[lang], `loading="lazy" width="${imgW}" height="${imgH}"`)}
           </div>
           <figcaption class="project-figcaption">
-            <span class="project-figcaption-title">${escapeHtml(proj.title[lang])}${proj.externalUrl ? ' ↗' : ''}</span>
+            <span class="project-figcaption-title" style="display:inline-flex;align-items:center;gap:6px;"><span>${escapeHtml(proj.title[lang])}</span>${proj.externalUrl ? svgIcon('arrow-up-right') : ''}</span>
             <span class="project-figcaption-meta">${escapeHtml(proj.meta[lang])}</span>
           </figcaption>
         </figure>
@@ -644,7 +698,7 @@ export function renderHomePage(lang, catalog = FILMS, profile = null, projects =
             <span class="reveal-mask"><span class="reveal-rise">${escapeHtml(t.homeProjects.headingTop)}</span></span>
             <span class="reveal-mask"><span class="reveal-rise">${escapeHtml(t.homeProjects.headingBottom)}</span></span>
           </h2>
-          <a href="${escapeHtml(routePath(lang, 'projects'))}" class="sec-link" data-reveal>${escapeHtml(t.homeProjects.allProjectsLink)}</a>
+          <a href="${escapeHtml(routePath(lang, 'projects'))}" class="sec-link" data-reveal><span>${escapeHtml(t.homeProjects.allProjectsLink)}</span>${svgIcon('arrow-right')}</a>
         </div>
 
         <div class="projects-top-row">
@@ -658,7 +712,7 @@ export function renderHomePage(lang, catalog = FILMS, profile = null, projects =
 
         <a href="${CREATOR.photographyUrl}" target="_blank" rel="noopener noreferrer" class="portfolio-banner-link" data-reveal>
           <span class="t-mono" style="color: var(--muted);">${escapeHtml(t.homeProjects.portfolioKicker)}</span>
-          <span class="portfolio-banner-domain">portfolio.dominikphotofficial.lt →</span>
+          <span class="portfolio-banner-domain" style="display:inline-flex;align-items:center;gap:12px;"><span>portfolio.dominikphotofficial.lt</span>${svgIcon('arrow-right')}</span>
         </a>
       </div>
     </section>
@@ -700,7 +754,7 @@ export function renderHomePage(lang, catalog = FILMS, profile = null, projects =
                 <div class="about-facts-2col-cell">
                   <dt>${escapeHtml(fact.label)}</dt>
                   <dd>${isImdb
-                    ? `<a href="${CREATOR.imdbUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline; text-underline-offset:4px;">${escapeHtml(fact.value)} ↗</a>`
+                    ? `<a href="${CREATOR.imdbUrl}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;text-decoration:underline;text-underline-offset:4px;"><span>${escapeHtml(fact.value)}</span>${svgIcon('arrow-up-right')}</a>`
                     : escapeHtml(fact.value)}</dd>
                 </div>
               `;
@@ -708,7 +762,7 @@ export function renderHomePage(lang, catalog = FILMS, profile = null, projects =
           </dl>
 
           <div>
-            <a href="${escapeHtml(routePath(lang, 'about'))}" class="sec-link">${escapeHtml(t.homeAbout.readProfile)}</a>
+            <a href="${escapeHtml(routePath(lang, 'about'))}" class="sec-link"><span>${escapeHtml(t.homeAbout.readProfile)}</span>${svgIcon('arrow-right')}</a>
           </div>
         </div>
       </div>
@@ -733,7 +787,7 @@ export function renderHomePage(lang, catalog = FILMS, profile = null, projects =
               <button type="button" class="discipline-trigger" aria-expanded="${idx === 0 ? 'true' : 'false'}" aria-controls="disc-panel-${disc.key}">
                 <span class="discipline-num">${escapeHtml(disc.code)}</span>
                 <span class="discipline-name">${escapeHtml(disc.label[lang])}</span>
-                <span class="discipline-plus" aria-hidden="true">${idx === 0 ? '−' : '+'}</span>
+                <span class="discipline-plus" aria-hidden="true">${idx === 0 ? svgIcon('minus') : svgIcon('plus')}</span>
               </button>
               <div class="discipline-panel" id="disc-panel-${disc.key}">
                 <p>${escapeHtml(disc.summary[lang])}</p>
@@ -871,6 +925,7 @@ export function renderFilmographyPage(lang, activeRole = 'all', catalog = FILMS,
         <ol class="filmo-list-table" id="filmo-list-view">
           ${catalog.map((film) => {
             const visible = isFilmVisible(film);
+            const watchAttr = renderWatchAttr(film);
             return `
             <li class="filmo-list-item" data-disciplines="${escapeHtml(film.disciplines.join(','))}" ${visible ? '' : 'hidden'}>
               <a href="${escapeHtml(routePath(lang, 'film', film.slug))}" class="filmo-list-row">
@@ -878,6 +933,7 @@ export function renderFilmographyPage(lang, activeRole = 'all', catalog = FILMS,
                 <span class="filmo-list-title">${escapeHtml(film.title)}</span>
                 <span class="filmo-list-meta tabular">${escapeHtml(film.location[lang])} · ${escapeHtml(film.year)}</span>
               </a>
+              ${watchAttr ? `<button type="button" class="filmo-list-play" ${watchAttr} data-film-title="${escapeHtml(film.title)}" aria-label="${escapeHtml(COPY[lang].filmDetail.playPrompt)} — ${escapeHtml(film.title)}">${svgIcon('play')}<span>${escapeHtml(COPY[lang].homeSelected.watchBtn)}</span></button>` : ''}
             </li>
           `;
           }).join('')}
@@ -888,7 +944,7 @@ export function renderFilmographyPage(lang, activeRole = 'all', catalog = FILMS,
           <p style="margin: 12px 0 24px; max-width: 34em; color: var(--muted);">${escapeHtml(t.emptyBody)}</p>
           <div style="display:flex; flex-wrap:wrap; gap:12px;">
             <button type="button" id="filmo-reset-filters-btn" class="btn-swiss">${escapeHtml(t.resetFilters)}</button>
-            <a href="${escapeHtml(routePath(lang, 'contact'))}" class="btn-swiss-outline">${escapeHtml(t.emptyCta)}</a>
+            <a href="${escapeHtml(routePath(lang, 'contact'))}" class="btn-swiss-outline"><span>${escapeHtml(t.emptyCta)}</span>${svgIcon('arrow-right')}</a>
           </div>
         </div>
       </div>
@@ -938,6 +994,18 @@ export function renderFilmDetailPage(lang, film, catalog = FILMS, profile = null
     ? film.roles[lang]
     : [film.primaryRole[lang]];
 
+  const isWinterFilm = String(film.slug || '').startsWith('winter-');
+  const rawStory = film.story?.[lang] || '';
+  const storyParagraphs = rawStory
+    ? rawStory.split(/\n\n+/).map((p) => p.trim()).filter(Boolean)
+    : [];
+  const hasQuote = Boolean(film.quote?.lt || film.quote?.en);
+  const showStorySection = isWinterFilm || storyParagraphs.length > 0 || hasQuote;
+  const watchAttr = renderWatchAttr(film);
+  const metaDescription = storyParagraphs.length
+    ? firstSentence(storyParagraphs[0], 160)
+    : film.logline[lang];
+
   const mainHtml = `
     <section class="page-hero page-hero--film theme-dark">
       <div class="hero-backdrop" aria-hidden="true">
@@ -955,6 +1023,7 @@ export function renderFilmDetailPage(lang, film, catalog = FILMS, profile = null
           <span>${escapeHtml(film.location[lang])}</span>
           <span aria-hidden="true">·</span>
           <span>${escapeHtml(film.primaryRole[lang])}</span>
+          ${film.shotOn ? `<span aria-hidden="true">·</span><span>${escapeHtml(t.shotOnPrefix)} ${escapeHtml(film.shotOn)}</span>` : ''}
         </p>
       </div>
     </section>
@@ -962,34 +1031,40 @@ export function renderFilmDetailPage(lang, film, catalog = FILMS, profile = null
     <section class="player-stage theme-dark">
       <div class="wrap">
         <div style="margin-bottom: 18px;">
-          <a href="${escapeHtml(routePath(lang, 'filmography'))}" class="sec-link">${escapeHtml(t.backLink)}</a>
+          <a href="${escapeHtml(routePath(lang, 'filmography'))}" class="sec-link">${svgIcon('arrow-left')}<span>${escapeHtml(t.backLink)}</span></a>
         </div>
 
         <div class="player-frame ratio-wide" id="film-player-frame">
           <button type="button"
                   class="player-poster-btn"
                   id="film-poster-trigger"
-                  ${film.youtubeId ? `data-inline-youtube="${escapeHtml(film.youtubeId)}"` : ''}
-                  ${film.vimeoId ? `data-inline-vimeo="${escapeHtml(film.vimeoId)}"` : ''}
+                  ${watchAttr}
                   data-film-title="${escapeHtml(film.title)}"
                   aria-label="${escapeHtml(t.playPrompt)} — ${escapeHtml(film.title)}">
             ${renderResilientImg(film.poster.primary, film.poster.fallback, film.title, 'width="1600" height="900"')}
             <span class="player-play-overlay">
-              <span class="player-play-label">${escapeHtml(t.playPrompt)}</span>
+              <span class="player-play-label">${svgIcon('play')}<span>${escapeHtml(t.playPrompt)}</span></span>
             </span>
           </button>
         </div>
-
-        ${watchExternalUrl ? `
-          <div class="player-note-row">
-            <span></span>
-            <a href="${escapeHtml(watchExternalUrl)}" target="_blank" rel="noopener noreferrer" class="sec-link">
-              ${escapeHtml(film.vimeoId && !film.youtubeId ? 'Vimeo ↗' : t.openExternal)}
-            </a>
-          </div>
-        ` : ''}
       </div>
     </section>
+
+    ${showStorySection ? `
+      <section class="band theme-dark film-story-band">
+        <div class="wrap film-story-wrap" data-reveal>
+          ${storyParagraphs.length ? `<span class="sec-kicker">${escapeHtml(t.storyHeading)}</span>` : ''}
+          ${isWinterFilm ? `<p class="film-story-series">${escapeHtml(COPY[lang].filmographyPage.winterIntro)}</p>` : ''}
+          ${storyParagraphs.map((para, pIdx) => `<p class="${pIdx === 0 ? 'film-story-lead' : 'film-story-body'}">${escapeHtml(para)}</p>`).join('')}
+          ${hasQuote ? `
+            <blockquote class="film-quote-block">
+              ${film.quote?.lt ? `<p class="film-quote-original">${escapeHtml(film.quote.lt)}</p>` : ''}
+              ${film.quote?.en ? `<p class="film-quote-trans">${escapeHtml(film.quote.en)}</p>` : ''}
+            </blockquote>
+          ` : ''}
+        </div>
+      </section>
+    ` : ''}
 
     <section class="band theme-dark">
       <div class="wrap film-credits-split">
@@ -1003,6 +1078,12 @@ export function renderFilmDetailPage(lang, film, catalog = FILMS, profile = null
                   <td>${escapeHtml(CREATOR.name)}</td>
                 </tr>
               `).join('')}
+              ${film.shotOn ? `
+                <tr>
+                  <th scope="row">${escapeHtml(t.labels.shotOn)}</th>
+                  <td>${escapeHtml(film.shotOn)}</td>
+                </tr>
+              ` : ''}
               ${film.music ? `
                 <tr>
                   <th scope="row">${escapeHtml(t.labels.music)}</th>
@@ -1012,7 +1093,7 @@ export function renderFilmDetailPage(lang, film, catalog = FILMS, profile = null
               ${film.imdbId ? `
                 <tr>
                   <th scope="row">${escapeHtml(t.labels.imdb)}</th>
-                  <td><a href="${escapeHtml(film.imdbId === 'tt42315532' ? CREATOR.imdbUrl : `https://www.imdb.com/title/${encodeURIComponent(film.imdbId)}/`)}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline; text-underline-offset:4px;">${escapeHtml(film.title)} ↗</a></td>
+                  <td><a href="${escapeHtml(film.imdbId === 'tt42315532' ? CREATOR.imdbUrl : `https://www.imdb.com/title/${encodeURIComponent(film.imdbId)}/`)}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;text-decoration:underline;text-underline-offset:4px;"><span>${escapeHtml(film.title)}</span>${svgIcon('arrow-up-right')}</a></td>
                 </tr>
               ` : ''}
             </tbody>
@@ -1036,7 +1117,12 @@ export function renderFilmDetailPage(lang, film, catalog = FILMS, profile = null
         <div class="wrap film-award-inner" data-reveal>
           <span class="sec-kicker" style="color: var(--light);">${escapeHtml(t.awardPrefix)} · ${escapeHtml(film.year)}</span>
           <h2 class="film-award-title">${escapeHtml(film.award[lang])}</h2>
-          <a href="${CREATOR.festivalUrl}" target="_blank" rel="noopener noreferrer" class="sec-link">${escapeHtml(t.festivalLink)}</a>
+          <p class="film-award-body">${escapeHtml(t.awardBody)}</p>
+          <div class="film-award-links">
+            <a href="${CREATOR.imdbUrl}" target="_blank" rel="noopener noreferrer" class="sec-link"><span>${escapeHtml(t.awardLinks.imdb)}</span>${svgIcon('arrow-up-right')}</a>
+            ${watchExternalUrl ? `<a href="${escapeHtml(watchExternalUrl)}" target="_blank" rel="noopener noreferrer" class="sec-link"><span>${escapeHtml(t.awardLinks.youtube)}</span>${svgIcon('arrow-up-right')}</a>` : ''}
+            <a href="${CREATOR.festivalUrl}" target="_blank" rel="noopener noreferrer" class="sec-link"><span>${escapeHtml(t.awardLinks.festival)}</span>${svgIcon('arrow-up-right')}</a>
+          </div>
         </div>
       </section>
     ` : ''}
@@ -1065,13 +1151,13 @@ export function renderFilmDetailPage(lang, film, catalog = FILMS, profile = null
     <nav class="film-prev-next-nav" aria-label="${lang === 'lt' ? 'Kiti filmai' : 'Adjacent films'}">
       <a href="${escapeHtml(routePath(lang, 'film', prevFilm.slug))}" class="film-nav-row">
         <div class="wrap film-nav-row-inner">
-          <span class="film-nav-dir">← ${escapeHtml(t.prevWork)}</span>
+          <span class="film-nav-dir" style="display:inline-flex;align-items:center;gap:8px;">${svgIcon('arrow-left')}<span>${escapeHtml(t.prevWork)}</span></span>
           <span class="film-nav-title">${escapeHtml(prevFilm.title)}</span>
         </div>
       </a>
       <a href="${escapeHtml(routePath(lang, 'film', nextFilm.slug))}" class="film-nav-row">
         <div class="wrap film-nav-row-inner">
-          <span class="film-nav-dir">${escapeHtml(t.nextWork)} →</span>
+          <span class="film-nav-dir" style="display:inline-flex;align-items:center;gap:8px;"><span>${escapeHtml(t.nextWork)}</span>${svgIcon('arrow-right')}</span>
           <span class="film-nav-title">${escapeHtml(nextFilm.title)}</span>
         </div>
       </a>
@@ -1083,7 +1169,7 @@ export function renderFilmDetailPage(lang, film, catalog = FILMS, profile = null
     pageKey: 'film',
     slug: film.slug,
     title: `${film.title} (${film.year}) — DP FILMS`,
-    description: film.logline[lang],
+    description: metaDescription,
     ogImage: resolveFilmOgImage(film),
     ogImageAlt: `${film.title} — DP FILMS`,
     ogType: 'video.movie',
@@ -1126,7 +1212,7 @@ export function renderProjectsPage(lang, profile = null, projects = CREATIVE_PRO
                   ${renderResilientImg(proj.image.primary, proj.image.fallback, proj.title[lang], `loading="lazy" width="${imgW}" height="${imgH}"`)}
                 </div>
                 <figcaption class="project-figcaption">
-                  <span class="project-figcaption-title">${escapeHtml(proj.title[lang])}${proj.externalUrl ? ' ↗' : ''}</span>
+                  <span class="project-figcaption-title" style="display:inline-flex;align-items:center;gap:6px;"><span>${escapeHtml(proj.title[lang])}</span>${proj.externalUrl ? svgIcon('arrow-up-right') : ''}</span>
                   <span class="project-figcaption-meta">${escapeHtml(proj.meta[lang])}</span>
                 </figcaption>
               </figure>
@@ -1145,7 +1231,7 @@ export function renderProjectsPage(lang, profile = null, projects = CREATIVE_PRO
           <p style="margin-top: 14px; max-width: 70ch; color: var(--muted);">${escapeHtml(t.photoBannerDesc)}</p>
         </div>
         <div class="col-9-12" style="display:flex; justify-content:flex-start;">
-          <a href="${CREATOR.photographyUrl}" target="_blank" rel="noopener noreferrer" class="btn-swiss">${escapeHtml(t.photoBannerCta)}</a>
+          <a href="${CREATOR.photographyUrl}" target="_blank" rel="noopener noreferrer" class="btn-swiss"><span>${escapeHtml(t.photoBannerCta)}</span>${svgIcon('arrow-up-right')}</a>
         </div>
       </div>
     </section>
@@ -1200,8 +1286,8 @@ export function renderAboutPage(lang, profile = null, subPageKey = 'about') {
   const descBySub = {
     about: t.lead,
     awards: lang === 'lt'
-      ? 'I vieta studentų kategorijoje „Ąžuolyno“ tarptautiniame kino festivalyje (2026) už filmą „Frozen Time: What If“.'
-      : '1st Place, Student Category at Ąžuolynas International Film Festival (2026) for Frozen Time: What If.',
+      ? 'I vieta, jaunių kategorija — 6-asis „Ąžuolyno“ tarptautinis mokinių kino festivalis (FEST 2026), Kaunas, už filmą „Frozen Time: What If“.'
+      : 'First place, junior category — 6th Ąžuolynas International Student Film Festival (FEST 2026), Kaunas, for Frozen Time: What If.',
     collaboration: lang === 'lt'
       ? '100 % autorinės teisės, garantuoti titrai, rašytinis susitarimas ir kadrai jūsų darbų rinkiniui.'
       : '100% author copyright, guaranteed screen credits, written deal memos, and deliverables for crew and collaborators.'
@@ -1227,6 +1313,7 @@ export function renderAboutPage(lang, profile = null, subPageKey = 'about') {
           <span class="sec-kicker">${escapeHtml(t.profileTitle)}</span>
           <blockquote class="about-quote">${escapeHtml(aboutQuote)}</blockquote>
           <p class="about-bio-copy">${escapeHtml(aboutBio)}</p>
+          <p class="about-bio-copy">${escapeHtml(h.beginnings)}</p>
           <dl class="about-facts-2col">
             ${h.facts.map((fact) => {
               const isImdb = fact.label.toUpperCase() === 'IMDB';
@@ -1234,7 +1321,7 @@ export function renderAboutPage(lang, profile = null, subPageKey = 'about') {
                 <div class="about-facts-2col-cell">
                   <dt>${escapeHtml(fact.label)}</dt>
                   <dd>${isImdb
-                    ? `<a href="${CREATOR.imdbUrl}" target="_blank" rel="noopener noreferrer" style="text-decoration:underline; text-underline-offset:4px;">${escapeHtml(fact.value)} ↗</a>`
+                    ? `<a href="${CREATOR.imdbUrl}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;text-decoration:underline;text-underline-offset:4px;"><span>${escapeHtml(fact.value)}</span>${svgIcon('arrow-up-right')}</a>`
                     : escapeHtml(fact.value)}</dd>
                 </div>
               `;
@@ -1253,13 +1340,23 @@ export function renderAboutPage(lang, profile = null, subPageKey = 'about') {
         </div>
         <div class="filmo-list-table" data-reveal>
           ${AWARDS_LEDGER.map((item) => `
-            <a href="${escapeHtml(routePath(lang, 'film', item.slug))}" class="filmo-list-row about-awards-row">
-              <span class="t-mono tabular" style="color: var(--muted);">${escapeHtml(item.year)}</span>
-              <span class="filmo-list-title">${escapeHtml(item.work)}</span>
-              <span style="color: var(--light);">${escapeHtml(item.award[lang])}</span>
-              <span class="t-mono" style="color: var(--muted);">${escapeHtml(item.festival[lang])} →</span>
-            </a>
+            <div class="filmo-list-item filmo-list-item--static">
+              <a href="${escapeHtml(routePath(lang, 'film', item.slug))}" class="filmo-list-row about-awards-row">
+                <span class="t-mono tabular" style="color: var(--muted);">${escapeHtml(item.year)}</span>
+                <span class="filmo-list-title">${escapeHtml(item.work)}</span>
+                <span style="color: var(--light);">${escapeHtml(item.award[lang])}</span>
+                <span class="t-mono" style="color: var(--muted); display:inline-flex; align-items:center; gap:8px;"><span>${escapeHtml(item.festival[lang])}</span>${svgIcon('arrow-right')}</span>
+              </a>
+            </div>
           `).join('')}
+        </div>
+        <div style="margin-top: 28px; display: flex; flex-direction: column; gap: 18px;" data-reveal>
+          <p class="film-award-body" style="color: var(--muted);">${escapeHtml(COPY[lang].filmDetail.awardBody)}</p>
+          <div class="film-award-links">
+            <a href="${CREATOR.imdbUrl}" target="_blank" rel="noopener noreferrer" class="sec-link"><span>${escapeHtml(COPY[lang].filmDetail.awardLinks.imdb)}</span>${svgIcon('arrow-up-right')}</a>
+            <a href="https://www.youtube.com/watch?v=${encodeURIComponent(HERO_STILL.youtubeId)}" target="_blank" rel="noopener noreferrer" class="sec-link"><span>${escapeHtml(COPY[lang].filmDetail.awardLinks.youtube)}</span>${svgIcon('arrow-up-right')}</a>
+            <a href="${CREATOR.festivalUrl}" target="_blank" rel="noopener noreferrer" class="sec-link"><span>${escapeHtml(COPY[lang].filmDetail.awardLinks.festival)}</span>${svgIcon('arrow-up-right')}</a>
+          </div>
         </div>
       </div>
     </section>
@@ -1343,15 +1440,15 @@ export function renderContactPage(lang, profile = null) {
             </div>
             <div class="about-fact-row">
               <dt>Telegram</dt>
-              <dd><a href="${CREATOR.telegramUrl}" target="_blank" rel="noopener noreferrer">${CREATOR.telegramHandle} ↗</a></dd>
+              <dd><a href="${CREATOR.telegramUrl}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;"><span>${CREATOR.telegramHandle}</span>${svgIcon('arrow-up-right')}</a></dd>
             </div>
             <div class="about-fact-row">
               <dt>Instagram</dt>
-              <dd><a href="${CREATOR.instagramUrl}" target="_blank" rel="noopener noreferrer">${CREATOR.instagramHandle} ↗</a></dd>
+              <dd><a href="${CREATOR.instagramUrl}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;"><span>${CREATOR.instagramHandle}</span>${svgIcon('arrow-up-right')}</a></dd>
             </div>
             <div class="about-fact-row">
               <dt>Photography</dt>
-              <dd><a href="${CREATOR.photographyUrl}" target="_blank" rel="noopener noreferrer">portfolio.dominikphotofficial.lt ↗</a></dd>
+              <dd><a href="${CREATOR.photographyUrl}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;"><span>portfolio.dominikphotofficial.lt</span>${svgIcon('arrow-up-right')}</a></dd>
             </div>
           </dl>
         </div>
@@ -1429,7 +1526,7 @@ export function renderContactPage(lang, profile = null) {
               </div>
               <div id="file-selected-badge" class="file-selected-row">
                 <span id="file-name-display"></span>
-                <button type="button" id="btn-remove-file" aria-label="${lang === 'lt' ? 'Pašalinti failą' : 'Remove file'}" style="font-size:18px; min-width:32px; min-height:32px; color:var(--light);">&times;</button>
+                <button type="button" id="btn-remove-file" aria-label="${lang === 'lt' ? 'Pašalinti failą' : 'Remove file'}" style="display:inline-flex;align-items:center;justify-content:center;min-width:32px;min-height:32px;color:var(--light);">${svgIcon('close')}</button>
               </div>
               <div id="upload-progress-box" class="progress-track">
                 <div id="upload-progress-bar" class="progress-fill"></div>
