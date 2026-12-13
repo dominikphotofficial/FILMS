@@ -26,6 +26,7 @@ export const CREATOR = {
   telegramHandle: '@dominikphotofficial',
   telegramUrl: 'https://t.me/dominikphotofficial',
   photographyUrl: 'https://portfolio.dominikphotofficial.lt',
+  servicesUrl: 'https://portfolio.dominikphotofficial.lt/services.html',
   imdbUrl: 'https://www.imdb.com/title/tt42315532/?ref_=ext_shr_lnk',
   festivalUrl: 'https://www.azuolynasfilmfestival.lt/en/azuolynas-fest-2026.html',
   portrait: {
@@ -123,7 +124,7 @@ export const FILMS = [
     year: '2025',
     date: '2025',
     location: { en: 'Cirkliškis, LT', lt: 'Cirkliškis, LT' },
-    genre: { en: 'Visual Study', lt: 'Vaizdo studija' },
+    genre: { en: 'Visual Study', lt: 'Vaizdo etiudas' },
     genreKey: 'visual-study',
     shotOn: 'iPhone 15',
     youtubeId: 'UHx5LrClink',
@@ -154,7 +155,7 @@ export const FILMS = [
     year: '2025',
     date: '2025',
     location: { en: 'Šventa River, LT', lt: 'Šventa, LT' },
-    genre: { en: 'Visual Study', lt: 'Vaizdo studija' },
+    genre: { en: 'Visual Study', lt: 'Vaizdo etiudas' },
     genreKey: 'visual-study',
     shotOn: 'iPhone 15',
     youtubeId: 'XRJbHKVramA',
@@ -183,7 +184,7 @@ export const FILMS = [
     year: '2025',
     date: '2025',
     location: { en: 'Kauno Marios, LT', lt: 'Kauno marios, LT' },
-    genre: { en: 'Visual Study', lt: 'Vaizdo studija' },
+    genre: { en: 'Visual Study', lt: 'Vaizdo etiudas' },
     genreKey: 'visual-study',
     shotOn: 'iPhone 15',
     youtubeId: 'z02gKOaMJxw',
@@ -202,7 +203,7 @@ export const FILMS = [
     year: '2025',
     date: '2025',
     location: { en: 'Lithuania', lt: 'Lietuva' },
-    genre: { en: 'Visual Study', lt: 'Vaizdo studija' },
+    genre: { en: 'Visual Study', lt: 'Vaizdo etiudas' },
     genreKey: 'visual-study',
     shotOn: 'iPhone 15',
     youtubeId: 'auGtquFMqBg',
@@ -221,7 +222,7 @@ export const FILMS = [
     year: '2024',
     date: '2024',
     location: { en: 'Lithuania', lt: 'Lietuva' },
-    genre: { en: 'Visual Study', lt: 'Vaizdo studija' },
+    genre: { en: 'Visual Study', lt: 'Vaizdo etiudas' },
     genreKey: 'visual-study',
     shotOn: 'Samsung Galaxy A34',
     youtubeId: 'VIl8znMZYEA',
@@ -240,7 +241,7 @@ export const FILMS = [
     year: '2024',
     date: '2024',
     location: { en: 'Lithuania', lt: 'Lietuva' },
-    genre: { en: 'Visual Study', lt: 'Vaizdo studija' },
+    genre: { en: 'Visual Study', lt: 'Vaizdo etiudas' },
     genreKey: 'visual-study',
     shotOn: 'Samsung Galaxy A34',
     youtubeId: 'qbA6W_XckMI',
@@ -259,7 +260,7 @@ export const FILMS = [
     year: '2024',
     date: '2024',
     location: { en: 'Lithuania', lt: 'Lietuva' },
-    genre: { en: 'Visual Study', lt: 'Vaizdo studija' },
+    genre: { en: 'Visual Study', lt: 'Vaizdo etiudas' },
     genreKey: 'visual-study',
     shotOn: 'Samsung Galaxy A34',
     youtubeId: 'ROSzuN4vsiE',
@@ -278,7 +279,7 @@ export const FILMS = [
     year: '2024',
     date: '2024',
     location: { en: 'Kaunas, LT', lt: 'Kaunas, LT' },
-    genre: { en: 'Visual Study', lt: 'Vaizdo studija' },
+    genre: { en: 'Visual Study', lt: 'Vaizdo etiudas' },
     genreKey: 'visual-study',
     shotOn: 'Samsung Galaxy A34',
     youtubeId: 'buw2uCYHTfA',
@@ -297,7 +298,7 @@ export const FILMS = [
     year: '2024',
     date: '2024',
     location: { en: 'Cirkliškis, LT', lt: 'Cirkliškis, LT' },
-    genre: { en: 'Visual Study', lt: 'Vaizdo studija' },
+    genre: { en: 'Visual Study', lt: 'Vaizdo etiudas' },
     genreKey: 'visual-study',
     shotOn: 'Samsung Galaxy A34',
     youtubeId: 'U9eYg2HCX08',
@@ -320,7 +321,7 @@ export const FILMS = [
     year: '2024',
     date: '2024',
     location: { en: 'Kaunas, LT', lt: 'Kaunas, LT' },
-    genre: { en: 'Visual Study', lt: 'Vaizdo studija' },
+    genre: { en: 'Visual Study', lt: 'Vaizdo etiudas' },
     genreKey: 'visual-study',
     shotOn: 'Samsung Galaxy A34',
     youtubeId: '779CwbrvWpA',
@@ -386,18 +387,18 @@ export const CREATIVE_PROJECTS = [
     pageKey: 'awards'
   },
   {
-    id: 'proj-azuolynas-strip',
+    id: 'proj-dp-portfolio',
     index: '03',
     ratioLabel: '16:9',
     ratioClass: 'ratio-wide',
-    layoutClass: 'project-piece-editorial',
+    layoutClass: 'project-piece-half-left',
     title: {
-      en: 'Kaunas — Light & Shadow Photography',
-      lt: 'Kaunas — šviesos ir\u00A0šešėlių fotografija'
+      en: 'DP.PORTFOLIO — Photography & Video',
+      lt: 'DP.PORTFOLIO — Fotografija ir\u00A0video'
     },
     meta: {
-      en: 'Still Photography · Kaunas · 2025',
-      lt: 'Fotografijos studija · Kaunas · 2025'
+      en: 'portfolio.dominikphotofficial.lt · Kaunas & Švenčionėliai',
+      lt: 'portfolio.dominikphotofficial.lt · Kaunas ir\u00A0Švenčionėliai'
     },
     image: {
       mediaKey: 'azuolynas-03',
@@ -405,6 +406,26 @@ export const CREATIVE_PROJECTS = [
       fallback: '/assets/media/azuolynas-03-1200.jpg'
     },
     externalUrl: 'https://portfolio.dominikphotofficial.lt'
+  },
+  {
+    id: 'proj-dp-services',
+    index: '04',
+    ratioLabel: '16:9',
+    ratioClass: 'ratio-wide',
+    layoutClass: 'project-piece-half-right',
+    title: {
+      en: 'DP.PORTFOLIO — Services',
+      lt: 'DP.PORTFOLIO — Paslaugos ir\u00A0kainos'
+    },
+    meta: {
+      en: 'portfolio.dominikphotofficial.lt/services.html · Photo & Video Sessions',
+      lt: 'portfolio.dominikphotofficial.lt/services.html · Fotosesijos ir\u00A0video'
+    },
+    image: {
+      primary: 'https://portfolio.dominikphotofficial.lt/assets/paslaugos-02.webp',
+      fallback: '/assets/media/frozen-time-04-1200.jpg'
+    },
+    externalUrl: 'https://portfolio.dominikphotofficial.lt/services.html'
   }
 ];
 

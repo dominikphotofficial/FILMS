@@ -727,12 +727,20 @@ export function renderHomePage(lang, catalog = FILMS, profile = null, projects =
           )).join('')}
         </div>
 
-        ${tailProjects.map((proj) => renderProjectFigure(proj, 'project-piece--offset')).join('')}
+        ${tailProjects.length > 1
+          ? `<div class="projects-tail-row">${tailProjects.map((proj) => renderProjectFigure(proj, 'project-piece--tail')).join('')}</div>`
+          : tailProjects.map((proj) => renderProjectFigure(proj, 'project-piece--offset')).join('')}
 
-        <a href="${CREATOR.photographyUrl}" target="_blank" rel="noopener noreferrer" class="portfolio-banner-link" data-reveal>
-          <span class="t-mono" style="color: var(--muted);">${escapeHtml(t.homeProjects.portfolioKicker)}</span>
-          <span class="portfolio-banner-domain" style="display:inline-flex;align-items:center;gap:12px;"><span>portfolio.dominikphotofficial.lt</span>${svgIcon('arrow-right')}</span>
-        </a>
+        <div class="portfolio-banners-stack" data-reveal>
+          <a href="${escapeHtml(profile?.photographyUrl || CREATOR.photographyUrl)}" data-social-photography target="_blank" rel="noopener noreferrer" class="portfolio-banner-link">
+            <span class="t-mono" style="color: var(--muted);">${escapeHtml(t.homeProjects.portfolioKicker)}</span>
+            <span class="portfolio-banner-domain" style="display:inline-flex;align-items:center;gap:12px;"><span>portfolio.dominikphotofficial.lt</span>${svgIcon('arrow-right')}</span>
+          </a>
+          <a href="${escapeHtml(CREATOR.servicesUrl)}" target="_blank" rel="noopener noreferrer" class="portfolio-banner-link portfolio-banner-link--next">
+            <span class="t-mono" style="color: var(--muted);">${escapeHtml(t.homeProjects.servicesKicker)}</span>
+            <span class="portfolio-banner-domain" style="display:inline-flex;align-items:center;gap:12px;"><span>portfolio.dominikphotofficial.lt/services.html</span>${svgIcon('arrow-right')}</span>
+          </a>
+        </div>
       </div>
     </section>
   `;
@@ -1363,13 +1371,14 @@ export function renderProjectsPage(lang, profile = null, projects = CREATIVE_PRO
 
     <section class="band theme-accent">
       <div class="wrap grid-12" style="align-items:center;" data-reveal>
-        <div class="col-1-8">
+        <div class="col-1-7">
           <span class="sec-kicker">${escapeHtml(t.photoBannerTitle)}</span>
           <h2 class="t-h2" style="margin-top: 10px;">portfolio.dominikphotofficial.lt</h2>
           <p style="margin-top: 14px; max-width: 70ch; color: var(--muted);">${escapeHtml(t.photoBannerDesc)}</p>
         </div>
-        <div class="col-9-12" style="display:flex; justify-content:flex-start;">
-          <a href="${CREATOR.photographyUrl}" target="_blank" rel="noopener noreferrer" class="btn-swiss"><span>${escapeHtml(t.photoBannerCta)}</span>${svgIcon('arrow-up-right')}</a>
+        <div class="col-8-12" style="display:flex; flex-wrap:wrap; gap:14px; justify-content:flex-start; align-items:center;">
+          <a href="${escapeHtml(profile?.photographyUrl || CREATOR.photographyUrl)}" data-social-photography target="_blank" rel="noopener noreferrer" class="btn-swiss"><span>${escapeHtml(t.photoBannerCta)}</span>${svgIcon('arrow-up-right')}</a>
+          <a href="${escapeHtml(CREATOR.servicesUrl)}" target="_blank" rel="noopener noreferrer" class="btn-swiss btn-swiss-ghost"><span>${escapeHtml(t.photoBannerServicesCta)}</span>${svgIcon('arrow-up-right')}</a>
         </div>
       </div>
     </section>
@@ -1613,8 +1622,12 @@ export function renderContactPage(lang, profile = null) {
               <dd><a href="${escapeHtml(igUrl)}" data-social-instagram target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;"><span>${escapeHtml(igHandle)}</span>${svgIcon('arrow-up-right')}</a></dd>
             </div>
             <div class="about-fact-row">
-              <dt>Photography</dt>
+              <dt>${lang === 'lt' ? 'Portfolio' : 'Photography'}</dt>
               <dd><a href="${escapeHtml(photoUrl)}" data-social-photography target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;"><span>portfolio.dominikphotofficial.lt</span>${svgIcon('arrow-up-right')}</a></dd>
+            </div>
+            <div class="about-fact-row">
+              <dt>${lang === 'lt' ? 'Paslaugos' : 'Services'}</dt>
+              <dd><a href="${escapeHtml(CREATOR.servicesUrl)}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;"><span>portfolio.dominikphotofficial.lt/services.html</span>${svgIcon('arrow-up-right')}</a></dd>
             </div>
           </dl>
         </div>

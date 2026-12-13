@@ -88,12 +88,13 @@ export const COPY = {
       emptyHint: 'Select a title to inspect frame and credits.'
     },
     homeProjects: {
-      kicker: 'Frames & Photography',
+      kicker: 'Frames & Projects',
       headingTop: 'Selected',
       headingBottom: 'Projects',
       heading: 'Selected Projects',
-      ratioNote: 'Curated frames, festival poster, and Kaunas light studies.',
-      portfolioKicker: 'Still photography portfolio',
+      ratioNote: 'Curated film frames, festival poster, photography portfolio, and services.',
+      portfolioKicker: 'Photography & Video Portfolio',
+      servicesKicker: 'Photo & Video Services',
       allProjectsLink: 'All Projects'
     },
     homeAbout: {
@@ -103,7 +104,7 @@ export const COPY = {
       bio: 'Dominik\u00A0Šuškevič films, edits, writes, and directs short films in Lithuania\u00A0— shot on a phone in natural light. His short film Frozen Time: What If won 1st Place in the Student Category at the 6th Ąžuolynas International Student Film Festival (FEST 2026), hosted by Kaunas International Gymnasium.',
       beginnings: 'Every film here was shot on a phone. Dominik started in 2024 with a Samsung Galaxy A34, making short videos about nature and the world around him. In 2025 he moved to an iPhone 15 and filmed the Winter series. The places are personal: Šventa, where he grew up, and Cirkliškis, where much of his family lives.',
       facts: [
-        { label: 'Studio', value: 'DP\u00A0FILMS' },
+        { label: 'Brand', value: 'DP\u00A0FILMS' },
         { label: 'Based In', value: 'Lithuania' },
         { label: 'Medium', value: 'Phone · Natural Light' },
         { label: 'IMDb', value: 'Dominik Šuškevič' }
@@ -215,10 +216,11 @@ export const COPY = {
     projectsPage: {
       kicker: 'Projects · 2024–2026',
       heading: 'Projects',
-      lead: 'Selected frames, festival poster artwork, and photography from Lithuania.',
-      photoBannerTitle: 'Still Photography Portfolio',
-      photoBannerDesc: 'Still photography and portraits on the companion photography website.',
-      photoBannerCta: 'Open Photography Portfolio'
+      lead: 'Film frames, festival poster, photography portfolio, and services across Lithuania.',
+      photoBannerTitle: 'Photography Portfolio & Services',
+      photoBannerDesc: 'Personal, automotive, and event sessions, TFP collaborations, and video production on portfolio.dominikphotofficial.lt.',
+      photoBannerCta: 'Open DP.PORTFOLIO',
+      photoBannerServicesCta: 'Open Services'
     },
     aboutPage: {
       kicker: 'About · Awards · Collaboration',
@@ -355,7 +357,7 @@ export const COPY = {
         }
       ],
       ctaHeading: 'Need to update or delete a submission?',
-      ctaBody: 'Email info@dominikphotofficial.lt or use the studio contact form.',
+      ctaBody: 'Email info@dominikphotofficial.lt or use the contact form.',
       ctaPrimary: 'Contact DP\u00A0FILMS',
       ctaSecondary: 'Read Terms of Service'
     },
@@ -496,12 +498,13 @@ export const COPY = {
       emptyHint: 'Pasirinkite filmą kadrui ir\u00A0duomenims peržiūrėti.'
     },
     homeProjects: {
-      kicker: 'Kadrai ir\u00A0fotografija',
+      kicker: 'Kadrai ir\u00A0projektai',
       headingTop: 'Atrinkti',
       headingBottom: 'projektai',
       heading: 'Atrinkti projektai',
-      ratioNote: 'Atrinkti kadrai, festivalio plakatas ir\u00A0Kauno šviesos studijos.',
-      portfolioKicker: 'Autorinės fotografijos portfolio',
+      ratioNote: 'Atrinkti kadrai, festivalio plakatas, fotografijos portfolio ir\u00A0paslaugos.',
+      portfolioKicker: 'Fotografijos ir\u00A0video portfolio',
+      servicesKicker: 'Fotosesijų ir\u00A0video paslaugos',
       allProjectsLink: 'Visi projektai'
     },
     homeAbout: {
@@ -511,7 +514,7 @@ export const COPY = {
       bio: 'Dominik\u00A0Šuškevič filmuoja, montuoja, rašo scenarijus ir\u00A0režisuoja trumpametražius filmus Lietuvoje\u00A0— viskas sukurta telefonu natūralioje šviesoje. Filmas „Frozen Time: What If“ pelnė 1 vietą studentų kategorijoje 6-ajame „Ąžuolyno“ tarptautiniame mokinių kino festivalyje (FEST 2026), kurį rengė Kaunas International Gymnasium.',
       beginnings: 'Kiekvienas čia esantis filmas nufilmuotas telefonu. Dominik pradėjo 2024\u00A0m. su „Samsung Galaxy A34“, kurdamas trumpus vaizdo įrašus apie gamtą ir aplinkinį pasaulį. 2025\u00A0m. jis perėjo prie „iPhone 15“ ir nufilmavo seriją „Winter“. Šios vietos yra asmeniškos: Šventa, kur jis užaugo, ir Cirkliškis, kur gyvena didelė jo šeimos dalis.',
       facts: [
-        { label: 'Studija', value: 'DP\u00A0FILMS' },
+        { label: 'Ženklas', value: 'DP\u00A0FILMS' },
         { label: 'Šalis', value: 'Lietuva' },
         { label: 'Formatas', value: 'Telefonas · Natūrali šviesa' },
         { label: 'IMDb', value: 'Dominik Šuškevič' }
@@ -572,7 +575,7 @@ export const COPY = {
       genreFilters: [
         { key: 'all', label: 'Visi žanrai' },
         { key: 'short-drama', label: 'Trumpametražė drama' },
-        { key: 'visual-study', label: 'Vaizdo studija' }
+        { key: 'visual-study', label: 'Vaizdo etiudas' }
       ],
       resetFilters: 'Rodyti visus',
       emptyTitle: 'Pagal šią atranką darbų nėra.',
@@ -623,10 +626,11 @@ export const COPY = {
     projectsPage: {
       kicker: 'Projektai · 2024–2026',
       heading: 'Projektai',
-      lead: 'Atrinkti filmų kadrai, festivalio plakatas ir\u00A0fotografijos iš\u00A0Lietuvos.',
-      photoBannerTitle: 'Autorinės fotografijos portfolio',
-      photoBannerDesc: 'Autorinė fotografija ir\u00A0portretai fotografijos svetainėje.',
-      photoBannerCta: 'Atidaryti fotografijos portfolio'
+      lead: 'Filmų kadrai, festivalio plakatas, fotografijos portfolio ir\u00A0paslaugos Lietuvoje.',
+      photoBannerTitle: 'Fotografijos portfolio ir\u00A0paslaugos',
+      photoBannerDesc: 'Asmeninės, automobilių ir\u00A0renginių fotosesijos, TFP ir\u00A0video paslaugos svetainėje portfolio.dominikphotofficial.lt.',
+      photoBannerCta: 'Atidaryti DP.PORTFOLIO',
+      photoBannerServicesCta: 'Atidaryti paslaugas'
     },
     aboutPage: {
       kicker: 'Biografija · Apdovanojimai · Sąlygos',
