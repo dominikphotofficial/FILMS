@@ -257,14 +257,23 @@ function renderAboutBadge(lang, profile = null) {
   return `
     <div class="about-badge-col">
       <div class="lanyard-stage" data-lanyard-stage>
-        <div class="lanyard-mount" aria-hidden="true"></div>
+        <div class="lanyard-mount" aria-hidden="true">
+          <span class="lanyard-mount-rivet"></span>
+        </div>
         <div class="lanyard-rig" data-lanyard-rig>
-          <div class="lanyard-strap" aria-hidden="true"></div>
+          <div class="lanyard-strap" aria-hidden="true">
+            <span class="lanyard-strap-tag">DP FILMS</span>
+          </div>
           <div class="lanyard-clasp" aria-hidden="true">
-            <svg viewBox="0 0 44 26" width="44" height="26" fill="none">
-              <rect x="6" y="1" width="32" height="10" stroke="currentColor" stroke-width="1.5"/>
-              <path d="M18 11V19M26 11V19" stroke="currentColor" stroke-width="1.5"/>
-              <rect x="10" y="19" width="24" height="6" fill="currentColor"/>
+            <svg viewBox="0 0 56 36" width="56" height="36" fill="none">
+              <rect x="13" y="1" width="30" height="9" stroke="currentColor" stroke-width="1.5" fill="#111313"/>
+              <line x1="19" y1="5.5" x2="37" y2="5.5" stroke="#8CC7BF" stroke-width="1.2"/>
+              <circle cx="28" cy="14" r="3.5" stroke="currentColor" stroke-width="1.5" fill="#111313"/>
+              <path d="M22 16.5L16 25H40L34 16.5" stroke="currentColor" stroke-width="1.5" fill="#1B2121"/>
+              <rect x="10" y="25" width="36" height="10" stroke="currentColor" stroke-width="1.5" fill="#111313"/>
+              <circle cx="17" cy="30" r="1.4" fill="currentColor"/>
+              <circle cx="39" cy="30" r="1.4" fill="currentColor"/>
+              <rect x="23" y="28.5" width="10" height="3" fill="#8CC7BF"/>
             </svg>
           </div>
           <div class="lanyard-card-wrap">
@@ -279,18 +288,20 @@ function renderAboutBadge(lang, profile = null) {
                 <div class="lanyard-slot" aria-hidden="true"></div>
                 <div class="lanyard-card-head">
                   <span class="lanyard-brand-lockup">
-                    <img src="${escapeHtml(logoSrc)}" data-brand-logo alt="" class="lanyard-brand-logo" width="18" height="18" draggable="false">
+                    <img src="${escapeHtml(logoSrc)}" data-brand-logo alt="" class="lanyard-brand-logo" width="20" height="20" draggable="false">
                     <span>DP FILMS</span>
                   </span>
                   <span class="lanyard-pass-code">${escapeHtml(b.kicker)}</span>
                 </div>
-                <div class="lanyard-portrait frame-box ratio-portrait">
+                <div class="lanyard-portrait">
+                  <span class="lanyard-crop-tick lanyard-crop-tick--tl" aria-hidden="true"></span>
+                  <span class="lanyard-crop-tick lanyard-crop-tick--br" aria-hidden="true"></span>
                   ${renderResilientImg(
                     aboutPortraitSrc,
                     CREATOR.portrait.fallback,
                     altText,
-                    'loading="lazy" width="1200" height="1500" draggable="false" data-lanyard-portrait',
-                    '(max-width: 920px) 92vw, 340px'
+                    'loading="lazy" width="500" height="800" draggable="false" data-lanyard-portrait',
+                    '(max-width: 920px) 90vw, 320px'
                   )}
                 </div>
                 <div class="lanyard-card-foot">
@@ -306,7 +317,7 @@ function renderAboutBadge(lang, profile = null) {
                 <div class="lanyard-slot" aria-hidden="true"></div>
                 <div class="lanyard-card-head">
                   <span class="lanyard-brand-lockup">
-                    <img src="${escapeHtml(logoSrc)}" data-brand-logo alt="" class="lanyard-brand-logo" width="18" height="18" draggable="false">
+                    <img src="${escapeHtml(logoSrc)}" data-brand-logo alt="" class="lanyard-brand-logo" width="20" height="20" draggable="false">
                     <span>DP FILMS</span>
                   </span>
                   <span class="lanyard-pass-code">2024–2026</span>
@@ -552,8 +563,8 @@ export function renderShell({
   ${preloadImage ? `<link rel="preload" as="image" href="${escapeHtml(preloadImage)}" fetchpriority="high">` : ''}
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/archivo-latin-800-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/archivo-latin-400-normal.woff2" crossorigin>
-  <link rel="preload" as="style" href="/style.css?v=20261216b">
-  <link rel="stylesheet" href="/style.css?v=20261216b">
+  <link rel="preload" as="style" href="/style.css?v=20261216c">
+  <link rel="stylesheet" href="/style.css?v=20261216c">
   ${jsonLd ? `<script type="application/ld+json">${safeJsonLd(jsonLd)}</script>` : ''}
 </head>
 <body data-lang="${safeLang}" data-page="${escapeHtml(pageKey)}" data-slug="${escapeHtml(slug)}">
@@ -563,7 +574,7 @@ export function renderShell({
     ${mainHtml}
   </main>
   ${renderFooter(safeLang, pageKey, slug, queryStr, profile)}
-  <script type="module" src="/script.js?v=20261216b"></script>
+  <script type="module" src="/script.js?v=20261216c"></script>
 </body>
 </html>`;
 }
@@ -686,7 +697,7 @@ export function renderHomePage(lang, catalog = FILMS, profile = null, projects =
 
         <p class="filmo-mobile-hint t-mono">${escapeHtml(t.homeSelected.mobileTapHint)}</p>
 
-        <div class="filmo-split-layout" data-reveal>
+        <div class="filmo-split-layout">
           <ol class="filmo-index-list" id="home-filmo-index">
             ${selectedFilms.map((film, i) => {
               const watchAttr = renderWatchAttr(film);
@@ -696,6 +707,7 @@ export function renderHomePage(lang, catalog = FILMS, profile = null, projects =
               const isFirst = i === 0;
               return `
                 <li class="filmo-row ${isFirst ? 'is-active is-mobile-open' : ''}"
+                    data-reveal-seq
                     data-slug="${escapeHtml(film.slug)}"
                     data-num="${escapeHtml(film.index)}"
                     data-title="${escapeHtml(displayTitle)}"
@@ -796,7 +808,7 @@ export function renderHomePage(lang, catalog = FILMS, profile = null, projects =
     const imgH = proj.ratioClass === 'ratio-portrait' ? 1500 : 675;
     const descText = proj.description?.[lang] || '';
     return `
-      <a href="${escapeHtml(link.href)}" ${link.attrs} class="project-piece ${extraClass}" data-reveal>
+      <a href="${escapeHtml(link.href)}" ${link.attrs} class="project-piece ${extraClass}" data-reveal-seq>
         <figure style="margin: 0;">
           <div class="frame-box ${proj.ratioClass}">
             ${renderResilientImg(proj.image.primary, proj.image.fallback, proj.title[lang], `loading="lazy" width="${imgW}" height="${imgH}"`)}
@@ -1082,6 +1094,7 @@ export function renderFilmographyPage(lang, activeRole = 'all', catalog = FILMS,
               const displayTitle = filmDisplayTitle(film, lang);
               return `
               <li class="filmo-list-item"
+                  data-reveal-seq
                   data-slug="${escapeHtml(film.slug)}"
                   data-disciplines="${escapeHtml(film.disciplines.join(','))}"
                   data-year="${escapeHtml(film.year)}"
@@ -1363,7 +1376,7 @@ export function renderFilmDetailPage(lang, film, catalog = FILMS, profile = null
               const relTitle = filmDisplayTitle(rel, lang);
               const relHref = routePath(lang, 'film', rel.slug);
               return `
-                <article class="related-work-card" data-reveal>
+                <article class="related-work-card" data-reveal-seq>
                   <a href="${escapeHtml(relHref)}" class="frame-box ratio-wide" style="display:block;">
                     ${renderResilientImg(rel.poster?.primary || '', rel.poster?.fallback || '', relTitle, 'loading="lazy" width="1280" height="720"')}
                   </a>

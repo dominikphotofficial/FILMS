@@ -432,6 +432,9 @@ function initFilmographyControls() {
       window.history.replaceState({}, '', `${nextUrl.pathname}${nextUrl.search}`);
     }
     syncLanguageLinks();
+    if (typeof window.__DP_SWEEP_REVEALS__ === 'function') {
+      window.requestAnimationFrame(window.__DP_SWEEP_REVEALS__);
+    }
   };
 
   roleBtns.forEach((btn) => {
@@ -1813,7 +1816,7 @@ function initSmartHeader() {
 // 9. Single-Fire IntersectionObserver Scroll Reveals
 // --------------------------------------------------------------------------
 function initScrollReveals() {
-  const targets = Array.from(document.querySelectorAll('[data-reveal], [data-reveal-heading]'));
+  const targets = Array.from(document.querySelectorAll('[data-reveal], [data-reveal-heading], [data-reveal-seq]'));
   if (!targets.length) return;
 
   if (prefersReducedMotion() || typeof IntersectionObserver === 'undefined') {
@@ -1824,22 +1827,35 @@ function initScrollReveals() {
   document.documentElement.classList.add('js-anim');
   const pending = new Set(targets);
 
-  const revealEl = (el, observer) => {
-    if (!pending.has(el)) return;
-    el.classList.add('is-in');
-    pending.delete(el);
-    observer?.unobserve(el);
+  const revealBatch = (batch, observer) => {
+    if (!batch.length) return;
+    let seqIndex = 0;
+    batch.forEach((el) => {
+      if (!pending.has(el) || el.hidden) return;
+      if (el.hasAttribute('data-reveal-seq')) {
+        const delayMs = Math.min(seqIndex * 80, 400);
+        el.style.setProperty('--seq-delay', `${delayMs}ms`);
+        seqIndex += 1;
+        el.classList.add('is-in', 'is-seq-flash');
+        window.setTimeout(() => el.classList.remove('is-seq-flash'), delayMs + 700);
+      } else {
+        el.classList.add('is-in');
+      }
+      pending.delete(el);
+      observer?.unobserve(el);
+    });
   };
 
   const io = new IntersectionObserver((entries) => {
-    entries.forEach((entry) => {
-      if (entry.isIntersecting) {
-        revealEl(entry.target, io);
-      }
-    });
+    const entering = entries
+      .filter((entry) => entry.isIntersecting)
+      .map((entry) => entry.target);
+    if (entering.length) {
+      revealBatch(entering, io);
+    }
   }, {
-    threshold: 0.01,
-    rootMargin: '80px 0px 80px 0px'
+    threshold: 0.04,
+    rootMargin: '40px 0px -16px 0px'
   });
 
   targets.forEach((el) => io.observe(el));
@@ -1847,14 +1863,21 @@ function initScrollReveals() {
   const sweepVisible = () => {
     if (!pending.size) return;
     const vh = window.innerHeight || document.documentElement.clientHeight || 844;
+    const ready = [];
     pending.forEach((el) => {
+      if (el.hidden) return;
       const rect = el.getBoundingClientRect();
-      if (rect.top <= vh + 80) {
-        revealEl(el, io);
+      if (rect.height === 0 && rect.width === 0) return;
+      if (rect.top <= vh + 48) {
+        ready.push(el);
       }
     });
+    if (ready.length) {
+      revealBatch(ready, io);
+    }
   };
 
+  window.__DP_SWEEP_REVEALS__ = sweepVisible;
   window.addEventListener('scroll', sweepVisible, { passive: true });
   window.addEventListener('resize', sweepVisible, { passive: true });
   window.requestAnimationFrame(sweepVisible);

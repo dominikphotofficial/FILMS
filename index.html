@@ -35,8 +35,8 @@
   <link rel="preload" as="image" href="/assets/media/frozen-time-01-1200.webp" fetchpriority="high">
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/archivo-latin-800-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/archivo-latin-400-normal.woff2" crossorigin>
-  <link rel="preload" as="style" href="/style.css?v=20261216b">
-  <link rel="stylesheet" href="/style.css?v=20261216b">
+  <link rel="preload" as="style" href="/style.css?v=20261216c">
+  <link rel="stylesheet" href="/style.css?v=20261216c">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://films.dominikphotofficial.lt/#website","url":"https://films.dominikphotofficial.lt","name":"DP FILMS","inLanguage":["en","lt"],"publisher":{"@id":"https://films.dominikphotofficial.lt/#organization"}},{"@type":"Organization","@id":"https://films.dominikphotofficial.lt/#organization","name":"DP FILMS","url":"https://films.dominikphotofficial.lt","logo":"https://films.dominikphotofficial.lt/assets/dp-films-logo.png","email":"info@dominikphotofficial.lt","founder":{"@id":"https://films.dominikphotofficial.lt/#person"},"sameAs":["https://www.instagram.com/dominikphotofficial","https://t.me/dominikphotofficial","https://portfolio.dominikphotofficial.lt/services.html","https://www.imdb.com/title/tt42315532/?ref_=ext_shr_lnk"]},{"@type":"Person","@id":"https://films.dominikphotofficial.lt/#person","name":"Dominik Šuškevič","url":"https://films.dominikphotofficial.lt/en/about","image":"https://films.dominikphotofficial.lt/assets/og/portrait-og.jpg","email":"info@dominikphotofficial.lt","jobTitle":"Filmmaker, Director, Cinematographer \u0026 Photographer","nationality":"LT","worksFor":{"@id":"https://films.dominikphotofficial.lt/#organization"},"award":"1st Place, Student Category — 6th Ąžuolynas International Student Film Festival (FEST 2026)","sameAs":["https://www.instagram.com/dominikphotofficial","https://t.me/dominikphotofficial","https://portfolio.dominikphotofficial.lt/services.html","https://www.imdb.com/title/tt42315532/?ref_=ext_shr_lnk"]}]}</script>
 </head>
 <body data-lang="en" data-page="home" data-slug="">
@@ -197,10 +197,11 @@
 
         <p class="filmo-mobile-hint t-mono">Select a title to preview.</p>
 
-        <div class="filmo-split-layout" data-reveal>
+        <div class="filmo-split-layout">
           <ol class="filmo-index-list" id="home-filmo-index">
             
                 <li class="filmo-row is-active is-mobile-open"
+                    data-reveal-seq
                     data-slug="frozen-time-what-if"
                     data-num="01"
                     data-title="Frozen Time: What If"
@@ -250,6 +251,7 @@
                 </li>
               
                 <li class="filmo-row "
+                    data-reveal-seq
                     data-slug="winter-cirkliskis-2025"
                     data-num="02"
                     data-title="Winter | Cirkliškis"
@@ -299,6 +301,7 @@
                 </li>
               
                 <li class="filmo-row "
+                    data-reveal-seq
                     data-slug="winter-sventa-2025"
                     data-num="03"
                     data-title="Winter | Šventa"
@@ -348,6 +351,7 @@
                 </li>
               
                 <li class="filmo-row "
+                    data-reveal-seq
                     data-slug="winter-kauno-marios-2025"
                     data-num="04"
                     data-title="Winter | Kauno Marios"
@@ -397,6 +401,7 @@
                 </li>
               
                 <li class="filmo-row "
+                    data-reveal-seq
                     data-slug="the-village-kaimas-2024"
                     data-num="06"
                     data-title="The Village (Kaimas)"
@@ -508,7 +513,7 @@
         <div id="home-projects-grid">
           <div class="projects-top-row">
             
-      <a href="https://portfolio.dominikphotofficial.lt/services.html" target="_blank" rel="noopener noreferrer" class="project-piece project-piece--wide" data-reveal>
+      <a href="https://portfolio.dominikphotofficial.lt/services.html" target="_blank" rel="noopener noreferrer" class="project-piece project-piece--wide" data-reveal-seq>
         <figure style="margin: 0;">
           <div class="frame-box ratio-wide">
             <img src="https://portfolio.dominikphotofficial.lt/assets/paslaugos-02.webp"
@@ -530,7 +535,7 @@
         </figure>
       </a>
     
-      <a href="/en/awards"  class="project-piece project-piece--portrait" data-reveal>
+      <a href="/en/awards"  class="project-piece project-piece--portrait" data-reveal-seq>
         <figure style="margin: 0;">
           <div class="frame-box ratio-portrait">
             <picture>
@@ -574,14 +579,23 @@
       <div class="wrap about-editorial-grid" data-reveal>
         <div class="about-badge-col">
       <div class="lanyard-stage" data-lanyard-stage>
-        <div class="lanyard-mount" aria-hidden="true"></div>
+        <div class="lanyard-mount" aria-hidden="true">
+          <span class="lanyard-mount-rivet"></span>
+        </div>
         <div class="lanyard-rig" data-lanyard-rig>
-          <div class="lanyard-strap" aria-hidden="true"></div>
+          <div class="lanyard-strap" aria-hidden="true">
+            <span class="lanyard-strap-tag">DP FILMS</span>
+          </div>
           <div class="lanyard-clasp" aria-hidden="true">
-            <svg viewBox="0 0 44 26" width="44" height="26" fill="none">
-              <rect x="6" y="1" width="32" height="10" stroke="currentColor" stroke-width="1.5"/>
-              <path d="M18 11V19M26 11V19" stroke="currentColor" stroke-width="1.5"/>
-              <rect x="10" y="19" width="24" height="6" fill="currentColor"/>
+            <svg viewBox="0 0 56 36" width="56" height="36" fill="none">
+              <rect x="13" y="1" width="30" height="9" stroke="currentColor" stroke-width="1.5" fill="#111313"/>
+              <line x1="19" y1="5.5" x2="37" y2="5.5" stroke="#8CC7BF" stroke-width="1.2"/>
+              <circle cx="28" cy="14" r="3.5" stroke="currentColor" stroke-width="1.5" fill="#111313"/>
+              <path d="M22 16.5L16 25H40L34 16.5" stroke="currentColor" stroke-width="1.5" fill="#1B2121"/>
+              <rect x="10" y="25" width="36" height="10" stroke="currentColor" stroke-width="1.5" fill="#111313"/>
+              <circle cx="17" cy="30" r="1.4" fill="currentColor"/>
+              <circle cx="39" cy="30" r="1.4" fill="currentColor"/>
+              <rect x="23" y="28.5" width="10" height="3" fill="#8CC7BF"/>
             </svg>
           </div>
           <div class="lanyard-card-wrap">
@@ -596,22 +610,24 @@
                 <div class="lanyard-slot" aria-hidden="true"></div>
                 <div class="lanyard-card-head">
                   <span class="lanyard-brand-lockup">
-                    <img src="/assets/dp-films-logo.png" data-brand-logo alt="" class="lanyard-brand-logo" width="18" height="18" draggable="false">
+                    <img src="/assets/dp-films-logo.png" data-brand-logo alt="" class="lanyard-brand-logo" width="20" height="20" draggable="false">
                     <span>DP FILMS</span>
                   </span>
                   <span class="lanyard-pass-code">CREATOR PASS · 01</span>
                 </div>
-                <div class="lanyard-portrait frame-box ratio-portrait">
+                <div class="lanyard-portrait">
+                  <span class="lanyard-crop-tick lanyard-crop-tick--tl" aria-hidden="true"></span>
+                  <span class="lanyard-crop-tick lanyard-crop-tick--br" aria-hidden="true"></span>
                   <picture>
-         <source type="image/avif" srcset="/assets/media/portrait-640.avif 640w, /assets/media/portrait-1200.avif 1200w" sizes="(max-width: 920px) 92vw, 340px">
-         <source type="image/webp" srcset="/assets/media/portrait-640.webp 640w, /assets/media/portrait-1200.webp 1200w" sizes="(max-width: 920px) 92vw, 340px">
+         <source type="image/avif" srcset="/assets/media/portrait-640.avif 640w, /assets/media/portrait-1200.avif 1200w" sizes="(max-width: 920px) 90vw, 320px">
+         <source type="image/webp" srcset="/assets/media/portrait-640.webp 640w, /assets/media/portrait-1200.webp 1200w" sizes="(max-width: 920px) 90vw, 320px">
          <img src="/assets/media/portrait-1200.jpg"
          data-fallback="/assets/media/portrait-1200.jpg"
          alt="Dominik Šuškevič — Filmmaker &amp; Cinematographer"
          decoding="async"
          
          onerror="this.parentElement&&this.parentElement.classList.add('is-broken');"
-         loading="lazy" width="1200" height="1500" draggable="false" data-lanyard-portrait>
+         loading="lazy" width="500" height="800" draggable="false" data-lanyard-portrait>
        </picture>
     <div class="frame-fallback" aria-hidden="true">
       <span>Dominik Šuškevič — Filmmaker &amp; Cinematographer</span>
@@ -630,7 +646,7 @@
                 <div class="lanyard-slot" aria-hidden="true"></div>
                 <div class="lanyard-card-head">
                   <span class="lanyard-brand-lockup">
-                    <img src="/assets/dp-films-logo.png" data-brand-logo alt="" class="lanyard-brand-logo" width="18" height="18" draggable="false">
+                    <img src="/assets/dp-films-logo.png" data-brand-logo alt="" class="lanyard-brand-logo" width="20" height="20" draggable="false">
                     <span>DP FILMS</span>
                   </span>
                   <span class="lanyard-pass-code">2024–2026</span>
@@ -877,6 +893,6 @@
         </div>
       </div>
     </footer>
-  <script type="module" src="/script.js?v=20261216b"></script>
+  <script type="module" src="/script.js?v=20261216c"></script>
 </body>
 </html>

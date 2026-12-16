@@ -9,11 +9,11 @@
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
-  <link rel="stylesheet" href="/style.css">
+  <link rel="stylesheet" href="/style.css?v=20261216c">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
 </head>
-<body class="theme-light">
-  <header class="site-header">
+<body class="admin-body theme-light">
+  <header class="site-header admin-site-header">
     <div class="wrap header-inner">
       <a href="/en" class="brand-link" aria-label="DP FILMS — Home">
         <img src="/assets/dp-films-logo.png" alt="" class="brand-mark-img" width="24" height="24">
@@ -26,7 +26,7 @@
         <a href="/en/contact" class="nav-item-link">Contact</a>
       </nav>
       <div class="header-actions">
-        <span class="t-mono" style="color: var(--accent); font-weight: 500;">CMS STUDIO</span>
+        <span class="t-mono admin-header-tag">CMS Studio</span>
       </div>
     </div>
   </header>
@@ -39,23 +39,29 @@
     </div>
   </nav>
 
-  <main style="padding-block: 44px; min-height: calc(100vh - 140px);">
+  <main class="admin-main">
     <div class="container">
       <!-- Google OAuth Gate -->
-      <section id="admin-auth-gate" class="container-narrow card-surface" style="margin-block: 48px; text-align: center;">
-        <img src="/assets/dp-films-logo.png" alt="DP FILMS" width="56" height="56" style="display:block; margin: 0 auto 14px; width:56px; height:56px; object-fit:contain; background:#FFFFFF; border:1px solid var(--line-light); padding:4px;">
-        <span class="feature-kicker">Single-Owner Google Auth Gate</span>
-        <h1 class="t-h2" style="margin: 12px 0 14px;">DP FILMS CMS</h1>
-        <p id="auth-gate-message" style="max-width: 54ch; margin: 0 auto 20px;">
-          Verifying administrator session. Access is strictly locked to the verified owner account (<strong>dominikphotofficial.lt@gmail.com</strong>) and pinned UID.
-        </p>
-        <div id="auth-gate-env" class="notice-box t-mono" style="max-width: 58ch; margin: 0 auto 20px; text-align: left; font-size: 0.74rem;">
-          Checking runtime project configuration...
+      <section id="admin-auth-gate" class="container-narrow admin-auth-card">
+        <div class="admin-auth-banner">
+          <img src="/assets/dp-films-logo.png" alt="DP FILMS" width="44" height="44" class="admin-auth-logo">
+          <div class="admin-auth-banner-copy">
+            <span class="admin-auth-kicker">Single-Owner Google Auth Gate</span>
+            <h1 class="admin-auth-title">DP FILMS CMS</h1>
+          </div>
         </div>
-        <div id="auth-gate-actions" style="display: none; justify-content: center; gap: 12px; flex-wrap: wrap;">
-          <button type="button" id="btn-google-signin" class="btn-primary">Sign In with Google</button>
-          <a href="/en/contact?diag=1" class="btn-secondary">Open Form Test Mode</a>
-          <a href="/en" class="btn-secondary">Return to Site</a>
+        <div class="admin-auth-body">
+          <p id="auth-gate-message" class="admin-auth-lead">
+            Verifying administrator session. Access is strictly locked to the verified owner account (<strong>dominikphotofficial.lt@gmail.com</strong>) and pinned UID.
+          </p>
+          <div id="auth-gate-env" class="notice-box t-mono admin-auth-env">
+            Checking runtime project configuration...
+          </div>
+          <div id="auth-gate-actions" class="admin-auth-actions" style="display: none;">
+            <button type="button" id="btn-google-signin" class="btn-primary">Sign In with Google</button>
+            <a href="/en/contact?diag=1" class="btn-secondary">Open Form Test Mode</a>
+            <a href="/en" class="btn-secondary">Return to Site</a>
+          </div>
         </div>
       </section>
 
