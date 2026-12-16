@@ -1952,6 +1952,8 @@ html.js-anim [data-reveal-heading].is-in .reveal-rise {
 .lanyard-strap {
   width: 22px;
   height: 54px;
+  transform-origin: top center;
+  transform: scaleY(var(--lanyard-stretch, 1));
   background: linear-gradient(
     90deg,
     #111313 0%,
@@ -1984,7 +1986,8 @@ html.js-anim [data-reveal-heading].is-in .reveal-rise {
 
 .lanyard-card-wrap {
   width: 100%;
-  perspective: 1100px;
+  perspective: 1200px;
+  -webkit-perspective: 1200px;
   margin-top: -2px;
 }
 
@@ -1993,11 +1996,19 @@ html.js-anim [data-reveal-heading].is-in .reveal-rise {
   width: 100%;
   aspect-ratio: 3 / 4.25;
   transform-style: preserve-3d;
+  -webkit-transform-style: preserve-3d;
+  transform: rotateY(0deg);
   transition: transform 520ms var(--ease-swiss);
   touch-action: none;
   cursor: grab;
   user-select: none;
   -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.lanyard-card img {
+  pointer-events: none;
+  -webkit-user-drag: none;
 }
 
 .lanyard-card.is-dragging {
@@ -2025,12 +2036,38 @@ html.js-anim [data-reveal-heading].is-in .reveal-rise {
   border: 1px solid rgba(217, 218, 213, 0.28);
   color: var(--light);
   box-shadow: 0 22px 44px rgba(0, 0, 0, 0.36);
+  overflow: hidden;
+}
+
+.lanyard-face--front {
+  transform: rotateY(0deg) translateZ(1px);
+  -webkit-transform: rotateY(0deg) translateZ(1px);
+  z-index: 2;
+  opacity: 1;
+  transition: opacity 40ms linear 180ms;
 }
 
 .lanyard-face--back {
-  transform: rotateY(180deg);
+  transform: rotateY(180deg) translateZ(1px);
+  -webkit-transform: rotateY(180deg) translateZ(1px);
   background-color: #0B1919;
   border-color: rgba(140, 199, 191, 0.42);
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 40ms linear 180ms;
+}
+
+.lanyard-card.is-flipped .lanyard-face--front {
+  z-index: 1;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.lanyard-card.is-flipped .lanyard-face--back {
+  z-index: 2;
+  opacity: 1;
+  pointer-events: auto;
 }
 
 .lanyard-slot {
@@ -2173,6 +2210,22 @@ html.js-anim [data-reveal-heading].is-in .reveal-rise {
   font-size: 10px;
   letter-spacing: 0.06em;
   text-transform: uppercase;
+}
+
+@media (max-width: 420px) {
+  .lanyard-face {
+    padding: 12px 13px 14px;
+  }
+  .lanyard-card-head {
+    margin-bottom: 10px;
+    padding-bottom: 8px;
+  }
+  .lanyard-back-row {
+    padding: 9px 0;
+  }
+  .lanyard-back-row dd {
+    font-size: 13px;
+  }
 }
 
 .about-body-wrap {
@@ -4496,5 +4549,9 @@ body.is-theater-mode .player-frame {
   .mobile-overlay-link,
   .nav-overlay-footer {
     transform: none !important;
+  }
+  .lanyard-card.is-flipped .lanyard-face--front,
+  .lanyard-card:not(.is-flipped) .lanyard-face--back {
+    display: none;
   }
 }

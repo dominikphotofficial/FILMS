@@ -552,8 +552,8 @@ export function renderShell({
   ${preloadImage ? `<link rel="preload" as="image" href="${escapeHtml(preloadImage)}" fetchpriority="high">` : ''}
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/archivo-latin-800-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/archivo-latin-400-normal.woff2" crossorigin>
-  <link rel="preload" as="style" href="/style.css">
-  <link rel="stylesheet" href="/style.css">
+  <link rel="preload" as="style" href="/style.css?v=20261216b">
+  <link rel="stylesheet" href="/style.css?v=20261216b">
   ${jsonLd ? `<script type="application/ld+json">${safeJsonLd(jsonLd)}</script>` : ''}
 </head>
 <body data-lang="${safeLang}" data-page="${escapeHtml(pageKey)}" data-slug="${escapeHtml(slug)}">
@@ -563,7 +563,7 @@ export function renderShell({
     ${mainHtml}
   </main>
   ${renderFooter(safeLang, pageKey, slug, queryStr, profile)}
-  <script type="module" src="/script.js"></script>
+  <script type="module" src="/script.js?v=20261216b"></script>
 </body>
 </html>`;
 }

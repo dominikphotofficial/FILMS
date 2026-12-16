@@ -1578,6 +1578,9 @@ function initLanyardBadge() {
   if (!rigs.length) return;
 
   rigs.forEach((rig) => {
+    if (rig.dataset.lanyardBound) return;
+    rig.dataset.lanyardBound = '1';
+
     const card = rig.querySelector('.lanyard-card');
     if (!card) return;
 
@@ -1594,12 +1597,16 @@ function initLanyardBadge() {
     let handledPointerTap = false;
     let rafId = null;
     let lastTime = 0;
+    let entrySwung = false;
 
     const applyTransform = () => {
       if (prefersReducedMotion()) {
         rig.style.transform = '';
+        rig.style.setProperty('--lanyard-stretch', '1');
         return;
       }
+      const stretch = 1 + Math.max(0, pullY) * 0.008;
+      rig.style.setProperty('--lanyard-stretch', stretch.toFixed(3));
       rig.style.transform = `rotate(${angle.toFixed(2)}deg) translate3d(0, ${pullY.toFixed(2)}px, 0)`;
     };
 
@@ -1619,10 +1626,10 @@ function initLanyardBadge() {
       const dt = Math.min(0.032, Math.max(0.004, (now - lastTime) / 1000));
       lastTime = now;
 
-      const alpha = -16 * angle - 2.9 * omega;
+      const alpha = -18 * angle - 2.6 * omega;
       omega += alpha * dt;
       angle += omega * dt;
-      pullY *= Math.pow(0.0008, dt);
+      pullY *= Math.pow(0.0005, dt);
 
       if (Math.abs(angle) < 0.04 && Math.abs(omega) < 0.04 && Math.abs(pullY) < 0.1) {
         angle = 0;
@@ -1653,8 +1660,10 @@ function initLanyardBadge() {
       if (nextAria) card.setAttribute('aria-label', nextAria);
     };
 
+    card.addEventListener('dragstart', (e) => e.preventDefault());
+
     card.addEventListener('pointerdown', (e) => {
-      if (e.button && e.button !== 0) return;
+      if (e.pointerType === 'mouse' && e.button !== 0) return;
       dragging = true;
       stopSim();
       activePointerId = e.pointerId;
@@ -1681,9 +1690,9 @@ function initLanyardBadge() {
       lastX = e.clientX;
 
       if (!prefersReducedMotion()) {
-        angle = Math.max(-18, Math.min(18, dx * 0.15));
-        pullY = Math.max(-4, Math.min(18, dy * 0.14));
-        omega = Math.max(-45, Math.min(45, vx * 1.1));
+        angle = Math.max(-28, Math.min(28, dx * 0.24));
+        pullY = Math.max(-6, Math.min(22, dy * 0.18));
+        omega = Math.max(-90, Math.min(90, vx * 2.2));
         applyTransform();
       }
     });
@@ -1693,7 +1702,7 @@ function initLanyardBadge() {
       dragging = false;
       card.classList.remove('is-dragging');
       try {
-        if (card.hasPointerCapture(e.pointerId)) {
+        if (card.hasPointerCapture && card.hasPointerCapture(e.pointerId)) {
           card.releasePointerCapture(e.pointerId);
         }
       } catch {
@@ -1701,12 +1710,12 @@ function initLanyardBadge() {
       }
       activePointerId = null;
 
-      if (e.type === 'pointerup' && maxMove < 7) {
+      if (e.type === 'pointerup' && maxMove <= 14) {
         handledPointerTap = true;
-        window.setTimeout(() => { handledPointerTap = false; }, 280);
+        window.setTimeout(() => { handledPointerTap = false; }, 400);
         toggleFlip();
         if (!prefersReducedMotion()) {
-          omega += flipped ? 18 : -18;
+          omega += flipped ? 26 : -26;
         }
       }
       startSim();
@@ -1716,11 +1725,14 @@ function initLanyardBadge() {
     card.addEventListener('pointercancel', releasePointer);
 
     card.addEventListener('click', (e) => {
-      if (handledPointerTap) return;
+      if (handledPointerTap) {
+        e.preventDefault();
+        return;
+      }
       e.preventDefault();
       toggleFlip();
       if (!prefersReducedMotion()) {
-        omega += flipped ? 18 : -18;
+        omega += flipped ? 26 : -26;
         startSim();
       }
     });
@@ -1730,19 +1742,35 @@ function initLanyardBadge() {
         e.preventDefault();
         toggleFlip();
         if (!prefersReducedMotion()) {
-          omega += flipped ? 22 : -22;
+          omega += flipped ? 28 : -28;
           startSim();
         }
       } else if (e.key === 'ArrowLeft') {
         e.preventDefault();
-        omega = Math.max(-55, omega - 28);
+        omega = Math.max(-65, omega - 34);
         startSim();
       } else if (e.key === 'ArrowRight') {
         e.preventDefault();
-        omega = Math.min(55, omega + 28);
+        omega = Math.min(65, omega + 34);
         startSim();
       }
     });
+
+    if (!prefersReducedMotion() && typeof IntersectionObserver !== 'undefined') {
+      const swingObserver = new IntersectionObserver((entries) => {
+        entries.forEach((entry) => {
+          if (entry.isIntersecting && !entrySwung) {
+            entrySwung = true;
+            angle = 5.5;
+            omega = -16;
+            applyTransform();
+            startSim();
+            swingObserver.disconnect();
+          }
+        });
+      }, { threshold: 0.25 });
+      swingObserver.observe(rig);
+    }
   });
 }
 
@@ -1880,7 +1908,7 @@ function initPageTransitions() {
 // --------------------------------------------------------------------------
 // Boot
 // --------------------------------------------------------------------------
-document.addEventListener('DOMContentLoaded', () => {
+function bootSiteControllers() {
   initLangLinkSync();
   initSmartHeader();
   initScrollReveals();
@@ -1894,4 +1922,10 @@ document.addEventListener('DOMContentLoaded', () => {
   window.DPYouTubeLightbox = createYouTubeLightbox({ lang: currentLang });
   initSubmissionForm();
   hydrateFromFirestore();
-});
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', bootSiteControllers, { once: true });
+} else {
+  bootSiteControllers();
+}
