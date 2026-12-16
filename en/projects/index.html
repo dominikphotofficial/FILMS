@@ -35,9 +35,39 @@
   
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/archivo-latin-800-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/archivo-latin-400-normal.woff2" crossorigin>
-  <link rel="preload" as="style" href="/style.css?v=20261216c">
-  <link rel="stylesheet" href="/style.css?v=20261216c">
+  <link rel="preload" as="style" href="/style.css?v=20261216d">
+  <link rel="stylesheet" href="/style.css?v=20261216d">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebSite","@id":"https://films.dominikphotofficial.lt/#website","url":"https://films.dominikphotofficial.lt","name":"DP FILMS","inLanguage":["en","lt"],"publisher":{"@id":"https://films.dominikphotofficial.lt/#organization"}},{"@type":"Organization","@id":"https://films.dominikphotofficial.lt/#organization","name":"DP FILMS","url":"https://films.dominikphotofficial.lt","logo":"https://films.dominikphotofficial.lt/assets/dp-films-logo.png","email":"info@dominikphotofficial.lt","founder":{"@id":"https://films.dominikphotofficial.lt/#person"},"sameAs":["https://www.instagram.com/dominikphotofficial","https://t.me/dominikphotofficial","https://portfolio.dominikphotofficial.lt/services.html","https://www.imdb.com/title/tt42315532/?ref_=ext_shr_lnk"]},{"@type":"Person","@id":"https://films.dominikphotofficial.lt/#person","name":"Dominik Šuškevič","url":"https://films.dominikphotofficial.lt/en/about","image":"https://films.dominikphotofficial.lt/assets/og/portrait-og.jpg","email":"info@dominikphotofficial.lt","jobTitle":"Filmmaker, Director, Cinematographer \u0026 Photographer","nationality":"LT","worksFor":{"@id":"https://films.dominikphotofficial.lt/#organization"},"award":"1st Place, Student Category — 6th Ąžuolynas International Student Film Festival (FEST 2026)","sameAs":["https://www.instagram.com/dominikphotofficial","https://t.me/dominikphotofficial","https://portfolio.dominikphotofficial.lt/services.html","https://www.imdb.com/title/tt42315532/?ref_=ext_shr_lnk"]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"DP FILMS","item":"https://films.dominikphotofficial.lt/en"},{"@type":"ListItem","position":2,"name":"Projects","item":"https://films.dominikphotofficial.lt/en/projects"}]}]}</script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function () {
+      var analyticsGranted = false;
+      try {
+        var raw = localStorage.getItem('dp_films_cookie_consent_v1');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          analyticsGranted = Boolean(parsed && parsed.analytics === true);
+        }
+      } catch (e) {}
+      gtag('consent', 'default', {
+        analytics_storage: analyticsGranted ? 'granted' : 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        functionality_storage: 'granted',
+        security_storage: 'granted',
+        wait_for_update: 500
+      });
+      gtag('js', new Date());
+      window.dataLayer.push({
+        'gtm.start': new Date().getTime(),
+        event: 'gtm.js',
+        dp_consent_analytics: analyticsGranted
+      });
+    })();
+  </script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P87Z7HVG"></script>
 </head>
 <body data-lang="en" data-page="projects" data-slug="">
   <a href="#main-content" class="skip-link">Skip to main content</a>
@@ -238,10 +268,78 @@
             <a href="/en/privacy">Privacy Policy</a>
             <span class="footer-dot" aria-hidden="true">·</span>
             <a href="/en/terms">Terms of Service</a>
+            <span class="footer-dot" aria-hidden="true">·</span>
+            <button type="button" class="footer-cookie-btn" data-open-cookie-settings>Cookie Settings</button>
           </div>
         </div>
       </div>
     </footer>
-  <script type="module" src="/script.js?v=20261216c"></script>
+  <aside class="cookie-consent"
+           id="cookie-consent-bar"
+           role="dialog"
+           aria-modal="false"
+           aria-labelledby="cookie-consent-title"
+           aria-label="Cookie and privacy preferences"
+           hidden>
+      <div class="cookie-consent-head">
+        <span class="cookie-consent-kicker">Cookies &amp; Telemetry</span>
+        <button type="button"
+                class="cookie-consent-close"
+                id="cookie-close-btn"
+                aria-label="Close"
+                hidden><svg class="icon-svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg></button>
+      </div>
+
+      <h2 class="cookie-consent-title" id="cookie-consent-title">Privacy preferences</h2>
+      <p class="cookie-consent-copy">
+        Essential storage preserves your language route and contact form security. Optional Google Analytics (via Google Tag Manager) measures portfolio visits and runs only with your permission.
+        <a href="/en/privacy" class="cookie-consent-privacy">Privacy Policy</a>.
+      </p>
+
+      <div class="cookie-prefs" id="cookie-prefs-panel" hidden>
+        <div class="cookie-pref-row">
+          <div class="cookie-pref-info">
+            <div class="cookie-pref-head">
+              <span class="cookie-pref-num">01</span>
+              <span class="cookie-pref-name">Essential storage</span>
+              <span class="cookie-pref-state">Always active</span>
+            </div>
+            <p class="cookie-pref-desc">Keeps language routing, your consent record, and form submission integrity working.</p>
+          </div>
+        </div>
+
+        <label class="cookie-pref-row cookie-pref-row--toggle" for="cookie-analytics-toggle">
+          <span class="cookie-pref-info">
+            <span class="cookie-pref-head">
+              <span class="cookie-pref-num">02</span>
+              <span class="cookie-pref-name">Analytics (Google Tag Manager / GA4)</span>
+            </span>
+            <span class="cookie-pref-desc">Measures film page and portfolio visits via Google Consent Mode v2 without advertising profiles.</span>
+          </span>
+          <span class="cookie-switch">
+            <input type="checkbox"
+                   id="cookie-analytics-toggle"
+                   class="cookie-switch-input"
+                   role="switch"
+                   aria-label="Enable optional analytics cookies">
+            <span class="cookie-switch-track" aria-hidden="true">
+              <span class="cookie-switch-thumb"></span>
+            </span>
+          </span>
+        </label>
+      </div>
+
+      <div class="cookie-consent-actions">
+        <button type="button" class="btn-swiss cookie-btn-primary" id="cookie-accept-btn">Accept all</button>
+        <button type="button" class="btn-swiss-outline cookie-btn-secondary" id="cookie-reject-btn">Essential only</button>
+        <button type="button" class="btn-swiss cookie-btn-primary" id="cookie-save-btn" hidden>Save preferences</button>
+        <button type="button"
+                class="cookie-btn-manage"
+                id="cookie-customize-btn"
+                aria-expanded="false"
+                aria-controls="cookie-prefs-panel">Preferences</button>
+      </div>
+    </aside>
+  <script type="module" src="/script.js?v=20261216d"></script>
 </body>
 </html>

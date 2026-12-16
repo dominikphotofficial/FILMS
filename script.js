@@ -1573,8 +1573,8 @@ async function hydrateFromFirestore() {
 
 // --------------------------------------------------------------------------
 // 7B. Interactive Swinging Lanyard Badge in About (#about-creator & /about)
-// Drag is strictly isolated to .lanyard-card (touch-action: none) so vertical
-// scroll momentum outside the card remains unobstructed on touch devices.
+// Uses touch-action: pan-y + axis intent detection so vertical touch scrolling
+// across the page always flows freely even when touching the badge.
 // --------------------------------------------------------------------------
 function initLanyardBadge() {
   const rigs = Array.from(document.querySelectorAll('[data-lanyard-rig]'));
@@ -1591,8 +1591,10 @@ function initLanyardBadge() {
     let omega = 0;
     let pullY = 0;
     let dragging = false;
+    let dragAxis = null;
     let flipped = false;
     let activePointerId = null;
+    let activePointerType = 'mouse';
     let startX = 0;
     let startY = 0;
     let lastX = 0;
@@ -1668,17 +1670,21 @@ function initLanyardBadge() {
     card.addEventListener('pointerdown', (e) => {
       if (e.pointerType === 'mouse' && e.button !== 0) return;
       dragging = true;
+      dragAxis = null;
       stopSim();
       activePointerId = e.pointerId;
+      activePointerType = e.pointerType || 'mouse';
       startX = e.clientX;
       startY = e.clientY;
       lastX = e.clientX;
       maxMove = 0;
       card.classList.add('is-dragging');
-      try {
-        card.setPointerCapture(e.pointerId);
-      } catch {
-        // ignore if pointer capture unavailable
+      if (activePointerType === 'mouse') {
+        try {
+          card.setPointerCapture(e.pointerId);
+        } catch {
+          // ignore if pointer capture unavailable
+        }
       }
     });
 
@@ -1689,20 +1695,38 @@ function initLanyardBadge() {
       const dist = Math.hypot(dx, dy);
       if (dist > maxMove) maxMove = dist;
 
+      if (activePointerType !== 'mouse') {
+        if (!dragAxis && dist > 6) {
+          if (Math.abs(dy) >= Math.abs(dx) * 1.05) {
+            dragAxis = 'y';
+            dragging = false;
+            activePointerId = null;
+            card.classList.remove('is-dragging');
+            startSim();
+            return;
+          }
+          dragAxis = 'x';
+        }
+        if (!dragAxis) return;
+      }
+
       const vx = e.clientX - lastX;
       lastX = e.clientX;
 
       if (!prefersReducedMotion()) {
         angle = Math.max(-28, Math.min(28, dx * 0.24));
-        pullY = Math.max(-6, Math.min(22, dy * 0.18));
+        pullY = activePointerType === 'mouse' ? Math.max(-6, Math.min(22, dy * 0.18)) : 0;
         omega = Math.max(-90, Math.min(90, vx * 2.2));
         applyTransform();
       }
     });
 
     const releasePointer = (e) => {
-      if (!dragging || (activePointerId !== null && e.pointerId !== activePointerId)) return;
+      if (activePointerId !== null && e.pointerId !== activePointerId) return;
+      const wasVerticalScroll = dragAxis === 'y';
+      const wasDragging = dragging;
       dragging = false;
+      dragAxis = null;
       card.classList.remove('is-dragging');
       try {
         if (card.hasPointerCapture && card.hasPointerCapture(e.pointerId)) {
@@ -1713,7 +1737,7 @@ function initLanyardBadge() {
       }
       activePointerId = null;
 
-      if (e.type === 'pointerup' && maxMove <= 14) {
+      if (wasDragging && e.type === 'pointerup' && !wasVerticalScroll && maxMove <= 14) {
         handledPointerTap = true;
         window.setTimeout(() => { handledPointerTap = false; }, 400);
         toggleFlip();
@@ -1929,6 +1953,182 @@ function initPageTransitions() {
 }
 
 // --------------------------------------------------------------------------
+// 11. Cookie Consent & Google Consent Mode v2 (GTM-P87Z7HVG)
+// --------------------------------------------------------------------------
+function initCookieConsent() {
+  const bar = document.getElementById('cookie-consent-bar');
+  if (!bar) return;
+
+  const CONSENT_KEY = 'dp_films_cookie_consent_v1';
+  const prefsPanel = document.getElementById('cookie-prefs-panel');
+  const acceptBtn = document.getElementById('cookie-accept-btn');
+  const rejectBtn = document.getElementById('cookie-reject-btn');
+  const saveBtn = document.getElementById('cookie-save-btn');
+  const customizeBtn = document.getElementById('cookie-customize-btn');
+  const closeBtn = document.getElementById('cookie-close-btn');
+  const analyticsToggle = document.getElementById('cookie-analytics-toggle');
+  const reopenBtns = Array.from(document.querySelectorAll('[data-open-cookie-settings]'));
+
+  let openedFromFooter = false;
+  let lastTrigger = null;
+
+  const readConsent = () => {
+    try {
+      const raw = window.localStorage.getItem(CONSENT_KEY);
+      if (!raw) return null;
+      const parsed = JSON.parse(raw);
+      if (parsed && typeof parsed === 'object' && typeof parsed.analytics === 'boolean') {
+        return parsed;
+      }
+    } catch {
+      // ignore storage errors
+    }
+    return null;
+  };
+
+  const clearAnalyticsCookies = () => {
+    const names = document.cookie
+      .split(';')
+      .map((part) => part.split('=')[0].trim())
+      .filter((name) => /^(_ga|_gid|_gat)/.test(name));
+    if (!names.length) return;
+    const host = window.location.hostname;
+    const hostParts = host.split('.');
+    const domains = ['', host];
+    if (hostParts.length >= 2) {
+      domains.push(`.${hostParts.slice(-2).join('.')}`);
+    }
+    names.forEach((name) => {
+      domains.forEach((domain) => {
+        const dAttr = domain ? `; domain=${domain}` : '';
+        document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${dAttr}; SameSite=Lax`;
+      });
+    });
+  };
+
+  const updateConsentMode = (analyticsGranted) => {
+    window.dataLayer = window.dataLayer || [];
+    if (typeof window.gtag !== 'function') {
+      window.gtag = function gtag() {
+        window.dataLayer.push(arguments);
+      };
+    }
+    window.gtag('consent', 'update', {
+      analytics_storage: analyticsGranted ? 'granted' : 'denied',
+      ad_storage: 'denied',
+      ad_user_data: 'denied',
+      ad_personalization: 'denied',
+      functionality_storage: 'granted',
+      security_storage: 'granted'
+    });
+    window.dataLayer.push({
+      event: 'dp_consent_updated',
+      dp_consent_analytics: Boolean(analyticsGranted)
+    });
+    if (!analyticsGranted) {
+      clearAnalyticsCookies();
+    }
+  };
+
+  const setExpanded = (expanded) => {
+    if (!prefsPanel || !customizeBtn || !saveBtn) return;
+    prefsPanel.hidden = !expanded;
+    saveBtn.hidden = !expanded;
+    customizeBtn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+    customizeBtn.hidden = expanded;
+  };
+
+  const showBar = ({ expandPrefs = false, fromFooter = false, trigger = null } = {}) => {
+    openedFromFooter = fromFooter;
+    lastTrigger = trigger;
+    const existing = readConsent();
+    if (analyticsToggle) {
+      analyticsToggle.checked = Boolean(existing?.analytics);
+    }
+    if (closeBtn) {
+      closeBtn.hidden = !fromFooter;
+    }
+    setExpanded(expandPrefs);
+    bar.hidden = false;
+    window.requestAnimationFrame(() => {
+      bar.classList.add('is-visible');
+    });
+    if (fromFooter) {
+      window.setTimeout(() => {
+        (analyticsToggle || closeBtn || acceptBtn)?.focus({ preventScroll: true });
+      }, 40);
+    }
+  };
+
+  const hideBar = (restoreFocus = false) => {
+    bar.classList.remove('is-visible');
+    const finishHide = () => {
+      bar.hidden = true;
+      setExpanded(false);
+    };
+    if (prefersReducedMotion()) {
+      finishHide();
+    } else {
+      window.setTimeout(finishHide, 200);
+    }
+    if (restoreFocus && lastTrigger && typeof lastTrigger.focus === 'function') {
+      lastTrigger.focus({ preventScroll: true });
+    }
+    openedFromFooter = false;
+  };
+
+  const commitConsent = (analyticsGranted) => {
+    const payload = {
+      version: 1,
+      essential: true,
+      analytics: Boolean(analyticsGranted),
+      updatedAt: new Date().toISOString()
+    };
+    try {
+      window.localStorage.setItem(CONSENT_KEY, JSON.stringify(payload));
+    } catch {
+      // ignore storage quota / private mode restriction
+    }
+    if (analyticsToggle) {
+      analyticsToggle.checked = Boolean(analyticsGranted);
+    }
+    updateConsentMode(Boolean(analyticsGranted));
+    hideBar(openedFromFooter);
+  };
+
+  acceptBtn?.addEventListener('click', () => commitConsent(true));
+  rejectBtn?.addEventListener('click', () => commitConsent(false));
+  saveBtn?.addEventListener('click', () => commitConsent(Boolean(analyticsToggle?.checked)));
+
+  customizeBtn?.addEventListener('click', () => {
+    setExpanded(true);
+    window.setTimeout(() => analyticsToggle?.focus({ preventScroll: true }), 20);
+  });
+
+  closeBtn?.addEventListener('click', () => hideBar(true));
+
+  reopenBtns.forEach((btn) => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      showBar({ expandPrefs: true, fromFooter: true, trigger: btn });
+    });
+  });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && !bar.hidden && openedFromFooter) {
+      hideBar(true);
+    }
+  });
+
+  const saved = readConsent();
+  if (!saved) {
+    showBar({ expandPrefs: false, fromFooter: false });
+  } else if (analyticsToggle) {
+    analyticsToggle.checked = Boolean(saved.analytics);
+  }
+}
+
+// --------------------------------------------------------------------------
 // Boot
 // --------------------------------------------------------------------------
 function bootSiteControllers() {
@@ -1942,6 +2142,7 @@ function bootSiteControllers() {
   initFilmographyControls();
   initTheaterMode();
   initLanyardBadge();
+  initCookieConsent();
   window.DPYouTubeLightbox = createYouTubeLightbox({ lang: currentLang });
   initSubmissionForm();
   hydrateFromFirestore();

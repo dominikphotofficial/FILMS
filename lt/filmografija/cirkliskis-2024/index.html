@@ -35,9 +35,39 @@
   <link rel="preload" as="image" href="https://i.ytimg.com/vi/U9eYg2HCX08/maxresdefault.jpg" fetchpriority="high">
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/archivo-latin-800-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/archivo-latin-400-normal.woff2" crossorigin>
-  <link rel="preload" as="style" href="/style.css?v=20261216c">
-  <link rel="stylesheet" href="/style.css?v=20261216c">
+  <link rel="preload" as="style" href="/style.css?v=20261216d">
+  <link rel="stylesheet" href="/style.css?v=20261216d">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Movie","@id":"https://films.dominikphotofficial.lt/lt/filmografija/cirkliskis-2024#movie","name":"Cirkliškis","url":"https://films.dominikphotofficial.lt/lt/filmografija/cirkliskis-2024","dateCreated":"2024-01-01","description":"","image":"https://i.ytimg.com/vi/U9eYg2HCX08/maxresdefault.jpg","inLanguage":"lt","genre":"Cinematography Study","creator":{"@id":"https://films.dominikphotofficial.lt/#person","@type":"Person","name":"Dominik Šuškevič"},"director":{"@type":"Person","name":"Dominik Šuškevič"},"contentLocation":{"@type":"Place","name":"Cirkliškis, LT"},"trailer":{"@type":"VideoObject","name":"Cirkliškis","description":"Cirkliškis","thumbnailUrl":"https://i.ytimg.com/vi/U9eYg2HCX08/maxresdefault.jpg","uploadDate":"2024-01-01","contentUrl":"https://www.youtube.com/watch?v=U9eYg2HCX08","embedUrl":"https://www.youtube-nocookie.com/embed/U9eYg2HCX08"}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"DP FILMS","item":"https://films.dominikphotofficial.lt/lt"},{"@type":"ListItem","position":2,"name":"Filmografija","item":"https://films.dominikphotofficial.lt/lt/filmografija"},{"@type":"ListItem","position":3,"name":"Cirkliškis","item":"https://films.dominikphotofficial.lt/lt/filmografija/cirkliskis-2024"}]}]}</script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function () {
+      var analyticsGranted = false;
+      try {
+        var raw = localStorage.getItem('dp_films_cookie_consent_v1');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          analyticsGranted = Boolean(parsed && parsed.analytics === true);
+        }
+      } catch (e) {}
+      gtag('consent', 'default', {
+        analytics_storage: analyticsGranted ? 'granted' : 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        functionality_storage: 'granted',
+        security_storage: 'granted',
+        wait_for_update: 500
+      });
+      gtag('js', new Date());
+      window.dataLayer.push({
+        'gtm.start': new Date().getTime(),
+        event: 'gtm.js',
+        dp_consent_analytics: analyticsGranted
+      });
+    })();
+  </script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P87Z7HVG"></script>
 </head>
 <body data-lang="lt" data-page="film" data-slug="cirkliskis-2024">
   <a href="#main-content" class="skip-link">Pereiti prie turinio</a>
@@ -366,10 +396,78 @@
             <a href="/lt/privatumas">Privatumo politika</a>
             <span class="footer-dot" aria-hidden="true">·</span>
             <a href="/lt/salygos">Naudojimosi taisyklės</a>
+            <span class="footer-dot" aria-hidden="true">·</span>
+            <button type="button" class="footer-cookie-btn" data-open-cookie-settings>Slapukų nustatymai</button>
           </div>
         </div>
       </div>
     </footer>
-  <script type="module" src="/script.js?v=20261216c"></script>
+  <aside class="cookie-consent"
+           id="cookie-consent-bar"
+           role="dialog"
+           aria-modal="false"
+           aria-labelledby="cookie-consent-title"
+           aria-label="Slapukų ir privatumo nustatymai"
+           hidden>
+      <div class="cookie-consent-head">
+        <span class="cookie-consent-kicker">Slapukai ir analitika</span>
+        <button type="button"
+                class="cookie-consent-close"
+                id="cookie-close-btn"
+                aria-label="Uždaryti"
+                hidden><svg class="icon-svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg></button>
+      </div>
+
+      <h2 class="cookie-consent-title" id="cookie-consent-title">Privatumo pasirinkimai</h2>
+      <p class="cookie-consent-copy">
+        Būtinoji naršyklės saugykla išlaiko kalbos pasirinkimą ir kontaktinės formos veikimą. Pasirenkama „Google Analytics“ (per „Google Tag Manager“) padeda įvertinti filmų peržiūras ir įjungiama tik gavus jūsų sutikimą.
+        <a href="/lt/privatumas" class="cookie-consent-privacy">Privatumo politika</a>.
+      </p>
+
+      <div class="cookie-prefs" id="cookie-prefs-panel" hidden>
+        <div class="cookie-pref-row">
+          <div class="cookie-pref-info">
+            <div class="cookie-pref-head">
+              <span class="cookie-pref-num">01</span>
+              <span class="cookie-pref-name">Būtinoji saugykla</span>
+              <span class="cookie-pref-state">Visada aktyvu</span>
+            </div>
+            <p class="cookie-pref-desc">Išsaugo kalbos parinktį, sutikimo būseną ir formos siuntimo saugumą.</p>
+          </div>
+        </div>
+
+        <label class="cookie-pref-row cookie-pref-row--toggle" for="cookie-analytics-toggle">
+          <span class="cookie-pref-info">
+            <span class="cookie-pref-head">
+              <span class="cookie-pref-num">02</span>
+              <span class="cookie-pref-name">Analitika (Google Tag Manager / GA4)</span>
+            </span>
+            <span class="cookie-pref-desc">Skaičiuoja apsilankymus per „Google Consent Mode v2“ be reklaminio profiliavimo.</span>
+          </span>
+          <span class="cookie-switch">
+            <input type="checkbox"
+                   id="cookie-analytics-toggle"
+                   class="cookie-switch-input"
+                   role="switch"
+                   aria-label="Įjungti pasirenkamus analitikos slapukus">
+            <span class="cookie-switch-track" aria-hidden="true">
+              <span class="cookie-switch-thumb"></span>
+            </span>
+          </span>
+        </label>
+      </div>
+
+      <div class="cookie-consent-actions">
+        <button type="button" class="btn-swiss cookie-btn-primary" id="cookie-accept-btn">Priimti visus</button>
+        <button type="button" class="btn-swiss-outline cookie-btn-secondary" id="cookie-reject-btn">Tik būtinieji</button>
+        <button type="button" class="btn-swiss cookie-btn-primary" id="cookie-save-btn" hidden>Išsaugoti pasirinkimus</button>
+        <button type="button"
+                class="cookie-btn-manage"
+                id="cookie-customize-btn"
+                aria-expanded="false"
+                aria-controls="cookie-prefs-panel">Nustatymai</button>
+      </div>
+    </aside>
+  <script type="module" src="/script.js?v=20261216d"></script>
 </body>
 </html>

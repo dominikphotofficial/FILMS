@@ -300,8 +300,8 @@ function renderAboutBadge(lang, profile = null) {
                     aboutPortraitSrc,
                     CREATOR.portrait.fallback,
                     altText,
-                    'loading="lazy" width="500" height="800" draggable="false" data-lanyard-portrait',
-                    '(max-width: 920px) 90vw, 320px'
+                    'loading="lazy" draggable="false" data-lanyard-portrait',
+                    '(max-width: 520px) 84vw, 320px'
                   )}
                 </div>
                 <div class="lanyard-card-foot">
@@ -494,10 +494,85 @@ function renderFooter(lang, _pageKey, _slug = '', _queryStr = '', profile = null
             <a href="${escapeHtml(routePath(lang, 'privacy'))}">${escapeHtml(f.links.privacy)}</a>
             <span class="footer-dot" aria-hidden="true">·</span>
             <a href="${escapeHtml(routePath(lang, 'terms'))}">${escapeHtml(f.links.terms)}</a>
+            <span class="footer-dot" aria-hidden="true">·</span>
+            <button type="button" class="footer-cookie-btn" data-open-cookie-settings>${escapeHtml(f.links.cookies)}</button>
           </div>
         </div>
       </div>
     </footer>
+  `.trim();
+}
+
+function renderCookieConsent(lang) {
+  const c = COPY[lang].cookies;
+  const privacyHref = routePath(lang, 'privacy');
+  return `
+    <aside class="cookie-consent"
+           id="cookie-consent-bar"
+           role="dialog"
+           aria-modal="false"
+           aria-labelledby="cookie-consent-title"
+           aria-label="${escapeHtml(c.regionLabel)}"
+           hidden>
+      <div class="cookie-consent-head">
+        <span class="cookie-consent-kicker">${escapeHtml(c.kicker)}</span>
+        <button type="button"
+                class="cookie-consent-close"
+                id="cookie-close-btn"
+                aria-label="${escapeHtml(c.close)}"
+                hidden>${svgIcon('close')}</button>
+      </div>
+
+      <h2 class="cookie-consent-title" id="cookie-consent-title">${escapeHtml(c.title)}</h2>
+      <p class="cookie-consent-copy">
+        ${escapeHtml(c.summary)}
+        <a href="${escapeHtml(privacyHref)}" class="cookie-consent-privacy">${escapeHtml(c.privacyLink)}</a>.
+      </p>
+
+      <div class="cookie-prefs" id="cookie-prefs-panel" hidden>
+        <div class="cookie-pref-row">
+          <div class="cookie-pref-info">
+            <div class="cookie-pref-head">
+              <span class="cookie-pref-num">01</span>
+              <span class="cookie-pref-name">${escapeHtml(c.essentialTitle)}</span>
+              <span class="cookie-pref-state">${escapeHtml(c.essentialStatus)}</span>
+            </div>
+            <p class="cookie-pref-desc">${escapeHtml(c.essentialDesc)}</p>
+          </div>
+        </div>
+
+        <label class="cookie-pref-row cookie-pref-row--toggle" for="cookie-analytics-toggle">
+          <span class="cookie-pref-info">
+            <span class="cookie-pref-head">
+              <span class="cookie-pref-num">02</span>
+              <span class="cookie-pref-name">${escapeHtml(c.analyticsTitle)}</span>
+            </span>
+            <span class="cookie-pref-desc">${escapeHtml(c.analyticsDesc)}</span>
+          </span>
+          <span class="cookie-switch">
+            <input type="checkbox"
+                   id="cookie-analytics-toggle"
+                   class="cookie-switch-input"
+                   role="switch"
+                   aria-label="${escapeHtml(c.analyticsToggleAria)}">
+            <span class="cookie-switch-track" aria-hidden="true">
+              <span class="cookie-switch-thumb"></span>
+            </span>
+          </span>
+        </label>
+      </div>
+
+      <div class="cookie-consent-actions">
+        <button type="button" class="btn-swiss cookie-btn-primary" id="cookie-accept-btn">${escapeHtml(c.acceptAll)}</button>
+        <button type="button" class="btn-swiss-outline cookie-btn-secondary" id="cookie-reject-btn">${escapeHtml(c.rejectAll)}</button>
+        <button type="button" class="btn-swiss cookie-btn-primary" id="cookie-save-btn" hidden>${escapeHtml(c.save)}</button>
+        <button type="button"
+                class="cookie-btn-manage"
+                id="cookie-customize-btn"
+                aria-expanded="false"
+                aria-controls="cookie-prefs-panel">${escapeHtml(c.customize)}</button>
+      </div>
+    </aside>
   `.trim();
 }
 
@@ -563,9 +638,39 @@ export function renderShell({
   ${preloadImage ? `<link rel="preload" as="image" href="${escapeHtml(preloadImage)}" fetchpriority="high">` : ''}
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/archivo-latin-800-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/archivo-latin-400-normal.woff2" crossorigin>
-  <link rel="preload" as="style" href="/style.css?v=20261216c">
-  <link rel="stylesheet" href="/style.css?v=20261216c">
+  <link rel="preload" as="style" href="/style.css?v=20261216d">
+  <link rel="stylesheet" href="/style.css?v=20261216d">
   ${jsonLd ? `<script type="application/ld+json">${safeJsonLd(jsonLd)}</script>` : ''}
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    (function () {
+      var analyticsGranted = false;
+      try {
+        var raw = localStorage.getItem('dp_films_cookie_consent_v1');
+        if (raw) {
+          var parsed = JSON.parse(raw);
+          analyticsGranted = Boolean(parsed && parsed.analytics === true);
+        }
+      } catch (e) {}
+      gtag('consent', 'default', {
+        analytics_storage: analyticsGranted ? 'granted' : 'denied',
+        ad_storage: 'denied',
+        ad_user_data: 'denied',
+        ad_personalization: 'denied',
+        functionality_storage: 'granted',
+        security_storage: 'granted',
+        wait_for_update: 500
+      });
+      gtag('js', new Date());
+      window.dataLayer.push({
+        'gtm.start': new Date().getTime(),
+        event: 'gtm.js',
+        dp_consent_analytics: analyticsGranted
+      });
+    })();
+  </script>
+  <script async src="https://www.googletagmanager.com/gtm.js?id=GTM-P87Z7HVG"></script>
 </head>
 <body data-lang="${safeLang}" data-page="${escapeHtml(pageKey)}" data-slug="${escapeHtml(slug)}">
   <a href="#main-content" class="skip-link">${escapeHtml(t.nav.skipToMain)}</a>
@@ -574,7 +679,8 @@ export function renderShell({
     ${mainHtml}
   </main>
   ${renderFooter(safeLang, pageKey, slug, queryStr, profile)}
-  <script type="module" src="/script.js?v=20261216c"></script>
+  ${renderCookieConsent(safeLang)}
+  <script type="module" src="/script.js?v=20261216d"></script>
 </body>
 </html>`;
 }

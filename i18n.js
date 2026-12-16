@@ -135,9 +135,28 @@ export const COPY = {
         collaboration: 'Collaboration Terms',
         photography: 'Photography Portfolio',
         privacy: 'Privacy Policy',
-        terms: 'Terms of Service'
+        terms: 'Terms of Service',
+        cookies: 'Cookie Settings'
       },
       copyright: '© 2026 Dominik\u00A0Šuškevič · DP\u00A0FILMS'
+    },
+    cookies: {
+      regionLabel: 'Cookie and privacy preferences',
+      kicker: 'Cookies & Telemetry',
+      title: 'Privacy preferences',
+      summary: 'Essential storage preserves your language route and contact form security. Optional Google Analytics (via Google Tag Manager) measures portfolio visits and runs only with your permission.',
+      privacyLink: 'Privacy Policy',
+      acceptAll: 'Accept all',
+      rejectAll: 'Essential only',
+      customize: 'Preferences',
+      save: 'Save preferences',
+      close: 'Close',
+      essentialTitle: 'Essential storage',
+      essentialStatus: 'Always active',
+      essentialDesc: 'Keeps language routing, your consent record, and form submission integrity working.',
+      analyticsTitle: 'Analytics (Google Tag Manager / GA4)',
+      analyticsDesc: 'Measures film page and portfolio visits via Google Consent Mode v2 without advertising profiles.',
+      analyticsToggleAria: 'Enable optional analytics cookies'
     },
     filmographyPage: {
       title: 'Filmography',
@@ -318,7 +337,7 @@ export const COPY = {
           title: 'Information You Provide',
           paragraphs: [
             'DP\u00A0FILMS follows strict data minimization. Visitors can browse films, stills, and biographies without an account or login. Personal data is collected only when you submit a contact proposal:',
-            'No behavioral advertising cookies or profiling trackers run on public pages.'
+            'Optional visit analytics (Google Analytics via Google Tag Manager, configured with Google Consent Mode v2) remain disabled until you explicitly opt in. No behavioral advertising profiles run on this site.'
           ],
           bullets: [
             'Identity & location: your name and country or city.',
@@ -557,9 +576,28 @@ export const COPY = {
         collaboration: 'Bendradarbiavimas',
         photography: 'Fotografijos portfolio',
         privacy: 'Privatumo politika',
-        terms: 'Naudojimosi taisyklės'
+        terms: 'Naudojimosi taisyklės',
+        cookies: 'Slapukų nustatymai'
       },
       copyright: '© 2026 Dominik\u00A0Šuškevič · DP\u00A0FILMS'
+    },
+    cookies: {
+      regionLabel: 'Slapukų ir privatumo nustatymai',
+      kicker: 'Slapukai ir\u00A0analitika',
+      title: 'Privatumo pasirinkimai',
+      summary: 'Būtinoji naršyklės saugykla išlaiko kalbos pasirinkimą ir\u00A0kontaktinės formos veikimą. Pasirenkama „Google Analytics“ (per „Google Tag Manager“) padeda įvertinti filmų peržiūras ir\u00A0įjungiama tik gavus jūsų sutikimą.',
+      privacyLink: 'Privatumo politika',
+      acceptAll: 'Priimti visus',
+      rejectAll: 'Tik būtinieji',
+      customize: 'Nustatymai',
+      save: 'Išsaugoti pasirinkimus',
+      close: 'Uždaryti',
+      essentialTitle: 'Būtinoji saugykla',
+      essentialStatus: 'Visada aktyvu',
+      essentialDesc: 'Išsaugo kalbos parinktį, sutikimo būseną ir\u00A0formos siuntimo saugumą.',
+      analyticsTitle: 'Analitika (Google Tag Manager / GA4)',
+      analyticsDesc: 'Skaičiuoja apsilankymus per „Google Consent Mode v2“ be reklaminio profiliavimo.',
+      analyticsToggleAria: 'Įjungti pasirenkamus analitikos slapukus'
     },
     filmographyPage: {
       title: 'Filmografija',
@@ -740,7 +778,7 @@ export const COPY = {
           title: 'Kokius duomenis renkame',
           paragraphs: [
             'DP\u00A0FILMS laikosi griežto duomenų minimizavimo principo. Naršyti filmus, kadrus ir\u00A0biografiją galite be jokios registracijos. Asmens duomenys renkami tik tada, kai patys užpildote paraiškos ar\u00A0užklausos formą:',
-            'Viešuose puslapiuose nenaudojami jokie reklaminiai sekikliai ar\u00A0profiliavimas.'
+            'Pasirenkama lankomumo analitika („Google Analytics“ per „Google Tag Manager“ su „Google Consent Mode v2“) pagal nutylėjimą yra išjungta ir\u00A0įjungiama tik jums sutikus slapukų nustatymuose. Reklaminis profiliavimas nevykdomas.'
           ],
           bullets: [
             'Tapatybė ir\u00A0vieta: jūsų vardas, pavardė ir\u00A0šalis ar\u00A0miestas.',
