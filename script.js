@@ -96,11 +96,25 @@ function escapeHtml(str) {
 
 const SVG_ICONS = {
   play: '<svg class="icon-svg icon-svg--play" viewBox="0 0 24 24" width="24" height="24" fill="currentColor" aria-hidden="true"><path d="M6 4.5L20 12L6 19.5Z"/></svg>',
+  arrowRight: '<svg class="icon-svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M4 12H20M14 6L20 12L14 18"/></svg>',
   arrowUpRight: '<svg class="icon-svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M7 17L17 7M9 7H17V15"/></svg>',
   close: '<svg class="icon-svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg>',
   plus: '<svg class="icon-svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M12 5V19M5 12H19"/></svg>',
   minus: '<svg class="icon-svg" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M5 12H19"/></svg>'
 };
+
+function initLangLinkSync() {
+  const search = window.location.search || '';
+  if (!search) return;
+  document.querySelectorAll('.lang-switch a').forEach((anchor) => {
+    try {
+      const u = new URL(anchor.getAttribute('href'), window.location.origin);
+      anchor.setAttribute('href', `${u.pathname}${search}`);
+    } catch {
+      // ignore relative edge case
+    }
+  });
+}
 
 // --------------------------------------------------------------------------
 // 1. Mobile Overlay Menu with Focus Trap
@@ -1211,7 +1225,9 @@ function initSubmissionForm() {
 
       if (successDiag && (!emailQueued || diagMode)) {
         successDiag.style.display = 'block';
-        successDiag.textContent = `Route: ${savedVia} · ID: ${savedSubId || 'n/a'}${diagTrace.batchError ? ` · Mail notice: ${diagTrace.batchError}` : ''}`;
+        successDiag.textContent = currentLang === 'lt'
+          ? `Maršrutas: ${savedVia} · ID: ${savedSubId || 'nėra'}${diagTrace.batchError ? ` · Pastaba: ${diagTrace.batchError}` : ''}`
+          : `Route: ${savedVia} · ID: ${savedSubId || 'n/a'}${diagTrace.batchError ? ` · Mail notice: ${diagTrace.batchError}` : ''}`;
       }
 
       if (successCard) {
@@ -1257,10 +1273,148 @@ function initSubmissionForm() {
 // Keeps Static Builds in sync with Admin Firestore changes without rebuilding
 // --------------------------------------------------------------------------
 function safeExternalHref(url) {
-  const s = String(url || '').trim();
-  if (!s) return '';
-  if (s.startsWith('/') || /^https?:\/\//i.test(s) || s.startsWith('mailto:')) return s;
+  const raw = String(url || '').trim();
+  if (!raw) return '';
+  if (raw.startsWith('/')) return raw;
+  try {
+    const parsed = new URL(raw);
+    if (parsed.protocol === 'https:' || parsed.protocol === 'http:') return parsed.href;
+  } catch {
+    return '';
+  }
   return '';
+}
+
+function isLegacyPlainPortfolioUrl(url) {
+  const clean = String(url || '').trim().toLowerCase().replace(/\/+$/, '');
+  return clean === 'https://portfolio.dominikphotofficial.lt';
+}
+
+function hydrateLiveProjects(rawDocs) {
+  if (!Array.isArray(rawDocs) || !rawDocs.length) return;
+  const homeGrid = document.getElementById('home-projects-grid');
+  const pageGrid = document.getElementById('projects-page-grid');
+  if (!homeGrid && !pageGrid) return;
+
+  const fallbackMeta = {
+    'proj-dp-services': {
+      kind: 'service',
+      index: '01',
+      ratioClass: 'ratio-wide',
+      externalUrl: 'https://portfolio.dominikphotofficial.lt/services.html',
+      fallbackImg: '/assets/media/frozen-time-04-1200.jpg'
+    },
+    'proj-frozen-poster': {
+      kind: 'project',
+      index: '02',
+      ratioClass: 'ratio-portrait',
+      pageKey: 'awards',
+      fallbackImg: '/assets/media/frozen-time-poster-1200.jpg'
+    }
+  };
+
+  const items = rawDocs
+    .filter((d) => d && d.id && d.titleEn && d.published !== false && d.id !== 'proj-dp-portfolio' && !isLegacyPlainPortfolioUrl(d.externalUrl))
+    .map((d) => {
+      const fb = fallbackMeta[d.id] || {};
+      const ratioLabel = d.ratioLabel || (fb.ratioClass === 'ratio-portrait' ? '4:5' : '16:9');
+      const ratioClass = ratioLabel === '4:5' ? 'ratio-portrait' : 'ratio-wide';
+      const rawExt = String(d.externalUrl || '').trim();
+      const safeExt = safeExternalHref(rawExt && !isLegacyPlainPortfolioUrl(rawExt) ? rawExt : fb.externalUrl || '');
+      const kind = d.kind === 'service' || d.kind === 'project' ? d.kind : (fb.kind || (safeExt ? 'service' : 'project'));
+      const filmBase = currentLang === 'lt' ? '/lt/filmografija/' : '/en/filmography/';
+      const awardsHref = currentLang === 'lt' ? '/lt/apdovanojimai' : '/en/awards';
+      const slug = String(d.filmSlug || '').trim();
+      let href = '#';
+      let external = false;
+      if (safeExt) {
+        href = safeExt;
+        external = true;
+      } else if (slug) {
+        href = `${filmBase}${encodeURIComponent(slug)}`;
+      } else if (fb.pageKey === 'awards') {
+        href = awardsHref;
+      } else if (kind === 'service') {
+        href = 'https://portfolio.dominikphotofficial.lt/services.html';
+        external = true;
+      } else {
+        href = `${filmBase}frozen-time-what-if`;
+      }
+      const title = (currentLang === 'lt' ? (d.titleLt || d.titleEn) : d.titleEn) || d.titleEn;
+      const meta = (currentLang === 'lt' ? (d.metaLt || d.metaEn) : (d.metaEn || d.metaLt)) || '';
+      const desc = (currentLang === 'lt' ? (d.descriptionLt || d.descriptionEn) : (d.descriptionEn || d.descriptionLt)) || '';
+      const imgPrimary = safeExternalHref(d.imageUrl) || fb.fallbackImg || '/assets/media/frozen-time-04-1200.jpg';
+      const imgFallback = fb.fallbackImg || imgPrimary;
+      return {
+        id: d.id,
+        index: String(d.index || fb.index || '99'),
+        ratioClass,
+        title,
+        meta,
+        desc,
+        imgPrimary,
+        imgFallback,
+        href,
+        external
+      };
+    })
+    .sort((a, b) => a.index.localeCompare(b.index, undefined, { numeric: true }));
+
+  if (!items.length) return;
+
+  const buildCard = (item, layoutClass) => {
+    const imgW = 1200;
+    const imgH = item.ratioClass === 'ratio-portrait' ? 1500 : 675;
+    const targetAttrs = item.external ? ' target="_blank" rel="noopener noreferrer"' : '';
+    const icon = item.external ? SVG_ICONS.arrowUpRight : '';
+    return `
+      <a href="${escapeHtml(item.href)}"${targetAttrs} class="project-piece ${layoutClass} is-in" data-reveal>
+        <figure style="margin: 0;">
+          <div class="frame-box ${item.ratioClass}">
+            <img src="${escapeHtml(item.imgPrimary)}"
+                 data-fallback="${escapeHtml(item.imgFallback)}"
+                 alt="${escapeHtml(item.title)}"
+                 loading="lazy"
+                 width="${imgW}"
+                 height="${imgH}"
+                 decoding="async"
+                 referrerpolicy="no-referrer"
+                 onerror="if(!this.dataset.fbApplied){this.dataset.fbApplied='1';this.src=this.dataset.fallback;}else{this.parentElement&&this.parentElement.classList.add('is-broken');}">
+            <div class="frame-fallback" aria-hidden="true"><span>${escapeHtml(item.title)}</span></div>
+          </div>
+          <figcaption class="project-figcaption">
+            <span class="project-figcaption-title" style="display:inline-flex;align-items:center;gap:6px;"><span>${escapeHtml(item.title)}</span>${icon}</span>
+            ${item.meta ? `<span class="project-figcaption-meta">${escapeHtml(item.meta)}</span>` : ''}
+            ${item.desc ? `<span class="project-figcaption-desc">${escapeHtml(item.desc)}</span>` : ''}
+          </figcaption>
+        </figure>
+      </a>
+    `;
+  };
+
+  if (homeGrid) {
+    const top = items.slice(0, 2);
+    const tail = items.slice(2);
+    const topHtml = `<div class="projects-top-row">${top.map((item, idx) => buildCard(
+      item,
+      item.ratioClass === 'ratio-portrait' || (idx === 1 && item.ratioClass !== 'ratio-wide')
+        ? 'project-piece--portrait'
+        : (idx === 0 ? 'project-piece--wide' : 'project-piece--portrait')
+    )).join('')}</div>`;
+    const tailHtml = tail.length > 1
+      ? `<div class="projects-tail-row">${tail.map((item) => buildCard(item, 'project-piece--tail')).join('')}</div>`
+      : tail.map((item) => buildCard(item, 'project-piece--offset')).join('');
+    homeGrid.innerHTML = `${topHtml}${tailHtml}`;
+  }
+
+  if (pageGrid) {
+    pageGrid.innerHTML = items.map((item, idx) => buildCard(
+      item,
+      item.ratioClass === 'ratio-portrait'
+        ? 'project-piece-portrait'
+        : (idx === 0 ? 'project-piece-wide' : (idx % 2 === 1 ? 'project-piece-half-left' : 'project-piece-half-right'))
+    )).join('');
+  }
 }
 
 async function hydrateFromFirestore() {
@@ -1268,11 +1422,14 @@ async function hydrateFromFirestore() {
   const pageKey = document.body?.dataset?.page || '';
 
   try {
-    const [aboutSnap, brandSnap, contactsSnap, awardsSnap] = await Promise.all([
+    const [aboutSnap, brandSnap, contactsSnap, awardsSnap, projectsSnap] = await Promise.all([
       getDoc(doc(db, 'siteContent', 'about')).catch(() => null),
       getDoc(doc(db, 'siteContent', 'brand')).catch(() => null),
       getDoc(doc(db, 'siteContent', 'contacts')).catch(() => null),
-      getDoc(doc(db, 'siteContent', 'awards')).catch(() => null)
+      getDoc(doc(db, 'siteContent', 'awards')).catch(() => null),
+      (pageKey === 'home' || pageKey === 'projects')
+        ? getDocs(query(collection(db, 'projects'), where('published', '==', true))).catch(() => null)
+        : Promise.resolve(null)
     ]);
 
     const brand = brandSnap?.exists?.() ? brandSnap.data() : null;
@@ -1300,7 +1457,6 @@ async function hydrateFromFirestore() {
       const socialBindings = [
         ['[data-social-instagram]', contacts.instagramUrl, contacts.instagramHandle],
         ['[data-social-telegram]', contacts.telegramUrl, contacts.telegramHandle],
-        ['[data-social-photography]', contacts.photographyUrl, null],
         ['[data-social-imdb]', contacts.imdbUrl, null]
       ];
       socialBindings.forEach(([sel, href, label]) => {
@@ -1336,6 +1492,26 @@ async function hydrateFromFirestore() {
         }
       });
 
+      const safePortrait = safeExternalHref(about.portraitUrl);
+      if (safePortrait) {
+        document.querySelectorAll('[data-lanyard-portrait]').forEach((img) => {
+          if (img.getAttribute('src') === safePortrait) return;
+          const pic = img.closest('picture');
+          if (pic) {
+            pic.querySelectorAll('source').forEach((srcEl) => srcEl.remove());
+          }
+          img.dataset.fbApplied = '';
+          img.setAttribute('src', safePortrait);
+        });
+      }
+
+      const roleText = currentLang === 'lt' ? about.titleLt : about.titleEn;
+      if (roleText) {
+        document.querySelectorAll('.lanyard-card-role').forEach((el) => {
+          el.textContent = roleText;
+        });
+      }
+
       if (Array.isArray(about.timeline) && about.timeline.length) {
         const tlList = document.getElementById('about-timeline-list');
         if (tlList) {
@@ -1363,11 +1539,15 @@ async function hydrateFromFirestore() {
               <span class="t-mono tabular" style="color: var(--muted);">${escapeHtml(item.year || '')}</span>
               <span class="filmo-list-title">${escapeHtml(item.work || '')}</span>
               <span style="color: var(--light);">${escapeHtml((currentLang === 'lt' ? item.awardLt : item.awardEn) || item.award?.[currentLang] || '')}</span>
-              <span class="t-mono" style="color: var(--muted); display:inline-flex; align-items:center; gap:8px;"><span>${escapeHtml((currentLang === 'lt' ? item.festivalLt : item.festivalEn) || item.festival?.[currentLang] || '')}</span>${SVG_ICONS.arrowUpRight}</span>
+              <span class="t-mono" style="color: var(--muted); display:inline-flex; align-items:center; gap:8px;"><span>${escapeHtml((currentLang === 'lt' ? item.festivalLt : item.festivalEn) || item.festival?.[currentLang] || '')}</span>${SVG_ICONS.arrowRight}</span>
             </a>
           </div>
         `).join('');
       }
+    }
+
+    if (projectsSnap?.docs?.length) {
+      hydrateLiveProjects(projectsSnap.docs.map((d) => ({ id: d.id, ...d.data() })));
     }
 
     // Also keep current Film Detail page aligned if its CMS film doc has live updates
@@ -1386,6 +1566,184 @@ async function hydrateFromFirestore() {
   } catch {
     // Live CMS hydration is non-blocking; static SSR HTML remains complete
   }
+}
+
+// --------------------------------------------------------------------------
+// 7B. Interactive Swinging Lanyard Badge in About (#about-creator & /about)
+// Drag is strictly isolated to .lanyard-card (touch-action: none) so vertical
+// scroll momentum outside the card remains unobstructed on touch devices.
+// --------------------------------------------------------------------------
+function initLanyardBadge() {
+  const rigs = Array.from(document.querySelectorAll('[data-lanyard-rig]'));
+  if (!rigs.length) return;
+
+  rigs.forEach((rig) => {
+    const card = rig.querySelector('.lanyard-card');
+    if (!card) return;
+
+    let angle = 0;
+    let omega = 0;
+    let pullY = 0;
+    let dragging = false;
+    let flipped = false;
+    let activePointerId = null;
+    let startX = 0;
+    let startY = 0;
+    let lastX = 0;
+    let maxMove = 0;
+    let handledPointerTap = false;
+    let rafId = null;
+    let lastTime = 0;
+
+    const applyTransform = () => {
+      if (prefersReducedMotion()) {
+        rig.style.transform = '';
+        return;
+      }
+      rig.style.transform = `rotate(${angle.toFixed(2)}deg) translate3d(0, ${pullY.toFixed(2)}px, 0)`;
+    };
+
+    const stopSim = () => {
+      if (rafId !== null) {
+        window.cancelAnimationFrame(rafId);
+        rafId = null;
+      }
+    };
+
+    const tick = (now) => {
+      if (dragging || prefersReducedMotion() || document.hidden) {
+        rafId = null;
+        return;
+      }
+      if (!lastTime) lastTime = now;
+      const dt = Math.min(0.032, Math.max(0.004, (now - lastTime) / 1000));
+      lastTime = now;
+
+      const alpha = -16 * angle - 2.9 * omega;
+      omega += alpha * dt;
+      angle += omega * dt;
+      pullY *= Math.pow(0.0008, dt);
+
+      if (Math.abs(angle) < 0.04 && Math.abs(omega) < 0.04 && Math.abs(pullY) < 0.1) {
+        angle = 0;
+        omega = 0;
+        pullY = 0;
+        applyTransform();
+        rafId = null;
+        return;
+      }
+
+      applyTransform();
+      rafId = window.requestAnimationFrame(tick);
+    };
+
+    const startSim = () => {
+      if (prefersReducedMotion()) return;
+      if (rafId === null) {
+        lastTime = 0;
+        rafId = window.requestAnimationFrame(tick);
+      }
+    };
+
+    const toggleFlip = () => {
+      flipped = !flipped;
+      card.classList.toggle('is-flipped', flipped);
+      card.setAttribute('aria-pressed', flipped ? 'true' : 'false');
+      const nextAria = flipped ? card.dataset.labelBack : card.dataset.labelFront;
+      if (nextAria) card.setAttribute('aria-label', nextAria);
+    };
+
+    card.addEventListener('pointerdown', (e) => {
+      if (e.button && e.button !== 0) return;
+      dragging = true;
+      stopSim();
+      activePointerId = e.pointerId;
+      startX = e.clientX;
+      startY = e.clientY;
+      lastX = e.clientX;
+      maxMove = 0;
+      card.classList.add('is-dragging');
+      try {
+        card.setPointerCapture(e.pointerId);
+      } catch {
+        // ignore if pointer capture unavailable
+      }
+    });
+
+    card.addEventListener('pointermove', (e) => {
+      if (!dragging || e.pointerId !== activePointerId) return;
+      const dx = e.clientX - startX;
+      const dy = e.clientY - startY;
+      const dist = Math.hypot(dx, dy);
+      if (dist > maxMove) maxMove = dist;
+
+      const vx = e.clientX - lastX;
+      lastX = e.clientX;
+
+      if (!prefersReducedMotion()) {
+        angle = Math.max(-18, Math.min(18, dx * 0.15));
+        pullY = Math.max(-4, Math.min(18, dy * 0.14));
+        omega = Math.max(-45, Math.min(45, vx * 1.1));
+        applyTransform();
+      }
+    });
+
+    const releasePointer = (e) => {
+      if (!dragging || (activePointerId !== null && e.pointerId !== activePointerId)) return;
+      dragging = false;
+      card.classList.remove('is-dragging');
+      try {
+        if (card.hasPointerCapture(e.pointerId)) {
+          card.releasePointerCapture(e.pointerId);
+        }
+      } catch {
+        // ignore
+      }
+      activePointerId = null;
+
+      if (e.type === 'pointerup' && maxMove < 7) {
+        handledPointerTap = true;
+        window.setTimeout(() => { handledPointerTap = false; }, 280);
+        toggleFlip();
+        if (!prefersReducedMotion()) {
+          omega += flipped ? 18 : -18;
+        }
+      }
+      startSim();
+    };
+
+    card.addEventListener('pointerup', releasePointer);
+    card.addEventListener('pointercancel', releasePointer);
+
+    card.addEventListener('click', (e) => {
+      if (handledPointerTap) return;
+      e.preventDefault();
+      toggleFlip();
+      if (!prefersReducedMotion()) {
+        omega += flipped ? 18 : -18;
+        startSim();
+      }
+    });
+
+    card.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        toggleFlip();
+        if (!prefersReducedMotion()) {
+          omega += flipped ? 22 : -22;
+          startSim();
+        }
+      } else if (e.key === 'ArrowLeft') {
+        e.preventDefault();
+        omega = Math.max(-55, omega - 28);
+        startSim();
+      } else if (e.key === 'ArrowRight') {
+        e.preventDefault();
+        omega = Math.min(55, omega + 28);
+        startSim();
+      }
+    });
+  });
 }
 
 // --------------------------------------------------------------------------
@@ -1523,6 +1881,7 @@ function initPageTransitions() {
 // Boot
 // --------------------------------------------------------------------------
 document.addEventListener('DOMContentLoaded', () => {
+  initLangLinkSync();
   initSmartHeader();
   initScrollReveals();
   initPageTransitions();
@@ -1531,6 +1890,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initDisciplinesAccordion();
   initFilmographyControls();
   initTheaterMode();
+  initLanyardBadge();
   window.DPYouTubeLightbox = createYouTubeLightbox({ lang: currentLang });
   initSubmissionForm();
   hydrateFromFirestore();

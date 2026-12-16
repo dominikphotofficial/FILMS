@@ -202,6 +202,20 @@ function evaluateMirrorRule(tc, context = { atomicSubmissions: new Set(['sub_1']
     }
   }
 
+  if (collection === 'projects') {
+    if (op === 'list') {
+      return resourcePublished === true || isAdmin(auth, context.lockedUid) ? 'ALLOW' : 'PERMISSION_DENIED';
+    }
+    if (op === 'write' || op === 'create') {
+      if (!isAdmin(auth, context.lockedUid) || !payload) return 'PERMISSION_DENIED';
+      if (payload.kind && !['service', 'project'].includes(payload.kind)) return 'PERMISSION_DENIED';
+      if (typeof payload.descriptionEn === 'string' && payload.descriptionEn.length > 1200) return 'PERMISSION_DENIED';
+      if (typeof payload.descriptionLt === 'string' && payload.descriptionLt.length > 1200) return 'PERMISSION_DENIED';
+      if (typeof payload.externalUrl === 'string' && payload.externalUrl.length > 500) return 'PERMISSION_DENIED';
+      return 'ALLOW';
+    }
+  }
+
   if (collection === 'team') {
     return isAdmin(auth, context.lockedUid) ? 'ALLOW' : 'PERMISSION_DENIED';
   }
@@ -220,6 +234,8 @@ if (isMain) {
   assert.equal(storageText.includes('@dominikphotofficial\\.lt$'), false, 'Storage rules must NOT contain domain wildcard');
   assert.equal(rulesText.includes('adminConfig/owner'), true, 'Firestore rules must support UID lock doc /adminConfig/owner');
   assert.equal(rulesText.includes('isValidPublicVisitorConfirmation'), true, 'Firestore rules must validate bounded visitor confirmation');
+  assert.equal(rulesText.includes("'descriptionEn'"), true, 'Firestore rules must support photography service descriptionEn');
+  assert.equal(rulesText.includes("'externalUrl'"), true, 'Firestore rules must support photography service externalUrl');
 
   for (const tc of DIRTY_DOZEN_CASES) {
     const result = evaluateMirrorRule(tc);
@@ -263,6 +279,40 @@ if (isMain) {
     'ALLOW',
     'Valid public submission must succeed'
   );
+  assert.equal(
+    evaluateMirrorRule({
+      auth: { uid: PINNED_OWNER_UID, token: { email: ADMIN_EMAIL, email_verified: true } },
+      op: 'create',
+      collection: 'projects',
+      id: 'svc_portrait',
+      payload: {
+        id: 'svc_portrait',
+        index: '03',
+        ratioLabel: '16:9',
+        kind: 'service',
+        titleEn: 'Portrait Session',
+        titleLt: 'Portretų fotosesija',
+        descriptionEn: 'Natural light portraits in Lithuania.',
+        descriptionLt: 'Portretai natūralioje šviesoje Lietuvoje.',
+        imageUrl: 'https://portfolio.dominikphotofficial.lt/assets/paslaugos-02.webp',
+        externalUrl: 'https://portfolio.dominikphotofficial.lt/services.html',
+        published: true
+      }
+    }),
+    'ALLOW',
+    'Pinned owner must create photography service in projects'
+  );
+  assert.equal(
+    evaluateMirrorRule({
+      auth: null,
+      op: 'create',
+      collection: 'projects',
+      id: 'svc_guest',
+      payload: { id: 'svc_guest', kind: 'service' }
+    }),
+    'PERMISSION_DENIED',
+    'Unauthenticated users cannot create services/projects'
+  );
 
-  console.log(`All ${DIRTY_DOZEN_CASES.length} adversarial payloads + 3 role/UID invariants verified.`);
+  console.log(`All ${DIRTY_DOZEN_CASES.length} adversarial payloads + 5 role/UID/service invariants verified.`);
 }

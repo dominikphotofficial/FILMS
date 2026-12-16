@@ -345,28 +345,33 @@ export const SELECTED_SLUGS = [
 
 export const CREATIVE_PROJECTS = [
   {
-    id: 'proj-frozen-manor',
+    id: 'proj-dp-services',
+    kind: 'service',
     index: '01',
     ratioLabel: '16:9',
     ratioClass: 'ratio-wide',
     layoutClass: 'project-piece-wide',
     title: {
-      en: 'Frozen Time: What If',
-      lt: 'Frozen Time: What If'
+      en: 'Photography & Video Services',
+      lt: 'Fotosesijų ir\u00A0video paslaugos'
     },
     meta: {
-      en: 'Cirkliškis Manor · 2026',
-      lt: 'Cirkliškio dvaras · 2026'
+      en: 'Kaunas & Lithuania · portfolio.dominikphotofficial.lt/services.html',
+      lt: 'Kaunas ir\u00A0Lietuva · portfolio.dominikphotofficial.lt/services.html'
+    },
+    description: {
+      en: 'Personal portraits, automotive shoots, events, TFP collaborations, and commercial video packages.',
+      lt: 'Asmeninės, automobilių ir\u00A0renginių fotosesijos, TFP ir\u00A0komercinis filmavimas.'
     },
     image: {
-      mediaKey: 'frozen-time-01',
-      primary: '/assets/media/frozen-time-01-1200.webp',
-      fallback: '/assets/media/frozen-time-01-1200.jpg'
+      primary: 'https://portfolio.dominikphotofficial.lt/assets/paslaugos-02.webp',
+      fallback: '/assets/media/frozen-time-04-1200.jpg'
     },
-    slug: 'frozen-time-what-if'
+    externalUrl: CREATOR.servicesUrl
   },
   {
     id: 'proj-frozen-poster',
+    kind: 'project',
     index: '02',
     ratioLabel: '4:5',
     ratioClass: 'ratio-portrait',
@@ -379,53 +384,16 @@ export const CREATIVE_PROJECTS = [
       en: '1st Place, Student Category · Poster · 2026',
       lt: '1 vieta, studentų kategorija · Plakatas · 2026'
     },
+    description: {
+      en: 'Official poster for Frozen Time: What If, awarded 1st Place in the Student Category at FEST 2026.',
+      lt: 'Oficialus filmo „Frozen Time: What If“ festivalinis plakatas, pelnęs 1 vietą studentų kategorijoje.'
+    },
     image: {
       mediaKey: 'frozen-time-poster',
       primary: '/assets/media/frozen-time-poster-1200.webp',
       fallback: '/assets/media/frozen-time-poster-1200.jpg'
     },
     pageKey: 'awards'
-  },
-  {
-    id: 'proj-dp-portfolio',
-    index: '03',
-    ratioLabel: '16:9',
-    ratioClass: 'ratio-wide',
-    layoutClass: 'project-piece-half-left',
-    title: {
-      en: 'DP.PORTFOLIO — Photography & Video',
-      lt: 'DP.PORTFOLIO — Fotografija ir\u00A0video'
-    },
-    meta: {
-      en: 'portfolio.dominikphotofficial.lt · Kaunas & Švenčionėliai',
-      lt: 'portfolio.dominikphotofficial.lt · Kaunas ir\u00A0Švenčionėliai'
-    },
-    image: {
-      mediaKey: 'azuolynas-03',
-      primary: '/assets/media/azuolynas-03-1200.webp',
-      fallback: '/assets/media/azuolynas-03-1200.jpg'
-    },
-    externalUrl: 'https://portfolio.dominikphotofficial.lt'
-  },
-  {
-    id: 'proj-dp-services',
-    index: '04',
-    ratioLabel: '16:9',
-    ratioClass: 'ratio-wide',
-    layoutClass: 'project-piece-half-right',
-    title: {
-      en: 'DP.PORTFOLIO — Services',
-      lt: 'DP.PORTFOLIO — Paslaugos ir\u00A0kainos'
-    },
-    meta: {
-      en: 'portfolio.dominikphotofficial.lt/services.html · Photo & Video Sessions',
-      lt: 'portfolio.dominikphotofficial.lt/services.html · Fotosesijos ir\u00A0video'
-    },
-    image: {
-      primary: 'https://portfolio.dominikphotofficial.lt/assets/paslaugos-02.webp',
-      fallback: '/assets/media/frozen-time-04-1200.jpg'
-    },
-    externalUrl: 'https://portfolio.dominikphotofficial.lt/services.html'
   }
 ];
 
@@ -473,11 +441,11 @@ export const DISCIPLINES = [
   {
     code: '05',
     key: 'photography',
-    label: { en: 'Still Photography', lt: 'Autorinė fotografija' },
+    label: { en: 'Photography Services', lt: 'Fotografijos paslaugos' },
     tag: { en: 'STILLS · PORTRAITURE', lt: 'FOTOGRAFIJA · PORTRETAI' },
     summary: {
-      en: 'Still photography and portraits presented at portfolio.dominikphotofficial.lt.',
-      lt: 'Autorinė fotografija ir\u00A0portretai svetainėje portfolio.dominikphotofficial.lt.'
+      en: 'Portrait, automotive, event, and TFP photography services booked at portfolio.dominikphotofficial.lt/services.html.',
+      lt: 'Portretų, automobilių, renginių ir\u00A0TFP fotografijos paslaugos svetainėje portfolio.dominikphotofficial.lt/services.html.'
     }
   },
   {
@@ -730,12 +698,21 @@ export function mergeCatalogFilms(cmsDocs = []) {
   return Array.from(bySlug.values()).sort((a, b) => String(a.index).localeCompare(String(b.index), undefined, { numeric: true }));
 }
 
+function isLegacyPlainPortfolioUrl(url) {
+  const clean = String(url || '').trim().toLowerCase().replace(/\/+$/, '');
+  return clean === 'https://portfolio.dominikphotofficial.lt';
+}
+
 export function mergeCmsProjects(cmsDocs = []) {
   if (!Array.isArray(cmsDocs) || cmsDocs.length === 0) return CREATIVE_PROJECTS;
   const byId = new Map();
   CREATIVE_PROJECTS.forEach((p) => byId.set(p.id, p));
   cmsDocs.forEach((docData) => {
     if (!docData || !docData.id || !docData.titleEn) return;
+    if (docData.id === 'proj-dp-portfolio' || isLegacyPlainPortfolioUrl(docData.externalUrl)) {
+      byId.delete(docData.id);
+      return;
+    }
     const base = CREATIVE_PROJECTS.find((p) => p.id === docData.id);
     if (docData.published === false) {
       byId.delete(docData.id);
@@ -744,10 +721,21 @@ export function mergeCmsProjects(cmsDocs = []) {
     const rm = mapRatioMeta(docData.ratioLabel);
     const imgUrl = String(docData.imageUrl || base?.image?.primary || '').trim();
     const overrideSlug = docData.filmSlug ? String(docData.filmSlug).trim() : '';
-    const keepBaseExternal = base?.externalUrl && (!overrideSlug || overrideSlug === 'frozen-time-what-if');
-    const keepBasePageKey = base?.pageKey && (!overrideSlug || overrideSlug === 'frozen-time-what-if');
+    const rawExternal = String(docData.externalUrl || '').trim();
+    const safeExternal = (rawExternal && !isLegacyPlainPortfolioUrl(rawExternal))
+      ? rawExternal
+      : (base?.externalUrl && (!overrideSlug || overrideSlug === 'frozen-time-what-if') ? base.externalUrl : '');
+    const kind = docData.kind === 'service' || docData.kind === 'project'
+      ? docData.kind
+      : (base?.kind || (safeExternal ? 'service' : 'project'));
+    const resolvedExternal = safeExternal || (!overrideSlug && !base?.pageKey && kind === 'service' ? CREATOR.servicesUrl : '');
+    const keepBasePageKey = !overrideSlug && !resolvedExternal && base?.pageKey;
+    const descEn = String(docData.descriptionEn ?? base?.description?.en ?? '').trim();
+    const descLt = String(docData.descriptionLt ?? docData.descriptionEn ?? base?.description?.lt ?? '').trim();
+
     byId.set(docData.id, {
       id: String(docData.id).trim(),
+      kind,
       index: String(docData.index || base?.index || '01').trim(),
       ratioLabel: String(docData.ratioLabel || base?.ratioLabel || '16:9').trim(),
       ratioClass: rm.ratio,
@@ -760,14 +748,15 @@ export function mergeCmsProjects(cmsDocs = []) {
         en: String(docData.metaEn || base?.meta?.en || '').trim(),
         lt: String(docData.metaLt || docData.metaEn || base?.meta?.lt || '').trim()
       },
+      ...(descEn || descLt ? { description: { en: descEn || descLt, lt: descLt || descEn } } : {}),
       image: {
         mediaKey: extractMediaKeyFromUrl(imgUrl) || (base?.image?.primary === imgUrl ? base?.image?.mediaKey : undefined),
         primary: imgUrl,
         fallback: base?.image?.fallback || imgUrl
       },
-      ...(keepBaseExternal ? { externalUrl: base.externalUrl } : {}),
+      ...(resolvedExternal ? { externalUrl: resolvedExternal } : {}),
       ...(keepBasePageKey ? { pageKey: base.pageKey } : {}),
-      ...(!keepBaseExternal && !keepBasePageKey ? { slug: overrideSlug || base?.slug || 'frozen-time-what-if' } : {})
+      ...(!resolvedExternal && !keepBasePageKey ? { slug: overrideSlug || base?.slug || 'frozen-time-what-if' } : {})
     });
   });
   return Array.from(byId.values()).sort((a, b) => String(a.index).localeCompare(String(b.index), undefined, { numeric: true }));

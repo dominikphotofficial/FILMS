@@ -88,14 +88,13 @@ export const COPY = {
       emptyHint: 'Select a title to inspect frame and credits.'
     },
     homeProjects: {
-      kicker: 'Frames & Projects',
-      headingTop: 'Selected',
-      headingBottom: 'Projects',
-      heading: 'Selected Projects',
-      ratioNote: 'Curated film frames, festival poster, photography portfolio, and services.',
-      portfolioKicker: 'Photography & Video Portfolio',
-      servicesKicker: 'Photo & Video Services',
-      allProjectsLink: 'All Projects'
+      kicker: 'Services & Projects',
+      headingTop: 'Projects &',
+      headingBottom: 'Services',
+      heading: 'Projects & Services',
+      ratioNote: 'Photography services, official festival posters, and selected creative projects.',
+      servicesKicker: 'Photography & Video Services',
+      allProjectsLink: 'All Projects & Services'
     },
     homeAbout: {
       kicker: 'About',
@@ -144,7 +143,7 @@ export const COPY = {
       title: 'Filmography',
       kicker: 'Archive · 2024–2026',
       heading: 'Filmography',
-      lead: 'Every film here was shot on a phone. Dominik started in 2024 with a Samsung Galaxy A34, making short videos about nature and the world around him. In 2025 he moved to an iPhone 15 and filmed the Winter series. The places are personal: Šventa, where he grew up, and Cirkliškis, where much of his family lives.',
+      lead: '2024–2026 short narrative films and visual studies across Lithuania\u00A0— from Cirkliškis and Šventa to Kauno Marios and Kaunas.',
       winterIntro: 'Winter is a series filmed on an iPhone 15 in the places that matter most to Dominik. Each film stands on its own: the same season, a different place.',
       filterAll: 'All',
       filterRoleLabel: 'Discipline',
@@ -214,13 +213,13 @@ export const COPY = {
       }
     },
     projectsPage: {
-      kicker: 'Projects · 2024–2026',
-      heading: 'Projects',
-      lead: 'Film frames, festival poster, photography portfolio, and services across Lithuania.',
-      photoBannerTitle: 'Photography Portfolio & Services',
-      photoBannerDesc: 'Personal, automotive, and event sessions, TFP collaborations, and video production on portfolio.dominikphotofficial.lt.',
-      photoBannerCta: 'Open DP.PORTFOLIO',
-      photoBannerServicesCta: 'Open Services'
+      kicker: 'Services & Projects · 2024–2026',
+      heading: 'Projects & Services',
+      lead: 'Photography services, film posters, and visual commissions across Lithuania.',
+      photoBannerTitle: 'Book Photography & Video',
+      photoBannerHeading: 'Photography & Video Services',
+      photoBannerDesc: 'Personal portraits, automotive shoots, events, TFP collaborations, and commercial video packages booked via portfolio.dominikphotofficial.lt/services.html.',
+      photoBannerServicesCta: 'Open Services & Pricing'
     },
     aboutPage: {
       kicker: 'About · Awards · Collaboration',
@@ -230,6 +229,19 @@ export const COPY = {
       timelineTitle: 'Chronology',
       awardsTitle: 'Recognition',
       collabTitle: 'Collaboration Guarantees',
+      badge: {
+        kicker: 'CREATOR PASS · 01',
+        role: 'Director · DOP · Photographer',
+        location: 'Lithuania · DP FILMS',
+        hint: 'Drag to swing · Tap to flip',
+        backHint: 'Tap to return',
+        awardLabel: 'Recognition',
+        awardValue: '1st Place, Student Category — FEST 2026',
+        mediumLabel: 'Medium',
+        mediumValue: 'Phone · Natural Light',
+        frontAria: 'Dominik Šuškevič creator badge, front side. Drag to swing or press to flip.',
+        backAria: 'Dominik Šuškevič creator badge, back side with verified credentials. Press to flip back.'
+      },
       guarantees: [
         { num: '01', title: '100% Author Copyright', desc: 'Screenwriters and composers keep full ownership of their original material.' },
         { num: '02', title: 'Guaranteed Screen Credit', desc: 'Opening and closing title credit across every festival and public release.' },
@@ -431,7 +443,7 @@ export const COPY = {
           id: 'links-law',
           title: 'External Platforms & Governing Law',
           paragraphs: [
-            'External links (YouTube, Vimeo, IMDb, Instagram, Telegram, portfolio.dominikphotofficial.lt) are governed by their respective platform terms.',
+            'External links (YouTube, Vimeo, IMDb, Instagram, Telegram, portfolio.dominikphotofficial.lt/services.html) are governed by their respective platform terms.',
             'These Terms are governed by the laws of the Republic of Lithuania. For credit updates or licensing requests, contact info@dominikphotofficial.lt.'
           ]
         }
@@ -498,14 +510,13 @@ export const COPY = {
       emptyHint: 'Pasirinkite filmą kadrui ir\u00A0duomenims peržiūrėti.'
     },
     homeProjects: {
-      kicker: 'Kadrai ir\u00A0projektai',
-      headingTop: 'Atrinkti',
-      headingBottom: 'projektai',
-      heading: 'Atrinkti projektai',
-      ratioNote: 'Atrinkti kadrai, festivalio plakatas, fotografijos portfolio ir\u00A0paslaugos.',
-      portfolioKicker: 'Fotografijos ir\u00A0video portfolio',
+      kicker: 'Paslaugos ir\u00A0projektai',
+      headingTop: 'Projektai ir',
+      headingBottom: 'paslaugos',
+      heading: 'Projektai ir\u00A0paslaugos',
+      ratioNote: 'Fotografijos paslaugos, oficialūs festivalių plakatai ir\u00A0atrinkti kūrybiniai projektai.',
       servicesKicker: 'Fotosesijų ir\u00A0video paslaugos',
-      allProjectsLink: 'Visi projektai'
+      allProjectsLink: 'Visi projektai ir\u00A0paslaugos'
     },
     homeAbout: {
       kicker: 'Apie kūrėją',
@@ -554,7 +565,7 @@ export const COPY = {
       title: 'Filmografija',
       kicker: 'Archyvas · 2024–2026',
       heading: 'Filmografija',
-      lead: 'Kiekvienas čia esantis filmas nufilmuotas telefonu. Dominik pradėjo 2024\u00A0m. su „Samsung Galaxy A34“, kurdamas trumpus vaizdo įrašus apie gamtą ir aplinkinį pasaulį. 2025\u00A0m. jis perėjo prie „iPhone 15“ ir nufilmavo seriją „Winter“. Šios vietos yra asmeniškos: Šventa, kur jis užaugo, ir Cirkliškis, kur gyvena didelė jo šeimos dalis.',
+      lead: '2024–2026\u00A0m. trumpi vaidybiniai filmai ir\u00A0vaizdo etiudai iš Cirkliškio, Šventos, Kauno marių ir\u00A0Kauno.',
       winterIntro: '„Winter“ — tai serija, nufilmuota „iPhone 15“ telefonu vietose, kurios Dominik reiškia daugiausia. Kiekvienas filmas yra savarankiškas: tas pats metų laikas, kita vieta.',
       filterAll: 'Visi',
       filterRoleLabel: 'Sritis',
@@ -624,13 +635,13 @@ export const COPY = {
       }
     },
     projectsPage: {
-      kicker: 'Projektai · 2024–2026',
-      heading: 'Projektai',
-      lead: 'Filmų kadrai, festivalio plakatas, fotografijos portfolio ir\u00A0paslaugos Lietuvoje.',
-      photoBannerTitle: 'Fotografijos portfolio ir\u00A0paslaugos',
-      photoBannerDesc: 'Asmeninės, automobilių ir\u00A0renginių fotosesijos, TFP ir\u00A0video paslaugos svetainėje portfolio.dominikphotofficial.lt.',
-      photoBannerCta: 'Atidaryti DP.PORTFOLIO',
-      photoBannerServicesCta: 'Atidaryti paslaugas'
+      kicker: 'Paslaugos ir\u00A0projektai · 2024–2026',
+      heading: 'Projektai ir\u00A0paslaugos',
+      lead: 'Fotosesijų paslaugos, festivalių plakatai ir\u00A0kūrybiniai projektai Lietuvoje.',
+      photoBannerTitle: 'Užsakyti fotografiją ar\u00A0video',
+      photoBannerHeading: 'Fotosesijų ir\u00A0video paslaugos',
+      photoBannerDesc: 'Asmeninės, automobilių ir\u00A0renginių fotosesijos, TFP bendradarbiavimas bei komercinis filmavimas svetainėje portfolio.dominikphotofficial.lt/services.html.',
+      photoBannerServicesCta: 'Atidaryti paslaugas ir\u00A0kainas'
     },
     aboutPage: {
       kicker: 'Biografija · Apdovanojimai · Sąlygos',
@@ -640,6 +651,19 @@ export const COPY = {
       timelineTitle: 'Kūrybinė chronologija',
       awardsTitle: 'Įvertinimai',
       collabTitle: 'Bendradarbiavimo garantijos',
+      badge: {
+        kicker: 'KŪRĖJO KORTELĖ · 01',
+        role: 'Režisierius · Operatorius · Fotografas',
+        location: 'Lietuva · DP FILMS',
+        hint: 'Tempkite supti · Spauskite apversti',
+        backHint: 'Spauskite grįžti',
+        awardLabel: 'Įvertinimas',
+        awardValue: '1 vieta, studentų kategorija — FEST 2026',
+        mediumLabel: 'Formatas',
+        mediumValue: 'Telefonas · Natūrali šviesa',
+        frontAria: 'Dominik Šuškevič kūrėjo kortelė, priekinė pusė. Tempkite arba spauskite apversti.',
+        backAria: 'Dominik Šuškevič kūrėjo kortelė, antroji pusė su patvirtintais duomenimis. Spauskite grįžti.'
+      },
       guarantees: [
         { num: '01', title: '100\u00A0% autorinės teisės', desc: 'Scenaristai ir\u00A0kompozitoriai išlaiko visas autorines teises į\u00A0savo kūrinį.' },
         { num: '02', title: 'Garantuoti titrai', desc: 'Oficialūs pradžios ir\u00A0pabaigos titrai visuose festivalių bei viešuose rodymuose.' },
@@ -841,7 +865,7 @@ export const COPY = {
           id: 'links-law',
           title: 'Išorinės platformos ir\u00A0taikoma teisė',
           paragraphs: [
-            'Nuorodoms į\u00A0išorines platformas (YouTube, Vimeo, IMDb, Instagram, Telegram, portfolio.dominikphotofficial.lt) galioja tų paslaugų teikėjų taisyklės.',
+            'Nuorodoms į\u00A0išorines platformas (YouTube, Vimeo, IMDb, Instagram, Telegram, portfolio.dominikphotofficial.lt/services.html) galioja tų paslaugų teikėjų taisyklės.',
             'Šioms taisyklėms taikoma Lietuvos Respublikos teisė. Dėl titrų patikslinimų, turinio licencijavimo ar\u00A0kitų teisinių klausimų kreipkitės el. paštu info@dominikphotofficial.lt.'
           ]
         }

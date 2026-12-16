@@ -97,7 +97,7 @@
             <span class="admin-kpi-sub" id="kpi-films-source">Checking...</span>
           </button>
           <button type="button" class="admin-kpi-card is-clickable" data-jump-tab="projects">
-            <span class="feature-kicker">Creative Projects</span>
+            <span class="feature-kicker">Services &amp; Projects</span>
             <span class="admin-kpi-value tabular" id="kpi-projects-count">—</span>
             <span class="admin-kpi-sub" id="kpi-projects-source">Checking...</span>
           </button>
@@ -115,7 +115,7 @@
 
         <div class="admin-tabs" role="tablist">
           <button type="button" class="admin-tab active" data-view="films">Filmography CMS</button>
-          <button type="button" class="admin-tab" data-view="projects">Creative Projects</button>
+          <button type="button" class="admin-tab" data-view="projects">Services &amp; Projects</button>
           <button type="button" class="admin-tab" data-view="editorial">About &amp; Collaborators</button>
           <button type="button" class="admin-tab" data-view="submissions">Submissions <span id="tab-badge-subs" class="admin-tab-badge" style="display:none;">0</span></button>
           <button type="button" class="admin-tab" data-view="templates">Templates &amp; Mail Queue</button>
@@ -155,15 +155,15 @@
           </div>
         </div>
 
-        <!-- 2. CREATIVE PROJECTS CMS -->
+        <!-- 2. PHOTOGRAPHY SERVICES & PROJECTS CMS -->
         <div id="view-projects" style="display: none;">
           <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px;">
-            <p style="margin: 0; max-width: 62ch; font-size: 0.92rem;">
-              Curated frames displayed in the Creative Projects band (respecting 16:9 Wide and 4:5 Portrait aspect ratios).
+            <p style="margin: 0; max-width: 66ch; font-size: 0.92rem;">
+              Photography services and project frames rendered on the Homepage and Projects page. Upload a photo, set EN/LT title, description, price/meta tag, and booking link (default: <code>portfolio.dominikphotofficial.lt/services.html</code>).
             </p>
             <div style="display: flex; gap: 10px; flex-wrap: wrap;">
-              <button type="button" id="btn-seed-projects" class="btn-secondary btn-sm">Sync Verified Projects (3)</button>
-              <button type="button" id="btn-new-project" class="btn-primary btn-sm"><svg class="icon-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M12 5V19M5 12H19"/></svg> Add Frame</button>
+              <button type="button" id="btn-seed-projects" class="btn-secondary btn-sm">Sync Verified Items (2)</button>
+              <button type="button" id="btn-new-project" class="btn-primary btn-sm"><svg class="icon-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M12 5V19M5 12H19"/></svg> Add Service</button>
             </div>
           </div>
 
@@ -172,15 +172,15 @@
               <thead>
                 <tr>
                   <th>Index</th>
-                  <th>Ratio</th>
+                  <th>Type</th>
                   <th>Title (EN)</th>
-                  <th>Linked Film</th>
+                  <th>Destination</th>
                   <th>Status</th>
                   <th>Actions</th>
                 </tr>
               </thead>
               <tbody id="cms-projects-tbody">
-                <tr><td colspan="6" style="text-align:center;">Loading creative projects...</td></tr>
+                <tr><td colspan="6" style="text-align:center;">Loading services &amp; projects...</td></tr>
               </tbody>
             </table>
           </div>
@@ -325,8 +325,8 @@
                   </div>
                   <div class="form-grid-2">
                     <div>
-                      <label class="form-label" for="cont-photo-url">Photography Portfolio URL</label>
-                      <input type="url" id="cont-photo-url" class="form-input" value="https://portfolio.dominikphotofficial.lt" maxlength="300">
+                      <label class="form-label" for="cont-photo-url">Photography Services URL</label>
+                      <input type="url" id="cont-photo-url" class="form-input" value="https://portfolio.dominikphotofficial.lt/services.html" maxlength="300">
                     </div>
                     <div>
                       <label class="form-label" for="cont-imdb-url">IMDb Link</label>
@@ -884,30 +884,30 @@
     </div>
   </div>
 
-  <!-- MODAL: PROJECT EDITOR -->
-  <div class="admin-modal-backdrop" id="modal-edit-project" role="dialog" aria-modal="true" aria-label="Edit Creative Project">
+  <!-- MODAL: PHOTOGRAPHY SERVICE / PROJECT EDITOR -->
+  <div class="admin-modal-backdrop" id="modal-edit-project" role="dialog" aria-modal="true" aria-label="Edit Photography Service or Project">
     <div class="admin-modal-dialog">
       <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px; border-bottom: 1px solid var(--bg-dark); padding-bottom: 12px;">
-        <h2 class="t-h3">Edit Creative Project Frame</h2>
+        <h2 class="t-h3" id="proj-modal-title">Edit Service / Project</h2>
         <button type="button" class="nav-close" data-close-modal="modal-edit-project" aria-label="Close"><svg class="icon-svg" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square" aria-hidden="true"><path d="M6 6L18 18M18 6L6 18"/></svg></button>
       </div>
       <form id="form-save-project" class="form-stack">
         <div class="form-grid-2">
           <div>
-            <label class="form-label" for="proj-id">Project ID *</label>
-            <input type="text" id="proj-id" class="form-input" placeholder="proj-frozen-manor" pattern="^[a-zA-Z0-9_\-]+$" maxlength="120" required>
+            <label class="form-label" for="proj-id">Item ID *</label>
+            <input type="text" id="proj-id" class="form-input" placeholder="svc-portrait-session" pattern="^[a-zA-Z0-9_\-]+$" maxlength="120" required>
           </div>
           <div class="form-grid-2">
             <div>
-              <label class="form-label" for="proj-index">Index *</label>
-              <input type="text" id="proj-index" class="form-input" placeholder="01" maxlength="10" required>
+              <label class="form-label" for="proj-kind">Type *</label>
+              <select id="proj-kind" class="form-input" required>
+                <option value="service">Photography Service</option>
+                <option value="project">Project Frame</option>
+              </select>
             </div>
             <div>
-              <label class="form-label" for="proj-ratio">Aspect Ratio *</label>
-              <select id="proj-ratio" class="form-input" required>
-                <option value="16:9">16:9 Wide</option>
-                <option value="4:5">4:5 Portrait</option>
-              </select>
+              <label class="form-label" for="proj-index">Order *</label>
+              <input type="text" id="proj-index" class="form-input" placeholder="01" maxlength="10" required>
             </div>
           </div>
         </div>
@@ -923,32 +923,55 @@
         </div>
         <div class="form-grid-2">
           <div>
-            <label class="form-label" for="proj-meta-en">Caption Meta (EN)</label>
-            <input type="text" id="proj-meta-en" class="form-input" maxlength="180">
+            <label class="form-label" for="proj-meta-en">Price / Location / Meta (EN)</label>
+            <input type="text" id="proj-meta-en" class="form-input" placeholder="e.g. From 60 EUR · Kaunas &amp; Lithuania" maxlength="180">
           </div>
           <div>
-            <label class="form-label" for="proj-meta-lt">Caption Meta (LT)</label>
-            <input type="text" id="proj-meta-lt" class="form-input" maxlength="180">
+            <label class="form-label" for="proj-meta-lt">Price / Location / Meta (LT)</label>
+            <input type="text" id="proj-meta-lt" class="form-input" placeholder="pvz. Nuo 60 EUR · Kaunas ir Lietuva" maxlength="180">
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div>
+            <label class="form-label" for="proj-description-en">Service Description (EN)</label>
+            <textarea id="proj-description-en" class="form-input" rows="3" maxlength="1200" placeholder="Short summary of what is included..."></textarea>
+          </div>
+          <div>
+            <label class="form-label" for="proj-description-lt">Service Description (LT)</label>
+            <textarea id="proj-description-lt" class="form-input" rows="3" maxlength="1200" placeholder="Trumpas paslaugos aprašymas..."></textarea>
           </div>
         </div>
         <div>
-          <label class="form-label" for="proj-image-url">Frame Image URL &amp; Uploader *</label>
+          <label class="form-label" for="proj-image-url">Photo URL &amp; Uploader *</label>
           <div class="cms-upload-row">
-            <img id="proj-image-preview" class="cms-inline-thumb" src="" alt="Project frame preview" style="display:none;">
+            <img id="proj-image-preview" class="cms-inline-thumb" src="" alt="Service or project preview" style="display:none;">
             <input type="text" id="proj-image-url" class="form-input" maxlength="2000" required>
             <input type="file" id="proj-image-file" accept="image/*" style="display:none;">
-            <button type="button" id="btn-upload-proj-img" class="btn-secondary btn-sm">Upload Still</button>
+            <button type="button" id="btn-upload-proj-img" class="btn-secondary btn-sm">Upload Photo</button>
           </div>
           <span id="proj-image-upload-status" class="t-mono" style="display:block; margin-top:6px; color:var(--accent);"></span>
         </div>
         <div class="form-grid-2">
           <div>
-            <label class="form-label" for="proj-film-slug">Linked Film Slug</label>
+            <label class="form-label" for="proj-external-url">Service Booking URL (external)</label>
+            <input type="url" id="proj-external-url" class="form-input" placeholder="https://portfolio.dominikphotofficial.lt/services.html" maxlength="500">
+          </div>
+          <div>
+            <label class="form-label" for="proj-ratio">Aspect Ratio *</label>
+            <select id="proj-ratio" class="form-input" required>
+              <option value="16:9">16:9 Wide</option>
+              <option value="4:5">4:5 Portrait</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-grid-2">
+          <div>
+            <label class="form-label" for="proj-film-slug">Optional Linked Film Slug (if not external URL)</label>
             <input type="text" id="proj-film-slug" class="form-input" placeholder="frozen-time-what-if" maxlength="120">
           </div>
           <div style="display:flex; align-items:flex-end;">
             <label style="display:flex; align-items:center; gap:8px; font-family:var(--font-mono); font-size:0.78rem; padding-bottom:10px;">
-              <input type="checkbox" id="proj-published" checked style="accent-color:var(--accent);"> Published
+              <input type="checkbox" id="proj-published" checked style="accent-color:var(--accent);"> Published on Live Site
             </label>
           </div>
         </div>
@@ -956,7 +979,7 @@
           <span id="proj-save-feedback" class="t-mono" style="color: var(--accent);"></span>
           <div style="display: flex; gap: 10px;">
             <button type="button" class="btn-secondary btn-sm" data-close-modal="modal-edit-project">Cancel</button>
-            <button type="submit" class="btn-primary btn-sm">Save Project</button>
+            <button type="submit" class="btn-primary btn-sm">Save Item</button>
           </div>
         </div>
       </form>
@@ -1464,8 +1487,9 @@ service cloud.firestore {
     function isValidProject(data) {
       return data.keys().hasAll(['id', 'index', 'ratioLabel', 'titleEn', 'titleLt', 'imageUrl', 'published'])
           && data.keys().hasOnly([
-            'id', 'index', 'ratioLabel', 'titleEn', 'titleLt',
-            'metaEn', 'metaLt', 'imageUrl', 'filmSlug',
+            'id', 'index', 'ratioLabel', 'kind', 'titleEn', 'titleLt',
+            'metaEn', 'metaLt', 'descriptionEn', 'descriptionLt',
+            'imageUrl', 'filmSlug', 'externalUrl',
             'published', 'updatedAt'
           ])
           && data.id is string && data.id.size() > 0 && data.id.size() <= 120
@@ -1475,9 +1499,13 @@ service cloud.firestore {
           && data.titleLt is string && data.titleLt.size() > 0 && data.titleLt.size() <= 180
           && data.imageUrl is string && data.imageUrl.size() > 0 && data.imageUrl.size() <= 2000
           && data.published is bool
+          && (!('kind' in data) || (data.kind in ['service', 'project']))
           && (!('metaEn' in data) || (data.metaEn is string && data.metaEn.size() <= 180))
           && (!('metaLt' in data) || (data.metaLt is string && data.metaLt.size() <= 180))
+          && (!('descriptionEn' in data) || (data.descriptionEn is string && data.descriptionEn.size() <= 1200))
+          && (!('descriptionLt' in data) || (data.descriptionLt is string && data.descriptionLt.size() <= 1200))
           && (!('filmSlug' in data) || (data.filmSlug is string && data.filmSlug.size() <= 120))
+          && (!('externalUrl' in data) || (data.externalUrl is string && data.externalUrl.size() <= 500))
           && (!('updatedAt' in data) || data.updatedAt == request.time);
     }
 
@@ -2457,13 +2485,15 @@ service firebase.storage {
     });
 
     // ----------------------------------------------------------------------
-    // 2. CREATIVE PROJECTS CMS
+    // 2. PHOTOGRAPHY SERVICES & PROJECTS CMS
     // ----------------------------------------------------------------------
     async function loadCmsProjects() {
       const tbody = document.getElementById('cms-projects-tbody');
       try {
         const snap = await getDocs(query(collection(db, 'projects'), limit(50)));
-        const docs = snap.docs.map((d) => ({ id: d.id, ...d.data() }));
+        const docs = snap.docs
+          .map((d) => ({ id: d.id, ...d.data() }))
+          .filter((d) => d.id !== 'proj-dp-portfolio');
         if (docs.length) {
           projectsUsingFallback = false;
           cmsProjects = docs.sort((a, b) => String(a.index || '').localeCompare(String(b.index || ''), undefined, { numeric: true }));
@@ -2471,15 +2501,19 @@ service firebase.storage {
           projectsUsingFallback = true;
           cmsProjects = CREATIVE_PROJECTS.map((p) => ({
             id: p.id,
+            kind: p.kind || (p.externalUrl ? 'service' : 'project'),
             index: p.index,
             ratioLabel: p.ratioLabel,
             titleEn: p.title.en,
             titleLt: p.title.lt,
             metaEn: p.meta.en,
             metaLt: p.meta.lt,
+            descriptionEn: p.description?.en || '',
+            descriptionLt: p.description?.lt || '',
             imageUrl: p.image.primary,
             filmSlug: p.slug || '',
-            displayTarget: p.slug || (p.pageKey ? `/${p.pageKey}` : (p.externalUrl || '')),
+            externalUrl: p.externalUrl || '',
+            displayTarget: p.externalUrl || (p.pageKey ? `/${p.pageKey}` : (p.slug || '')),
             published: true,
             _fromStaticFallback: true
           }));
@@ -2488,7 +2522,7 @@ service firebase.storage {
         updateKpiStrip();
       } catch (err) {
         projectsUsingFallback = true;
-        if (tbody) tbody.innerHTML = `<tr><td colspan="6">Error loading projects: ${escapeHtml(err.message)}</td></tr>`;
+        if (tbody) tbody.innerHTML = `<tr><td colspan="6">Error loading services &amp; projects: ${escapeHtml(err.message)}</td></tr>`;
         reportAdminError(err, OperationType.LIST, 'projects');
         updateKpiStrip();
       }
@@ -2499,11 +2533,12 @@ service firebase.storage {
       if (!tbody) return;
       tbody.innerHTML = cmsProjects.map((p) => {
         const baseProj = CREATIVE_PROJECTS.find((bp) => bp.id === p.id);
-        const targetLabel = p.filmSlug || p.displayTarget || baseProj?.slug || (baseProj?.pageKey ? `/${baseProj.pageKey}` : baseProj?.externalUrl) || '—';
+        const kind = p.kind || baseProj?.kind || (p.externalUrl ? 'service' : 'project');
+        const targetLabel = p.externalUrl || p.filmSlug || p.displayTarget || baseProj?.externalUrl || (baseProj?.pageKey ? `/${baseProj.pageKey}` : baseProj?.slug) || '—';
         return `
         <tr>
           <td class="t-mono tabular">${escapeHtml(p.index)}</td>
-          <td class="t-mono">${escapeHtml(p.ratioLabel)}</td>
+          <td class="t-mono">${escapeHtml(kind === 'service' ? 'Service' : 'Project')}</td>
           <td><strong>${escapeHtml(p.titleEn)}</strong></td>
           <td class="t-mono">${escapeHtml(targetLabel)}</td>
           <td><span class="cms-status-tag ${p.published ? '' : 'is-draft'}">${p.published ? 'Published' : 'Draft'}</span></td>
@@ -2524,12 +2559,12 @@ service firebase.storage {
       tbody.querySelectorAll('.btn-del-proj').forEach((btn) => {
         btn.addEventListener('click', async () => {
           const id = btn.dataset.id;
-          const confirmed = await openConfirmModal('Delete Creative Project', `Delete creative project "${id}" from Firestore?`);
+          const confirmed = await openConfirmModal('Delete Item', `Delete "${id}" from Firestore Services & Projects?`);
           if (!confirmed) return;
           try {
             await deleteDoc(doc(db, 'projects', id));
             await revalidateServerCache();
-            showBanner('ok', 'Project Deleted', `Removed project "${id}".`);
+            showBanner('ok', 'Item Deleted', `Removed "${id}".`);
             await loadCmsProjects();
           } catch (err) {
             reportAdminError(err, OperationType.DELETE, `projects/${id}`);
@@ -2548,21 +2583,27 @@ service firebase.storage {
         for (const p of CREATIVE_PROJECTS) {
           batch.set(doc(db, 'projects', p.id), {
             id: p.id,
+            kind: p.kind || 'project',
             index: p.index,
             ratioLabel: p.ratioLabel,
             titleEn: p.title.en,
             titleLt: p.title.lt,
             metaEn: p.meta.en,
             metaLt: p.meta.lt,
+            descriptionEn: p.description?.en || '',
+            descriptionLt: p.description?.lt || '',
             imageUrl: p.image.primary,
             filmSlug: p.slug || '',
+            externalUrl: p.externalUrl || '',
             published: true,
             updatedAt: serverTimestamp()
           });
         }
+        batch.delete(doc(db, 'projects', 'proj-dp-portfolio'));
+        batch.delete(doc(db, 'projects', 'proj-frozen-manor'));
         await batch.commit();
         await revalidateServerCache();
-        showBanner('ok', 'Projects Synced', `Published ${CREATIVE_PROJECTS.length} creative project frames to Firestore.`);
+        showBanner('ok', 'Services & Projects Synced', `Published ${CREATIVE_PROJECTS.length} verified items and cleaned legacy portfolio entries.`);
         await loadCmsProjects();
       } catch (err) {
         reportAdminError(err, OperationType.WRITE, 'projects');
@@ -2574,15 +2615,29 @@ service firebase.storage {
 
     function openProjectModal(proj = null) {
       editingProjectId = proj && !proj._fromStaticFallback ? proj.id : null;
+      const modalTitleEl = document.getElementById('proj-modal-title');
+      if (modalTitleEl) {
+        modalTitleEl.textContent = proj ? `Edit Item — ${proj.titleEn || proj.id}` : 'Add Photography Service';
+      }
       const idEl = document.getElementById('proj-id');
-      idEl.value = proj?.id || `proj-${Date.now()}`;
+      idEl.value = proj?.id || `svc-${Date.now()}`;
       idEl.readOnly = Boolean(editingProjectId);
+      const kindEl = document.getElementById('proj-kind');
+      const kind = proj ? (proj.kind || (proj.externalUrl ? 'service' : 'project')) : 'service';
+      if (kindEl) kindEl.value = kind;
       document.getElementById('proj-index').value = proj?.index || String(cmsProjects.length + 1).padStart(2, '0');
       document.getElementById('proj-ratio').value = proj?.ratioLabel === '4:5' ? '4:5' : '16:9';
       document.getElementById('proj-title-en').value = proj?.titleEn || '';
       document.getElementById('proj-title-lt').value = proj?.titleLt || '';
-      document.getElementById('proj-meta-en').value = proj?.metaEn || '';
-      document.getElementById('proj-meta-lt').value = proj?.metaLt || '';
+      document.getElementById('proj-meta-en').value = proj?.metaEn || (proj ? '' : 'Kaunas & Lithuania');
+      document.getElementById('proj-meta-lt').value = proj?.metaLt || (proj ? '' : 'Kaunas ir Lietuva');
+      const descEnEl = document.getElementById('proj-description-en');
+      const descLtEl = document.getElementById('proj-description-lt');
+      if (descEnEl) descEnEl.value = proj?.descriptionEn || '';
+      if (descLtEl) descLtEl.value = proj?.descriptionLt || '';
+      const extUrlEl = document.getElementById('proj-external-url');
+      if (extUrlEl) extUrlEl.value = proj ? (proj.externalUrl || '') : CREATOR.servicesUrl;
+
       const imgUrl = proj?.imageUrl || '';
       document.getElementById('proj-image-url').value = imgUrl;
       const prev = document.getElementById('proj-image-preview');
@@ -2614,7 +2669,7 @@ service firebase.storage {
       if (!file) return;
       try {
         const url = await uploadStillFile(file, (pct) => {
-          if (status) status.textContent = `Uploading still: ${pct}%`;
+          if (status) status.textContent = `Uploading photo: ${pct}%`;
         });
         document.getElementById('proj-image-url').value = url;
         const prev = document.getElementById('proj-image-preview');
@@ -2622,7 +2677,7 @@ service firebase.storage {
           prev.src = url;
           prev.style.display = 'block';
         }
-        if (status) status.textContent = 'Frame uploaded to Storage.';
+        if (status) status.textContent = 'Photo uploaded to Storage.';
       } catch (err) {
         if (status) status.textContent = `Upload failed: ${err.message}`;
         reportAdminError(err, OperationType.WRITE, 'storage/cms_stills');
@@ -2633,23 +2688,28 @@ service firebase.storage {
       e.preventDefault();
       const id = document.getElementById('proj-id').value.trim();
       const fb = document.getElementById('proj-save-feedback');
+      const kind = document.getElementById('proj-kind')?.value === 'project' ? 'project' : 'service';
       try {
         await setDoc(doc(db, 'projects', id), {
           id,
+          kind,
           index: document.getElementById('proj-index').value.trim().slice(0, 10),
           ratioLabel: document.getElementById('proj-ratio').value,
           titleEn: document.getElementById('proj-title-en').value.trim().slice(0, 180),
           titleLt: document.getElementById('proj-title-lt').value.trim().slice(0, 180),
           metaEn: document.getElementById('proj-meta-en').value.trim().slice(0, 180),
           metaLt: document.getElementById('proj-meta-lt').value.trim().slice(0, 180),
+          descriptionEn: (document.getElementById('proj-description-en')?.value || '').trim().slice(0, 1200),
+          descriptionLt: (document.getElementById('proj-description-lt')?.value || '').trim().slice(0, 1200),
           imageUrl: document.getElementById('proj-image-url').value.trim().slice(0, 2000),
           filmSlug: document.getElementById('proj-film-slug').value.trim().slice(0, 120),
+          externalUrl: (document.getElementById('proj-external-url')?.value || '').trim().slice(0, 500),
           published: document.getElementById('proj-published').checked,
           updatedAt: serverTimestamp()
         });
         await revalidateServerCache();
         document.getElementById('modal-edit-project').classList.remove('open');
-        showBanner('ok', 'Project Saved', `Updated creative project "${id}".`);
+        showBanner('ok', 'Item Saved', `Updated ${kind === 'service' ? 'service' : 'project'} "${id}".`);
         await loadCmsProjects();
       } catch (err) {
         if (fb) fb.textContent = err.message;
@@ -4157,7 +4217,7 @@ service firebase.storage {
             instagramUrl: CREATOR.instagramUrl,
             telegramHandle: CREATOR.telegramHandle,
             telegramUrl: CREATOR.telegramUrl,
-            photographyUrl: CREATOR.photographyUrl,
+            photographyUrl: CREATOR.servicesUrl,
             imdbUrl: CREATOR.imdbUrl,
             festivalUrl: CREATOR.festivalUrl,
             updatedAt: serverTimestamp()

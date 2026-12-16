@@ -116,19 +116,23 @@
       "required": ["slug", "index", "title", "year", "roleEn", "roleLt", "published"]
     },
     "CreativeProject": {
-      "title": "CMS Creative Project Frame",
-      "description": "Asymmetric editorial project frame displayed on the homepage and projects gallery.",
+      "title": "CMS Photography Service or Creative Project",
+      "description": "CMS-managed photography service or editorial project frame rendered on Home and Projects.",
       "type": "object",
       "properties": {
         "id": { "type": "string", "minLength": 1, "maxLength": 120 },
         "index": { "type": "string", "minLength": 1, "maxLength": 10 },
         "ratioLabel": { "type": "string", "enum": ["2.39:1", "4:5", "16:9", "16:5"] },
+        "kind": { "type": "string", "enum": ["service", "project"] },
         "titleEn": { "type": "string", "minLength": 1, "maxLength": 180 },
         "titleLt": { "type": "string", "minLength": 1, "maxLength": 180 },
         "metaEn": { "type": "string", "maxLength": 180 },
         "metaLt": { "type": "string", "maxLength": 180 },
+        "descriptionEn": { "type": "string", "maxLength": 1200 },
+        "descriptionLt": { "type": "string", "maxLength": 1200 },
         "imageUrl": { "type": "string", "minLength": 1, "maxLength": 2000 },
         "filmSlug": { "type": "string", "maxLength": 120 },
+        "externalUrl": { "type": "string", "maxLength": 500 },
         "published": { "type": "boolean" },
         "updatedAt": { "type": "string" }
       },

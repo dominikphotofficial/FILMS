@@ -49,6 +49,8 @@ function svgIcon(name, className = '') {
       return `<svg class="icon-svg${extra}" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M12 5V19M5 12H19"/></svg>`;
     case 'minus':
       return `<svg class="icon-svg${extra}" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M5 12H19"/></svg>`;
+    case 'flip':
+      return `<svg class="icon-svg${extra}" viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="square" aria-hidden="true"><path d="M21 12A9 9 0 1 1 18.3 5.7M21 4V9H16"/></svg>`;
     default:
       return '';
   }
@@ -111,7 +113,7 @@ function buildWebsiteAndPersonNodes(lang, profile = null) {
       sameAs: [
         CREATOR.instagramUrl,
         CREATOR.telegramUrl,
-        CREATOR.photographyUrl,
+        CREATOR.servicesUrl,
         CREATOR.imdbUrl
       ]
     },
@@ -131,7 +133,7 @@ function buildWebsiteAndPersonNodes(lang, profile = null) {
       sameAs: [
         CREATOR.instagramUrl,
         CREATOR.telegramUrl,
-        CREATOR.photographyUrl,
+        CREATOR.servicesUrl,
         CREATOR.imdbUrl
       ]
     }
@@ -237,6 +239,104 @@ function renderResilientImg(src, fallback, alt, attrs = '', sizes = '(max-width:
     ${mediaMarkup}
     <div class="frame-fallback" aria-hidden="true">
       <span>${escapeHtml(alt)}</span>
+    </div>
+  `.trim();
+}
+
+function renderAboutBadge(lang, profile = null) {
+  const b = COPY[lang].aboutPage.badge;
+  const aboutPortraitSrc = profile?.portraitUrl || CREATOR.portrait.primary;
+  const logoSrc = profile?.logoUrl || CREATOR.logoUrl || '/assets/dp-films-logo.png';
+  const displayName = profile?.name || CREATOR.name;
+  const roleText = (lang === 'lt' ? profile?.titleLt : profile?.titleEn) || b.role;
+  const contactEmail = profile?.publicContactEmail || CREATOR.email;
+  const altText = lang === 'lt'
+    ? `${displayName} — kino kūrėjas ir fotografas`
+    : `${displayName} — Filmmaker & Cinematographer`;
+
+  return `
+    <div class="about-badge-col">
+      <div class="lanyard-stage" data-lanyard-stage>
+        <div class="lanyard-mount" aria-hidden="true"></div>
+        <div class="lanyard-rig" data-lanyard-rig>
+          <div class="lanyard-strap" aria-hidden="true"></div>
+          <div class="lanyard-clasp" aria-hidden="true">
+            <svg viewBox="0 0 44 26" width="44" height="26" fill="none">
+              <rect x="6" y="1" width="32" height="10" stroke="currentColor" stroke-width="1.5"/>
+              <path d="M18 11V19M26 11V19" stroke="currentColor" stroke-width="1.5"/>
+              <rect x="10" y="19" width="24" height="6" fill="currentColor"/>
+            </svg>
+          </div>
+          <div class="lanyard-card-wrap">
+            <div class="lanyard-card"
+                 role="button"
+                 tabindex="0"
+                 aria-pressed="false"
+                 aria-label="${escapeHtml(b.frontAria)}"
+                 data-label-front="${escapeHtml(b.frontAria)}"
+                 data-label-back="${escapeHtml(b.backAria)}">
+              <div class="lanyard-face lanyard-face--front">
+                <div class="lanyard-slot" aria-hidden="true"></div>
+                <div class="lanyard-card-head">
+                  <span class="lanyard-brand-lockup">
+                    <img src="${escapeHtml(logoSrc)}" data-brand-logo alt="" class="lanyard-brand-logo" width="18" height="18" draggable="false">
+                    <span>DP FILMS</span>
+                  </span>
+                  <span class="lanyard-pass-code">${escapeHtml(b.kicker)}</span>
+                </div>
+                <div class="lanyard-portrait frame-box ratio-portrait">
+                  ${renderResilientImg(
+                    aboutPortraitSrc,
+                    CREATOR.portrait.fallback,
+                    altText,
+                    'loading="lazy" width="1200" height="1500" draggable="false" data-lanyard-portrait',
+                    '(max-width: 920px) 92vw, 340px'
+                  )}
+                </div>
+                <div class="lanyard-card-foot">
+                  <div class="lanyard-card-name">${escapeHtml(displayName)}</div>
+                  <div class="lanyard-card-role">${escapeHtml(roleText)}</div>
+                  <div class="lanyard-card-meta">
+                    <span>${escapeHtml(b.location)}</span>
+                    <span class="lanyard-flip-cue">${svgIcon('flip')}<span>${escapeHtml(b.hint)}</span></span>
+                  </div>
+                </div>
+              </div>
+              <div class="lanyard-face lanyard-face--back">
+                <div class="lanyard-slot" aria-hidden="true"></div>
+                <div class="lanyard-card-head">
+                  <span class="lanyard-brand-lockup">
+                    <img src="${escapeHtml(logoSrc)}" data-brand-logo alt="" class="lanyard-brand-logo" width="18" height="18" draggable="false">
+                    <span>DP FILMS</span>
+                  </span>
+                  <span class="lanyard-pass-code">2024–2026</span>
+                </div>
+                <dl class="lanyard-back-ledger">
+                  <div class="lanyard-back-row">
+                    <dt>${escapeHtml(b.awardLabel)}</dt>
+                    <dd>${escapeHtml(b.awardValue)}</dd>
+                  </div>
+                  <div class="lanyard-back-row">
+                    <dt>${escapeHtml(b.mediumLabel)}</dt>
+                    <dd>${escapeHtml(b.mediumValue)}</dd>
+                  </div>
+                  <div class="lanyard-back-row">
+                    <dt>${lang === 'lt' ? 'El. paštas' : 'Email'}</dt>
+                    <dd>${escapeHtml(contactEmail)}</dd>
+                  </div>
+                  <div class="lanyard-back-row">
+                    <dt>${lang === 'lt' ? 'Domenas' : 'Domain'}</dt>
+                    <dd>films.dominikphotofficial.lt</dd>
+                  </div>
+                </dl>
+                <div class="lanyard-card-foot lanyard-card-foot--back">
+                  <span class="lanyard-flip-cue">${svgIcon('flip')}<span>${escapeHtml(b.backHint)}</span></span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
     </div>
   `.trim();
 }
@@ -523,7 +623,7 @@ export function renderHomePage(lang, catalog = FILMS, profile = null, projects =
           <source type="image/webp" srcset="/assets/media/frozen-time-01-640.webp 640w, /assets/media/frozen-time-01-1200.webp 1200w" sizes="100vw">
           <img src="/assets/media/frozen-time-01-1200.jpg"
                class="hero-backdrop-motion"
-               alt="Frozen Time: What If — Cirkliškis Manor winter light frame"
+               alt="${lang === 'lt' ? 'Frozen Time: What If — Cirkliškio dvaro žiemos šviesos kadras' : 'Frozen Time: What If — Cirkliškis Manor winter light frame'}"
                width="1200"
                height="675"
                fetchpriority="high"
@@ -687,13 +787,14 @@ export function renderHomePage(lang, catalog = FILMS, profile = null, projects =
     </section>
   `;
 
-  // Section 3: Creative Projects (#111313) — Unique Destinations per Card
+  // Section 3: Photography Services & Creative Projects (#111313)
   const topProjects = projects.slice(0, 2);
   const tailProjects = projects.slice(2);
   const renderProjectFigure = (proj, extraClass) => {
     const link = projectHref(lang, proj);
     const imgW = 1200;
     const imgH = proj.ratioClass === 'ratio-portrait' ? 1500 : 675;
+    const descText = proj.description?.[lang] || '';
     return `
       <a href="${escapeHtml(link.href)}" ${link.attrs} class="project-piece ${extraClass}" data-reveal>
         <figure style="margin: 0;">
@@ -703,6 +804,7 @@ export function renderHomePage(lang, catalog = FILMS, profile = null, projects =
           <figcaption class="project-figcaption">
             <span class="project-figcaption-title" style="display:inline-flex;align-items:center;gap:6px;"><span>${escapeHtml(proj.title[lang])}</span>${proj.externalUrl ? svgIcon('arrow-up-right') : ''}</span>
             <span class="project-figcaption-meta">${escapeHtml(proj.meta[lang])}</span>
+            ${descText ? `<span class="project-figcaption-desc">${escapeHtml(descText)}</span>` : ''}
           </figcaption>
         </figure>
       </a>
@@ -720,50 +822,39 @@ export function renderHomePage(lang, catalog = FILMS, profile = null, projects =
           <a href="${escapeHtml(routePath(lang, 'projects'))}" class="sec-link" data-reveal><span>${escapeHtml(t.homeProjects.allProjectsLink)}</span>${svgIcon('arrow-right')}</a>
         </div>
 
-        <div class="projects-top-row">
-          ${topProjects.map((proj, idx) => renderProjectFigure(
-            proj,
-            proj.ratioClass === 'ratio-portrait' || idx === 1 ? 'project-piece--portrait' : 'project-piece--wide'
-          )).join('')}
+        <div id="home-projects-grid">
+          <div class="projects-top-row">
+            ${topProjects.map((proj, idx) => renderProjectFigure(
+              proj,
+              proj.ratioClass === 'ratio-portrait' || (idx === 1 && proj.ratioClass !== 'ratio-wide')
+                ? 'project-piece--portrait'
+                : (idx === 0 ? 'project-piece--wide' : 'project-piece--portrait')
+            )).join('')}
+          </div>
+
+          ${tailProjects.length > 1
+            ? `<div class="projects-tail-row">${tailProjects.map((proj) => renderProjectFigure(proj, 'project-piece--tail')).join('')}</div>`
+            : tailProjects.map((proj) => renderProjectFigure(proj, 'project-piece--offset')).join('')}
         </div>
 
-        ${tailProjects.length > 1
-          ? `<div class="projects-tail-row">${tailProjects.map((proj) => renderProjectFigure(proj, 'project-piece--tail')).join('')}</div>`
-          : tailProjects.map((proj) => renderProjectFigure(proj, 'project-piece--offset')).join('')}
-
         <div class="portfolio-banners-stack" data-reveal>
-          <a href="${escapeHtml(profile?.photographyUrl || CREATOR.photographyUrl)}" data-social-photography target="_blank" rel="noopener noreferrer" class="portfolio-banner-link">
-            <span class="t-mono" style="color: var(--muted);">${escapeHtml(t.homeProjects.portfolioKicker)}</span>
-            <span class="portfolio-banner-domain" style="display:inline-flex;align-items:center;gap:12px;"><span>portfolio.dominikphotofficial.lt</span>${svgIcon('arrow-right')}</span>
-          </a>
-          <a href="${escapeHtml(CREATOR.servicesUrl)}" target="_blank" rel="noopener noreferrer" class="portfolio-banner-link portfolio-banner-link--next">
+          <a href="${escapeHtml(CREATOR.servicesUrl)}" target="_blank" rel="noopener noreferrer" class="portfolio-banner-link">
             <span class="t-mono" style="color: var(--muted);">${escapeHtml(t.homeProjects.servicesKicker)}</span>
-            <span class="portfolio-banner-domain" style="display:inline-flex;align-items:center;gap:12px;"><span>portfolio.dominikphotofficial.lt/services.html</span>${svgIcon('arrow-right')}</span>
+            <span class="portfolio-banner-domain" style="display:inline-flex;align-items:center;gap:12px;"><span>portfolio.dominikphotofficial.lt/services.html</span>${svgIcon('arrow-up-right')}</span>
           </a>
         </div>
       </div>
     </section>
   `;
 
-  // Section 4: About the Creator (#113939 Deep Green)
-  const aboutPortraitSrc = profile?.portraitUrl || CREATOR.portrait.primary;
+  // Section 4: About the Creator (#113939 Deep Green + Interactive Swinging Lanyard Badge)
   const aboutQuote = (lang === 'lt' ? profile?.quoteLt : profile?.quoteEn) || t.homeAbout.quote || '';
   const aboutBio = (lang === 'lt' ? profile?.bioLt : profile?.bioEn) || t.homeAbout.bio;
 
   const aboutHtml = `
     <section class="band theme-accent" id="about-creator">
       <div class="wrap about-editorial-grid" data-reveal>
-        <div class="about-portrait-wrap">
-          <div class="frame-box ratio-portrait">
-            ${renderResilientImg(
-              aboutPortraitSrc,
-              CREATOR.portrait.fallback,
-              'Dominik Šuškevič — Filmmaker & Cinematographer',
-              'loading="lazy" width="1200" height="1500"',
-              '(max-width: 920px) 100vw, 440px'
-            )}
-          </div>
-        </div>
+        ${renderAboutBadge(lang, profile)}
 
         <div class="about-body-wrap">
           <span class="sec-kicker">${escapeHtml(t.homeAbout.kicker)}</span>
@@ -1207,12 +1298,6 @@ export function renderFilmDetailPage(lang, film, catalog = FILMS, profile = null
                   <td>${escapeHtml(film.music)}</td>
                 </tr>
               ` : ''}
-              ${film.award ? `
-                <tr>
-                  <th scope="row">${escapeHtml(t.labels.festival)}</th>
-                  <td><a href="${escapeHtml(festivalUrl)}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;text-decoration:underline;text-underline-offset:4px;"><span>${escapeHtml(t.festivalLink)}</span>${svgIcon('arrow-up-right')}</a></td>
-                </tr>
-              ` : ''}
               ${film.imdbId ? `
                 <tr>
                   <th scope="row">${escapeHtml(t.labels.imdb)}</th>
@@ -1327,7 +1412,7 @@ export function renderFilmDetailPage(lang, film, catalog = FILMS, profile = null
 }
 
 // --------------------------------------------------------------------------
-// 4. PROJECTS PAGE (/en/projects | /lt/projektai)
+// 4. PROJECTS & SERVICES PAGE (/en/projects | /lt/projektai)
 // --------------------------------------------------------------------------
 export function renderProjectsPage(lang, profile = null, projects = CREATIVE_PROJECTS) {
   const t = COPY[lang].projectsPage;
@@ -1346,13 +1431,15 @@ export function renderProjectsPage(lang, profile = null, projects = CREATIVE_PRO
       <div class="wrap">
         <p class="band-intro-copy">${escapeHtml(t.lead)}</p>
 
-        <div class="projects-editorial-grid">
-          ${projects.map((proj) => {
+        <div class="projects-editorial-grid" id="projects-page-grid">
+          ${projects.map((proj, idx) => {
             const link = projectHref(lang, proj);
             const imgW = 1200;
             const imgH = proj.ratioClass === 'ratio-portrait' ? 1500 : 675;
+            const descText = proj.description?.[lang] || '';
+            const layoutCls = proj.layoutClass || (idx === 0 ? 'project-piece-wide' : 'project-piece-portrait');
             return `
-            <a href="${escapeHtml(link.href)}" ${link.attrs} class="project-piece ${proj.layoutClass}" data-reveal>
+            <a href="${escapeHtml(link.href)}" ${link.attrs} class="project-piece ${layoutCls}" data-reveal>
               <figure style="margin: 0;">
                 <div class="frame-box ${proj.ratioClass}">
                   ${renderResilientImg(proj.image.primary, proj.image.fallback, proj.title[lang], `loading="lazy" width="${imgW}" height="${imgH}"`)}
@@ -1360,6 +1447,7 @@ export function renderProjectsPage(lang, profile = null, projects = CREATIVE_PRO
                 <figcaption class="project-figcaption">
                   <span class="project-figcaption-title" style="display:inline-flex;align-items:center;gap:6px;"><span>${escapeHtml(proj.title[lang])}</span>${proj.externalUrl ? svgIcon('arrow-up-right') : ''}</span>
                   <span class="project-figcaption-meta">${escapeHtml(proj.meta[lang])}</span>
+                  ${descText ? `<span class="project-figcaption-desc">${escapeHtml(descText)}</span>` : ''}
                 </figcaption>
               </figure>
             </a>
@@ -1373,12 +1461,11 @@ export function renderProjectsPage(lang, profile = null, projects = CREATIVE_PRO
       <div class="wrap grid-12" style="align-items:center;" data-reveal>
         <div class="col-1-7">
           <span class="sec-kicker">${escapeHtml(t.photoBannerTitle)}</span>
-          <h2 class="t-h2" style="margin-top: 10px;">portfolio.dominikphotofficial.lt</h2>
+          <h2 class="t-h2" style="margin-top: 10px;">${escapeHtml(t.photoBannerHeading)}</h2>
           <p style="margin-top: 14px; max-width: 70ch; color: var(--muted);">${escapeHtml(t.photoBannerDesc)}</p>
         </div>
         <div class="col-8-12" style="display:flex; flex-wrap:wrap; gap:14px; justify-content:flex-start; align-items:center;">
-          <a href="${escapeHtml(profile?.photographyUrl || CREATOR.photographyUrl)}" data-social-photography target="_blank" rel="noopener noreferrer" class="btn-swiss"><span>${escapeHtml(t.photoBannerCta)}</span>${svgIcon('arrow-up-right')}</a>
-          <a href="${escapeHtml(CREATOR.servicesUrl)}" target="_blank" rel="noopener noreferrer" class="btn-swiss btn-swiss-ghost"><span>${escapeHtml(t.photoBannerServicesCta)}</span>${svgIcon('arrow-up-right')}</a>
+          <a href="${escapeHtml(CREATOR.servicesUrl)}" target="_blank" rel="noopener noreferrer" class="btn-swiss"><span>${escapeHtml(t.photoBannerServicesCta)}</span>${svgIcon('arrow-up-right')}</a>
         </div>
       </div>
     </section>
@@ -1413,7 +1500,6 @@ export function renderAboutPage(lang, profile = null, subPageKey = 'about') {
   const t = COPY[lang].aboutPage;
   const h = COPY[lang].homeAbout;
   const displayName = profile?.name || t.heading;
-  const aboutPortraitSrc = profile?.portraitUrl || CREATOR.portrait.primary;
   const aboutQuote = (lang === 'lt' ? profile?.quoteLt : profile?.quoteEn) || h.quote || '';
   const aboutBio = (lang === 'lt' ? profile?.bioLt : profile?.bioEn) || h.bio;
   const awardsList = Array.isArray(profile?.awardsLedger) && profile.awardsLedger.length ? profile.awardsLedger : AWARDS_LEDGER;
@@ -1442,22 +1528,10 @@ export function renderAboutPage(lang, profile = null, subPageKey = 'about') {
       : '100% author copyright, guaranteed screen credits, written deal memos, and deliverables for crew and collaborators.'
   };
 
-  const mainHtml = `
-    <section class="page-hero theme-dark">
-      <div class="glow g1" aria-hidden="true"></div>
-      <div class="glow g2" aria-hidden="true"></div>
-      <div class="wrap page-hero-inner">
-        <h1 class="page-hero-h1"><span class="line l1"><span class="hero-title-rise">${escapeHtml(headingBySub[safeKey])}</span></span></h1>
-      </div>
-    </section>
-
+  const profileSection = `
     <section class="band theme-accent">
       <div class="wrap about-editorial-grid" data-reveal>
-        <div class="about-portrait-wrap">
-          <div class="frame-box ratio-portrait">
-            ${renderResilientImg(aboutPortraitSrc, CREATOR.portrait.fallback, 'Dominik Šuškevič', 'width="1200" height="1500"', '(max-width: 920px) 100vw, 440px')}
-          </div>
-        </div>
+        ${renderAboutBadge(lang, profile)}
         <div class="about-body-wrap">
           <span class="sec-kicker">${escapeHtml(t.profileTitle)}</span>
           ${aboutQuote ? `<blockquote class="about-quote" id="about-page-quote">${escapeHtml(aboutQuote)}</blockquote>` : '<blockquote class="about-quote" id="about-page-quote" hidden></blockquote>'}
@@ -1479,7 +1553,9 @@ export function renderAboutPage(lang, profile = null, subPageKey = 'about') {
         </div>
       </div>
     </section>
+  `;
 
+  const timelineSection = `
     <section class="band theme-dark" id="creative-timeline">
       <div class="wrap">
         <div class="sec-head sec-head--ruled">
@@ -1500,7 +1576,9 @@ export function renderAboutPage(lang, profile = null, subPageKey = 'about') {
         </ol>
       </div>
     </section>
+  `;
 
+  const awardsSection = `
     <section class="band theme-dark" id="awards-ledger">
       <div class="wrap">
         <div class="sec-head sec-head--ruled">
@@ -1530,7 +1608,9 @@ export function renderAboutPage(lang, profile = null, subPageKey = 'about') {
         </div>
       </div>
     </section>
+  `;
 
+  const collaborationSection = `
     <section class="band theme-dark" id="collaboration-guarantees">
       <div class="wrap">
         <div class="sec-head">
@@ -1549,6 +1629,24 @@ export function renderAboutPage(lang, profile = null, subPageKey = 'about') {
         </div>
       </div>
     </section>
+  `;
+
+  let bodySections = `${profileSection}${timelineSection}${awardsSection}${collaborationSection}`;
+  if (safeKey === 'awards') {
+    bodySections = `${awardsSection}${timelineSection}${collaborationSection}`;
+  } else if (safeKey === 'collaboration') {
+    bodySections = `${collaborationSection}${awardsSection}`;
+  }
+
+  const mainHtml = `
+    <section class="page-hero theme-dark">
+      <div class="glow g1" aria-hidden="true"></div>
+      <div class="glow g2" aria-hidden="true"></div>
+      <div class="wrap page-hero-inner">
+        <h1 class="page-hero-h1"><span class="line l1"><span class="hero-title-rise">${escapeHtml(headingBySub[safeKey])}</span></span></h1>
+      </div>
+    </section>
+    ${bodySections}
   `;
 
   return renderShell({
@@ -1591,7 +1689,6 @@ export function renderContactPage(lang, profile = null) {
   const igHandle = profile?.instagramHandle || CREATOR.instagramHandle;
   const tgUrl = profile?.telegramUrl || CREATOR.telegramUrl;
   const tgHandle = profile?.telegramHandle || CREATOR.telegramHandle;
-  const photoUrl = profile?.photographyUrl || CREATOR.photographyUrl;
   const pageUrl = `${SITE_URL}${routePath(lang, 'contact')}`;
 
   const mainHtml = `
@@ -1610,7 +1707,7 @@ export function renderContactPage(lang, profile = null) {
           <span class="sec-kicker">${escapeHtml(t.channelsTitle)}</span>
           <dl class="about-facts">
             <div class="about-fact-row">
-              <dt>Email</dt>
+              <dt>${lang === 'lt' ? 'El. paštas' : 'Email'}</dt>
               <dd><a href="mailto:${escapeHtml(contactEmail)}" data-contact-email style="text-decoration:underline; text-underline-offset:4px;">${escapeHtml(contactEmail)}</a></dd>
             </div>
             <div class="about-fact-row">
@@ -1620,10 +1717,6 @@ export function renderContactPage(lang, profile = null) {
             <div class="about-fact-row">
               <dt>Instagram</dt>
               <dd><a href="${escapeHtml(igUrl)}" data-social-instagram target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;"><span>${escapeHtml(igHandle)}</span>${svgIcon('arrow-up-right')}</a></dd>
-            </div>
-            <div class="about-fact-row">
-              <dt>${lang === 'lt' ? 'Portfolio' : 'Photography'}</dt>
-              <dd><a href="${escapeHtml(photoUrl)}" data-social-photography target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;"><span>portfolio.dominikphotofficial.lt</span>${svgIcon('arrow-up-right')}</a></dd>
             </div>
             <div class="about-fact-row">
               <dt>${lang === 'lt' ? 'Paslaugos' : 'Services'}</dt>

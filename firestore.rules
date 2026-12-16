@@ -231,8 +231,9 @@ service cloud.firestore {
     function isValidProject(data) {
       return data.keys().hasAll(['id', 'index', 'ratioLabel', 'titleEn', 'titleLt', 'imageUrl', 'published'])
           && data.keys().hasOnly([
-            'id', 'index', 'ratioLabel', 'titleEn', 'titleLt',
-            'metaEn', 'metaLt', 'imageUrl', 'filmSlug',
+            'id', 'index', 'ratioLabel', 'kind', 'titleEn', 'titleLt',
+            'metaEn', 'metaLt', 'descriptionEn', 'descriptionLt',
+            'imageUrl', 'filmSlug', 'externalUrl',
             'published', 'updatedAt'
           ])
           && data.id is string && data.id.size() > 0 && data.id.size() <= 120
@@ -242,9 +243,13 @@ service cloud.firestore {
           && data.titleLt is string && data.titleLt.size() > 0 && data.titleLt.size() <= 180
           && data.imageUrl is string && data.imageUrl.size() > 0 && data.imageUrl.size() <= 2000
           && data.published is bool
+          && (!('kind' in data) || (data.kind in ['service', 'project']))
           && (!('metaEn' in data) || (data.metaEn is string && data.metaEn.size() <= 180))
           && (!('metaLt' in data) || (data.metaLt is string && data.metaLt.size() <= 180))
+          && (!('descriptionEn' in data) || (data.descriptionEn is string && data.descriptionEn.size() <= 1200))
+          && (!('descriptionLt' in data) || (data.descriptionLt is string && data.descriptionLt.size() <= 1200))
           && (!('filmSlug' in data) || (data.filmSlug is string && data.filmSlug.size() <= 120))
+          && (!('externalUrl' in data) || (data.externalUrl is string && data.externalUrl.size() <= 500))
           && (!('updatedAt' in data) || data.updatedAt == request.time);
     }
 
