@@ -1,0 +1,56 @@
+[
+  {
+    "id": "winter",
+    "date": "2026-05-10",
+    "title": {
+      "en": "Feel the winter",
+      "lt": "Pajusk žiemą"
+    },
+    "subtitle": {
+      "en": "4 short films from Lithuania. Pick your winter.",
+      "lt": "4 trumpi filmai iš Lietuvos. Išsirink savo žiemą."
+    },
+    "cover": "/assets/instagram/winter.jpg",
+    "target": {
+      "en": "/en/winter/",
+      "lt": "/lt/ziema/"
+    },
+    "visible": true
+  },
+  {
+    "id": "frozen-time",
+    "date": "2026-05-05",
+    "title": {
+      "en": "Frozen Time: What If",
+      "lt": "Frozen Time: What If"
+    },
+    "subtitle": {
+      "en": "1st place at FEST 2026. Watch the film.",
+      "lt": "1 vieta FEST 2026 festivalyje. Žiūrėti filmą."
+    },
+    "cover": "/assets/instagram/frozen-time.jpg",
+    "target": {
+      "en": "/en/filmography/frozen-time-what-if",
+      "lt": "/lt/filmografija/frozen-time-what-if"
+    },
+    "visible": true
+  },
+  {
+    "id": "open-call",
+    "date": "2026-05-01",
+    "title": {
+      "en": "Wanna make a film together?",
+      "lt": "Norėtum kartu sukurti filmą?"
+    },
+    "subtitle": {
+      "en": "Looking for people to team up with. Fill out the form.",
+      "lt": "Ieškau žmonių bendriems projektams. Užpildyk formą."
+    },
+    "cover": "/assets/instagram/open-call.jpg",
+    "target": {
+      "en": "/en/contact",
+      "lt": "/lt/kontaktai"
+    },
+    "visible": true
+  }
+]

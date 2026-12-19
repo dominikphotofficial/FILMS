@@ -638,8 +638,8 @@ export function renderShell({
   ${preloadImage ? `<link rel="preload" as="image" href="${escapeHtml(preloadImage)}" fetchpriority="high">` : ''}
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/archivo-latin-800-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/archivo-latin-400-normal.woff2" crossorigin>
-  <link rel="preload" as="style" href="/style.css?v=20261216d">
-  <link rel="stylesheet" href="/style.css?v=20261216d">
+  <link rel="preload" as="style" href="/style.css?v=20261219a">
+  <link rel="stylesheet" href="/style.css?v=20261219a">
   ${jsonLd ? `<script type="application/ld+json">${safeJsonLd(jsonLd)}</script>` : ''}
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -680,7 +680,7 @@ export function renderShell({
   </main>
   ${renderFooter(safeLang, pageKey, slug, queryStr, profile)}
   ${renderCookieConsent(safeLang)}
-  <script type="module" src="/script.js?v=20261216d"></script>
+  <script type="module" src="/script.js?v=20261219a"></script>
 </body>
 </html>`;
 }
@@ -2111,5 +2111,233 @@ export function render404Page(lang = 'en', profile = null) {
         </div>
       </section>
     `
+  });
+}
+
+// --------------------------------------------------------------------------
+// 8. INSTAGRAM LINK IN BIO HUB (/en/links/ | /lt/nuorodos/)
+// Pre-rendered from /data/instagram-posts.json — zero JS required, noindex
+// --------------------------------------------------------------------------
+function resolveLocalizedField(val, lang = 'en') {
+  if (!val) return '';
+  if (typeof val === 'string') return val;
+  return val[lang] || val.en || val.lt || '';
+}
+
+function resolvePostTarget(target, lang = 'en') {
+  if (!target) return routePath(lang, 'filmography');
+  if (typeof target === 'string') return target;
+  return target[lang] || target.en || target.lt || routePath(lang, 'filmography');
+}
+
+export function renderLinksPage(lang = 'en', posts = [], profile = null) {
+  const safeLang = lang === 'lt' ? 'lt' : 'en';
+  const t = COPY[safeLang].linksPage;
+  const logoSrc = profile?.logoUrl || CREATOR.logoUrl || '/assets/dp-films-logo.png';
+  const visiblePosts = (Array.isArray(posts) ? posts : [])
+    .filter((p) => p && p.visible !== false && p.id)
+    .slice()
+    .sort((a, b) => String(b.date || '').localeCompare(String(a.date || '')));
+
+  const mainHtml = `
+    <section class="ig-links-hero theme-dark">
+      <div class="wrap ig-links-hero-inner">
+        <div class="ig-links-profile">
+          <div class="ig-links-logo-box">
+            <img src="${escapeHtml(logoSrc)}" alt="DP FILMS" class="ig-links-logo" width="44" height="44">
+          </div>
+          <div class="ig-links-identity">
+            <h1 class="ig-links-handle">${escapeHtml(t.handle)}</h1>
+            <p class="ig-links-bio">${escapeHtml(t.bio)}</p>
+          </div>
+        </div>
+        <a href="${escapeHtml(routePath(safeLang, 'filmography'))}" class="ig-links-all-films">
+          <span>${escapeHtml(t.seeAllFilms)}</span>
+          ${svgIcon('arrow-right')}
+        </a>
+      </div>
+    </section>
+
+    <section class="ig-links-feed theme-dark" aria-label="${escapeHtml(t.postsLabel)}">
+      <div class="wrap">
+        <div class="ig-links-grid">
+          ${visiblePosts.map((post, idx) => {
+            const title = resolveLocalizedField(post.title, safeLang);
+            const subtitle = resolveLocalizedField(post.subtitle, safeLang);
+            const href = resolvePostTarget(post.target, safeLang);
+            const coverSrc = String(post.cover || `/assets/instagram/${post.id}.jpg`);
+            const fetchAttrs = idx === 0 ? 'fetchpriority="high" decoding="async"' : 'loading="lazy" decoding="async"';
+            return `
+              <a href="${escapeHtml(href)}"
+                 class="ig-post-card"
+                 data-ig-post-id="${escapeHtml(post.id)}"
+                 aria-label="${escapeHtml(title)}">
+                <div class="ig-post-media">
+                  <img src="${escapeHtml(coverSrc)}"
+                       alt="${escapeHtml(title)}"
+                       width="1080"
+                       height="1350"
+                       ${fetchAttrs}>
+                </div>
+                <div class="ig-post-body">
+                  <div class="ig-post-copy">
+                    <h2 class="ig-post-title">${escapeHtml(title)}</h2>
+                    ${subtitle ? `<p class="ig-post-subtitle">${escapeHtml(subtitle)}</p>` : ''}
+                  </div>
+                  <span class="ig-post-arrow" aria-hidden="true">${svgIcon('arrow-right')}</span>
+                </div>
+              </a>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    </section>
+  `;
+
+  return renderShell({
+    lang: safeLang,
+    pageKey: 'links',
+    title: t.title,
+    description: t.description,
+    ogImage: '/assets/og/dp-films-og-default.jpg',
+    ogImageAlt: 'DP FILMS — @films.dominikphotofficial.lt',
+    robots: 'noindex, follow',
+    preloadImage: visiblePosts[0]?.cover || '/assets/instagram/winter.jpg',
+    profile,
+    mainHtml
+  });
+}
+
+// --------------------------------------------------------------------------
+// 9. REUSABLE FILM COLLECTION PAGE (/en/winter/ | /lt/ziema/)
+// Driven by /data/collections.json + verified catalog.js records
+// --------------------------------------------------------------------------
+export function renderCollectionPage(lang = 'en', collection, catalog = FILMS, profile = null) {
+  const safeLang = lang === 'lt' ? 'lt' : 'en';
+  const t = COPY[safeLang].collectionPage;
+  const pageKey = collection?.pageKey || 'winter';
+  const pageUrl = `${SITE_URL}${routePath(safeLang, pageKey)}`;
+  const colSlug = String(collection?.id || 'winter');
+  const kicker = resolveLocalizedField(collection?.kicker, safeLang);
+  const titleLead = resolveLocalizedField(collection?.titleLead, safeLang);
+  const titleAccent = resolveLocalizedField(collection?.titleAccent, safeLang);
+  const titlePunct = typeof collection?.titlePunct === 'string' ? collection.titlePunct : '.';
+  const plainHeading = `${titleLead} ${titleAccent}${titlePunct}`.replace(/\s+/g, ' ').trim();
+  const seoTitle = resolveLocalizedField(collection?.seoTitle, safeLang) || `${plainHeading} — DP FILMS`;
+  const lead = resolveLocalizedField(collection?.lead, safeLang);
+  const ogImage = collection?.ogImage || '/assets/og/winter-og.jpg';
+
+  const items = (Array.isArray(collection?.films) ? collection.films : [])
+    .map((entry) => {
+      const film = catalog.find((f) => f.slug === entry.slug);
+      if (!film) return null;
+      return {
+        film,
+        mood: resolveLocalizedField(entry.mood, safeLang)
+      };
+    })
+    .filter(Boolean);
+
+  const collectionJsonLd = {
+    '@context': 'https://schema.org',
+    '@graph': [
+      {
+        '@type': 'CollectionPage',
+        '@id': `${pageUrl}#collection`,
+        url: pageUrl,
+        name: seoTitle,
+        description: lead,
+        inLanguage: safeLang,
+        isPartOf: { '@id': `${SITE_URL}/#website` },
+        mainEntity: {
+          '@type': 'ItemList',
+          numberOfItems: items.length,
+          itemListElement: items.map(({ film }, index) => ({
+            '@type': 'ListItem',
+            position: index + 1,
+            url: `${SITE_URL}${routePath(safeLang, 'film', film.slug)}`,
+            name: filmDisplayTitle(film, safeLang)
+          }))
+        }
+      },
+      buildBreadcrumbNode([
+        { name: 'DP FILMS', url: `${SITE_URL}${routePath(safeLang, 'home')}` },
+        { name: titleAccent ? titleAccent.charAt(0).toUpperCase() + titleAccent.slice(1) : plainHeading, url: pageUrl }
+      ])
+    ]
+  };
+
+  const mainHtml = `
+    <section class="collection-hero theme-dark">
+      <div class="wrap">
+        <a href="${escapeHtml(routePath(safeLang, 'links'))}" class="collection-back-link">
+          ${svgIcon('arrow-left')}
+          <span>${escapeHtml(t.backToLinks)}</span>
+        </a>
+        ${kicker ? `<p class="collection-kicker t-mono">${escapeHtml(kicker)}</p>` : ''}
+        <h1 class="collection-heading">${escapeHtml(titleLead)} <em class="t-editorial">${escapeHtml(titleAccent)}</em>${escapeHtml(titlePunct)}</h1>
+        ${lead ? `<p class="collection-lead">${escapeHtml(lead)}</p>` : ''}
+      </div>
+    </section>
+
+    <section class="collection-grid-section theme-dark">
+      <div class="wrap">
+        <div class="collection-grid">
+          ${items.map(({ film, mood }, idx) => {
+            const displayTitle = filmDisplayTitle(film, safeLang);
+            const href = routePath(safeLang, 'film', film.slug);
+            const locationText = film.location?.[safeLang] || film.location?.en || '';
+            const fetchAttrs = idx === 0 ? 'fetchpriority="high" decoding="async"' : 'loading="lazy" decoding="async"';
+            return `
+              <article class="collection-card">
+                <a href="${escapeHtml(href)}"
+                   class="collection-card-media ratio-wide"
+                   data-collection-slug="${escapeHtml(colSlug)}"
+                   data-winter-pick="${escapeHtml(displayTitle)}"
+                   data-film-slug="${escapeHtml(film.slug)}"
+                   aria-label="${escapeHtml(t.watchCta)} — ${escapeHtml(displayTitle)}">
+                  ${renderResilientImg(film.poster?.primary || '', film.poster?.fallback || '', displayTitle, `width="1280" height="720" ${fetchAttrs}`)}
+                </a>
+                <div class="collection-card-body">
+                  <div class="collection-card-meta t-mono tabular">
+                    <span>${escapeHtml(locationText)}</span>
+                    <span aria-hidden="true">·</span>
+                    <span>${escapeHtml(film.year)}</span>
+                  </div>
+                  <h2 class="collection-card-title">
+                    <a href="${escapeHtml(href)}"
+                       data-collection-slug="${escapeHtml(colSlug)}"
+                       data-winter-pick="${escapeHtml(displayTitle)}"
+                       data-film-slug="${escapeHtml(film.slug)}">${escapeHtml(displayTitle)}</a>
+                  </h2>
+                  ${mood ? `<p class="collection-card-mood">${escapeHtml(mood)}</p>` : ''}
+                  <a href="${escapeHtml(href)}"
+                     class="collection-card-btn"
+                     data-collection-slug="${escapeHtml(colSlug)}"
+                     data-winter-pick="${escapeHtml(displayTitle)}"
+                     data-film-slug="${escapeHtml(film.slug)}">
+                    ${svgIcon('play')}
+                    <span>${escapeHtml(t.watchCta)}</span>
+                  </a>
+                </div>
+              </article>
+            `;
+          }).join('')}
+        </div>
+      </div>
+    </section>
+  `;
+
+  return renderShell({
+    lang: safeLang,
+    pageKey,
+    title: seoTitle,
+    description: lead,
+    ogImage,
+    ogImageAlt: `${plainHeading} — DP FILMS`,
+    preloadImage: items[0]?.film?.poster?.primary || '',
+    jsonLd: collectionJsonLd,
+    profile,
+    mainHtml
   });
 }

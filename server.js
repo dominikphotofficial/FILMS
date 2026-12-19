@@ -21,7 +21,9 @@ import {
   renderAboutPage,
   renderContactPage,
   renderLegalPage,
-  render404Page
+  render404Page,
+  renderLinksPage,
+  renderCollectionPage
 } from './render.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -540,6 +542,7 @@ app.get('/sitemap.xml', async (req, res) => {
   const staticPairs = [
     { key: 'home', priority: '1.0', freq: 'weekly' },
     { key: 'filmography', priority: '0.9', freq: 'weekly' },
+    { key: 'winter', priority: '0.85', freq: 'monthly' },
     { key: 'projects', priority: '0.85', freq: 'monthly' },
     { key: 'about', priority: '0.85', freq: 'monthly' },
     { key: 'awards', priority: '0.75', freq: 'monthly' },
@@ -711,6 +714,48 @@ app.get(['/en/terms', '/en/terms/'], async (req, res) => {
 app.get(['/lt/salygos', '/lt/salygos/'], async (req, res) => {
   const { profile } = await getLiveCmsState();
   res.type('html').send(renderLegalPage('lt', 'terms', profile));
+});
+
+// Instagram Link in Bio (/links -> 301 /en/links/) & Reusable Collections (/en/winter/ | /lt/ziema/)
+function readJsonDataFile(filename, fallback) {
+  try {
+    const raw = fs.readFileSync(path.join(DATA_DIR, filename), 'utf-8');
+    const parsed = JSON.parse(raw);
+    return Array.isArray(parsed) ? parsed : fallback;
+  } catch {
+    return fallback;
+  }
+}
+
+app.get(['/links', '/links/'], (req, res) => {
+  const qIndex = req.originalUrl.indexOf('?');
+  const qs = qIndex >= 0 ? req.originalUrl.slice(qIndex) : '';
+  res.redirect(301, `/en/links/${qs}`);
+});
+app.get(['/en/links', '/en/links/'], async (req, res) => {
+  const { profile } = await getLiveCmsState();
+  const posts = readJsonDataFile('instagram-posts.json', []);
+  res.type('html').send(renderLinksPage('en', posts, profile));
+});
+app.get(['/lt/nuorodos', '/lt/nuorodos/'], async (req, res) => {
+  const { profile } = await getLiveCmsState();
+  const posts = readJsonDataFile('instagram-posts.json', []);
+  res.type('html').send(renderLinksPage('lt', posts, profile));
+});
+
+app.get(['/en/winter', '/en/winter/'], async (req, res) => {
+  const { films, profile } = await getLiveCmsState();
+  const collections = readJsonDataFile('collections.json', []);
+  const winterCol = collections.find((c) => c.id === 'winter');
+  if (!winterCol) return res.status(404).type('html').send(render404Page('en', profile));
+  return res.type('html').send(renderCollectionPage('en', winterCol, films, profile));
+});
+app.get(['/lt/ziema', '/lt/ziema/'], async (req, res) => {
+  const { films, profile } = await getLiveCmsState();
+  const collections = readJsonDataFile('collections.json', []);
+  const winterCol = collections.find((c) => c.id === 'winter');
+  if (!winterCol) return res.status(404).type('html').send(render404Page('lt', profile));
+  return res.type('html').send(renderCollectionPage('lt', winterCol, films, profile));
 });
 
 // Legacy .html & shorthand redirects

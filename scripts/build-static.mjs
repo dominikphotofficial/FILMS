@@ -10,7 +10,9 @@ import {
   renderAboutPage,
   renderContactPage,
   renderLegalPage,
-  render404Page
+  render404Page,
+  renderLinksPage,
+  renderCollectionPage
 } from '../render.js';
 import { routePath } from '../i18n.js';
 
@@ -32,6 +34,8 @@ function renderRedirectPage(targetPath, title) {
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>${title} — DP FILMS</title>
+  <meta name="robots" content="noindex, follow">
+  <meta http-equiv="refresh" content="0;url=${targetPath}">
   <link rel="canonical" href="${abs}">
   <link rel="icon" href="/favicon.ico" sizes="any">
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
@@ -74,6 +78,15 @@ const enPrivacyHtml = renderLegalPage('en', 'privacy', null);
 const ltPrivacyHtml = renderLegalPage('lt', 'privacy', null);
 const enTermsHtml = renderLegalPage('en', 'terms', null);
 const ltTermsHtml = renderLegalPage('lt', 'terms', null);
+
+const instagramPosts = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'data', 'instagram-posts.json'), 'utf-8'));
+const collections = JSON.parse(fs.readFileSync(path.join(ROOT_DIR, 'data', 'collections.json'), 'utf-8'));
+const winterCollection = collections.find((c) => c.id === 'winter');
+
+const enLinksHtml = renderLinksPage('en', instagramPosts, null);
+const ltLinksHtml = renderLinksPage('lt', instagramPosts, null);
+const enWinterHtml = winterCollection ? renderCollectionPage('en', winterCollection, FILMS, null) : '';
+const ltWinterHtml = winterCollection ? renderCollectionPage('lt', winterCollection, FILMS, null) : '';
 
 // Root & canonical language homepages
 writeHtmlFile('index.html', enHomeHtml);
@@ -146,6 +159,15 @@ writeHtmlFile('lt/terms.html', ltTermsHtml);
 writeHtmlFile('en/frozen-time.html', renderFilmDetailPage('en', FILMS[0], FILMS, null));
 writeHtmlFile('lt/frozen-time.html', renderFilmDetailPage('lt', FILMS[0], FILMS, null));
 
+// Instagram Link in Bio (/links -> /en/links/, /lt/nuorodos/) & Collections (/en/winter/, /lt/ziema/)
+writeHtmlFile('links/index.html', renderRedirectPage('/en/links/', 'Links'));
+writeHtmlFile('en/links/index.html', enLinksHtml);
+writeHtmlFile('lt/nuorodos/index.html', ltLinksHtml);
+if (enWinterHtml && ltWinterHtml) {
+  writeHtmlFile('en/winter/index.html', enWinterHtml);
+  writeHtmlFile('lt/ziema/index.html', ltWinterHtml);
+}
+
 // 2. Branded root 404
 writeHtmlFile('404.html', render404Page('en', null));
 
@@ -171,6 +193,7 @@ const escapeXml = (s) => String(s || '')
 const sitemapPairs = [
   { key: 'home', priority: '1.0', freq: 'weekly' },
   { key: 'filmography', priority: '0.9', freq: 'weekly' },
+  { key: 'winter', priority: '0.85', freq: 'monthly' },
   { key: 'projects', priority: '0.85', freq: 'monthly' },
   { key: 'about', priority: '0.85', freq: 'monthly' },
   { key: 'awards', priority: '0.75', freq: 'monthly' },

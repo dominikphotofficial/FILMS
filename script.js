@@ -2129,6 +2129,45 @@ function initCookieConsent() {
 }
 
 // --------------------------------------------------------------------------
+// 11. Consent-gated analytics for /links and /winter collection picks
+// --------------------------------------------------------------------------
+function initLinksAnalytics() {
+  const hasAnalyticsConsent = () => {
+    try {
+      const raw = window.localStorage.getItem('dp_films_cookie_consent_v1');
+      if (!raw) return false;
+      const parsed = JSON.parse(raw);
+      return Boolean(parsed && parsed.analytics === true);
+    } catch {
+      return false;
+    }
+  };
+
+  document.addEventListener('click', (e) => {
+    const postEl = e.target.closest('[data-ig-post-id]');
+    if (postEl) {
+      if (!hasAnalyticsConsent()) return;
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: 'ig_post_click',
+        post_id: postEl.getAttribute('data-ig-post-id') || ''
+      });
+      return;
+    }
+    const pickEl = e.target.closest('[data-winter-pick]');
+    if (pickEl) {
+      if (!hasAnalyticsConsent()) return;
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: 'winter_pick',
+        film_title: pickEl.getAttribute('data-winter-pick') || '',
+        film_slug: pickEl.getAttribute('data-film-slug') || ''
+      });
+    }
+  });
+}
+
+// --------------------------------------------------------------------------
 // Boot
 // --------------------------------------------------------------------------
 function bootSiteControllers() {
@@ -2143,6 +2182,7 @@ function bootSiteControllers() {
   initTheaterMode();
   initLanyardBadge();
   initCookieConsent();
+  initLinksAnalytics();
   window.DPYouTubeLightbox = createYouTubeLightbox({ lang: currentLang });
   initSubmissionForm();
   hydrateFromFirestore();

@@ -13,7 +13,9 @@ export const ROUTE_SEGMENTS = {
   awards: { en: '/en/awards', lt: '/lt/apdovanojimai' },
   collaboration: { en: '/en/collaboration', lt: '/lt/bendradarbiavimas' },
   privacy: { en: '/en/privacy', lt: '/lt/privatumas' },
-  terms: { en: '/en/terms', lt: '/lt/salygos' }
+  terms: { en: '/en/terms', lt: '/lt/salygos' },
+  links: { en: '/en/links/', lt: '/lt/nuorodos/' },
+  winter: { en: '/en/winter/', lt: '/lt/ziema/' }
 };
 
 export function routePath(lang, pageKey, slug = '') {
@@ -471,6 +473,20 @@ export const COPY = {
       ctaBody: 'Review our privacy policy or send a direct brief to Dominik\u00A0Šuškevič.',
       ctaPrimary: 'Go to Contact Form',
       ctaSecondary: 'Read Privacy Policy'
+    },
+    linksPage: {
+      title: 'Links — DP FILMS',
+      description: 'Short films from Lithuania, shot on a phone. Latest posts and featured links from @films.dominikphotofficial.lt.',
+      handle: '@films.dominikphotofficial.lt',
+      bio: 'Short films from Lithuania, shot on a phone in natural light.',
+      seeAllFilms: 'See all films',
+      postsLabel: 'From Instagram',
+      openPostAria: 'Open post'
+    },
+    collectionPage: {
+      backToLinks: 'Back to links',
+      watchCta: 'Watch',
+      filmCountSuffix: 'films'
     }
   },
   lt: {
@@ -912,6 +928,20 @@ export const COPY = {
       ctaBody: 'Peržiūrėkite privatumo politiką arba pateikite pasiūlymą tiesiogiai Dominik\u00A0Šuškevič.',
       ctaPrimary: 'Pereiti į\u00A0kontaktus',
       ctaSecondary: 'Skaityti privatumo politiką'
+    },
+    linksPage: {
+      title: 'Nuorodos — DP FILMS',
+      description: 'Trumpi filmai iš Lietuvos, nufilmuoti telefonu. Naujausi @films.dominikphotofficial.lt įrašai ir nuorodos.',
+      handle: '@films.dominikphotofficial.lt',
+      bio: 'Trumpi filmai iš Lietuvos, nufilmuoti telefonu natūralioje šviesoje.',
+      seeAllFilms: 'Visi filmai',
+      postsLabel: 'Iš Instagram',
+      openPostAria: 'Atidaryti įrašą'
+    },
+    collectionPage: {
+      backToLinks: 'Grįžti į nuorodas',
+      watchCta: 'Žiūrėti',
+      filmCountSuffix: 'filmai'
     }
   }
 };

@@ -1,0 +1,62 @@
+[
+  {
+    "id": "winter",
+    "slug": {
+      "en": "winter",
+      "lt": "ziema"
+    },
+    "pageKey": "winter",
+    "kicker": {
+      "en": "Winter Series · 4 Films · 2025",
+      "lt": "Žiemos serija · 4 filmai · 2025"
+    },
+    "titleLead": {
+      "en": "Pick your",
+      "lt": "Išsirink savo"
+    },
+    "titleAccent": {
+      "en": "winter",
+      "lt": "žiemą"
+    },
+    "titlePunct": ".",
+    "seoTitle": {
+      "en": "Winter — 4 Short Films from Lithuania | DP FILMS",
+      "lt": "Žiema — 4 trumpi filmai iš Lietuvos | DP FILMS"
+    },
+    "lead": {
+      "en": "4 short films from Lithuania. Which one are you in the mood for?",
+      "lt": "4 trumpi filmai iš Lietuvos. Kurio nuotaikai šiandien esi?"
+    },
+    "ogImage": "/assets/og/winter-og.jpg",
+    "films": [
+      {
+        "slug": "winter-forest-2025",
+        "mood": {
+          "en": "Quiet trees. Cold air. Zero noise.",
+          "lt": "Tylūs medžiai. Šaltas oras. Jokio triukšmo."
+        }
+      },
+      {
+        "slug": "winter-kauno-marios-2025",
+        "mood": {
+          "en": "Grey sky, cold water, wind on the lagoon.",
+          "lt": "Pilkas dangus, šaltas vanduo, vėjas virš marių."
+        }
+      },
+      {
+        "slug": "winter-sventa-2025",
+        "mood": {
+          "en": "Snow on the roof and not a sound around.",
+          "lt": "Sniegas ant stogo ir nė garso aplink."
+        }
+      },
+      {
+        "slug": "winter-cirkliskis-2025",
+        "mood": {
+          "en": "One big white field. Same place Frozen Time was shot.",
+          "lt": "Vienas didelis baltas laukas. Ta pati vieta, kur filmuotas „Frozen Time“."
+        }
+      }
+    ]
+  }
+]
