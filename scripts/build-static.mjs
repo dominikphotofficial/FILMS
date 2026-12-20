@@ -38,9 +38,9 @@ function renderRedirectPage(targetPath, title) {
   <meta name="robots" content="noindex, follow">
   <meta http-equiv="refresh" content="0;url=${targetPath}">
   <link rel="canonical" href="${abs}">
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.ico?v=4" sizes="any">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png?v=4">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=4">
   <link rel="stylesheet" href="/style.css?v=3">
 </head>
 <body class="theme-dark">

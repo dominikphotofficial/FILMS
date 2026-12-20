@@ -6,9 +6,9 @@
   <title>CMS Studio &amp; Diagnostics — DP FILMS</title>
   <meta name="description" content="Protected CMS, submission inbox, mail queue inspector, and live Firebase diagnostics portal for DP FILMS.">
   <meta name="robots" content="noindex, nofollow">
-  <link rel="icon" href="/favicon.ico" sizes="any">
-  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png">
-  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png">
+  <link rel="icon" href="/favicon.ico?v=4" sizes="any">
+  <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png?v=4">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=4">
   <link rel="stylesheet" href="/style.css?v=20261216c">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js" defer></script>
 </head>
@@ -16,7 +16,7 @@
   <header class="site-header admin-site-header">
     <div class="wrap header-inner">
       <a href="/en" class="brand-link" aria-label="DP FILMS — Home">
-        <img src="/assets/dp-films-logo.png" alt="" class="brand-mark-img" width="24" height="24">
+        <img src="/assets/dp-films-logo.png?v=4" alt="" class="brand-mark-img" width="24" height="24">
         <span>DP FILMS</span>
       </a>
       <nav class="desktop-nav" aria-label="CMS navigation">
@@ -44,7 +44,7 @@
       <!-- Google OAuth Gate -->
       <section id="admin-auth-gate" class="container-narrow admin-auth-card">
         <div class="admin-auth-banner">
-          <img src="/assets/dp-films-logo.png" alt="DP FILMS" width="44" height="44" class="admin-auth-logo">
+          <img src="/assets/dp-films-logo.png?v=4" alt="DP FILMS" width="44" height="44" class="admin-auth-logo">
           <div class="admin-auth-banner-copy">
             <span class="admin-auth-kicker">Single-Owner Google Auth Gate</span>
             <h1 class="admin-auth-title">DP FILMS CMS</h1>
@@ -287,8 +287,8 @@
                   <div>
                     <label class="form-label" for="brand-logo-url">Logo URL (/assets/dp-films-logo.png or Storage)</label>
                     <div class="cms-upload-row">
-                      <img id="brand-logo-preview" class="cms-inline-thumb" src="/assets/dp-films-logo.png" alt="Logo preview" style="width:48px; height:48px; object-fit:contain; background:#FFFFFF; padding:3px;">
-                      <input type="text" id="brand-logo-url" class="form-input" value="/assets/dp-films-logo.png" maxlength="2000" required>
+                      <img id="brand-logo-preview" class="cms-inline-thumb" src="/assets/dp-films-logo.png?v=4" alt="Logo preview" style="width:48px; height:48px; object-fit:contain; background:#F1F0EB; padding:2px;">
+                      <input type="text" id="brand-logo-url" class="form-input" value="/assets/dp-films-logo.png?v=4" maxlength="2000" required>
                       <input type="file" id="brand-logo-file" accept="image/png,image/jpeg,image/webp,image/x-icon" style="display:none;">
                       <button type="button" id="btn-upload-brand-logo" class="btn-secondary btn-sm">Upload PNG</button>
                     </div>
@@ -1010,6 +1010,20 @@
             <select id="send-email-template" class="form-input"></select>
           </div>
         </div>
+        <div class="form-grid-2">
+          <div>
+            <label class="form-label" for="send-email-lang">Target Language / Kalba</label>
+            <select id="send-email-lang" class="form-input">
+              <option value="en">English (EN)</option>
+              <option value="lt">Lietuvių (LT)</option>
+              <option value="fr">Français (FR)</option>
+              <option value="pl">Polski (PL)</option>
+            </select>
+          </div>
+          <div style="display:flex; align-items:flex-end;">
+            <button type="button" id="btn-translate-email" class="btn-secondary btn-sm" style="width:100%;">Išversti automatiškai / Auto-translate</button>
+          </div>
+        </div>
         <div>
           <label class="form-label" for="send-email-subject">Subject</label>
           <input type="text" id="send-email-subject" class="form-input" required>
@@ -1057,6 +1071,20 @@
         <div>
           <label class="form-label" for="tmpl-name">Template Name</label>
           <input type="text" id="tmpl-name" class="form-input" required>
+        </div>
+        <div class="form-grid-2">
+          <div>
+            <label class="form-label" for="tmpl-translate-lang">Target Language / Kalba</label>
+            <select id="tmpl-translate-lang" class="form-input">
+              <option value="en">English (EN)</option>
+              <option value="lt">Lietuvių (LT)</option>
+              <option value="fr">Français (FR)</option>
+              <option value="pl">Polski (PL)</option>
+            </select>
+          </div>
+          <div style="display:flex; align-items:flex-end;">
+            <button type="button" id="btn-translate-template" class="btn-secondary btn-sm" style="width:100%;">Išversti šabloną / Auto-translate</button>
+          </div>
         </div>
         <div>
           <label class="form-label" for="tmpl-subject">Subject</label>
@@ -1116,7 +1144,7 @@
     <div class="container">
       <div class="footer-min-bottom">
         <div style="display:flex; align-items:center; gap:10px;">
-          <img src="/assets/dp-films-logo.png" alt="DP FILMS" width="24" height="24" style="width:24px; height:24px; object-fit:contain; background:#FFFFFF; padding:2px; border:1px solid var(--line-light);">
+          <img src="/assets/dp-films-logo.png?v=4" alt="DP FILMS" width="24" height="24" style="width:24px; height:24px; object-fit:contain; background:#F1F0EB; padding:1px; border:1px solid var(--line-light);">
           <span>&copy; 2026 Dominik Šuškevič · DP FILMS CMS</span>
         </div>
         <div>Single-Owner Google Auth &amp; UID Pin · dominikphotofficial.lt@gmail.com</div>
@@ -3629,21 +3657,92 @@ service firebase.storage {
         document.getElementById('send-email-text').value = renderHandlebars(tmpl.text, data);
       };
 
+      const langSelect = document.getElementById('send-email-lang');
+      if (langSelect) {
+        langSelect.value = ['en', 'lt', 'fr', 'pl'].includes(item.lang) ? item.lang : 'en';
+      }
+
       sel.onchange = applyTemplate;
       applyTemplate();
       document.getElementById('modal-send-email').classList.add('open');
     }
 
+    async function callTranslateEmailApi(subject, text, targetLang) {
+      const user = auth.currentUser;
+      if (!user) throw new Error('Please sign in first.');
+      const token = await user.getIdToken();
+      const res = await fetch('/api/translate-email', {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`
+        },
+        body: JSON.stringify({ subject, text, targetLang })
+      });
+      const json = await res.json().catch(() => null);
+      if (!res.ok || !json?.success) {
+        throw new Error(json?.error || `Translation request failed (HTTP ${res.status})`);
+      }
+      return json;
+    }
+
+    document.getElementById('btn-translate-email')?.addEventListener('click', async () => {
+      const btn = document.getElementById('btn-translate-email');
+      const fb = document.getElementById('send-email-feedback');
+      const subjectEl = document.getElementById('send-email-subject');
+      const textEl = document.getElementById('send-email-text');
+      const targetLang = document.getElementById('send-email-lang')?.value || 'en';
+      const origLabel = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Translating...';
+      if (fb) fb.textContent = '';
+      try {
+        const result = await callTranslateEmailApi(subjectEl.value, textEl.value, targetLang);
+        subjectEl.value = result.subject;
+        textEl.value = result.text;
+        if (fb) fb.textContent = `Translated to ${targetLang.toUpperCase()}. Review before sending.`;
+      } catch (err) {
+        if (fb) fb.textContent = `Translation error: ${err.message}`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = origLabel;
+      }
+    });
+
+    document.getElementById('btn-translate-template')?.addEventListener('click', async () => {
+      const btn = document.getElementById('btn-translate-template');
+      const fb = document.getElementById('tmpl-save-feedback');
+      const subjectEl = document.getElementById('tmpl-subject');
+      const textEl = document.getElementById('tmpl-text');
+      const targetLang = document.getElementById('tmpl-translate-lang')?.value || 'en';
+      const origLabel = btn.textContent;
+      btn.disabled = true;
+      btn.textContent = 'Translating...';
+      if (fb) fb.textContent = '';
+      try {
+        const result = await callTranslateEmailApi(subjectEl.value, textEl.value, targetLang);
+        subjectEl.value = result.subject;
+        textEl.value = result.text;
+        if (fb) fb.textContent = `Translated to ${targetLang.toUpperCase()}.`;
+      } catch (err) {
+        if (fb) fb.textContent = `Translation error: ${err.message}`;
+      } finally {
+        btn.disabled = false;
+        btn.textContent = origLabel;
+      }
+    });
+
     document.getElementById('btn-test-self-email')?.addEventListener('click', async () => {
       const fb = document.getElementById('send-email-feedback');
       const subject = document.getElementById('send-email-subject').value.trim();
       const text = document.getElementById('send-email-text').value;
+      const previewLang = document.getElementById('send-email-lang')?.value || (['en', 'lt', 'fr', 'pl'].includes(currentEmailItem?.lang) ? currentEmailItem.lang : 'en');
       const bodyHtml = `<div style="white-space:pre-wrap;font-size:15px;line-height:1.65;">${escapeHtml(text)}</div>`;
       const html = wrapBrandedEmailHtml({
         eyebrow: 'Admin Reply Preview',
         heading: escapeHtml(subject),
         bodyHtml,
-        lang: currentEmailItem?.lang === 'lt' ? 'lt' : 'en',
+        lang: previewLang,
         logoUrl: EMAIL_LOGO_URL
       }).slice(0, 38000);
       try {
@@ -3652,6 +3751,7 @@ service firebase.storage {
           to: [ADMIN_EMAIL],
           replyTo: NOTIFICATION_EMAIL,
           notificationKind: 'admin_reply',
+          lang: previewLang,
           message: { subject: `[TEST] ${subject}`, text, html },
           createdAt: serverTimestamp()
         });
@@ -3673,10 +3773,16 @@ service firebase.storage {
       }
       const subject = document.getElementById('send-email-subject').value.trim();
       const text = document.getElementById('send-email-text').value;
-      const replyLang = currentEmailItem?.lang === 'lt' ? 'lt' : 'en';
+      const replyLang = document.getElementById('send-email-lang')?.value || (['en', 'lt', 'fr', 'pl'].includes(currentEmailItem?.lang) ? currentEmailItem.lang : 'en');
+      const eyebrows = {
+        en: 'DP FILMS · Studio Reply',
+        lt: 'DP FILMS · Atsakymas',
+        fr: 'DP FILMS · Réponse',
+        pl: 'DP FILMS · Odpowiedź'
+      };
       const bodyHtml = `<div style="white-space:pre-wrap;font-size:15px;line-height:1.65;">${escapeHtml(text)}</div>`;
       const html = wrapBrandedEmailHtml({
-        eyebrow: replyLang === 'lt' ? 'DP FILMS · Atsakymas' : 'DP FILMS · Studio Reply',
+        eyebrow: eyebrows[replyLang] || eyebrows.en,
         heading: escapeHtml(subject),
         bodyHtml,
         lang: replyLang,

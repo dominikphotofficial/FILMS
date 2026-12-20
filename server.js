@@ -3,6 +3,7 @@ import compression from 'compression';
 import path from 'path';
 import fs from 'fs';
 import { fileURLToPath } from 'url';
+import { GoogleGenAI } from '@google/genai';
 import { firebaseConfig, isAuthorizedAdminEmail } from './firebase-config.js';
 import {
   SITE_URL,
@@ -453,6 +454,93 @@ app.get('/api/cms/rules-bundle', async (req, res) => {
   } catch (err) {
     console.error('[CMS] Rules bundle error:', err);
     return res.status(500).json({ success: false, error: 'Failed to load rules bundle' });
+  }
+});
+
+// ==========================================================================
+// Admin-Only Automatic Email Translation (Server-Side @google/genai)
+// Supports translating drafts (e.g. Lithuanian) into EN / LT / FR / PL.
+// ==========================================================================
+const geminiClient = new GoogleGenAI({
+  apiKey: process.env.GEMINI_API_KEY,
+  httpOptions: { headers: { 'User-Agent': 'aistudio-build' } }
+});
+
+const TRANSLATION_LANG_NAMES = {
+  en: 'English',
+  lt: 'Lithuanian',
+  fr: 'French',
+  pl: 'Polish'
+};
+
+app.post('/api/translate-email', async (req, res) => {
+  try {
+    const authCheck = await verifyAdminBearer(req);
+    if (!authCheck.ok) {
+      return res.status(authCheck.status).json({ success: false, error: authCheck.error });
+    }
+
+    if (!process.env.GEMINI_API_KEY) {
+      return res.status(503).json({
+        success: false,
+        error: 'Translation API key is not configured on the server.'
+      });
+    }
+
+    const body = req.body || {};
+    const targetLang = String(body.targetLang || '').trim().toLowerCase();
+    if (!TRANSLATION_LANG_NAMES[targetLang]) {
+      return res.status(400).json({
+        success: false,
+        error: 'Invalid targetLang. Allowed: en, lt, fr, pl.'
+      });
+    }
+
+    const subject = String(body.subject || '').slice(0, 250);
+    const text = String(body.text || '').slice(0, 15000);
+    if (!subject.trim() && !text.trim()) {
+      return res.status(400).json({
+        success: false,
+        error: 'Provide a subject or body text to translate.'
+      });
+    }
+
+    const langName = TRANSLATION_LANG_NAMES[targetLang];
+    const interaction = await geminiClient.interactions.create({
+      model: 'gemini-helium',
+      store: false,
+      system_instruction: `You are a professional translator for an independent filmmaker (Dominik Šuškevič). Translate the email subject and body accurately into natural, concise, polite ${langName}. Preserve line breaks, formatting, punctuation, email addresses, URLs, personal names, film titles, and any template placeholders like {{name}}, {{role}}, {{country}}, {{proposalType}} verbatim. Return only valid JSON with keys "subject" and "text".`,
+      input: JSON.stringify({ subject, text }),
+      generation_config: { thinking_level: 'low' },
+      response_format: {
+        type: 'text',
+        mime_type: 'application/json',
+        schema: {
+          type: 'object',
+          properties: {
+            subject: { type: 'string' },
+            text: { type: 'string' }
+          },
+          required: ['subject', 'text']
+        }
+      }
+    });
+
+    const rawJson = interaction.output_text?.trim() || '';
+    const parsed = JSON.parse(rawJson);
+    res.setHeader('Cache-Control', 'no-store');
+    return res.status(200).json({
+      success: true,
+      targetLang,
+      subject: String(parsed.subject ?? subject).slice(0, 250),
+      text: String(parsed.text ?? text).slice(0, 15000)
+    });
+  } catch (err) {
+    console.error('[Translate] Email translation error:', err);
+    return res.status(502).json({
+      success: false,
+      error: err?.message || 'Automatic translation failed.'
+    });
   }
 });
 

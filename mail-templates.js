@@ -4,7 +4,7 @@
 // Supports 4 languages (EN / LT / FR / PL). No legacy brand line.
 // ==========================================================================
 
-export const EMAIL_LOGO_URL = 'https://films.dominikphotofficial.lt/assets/dp-films-logo.png';
+export const EMAIL_LOGO_URL = 'https://films.dominikphotofficial.lt/assets/dp-films-logo.png?v=4';
 export const SITE_PUBLIC_URL = 'https://films.dominikphotofficial.lt';
 export const CONTACT_PUBLIC_EMAIL = 'info@dominikphotofficial.lt';
 
