@@ -26,7 +26,7 @@ export const CREATOR = {
   telegramHandle: '@dominikphotofficial',
   telegramUrl: 'https://t.me/dominikphotofficial',
   photographyUrl: 'https://portfolio.dominikphotofficial.lt',
-  servicesUrl: 'https://portfolio.dominikphotofficial.lt/services.html',
+  servicesUrl: 'https://dominikphotofficial.lt/services.html',
   imdbUrl: 'https://www.imdb.com/title/tt42315532/?ref_=ext_shr_lnk',
   festivalUrl: 'https://www.azuolynasfilmfestival.lt/en/azuolynas-fest-2026.html',
   portrait: {
@@ -78,9 +78,9 @@ export const FILMS = [
       en: '1st Place, Student Category — 6th Ąžuolynas International Student Film Festival (FEST 2026), Kaunas International Gymnasium',
       lt: '1 vieta, studentų kategorija — 6-asis „Ąžuolyno“ tarptautinis mokinių kino festivalis (FEST 2026), Kaunas International Gymnasium'
     },
-    story: {
-      en: 'What if winter never ended? Frozen Time is a short student film about a world where cold becomes permanent and time feels still. Through personal memories, meaningful places, and people, the film explores how warmth can exist even in endless winter. It reflects the idea that true warmth comes from within—through memories of friends, family, and nature—and invites the viewer to interpret the story in their own way.',
-      lt: 'Kas būtų, jei žiema niekada nesibaigtų? „Frozen Time“ — tai trumpametražis mokinių filmas apie pasaulį, kuriame šaltis tampa nuolatiniu, o laikas atrodo sustojęs. Per asmeninius prisiminimus, svarbias vietas ir žmones filmas tyrinėja, kaip šiluma gali egzistuoti net ir amžinoje žiemoje. Jis atskleidžia mintį, kad tikroji šiluma kyla iš vidaus — per draugų, šeimos ir gamtos prisiminimus — ir kviečia žiūrovą pačiam interpretuoti šią istoriją.'
+    quote: {
+      lt: 'Šaltis lieka lauke. Šiluma — tame, ką prisimeni.',
+      en: 'The cold stays outside. Warmth is what you remember.'
     },
     poster: youtubeCover('bcLq-VXBpzI'),
     verticalPoster: {
@@ -143,6 +143,14 @@ export const FILMS = [
         'Ta pati žiemos medžiaga vėliau tapo filmu „Frozen Time: What If“.'
       ].join('\n\n')
     },
+    quote: {
+      lt: 'Vienas baltas laukas už dvaro ir tik tavo paties žingsniai.',
+      en: 'One white field beyond the manor, and only your own footsteps.'
+    },
+    photoAlbum: {
+      lt: 'https://dominikphotofficial.lt/albums/winter-cirkliskis/',
+      en: 'https://dominikphotofficial.lt/en/albums/winter-cirkliskis/'
+    },
     poster: youtubeCover('UHx5LrClink'),
     logline: { en: '', lt: '' },
     editorialNote: { en: '', lt: '' },
@@ -172,6 +180,14 @@ export const FILMS = [
         'Jis nufilmavo mišką ir aplinkinį žiemos kraštovaizdį. Žiūrint dabar atrodo, tarsi vėl būtum ten: vienas su savo mintimis, kaip dažnai čia ir būdavo — mąstant, vaikštant ir filmuojant.'
       ].join('\n\n')
     },
+    quote: {
+      lt: 'Sniegas ant stogo, tyla virš Šventos — kaip vaikystės žiemą.',
+      en: 'Snow on the roof, stillness above the Šventa — just like childhood winter.'
+    },
+    photoAlbum: {
+      lt: 'https://dominikphotofficial.lt/albums/winter-sventa/',
+      en: 'https://dominikphotofficial.lt/en/albums/winter-sventa/'
+    },
     poster: youtubeCover('XRJbHKVramA'),
     logline: { en: '', lt: '' },
     editorialNote: { en: '', lt: '' },
@@ -191,6 +207,10 @@ export const FILMS = [
     disciplines: ['cinematography', 'audiovisual'],
     primaryRole: { en: 'Filming · Editing · Screenwriting', lt: 'Filmavimas · Montažas · Scenarijus' },
     roles: { en: ['Filming', 'Editing', 'Screenwriting'], lt: ['Filmavimas', 'Montažas', 'Scenarijus'] },
+    quote: {
+      lt: 'Pilkas vanduo, žemas dangus ir vėjas, kuriam nereikia žodžių.',
+      en: 'Grey water, a low sky, and wind that needs no words.'
+    },
     poster: youtubeCover('z02gKOaMJxw'),
     logline: { en: '', lt: '' },
     editorialNote: { en: '', lt: '' },
@@ -210,6 +230,10 @@ export const FILMS = [
     disciplines: ['cinematography', 'editing'],
     primaryRole: { en: 'Filming · Editing · Screenwriting', lt: 'Filmavimas · Montažas · Scenarijus' },
     roles: { en: ['Filming', 'Editing', 'Screenwriting'], lt: ['Filmavimas', 'Montažas', 'Scenarijus'] },
+    quote: {
+      lt: 'Tarp eglių lieka tik šaltas oras ir šviesa pro šakas.',
+      en: 'Between the pines, nothing remains but cold air and light through the branches.'
+    },
     poster: youtubeCover('auGtquFMqBg'),
     logline: { en: '', lt: '' },
     editorialNote: { en: '', lt: '' },
@@ -356,8 +380,8 @@ export const CREATIVE_PROJECTS = [
       lt: 'Fotosesijų ir\u00A0video paslaugos'
     },
     meta: {
-      en: 'Kaunas & Lithuania · portfolio.dominikphotofficial.lt/services.html',
-      lt: 'Kaunas ir\u00A0Lietuva · portfolio.dominikphotofficial.lt/services.html'
+      en: 'Kaunas & Lithuania · dominikphotofficial.lt/services.html',
+      lt: 'Kaunas ir\u00A0Lietuva · dominikphotofficial.lt/services.html'
     },
     description: {
       en: 'Personal portraits, automotive shoots, events, TFP collaborations, and commercial video packages.',
@@ -444,8 +468,8 @@ export const DISCIPLINES = [
     label: { en: 'Photography Services', lt: 'Fotografijos paslaugos' },
     tag: { en: 'STILLS · PORTRAITURE', lt: 'FOTOGRAFIJA · PORTRETAI' },
     summary: {
-      en: 'Portrait, automotive, event, and TFP photography services booked at portfolio.dominikphotofficial.lt/services.html.',
-      lt: 'Portretų, automobilių, renginių ir\u00A0TFP fotografijos paslaugos svetainėje portfolio.dominikphotofficial.lt/services.html.'
+      en: 'Portrait, automotive, event, and TFP photography services booked at dominikphotofficial.lt/services.html.',
+      lt: 'Portretų, automobilių, renginių ir\u00A0TFP fotografijos paslaugos svetainėje dominikphotofficial.lt/services.html.'
     }
   },
   {
@@ -569,6 +593,8 @@ export function normalizeCmsFilm(docData, fallbackIdx = 99) {
   const storyLt = String(docData.storyLt ?? base?.story?.lt ?? '').trim();
   const quoteEn = String(docData.quoteEn ?? base?.quote?.en ?? '').trim();
   const quoteLt = String(docData.quoteLt ?? base?.quote?.lt ?? '').trim();
+  const photoAlbumEn = String(docData.photoAlbumEn ?? docData.photoAlbum?.en ?? base?.photoAlbum?.en ?? '').trim();
+  const photoAlbumLt = String(docData.photoAlbumLt ?? docData.photoAlbum?.lt ?? base?.photoAlbum?.lt ?? '').trim();
 
   const normalizedStills = Array.isArray(docData.stills) && docData.stills.length
     ? docData.stills
@@ -661,6 +687,12 @@ export function normalizeCmsFilm(docData, fallbackIdx = 99) {
           lt: quoteLt || quoteEn
         }
       : undefined,
+    photoAlbum: (photoAlbumEn || photoAlbumLt)
+      ? {
+          en: photoAlbumEn || photoAlbumLt,
+          lt: photoAlbumLt || photoAlbumEn
+        }
+      : undefined,
     poster: {
       mediaKey: posterMediaKey,
       primary: posterUrl,
@@ -722,16 +754,17 @@ export function mergeCmsProjects(cmsDocs = []) {
     const imgUrl = String(docData.imageUrl || base?.image?.primary || '').trim();
     const overrideSlug = docData.filmSlug ? String(docData.filmSlug).trim() : '';
     const rawExternal = String(docData.externalUrl || '').trim();
-    const safeExternal = (rawExternal && !isLegacyPlainPortfolioUrl(rawExternal))
-      ? rawExternal
+    const normalizedExternal = rawExternal.replace(/^(https?:\/\/)portfolio\.dominikphotofficial\.lt(\/services\.html\b)/i, '$1dominikphotofficial.lt$2');
+    const safeExternal = (normalizedExternal && !isLegacyPlainPortfolioUrl(normalizedExternal))
+      ? normalizedExternal
       : (base?.externalUrl && (!overrideSlug || overrideSlug === 'frozen-time-what-if') ? base.externalUrl : '');
     const kind = docData.kind === 'service' || docData.kind === 'project'
       ? docData.kind
       : (base?.kind || (safeExternal ? 'service' : 'project'));
     const resolvedExternal = safeExternal || (!overrideSlug && !base?.pageKey && kind === 'service' ? CREATOR.servicesUrl : '');
     const keepBasePageKey = !overrideSlug && !resolvedExternal && base?.pageKey;
-    const descEn = String(docData.descriptionEn ?? base?.description?.en ?? '').trim();
-    const descLt = String(docData.descriptionLt ?? docData.descriptionEn ?? base?.description?.lt ?? '').trim();
+    const descEn = String(docData.descriptionEn ?? base?.description?.en ?? '').trim().replace(/portfolio\.dominikphotofficial\.lt\/services\.html/gi, 'dominikphotofficial.lt/services.html');
+    const descLt = String(docData.descriptionLt ?? docData.descriptionEn ?? base?.description?.lt ?? '').trim().replace(/portfolio\.dominikphotofficial\.lt\/services\.html/gi, 'dominikphotofficial.lt/services.html');
 
     byId.set(docData.id, {
       id: String(docData.id).trim(),

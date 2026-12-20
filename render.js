@@ -176,6 +176,14 @@ function buildMovieNode(film, lang) {
   if (film.imdbId) {
     movie.sameAs = `https://www.imdb.com/title/${film.imdbId}/`;
   }
+  const albumUrl = film.photoAlbum?.[lang] || '';
+  if (albumUrl) {
+    movie.subjectOf = {
+      '@type': 'ImageGallery',
+      name: `${COPY[lang].filmDetail.photoAlbumLabel} — ${film.title}`,
+      url: albumUrl
+    };
+  }
   if (film.youtubeId) {
     movie.trailer = {
       '@type': 'VideoObject',
@@ -638,8 +646,8 @@ export function renderShell({
   ${preloadImage ? `<link rel="preload" as="image" href="${escapeHtml(preloadImage)}" fetchpriority="high">` : ''}
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/archivo-latin-800-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/archivo-latin-400-normal.woff2" crossorigin>
-  <link rel="preload" as="style" href="/style.css?v=20261219a">
-  <link rel="stylesheet" href="/style.css?v=20261219a">
+  <link rel="preload" as="style" href="/style.css?v=20261220a">
+  <link rel="stylesheet" href="/style.css?v=20261220a">
   ${jsonLd ? `<script type="application/ld+json">${safeJsonLd(jsonLd)}</script>` : ''}
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -680,7 +688,7 @@ export function renderShell({
   </main>
   ${renderFooter(safeLang, pageKey, slug, queryStr, profile)}
   ${renderCookieConsent(safeLang)}
-  <script type="module" src="/script.js?v=20261219a"></script>
+  <script type="module" src="/script.js?v=20261220a"></script>
 </body>
 </html>`;
 }
@@ -803,13 +811,18 @@ export function renderHomePage(lang, catalog = FILMS, profile = null, projects =
 
         <p class="filmo-mobile-hint t-mono">${escapeHtml(t.homeSelected.mobileTapHint)}</p>
 
+        <div class="filmo-scroll-counter" id="home-scroll-counter" aria-live="off">
+          <span class="filmo-scroll-counter-num tabular">01 / ${String(selectedFilms.length).padStart(2, '0')}</span>
+          <span class="filmo-scroll-counter-title">${escapeHtml(filmDisplayTitle(firstFilm, lang))}</span>
+        </div>
+
         <div class="filmo-split-layout">
-          <ol class="filmo-index-list" id="home-filmo-index">
+          <ol class="filmo-index-list" id="home-filmo-index" data-scroll-focus-list data-counter-id="home-scroll-counter">
             ${selectedFilms.map((film, i) => {
               const watchAttr = renderWatchAttr(film);
               const filmHref = routePath(lang, 'film', film.slug);
               const displayTitle = filmDisplayTitle(film, lang);
-              const filmNote = film.logline?.[lang] || '';
+              const filmNote = film.logline?.[lang] || film.quote?.[lang] || '';
               const isFirst = i === 0;
               return `
                 <li class="filmo-row ${isFirst ? 'is-active is-mobile-open' : ''}"
@@ -874,7 +887,7 @@ export function renderHomePage(lang, catalog = FILMS, profile = null, projects =
             </a>
 
             <h3 id="pinned-preview-title" class="preview-title-serif"><a id="pinned-preview-title-link" href="${escapeHtml(firstFilmHref)}">${escapeHtml(filmDisplayTitle(firstFilm, lang))}</a></h3>
-            <p id="pinned-preview-logline" class="preview-logline-text" ${firstFilm.logline?.[lang] ? '' : 'hidden'}>${escapeHtml(firstFilm.logline?.[lang] || '')}</p>
+            <p id="pinned-preview-logline" class="preview-logline-text" ${(firstFilm.logline?.[lang] || firstFilm.quote?.[lang]) ? '' : 'hidden'}>${escapeHtml(firstFilm.logline?.[lang] || firstFilm.quote?.[lang] || '')}</p>
 
             <dl class="preview-ledger">
               <div class="preview-ledger-cell">
@@ -958,7 +971,7 @@ export function renderHomePage(lang, catalog = FILMS, profile = null, projects =
         <div class="portfolio-banners-stack" data-reveal>
           <a href="${escapeHtml(CREATOR.servicesUrl)}" target="_blank" rel="noopener noreferrer" class="portfolio-banner-link">
             <span class="t-mono" style="color: var(--muted);">${escapeHtml(t.homeProjects.servicesKicker)}</span>
-            <span class="portfolio-banner-domain" style="display:inline-flex;align-items:center;gap:12px;"><span>portfolio.dominikphotofficial.lt/services.html</span>${svgIcon('arrow-up-right')}</span>
+            <span class="portfolio-banner-domain" style="display:inline-flex;align-items:center;gap:12px;"><span>dominikphotofficial.lt/services.html</span>${svgIcon('arrow-up-right')}</span>
           </a>
         </div>
       </div>
@@ -1192,14 +1205,20 @@ export function renderFilmographyPage(lang, activeRole = 'all', catalog = FILMS,
           </div>
         </div>
 
+        <div class="filmo-scroll-counter" id="filmo-scroll-counter" aria-live="off" ${visibleTotal > 0 ? '' : 'hidden'}>
+          <span class="filmo-scroll-counter-num tabular">01 / ${String(Math.max(1, visibleTotal)).padStart(2, '0')}</span>
+          <span class="filmo-scroll-counter-title">${escapeHtml(catalog.find((f) => isFilmVisible(f)) ? filmDisplayTitle(catalog.find((f) => isFilmVisible(f)), lang) : '')}</span>
+        </div>
+
         <div class="filmo-archive-layout">
-          <ol class="filmo-list-table" id="filmo-list-view">
-            ${catalog.map((film) => {
+          <ol class="filmo-list-table" id="filmo-list-view" data-scroll-focus-list data-counter-id="filmo-scroll-counter">
+            ${catalog.map((film, filmIdx) => {
               const visible = isFilmVisible(film);
               const watchAttr = renderWatchAttr(film);
               const displayTitle = filmDisplayTitle(film, lang);
+              const albumHref = film.photoAlbum?.[lang] || '';
               return `
-              <li class="filmo-list-item"
+              <li class="filmo-list-item ${filmIdx === 0 ? 'is-scroll-active' : ''}"
                   data-reveal-seq
                   data-slug="${escapeHtml(film.slug)}"
                   data-disciplines="${escapeHtml(film.disciplines.join(','))}"
@@ -1211,10 +1230,18 @@ export function renderFilmographyPage(lang, activeRole = 'all', catalog = FILMS,
                   ${visible ? '' : 'hidden'}>
                 <a href="${escapeHtml(routePath(lang, 'film', film.slug))}" class="filmo-list-row">
                   <span class="filmo-list-num tabular">${escapeHtml(film.index)}</span>
-                  <span class="filmo-list-title">${escapeHtml(displayTitle)}</span>
-                  <span class="filmo-list-meta tabular">${escapeHtml(film.location[lang])} · ${escapeHtml(film.year)}</span>
+                  <span class="filmo-list-thumb" aria-hidden="true">
+                    ${renderResilientImg(film.poster?.primary || '', film.poster?.fallback || '', '', 'loading="lazy" width="160" height="90"', '120px')}
+                  </span>
+                  <span class="filmo-list-content">
+                    <span class="filmo-list-title">${escapeHtml(displayTitle)}</span>
+                    <span class="filmo-list-meta tabular">${escapeHtml(film.location[lang])} · ${escapeHtml(film.year)}</span>
+                  </span>
                 </a>
-                ${watchAttr ? `<button type="button" class="filmo-list-play" ${watchAttr} data-film-title="${escapeHtml(displayTitle)}" aria-label="${escapeHtml(COPY[lang].filmDetail.playPrompt)} — ${escapeHtml(displayTitle)}">${svgIcon('play')}<span>${escapeHtml(COPY[lang].homeSelected.watchBtn)}</span></button>` : ''}
+                <div class="filmo-list-actions">
+                  ${albumHref ? `<a href="${escapeHtml(albumHref)}" target="_blank" rel="noopener" class="photo-album-btn photo-album-btn--compact" data-photo-album-slug="${escapeHtml(film.slug)}" data-photo-album-lang="${escapeHtml(lang)}"><span>${escapeHtml(COPY[lang].filmDetail.photoAlbumLabel)}</span>${svgIcon('arrow-up-right')}</a>` : ''}
+                  ${watchAttr ? `<button type="button" class="filmo-list-play" ${watchAttr} data-film-title="${escapeHtml(displayTitle)}" aria-label="${escapeHtml(COPY[lang].filmDetail.playPrompt)} — ${escapeHtml(displayTitle)}">${svgIcon('play')}<span>${escapeHtml(COPY[lang].homeSelected.watchBtn)}</span></button>` : ''}
+                </div>
               </li>
             `;
             }).join('')}
@@ -1290,13 +1317,23 @@ export function renderFilmDetailPage(lang, film, catalog = FILMS, profile = null
   const storyParagraphs = rawStory
     ? rawStory.split(/\n\n+/).map((p) => p.trim()).filter(Boolean)
     : [];
-  const hasQuote = Boolean(film.quote?.lt || film.quote?.en);
+  const activeQuote = film.quote?.[lang] || film.quote?.en || film.quote?.lt || '';
+  const hasQuote = Boolean(activeQuote);
+  const albumUrl = film.photoAlbum?.[lang] || '';
   const hasNoteOrLogline = Boolean(film.editorialNote?.[lang] || film.logline?.[lang]);
   const showStorySection = isWinterFilm || storyParagraphs.length > 0 || hasQuote;
   const watchAttr = renderWatchAttr(film);
+  const factualSummary = [
+    `${displayTitle} (${film.year})`,
+    film.runtime?.[lang] || '',
+    film.genre?.[lang] || '',
+    film.award ? (lang === 'lt' ? '1 vieta FEST 2026' : '1st Place FEST 2026') : '',
+    film.shotOnNote?.[lang] || (film.shotOn ? `${t.shotOnPrefix} ${film.shotOn}` : ''),
+    film.location?.[lang] || ''
+  ].filter(Boolean).join(' · ');
   const metaDescription = storyParagraphs.length
     ? firstSentence(storyParagraphs[0], 160)
-    : `${displayTitle} (${film.year}) — ${film.primaryRole[lang]} by ${CREATOR.name}`;
+    : factualSummary.slice(0, 160);
 
   const relatedFilms = catalog
     .filter((f) => f.slug !== film.slug)
@@ -1362,21 +1399,36 @@ export function renderFilmDetailPage(lang, film, catalog = FILMS, profile = null
             </span>
           </button>
         </div>
+        ${albumUrl ? `
+          <div class="player-below-actions">
+            <a href="${escapeHtml(albumUrl)}"
+               target="_blank"
+               rel="noopener"
+               class="photo-album-btn"
+               data-photo-album-slug="${escapeHtml(film.slug)}"
+               data-photo-album-lang="${escapeHtml(lang)}">
+              <span>${escapeHtml(t.photoAlbumLabel)}</span>
+              ${svgIcon('arrow-up-right')}
+            </a>
+          </div>
+        ` : ''}
       </div>
     </section>
 
     ${showStorySection ? `
       <section class="band theme-dark film-story-band">
         <div class="wrap film-story-wrap" data-reveal>
+          ${hasQuote ? `
+            <figure class="film-epigraph">
+              <blockquote class="film-quote-block">
+                <p class="film-quote-original">${escapeHtml(activeQuote)}</p>
+              </blockquote>
+              <figcaption class="film-quote-caption t-mono tabular">${escapeHtml(displayTitle)} · ${escapeHtml(film.year)}</figcaption>
+            </figure>
+          ` : ''}
           ${storyParagraphs.length ? `<span class="sec-kicker">${escapeHtml(t.storyHeading)}</span>` : ''}
           ${isWinterFilm ? `<p class="film-story-series">${escapeHtml(COPY[lang].filmographyPage.winterIntro)}</p>` : ''}
           ${storyParagraphs.map((para, pIdx) => `<p class="${pIdx === 0 ? 'film-story-lead' : 'film-story-body'}">${escapeHtml(para)}</p>`).join('')}
-          ${hasQuote ? `
-            <blockquote class="film-quote-block">
-              ${film.quote?.lt ? `<p class="film-quote-original">${escapeHtml(film.quote.lt)}</p>` : ''}
-              ${film.quote?.en ? `<p class="film-quote-trans">${escapeHtml(film.quote.en)}</p>` : ''}
-            </blockquote>
-          ` : ''}
         </div>
       </section>
     ` : ''}
@@ -1839,7 +1891,7 @@ export function renderContactPage(lang, profile = null) {
             </div>
             <div class="about-fact-row">
               <dt>${lang === 'lt' ? 'Paslaugos' : 'Services'}</dt>
-              <dd><a href="${escapeHtml(CREATOR.servicesUrl)}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;"><span>portfolio.dominikphotofficial.lt/services.html</span>${svgIcon('arrow-up-right')}</a></dd>
+              <dd><a href="${escapeHtml(CREATOR.servicesUrl)}" target="_blank" rel="noopener noreferrer" style="display:inline-flex;align-items:center;gap:6px;"><span>dominikphotofficial.lt/services.html</span>${svgIcon('arrow-up-right')}</a></dd>
             </div>
           </dl>
         </div>

@@ -190,7 +190,8 @@ export const COPY = {
       resetFilters: 'Show all',
       emptyTitle: 'No works match this filter.',
       emptyBody: 'Reset the active filters to view all works.',
-      emptyCta: 'Inquire Directly'
+      emptyCta: 'Inquire Directly',
+      scrollCounterLabel: 'Active film'
     },
     filmDetail: {
       backLink: 'Filmography',
@@ -216,6 +217,7 @@ export const COPY = {
         festival: 'FEST 2026 Festival Page'
       },
       festivalLink: 'FEST 2026 Festival Page',
+      photoAlbumLabel: 'Photos from this shoot',
       shotOnPrefix: 'Shot on',
       prevWork: 'PREV',
       nextWork: 'NEXT',
@@ -239,7 +241,7 @@ export const COPY = {
       lead: 'Photography services, film posters, and visual commissions across Lithuania.',
       photoBannerTitle: 'Book Photography & Video',
       photoBannerHeading: 'Photography & Video Services',
-      photoBannerDesc: 'Personal portraits, automotive shoots, events, TFP collaborations, and commercial video packages booked via portfolio.dominikphotofficial.lt/services.html.',
+      photoBannerDesc: 'Personal portraits, automotive shoots, events, TFP collaborations, and commercial video packages booked via dominikphotofficial.lt/services.html.',
       photoBannerServicesCta: 'Open Services & Pricing'
     },
     aboutPage: {
@@ -464,7 +466,7 @@ export const COPY = {
           id: 'links-law',
           title: 'External Platforms & Governing Law',
           paragraphs: [
-            'External links (YouTube, Vimeo, IMDb, Instagram, Telegram, portfolio.dominikphotofficial.lt/services.html) are governed by their respective platform terms.',
+            'External links (YouTube, Vimeo, IMDb, Instagram, Telegram, dominikphotofficial.lt/services.html) are governed by their respective platform terms.',
             'These Terms are governed by the laws of the Republic of Lithuania. For credit updates or licensing requests, contact info@dominikphotofficial.lt.'
           ]
         }
@@ -645,7 +647,8 @@ export const COPY = {
       resetFilters: 'Rodyti visus',
       emptyTitle: 'Pagal šią atranką darbų nėra.',
       emptyBody: 'Atstatykite filtrus, kad matytumėte visus darbus.',
-      emptyCta: 'Susisiekti tiesiogiai'
+      emptyCta: 'Susisiekti tiesiogiai',
+      scrollCounterLabel: 'Aktyvus filmas'
     },
     filmDetail: {
       backLink: 'Filmografija',
@@ -671,6 +674,7 @@ export const COPY = {
         festival: 'FEST 2026 festivalio puslapis'
       },
       festivalLink: 'FEST 2026 festivalio puslapis',
+      photoAlbumLabel: 'Nuotraukos iš šios filmavimo dienos',
       shotOnPrefix: 'Nufilmuota',
       prevWork: 'ANKSTESNIS',
       nextWork: 'KITAS',
@@ -694,7 +698,7 @@ export const COPY = {
       lead: 'Fotosesijų paslaugos, festivalių plakatai ir\u00A0kūrybiniai projektai Lietuvoje.',
       photoBannerTitle: 'Užsakyti fotografiją ar\u00A0video',
       photoBannerHeading: 'Fotosesijų ir\u00A0video paslaugos',
-      photoBannerDesc: 'Asmeninės, automobilių ir\u00A0renginių fotosesijos, TFP bendradarbiavimas bei komercinis filmavimas svetainėje portfolio.dominikphotofficial.lt/services.html.',
+      photoBannerDesc: 'Asmeninės, automobilių ir\u00A0renginių fotosesijos, TFP bendradarbiavimas bei komercinis filmavimas svetainėje dominikphotofficial.lt/services.html.',
       photoBannerServicesCta: 'Atidaryti paslaugas ir\u00A0kainas'
     },
     aboutPage: {
@@ -919,7 +923,7 @@ export const COPY = {
           id: 'links-law',
           title: 'Išorinės platformos ir\u00A0taikoma teisė',
           paragraphs: [
-            'Nuorodoms į\u00A0išorines platformas (YouTube, Vimeo, IMDb, Instagram, Telegram, portfolio.dominikphotofficial.lt/services.html) galioja tų paslaugų teikėjų taisyklės.',
+            'Nuorodoms į\u00A0išorines platformas (YouTube, Vimeo, IMDb, Instagram, Telegram, dominikphotofficial.lt/services.html) galioja tų paslaugų teikėjų taisyklės.',
             'Šioms taisyklėms taikoma Lietuvos Respublikos teisė. Dėl titrų patikslinimų, turinio licencijavimo ar\u00A0kitų teisinių klausimų kreipkitės el. paštu info@dominikphotofficial.lt.'
           ]
         }

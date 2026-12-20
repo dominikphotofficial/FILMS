@@ -275,6 +275,8 @@ function initHomeFilmographyIndex() {
     }
   };
 
+  window.__DP_ACTIVATE_HOME_ROW__ = activateRow;
+
   rows.forEach((row) => {
     const titleLink = row.querySelector('.filmo-row-btn');
     const mobileToggle = row.querySelector('.filmo-row-mobile-ind');
@@ -434,6 +436,9 @@ function initFilmographyControls() {
     syncLanguageLinks();
     if (typeof window.__DP_SWEEP_REVEALS__ === 'function') {
       window.requestAnimationFrame(window.__DP_SWEEP_REVEALS__);
+    }
+    if (typeof window.__DP_REFRESH_SCROLL_FOCUS__ === 'function') {
+      window.requestAnimationFrame(window.__DP_REFRESH_SCROLL_FOCUS__);
     }
   };
 
@@ -1304,7 +1309,7 @@ function hydrateLiveProjects(rawDocs) {
       kind: 'service',
       index: '01',
       ratioClass: 'ratio-wide',
-      externalUrl: 'https://portfolio.dominikphotofficial.lt/services.html',
+      externalUrl: 'https://dominikphotofficial.lt/services.html',
       fallbackImg: '/assets/media/frozen-time-04-1200.jpg'
     },
     'proj-frozen-poster': {
@@ -1322,7 +1327,7 @@ function hydrateLiveProjects(rawDocs) {
       const fb = fallbackMeta[d.id] || {};
       const ratioLabel = d.ratioLabel || (fb.ratioClass === 'ratio-portrait' ? '4:5' : '16:9');
       const ratioClass = ratioLabel === '4:5' ? 'ratio-portrait' : 'ratio-wide';
-      const rawExt = String(d.externalUrl || '').trim();
+      const rawExt = String(d.externalUrl || '').trim().replace(/^(https?:\/\/)portfolio\.dominikphotofficial\.lt(\/services\.html\b)/i, '$1dominikphotofficial.lt$2');
       const safeExt = safeExternalHref(rawExt && !isLegacyPlainPortfolioUrl(rawExt) ? rawExt : fb.externalUrl || '');
       const kind = d.kind === 'service' || d.kind === 'project' ? d.kind : (fb.kind || (safeExt ? 'service' : 'project'));
       const filmBase = currentLang === 'lt' ? '/lt/filmografija/' : '/en/filmography/';
@@ -1338,14 +1343,14 @@ function hydrateLiveProjects(rawDocs) {
       } else if (fb.pageKey === 'awards') {
         href = awardsHref;
       } else if (kind === 'service') {
-        href = 'https://portfolio.dominikphotofficial.lt/services.html';
+        href = 'https://dominikphotofficial.lt/services.html';
         external = true;
       } else {
         href = `${filmBase}frozen-time-what-if`;
       }
       const title = (currentLang === 'lt' ? (d.titleLt || d.titleEn) : d.titleEn) || d.titleEn;
-      const meta = (currentLang === 'lt' ? (d.metaLt || d.metaEn) : (d.metaEn || d.metaLt)) || '';
-      const desc = (currentLang === 'lt' ? (d.descriptionLt || d.descriptionEn) : (d.descriptionEn || d.descriptionLt)) || '';
+      const meta = ((currentLang === 'lt' ? (d.metaLt || d.metaEn) : (d.metaEn || d.metaLt)) || '').replace(/portfolio\.dominikphotofficial\.lt\/services\.html/gi, 'dominikphotofficial.lt/services.html');
+      const desc = ((currentLang === 'lt' ? (d.descriptionLt || d.descriptionEn) : (d.descriptionEn || d.descriptionLt)) || '').replace(/portfolio\.dominikphotofficial\.lt\/services\.html/gi, 'dominikphotofficial.lt/services.html');
       const imgPrimary = safeExternalHref(d.imageUrl) || fb.fallbackImg || '/assets/media/frozen-time-04-1200.jpg';
       const imgFallback = fb.fallbackImg || imgPrimary;
       return {
@@ -2163,8 +2168,176 @@ function initLinksAnalytics() {
         film_title: pickEl.getAttribute('data-winter-pick') || '',
         film_slug: pickEl.getAttribute('data-film-slug') || ''
       });
+      return;
+    }
+    const albumEl = e.target.closest('[data-photo-album-slug]');
+    if (albumEl) {
+      if (!hasAnalyticsConsent()) return;
+      window.dataLayer = window.dataLayer || [];
+      window.dataLayer.push({
+        event: 'photo_album_click',
+        film_slug: albumEl.getAttribute('data-photo-album-slug') || '',
+        language: albumEl.getAttribute('data-photo-album-lang') || currentLang
+      });
     }
   });
+}
+
+// --------------------------------------------------------------------------
+// 12. Festival-Index Scroll Focus (Pure IntersectionObserver, Mobile-First)
+// --------------------------------------------------------------------------
+function initScrollFocusList() {
+  const lists = Array.from(document.querySelectorAll('[data-scroll-focus-list]'));
+  if (!lists.length || typeof IntersectionObserver === 'undefined') return;
+
+  const isFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+  const refreshers = [];
+
+  lists.forEach((list) => {
+    const isHomeList = list.id === 'home-filmo-index';
+    const itemSelector = isHomeList ? '.filmo-row' : '.filmo-list-item';
+    const activeClass = isHomeList ? 'is-active' : 'is-scroll-active';
+    const counterId = list.getAttribute('data-counter-id') || '';
+    const counterEl = counterId ? document.getElementById(counterId) : null;
+    const counterNumEl = counterEl?.querySelector('.filmo-scroll-counter-num');
+    const counterTitleEl = counterEl?.querySelector('.filmo-scroll-counter-title');
+
+    let activeItem = null;
+    let pointerLocked = false;
+    const intersecting = new Set();
+
+    const getVisibleItems = () => Array.from(list.querySelectorAll(itemSelector)).filter((el) => !el.hidden);
+
+    const updateCounter = (el) => {
+      if (!counterEl) return;
+      const visible = getVisibleItems();
+      if (!visible.length) {
+        counterEl.hidden = true;
+        return;
+      }
+      counterEl.hidden = false;
+      const idx = Math.max(0, visible.indexOf(el));
+      const pad = (n) => String(n).padStart(2, '0');
+      if (counterNumEl) counterNumEl.textContent = `${pad(idx + 1)} / ${pad(visible.length)}`;
+      if (counterTitleEl) {
+        const title = el?.dataset?.title || el?.querySelector('.filmo-list-title, .filmo-row-title')?.textContent?.trim() || '';
+        counterTitleEl.textContent = title;
+      }
+    };
+
+    const setActive = (el, { syncHomePreview = false } = {}) => {
+      if (!el || el.hidden) return;
+      if (activeItem === el) {
+        updateCounter(el);
+        return;
+      }
+      activeItem = el;
+      const all = Array.from(list.querySelectorAll(itemSelector));
+      all.forEach((item) => {
+        item.classList.toggle(activeClass, item === el);
+        if (item === el) item.setAttribute('data-scroll-active', 'true');
+        else item.removeAttribute('data-scroll-active');
+      });
+      if (isHomeList && syncHomePreview && typeof window.__DP_ACTIVATE_HOME_ROW__ === 'function') {
+        window.__DP_ACTIVATE_HOME_ROW__(el);
+      }
+      updateCounter(el);
+    };
+
+    const pickClosestToCenter = () => {
+      const candidates = Array.from(intersecting).filter((el) => !el.hidden);
+      if (!candidates.length) return;
+      const vhCenter = (window.innerHeight || document.documentElement.clientHeight || 800) * 0.5;
+      let best = candidates[0];
+      let bestDist = Infinity;
+      candidates.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        const center = rect.top + rect.height * 0.5;
+        const dist = Math.abs(center - vhCenter);
+        if (dist < bestDist) {
+          bestDist = dist;
+          best = el;
+        }
+      });
+      setActive(best, { syncHomePreview: true });
+    };
+
+    list.classList.add('has-scroll-focus');
+
+    const io = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting && !entry.target.hidden) {
+          intersecting.add(entry.target);
+        } else {
+          intersecting.delete(entry.target);
+        }
+      });
+      if (!pointerLocked) {
+        pickClosestToCenter();
+      }
+    }, {
+      rootMargin: '-38% 0px -38% 0px',
+      threshold: [0, 0.25, 0.5, 0.75, 1]
+    });
+
+    const observeAll = () => {
+      intersecting.clear();
+      io.disconnect();
+      const visible = getVisibleItems();
+      visible.forEach((item) => io.observe(item));
+      if (!activeItem || activeItem.hidden || !visible.includes(activeItem)) {
+        if (visible.length) {
+          activeItem = null;
+          setActive(visible[0], { syncHomePreview: false });
+        } else {
+          updateCounter(null);
+        }
+      } else {
+        updateCounter(activeItem);
+      }
+    };
+
+    observeAll();
+    refreshers.push(observeAll);
+
+    // Desktop hover / keyboard focus immediately emphasizes item
+    list.querySelectorAll(itemSelector).forEach((item) => {
+      if (isFinePointer) {
+        item.addEventListener('pointerenter', () => {
+          pointerLocked = true;
+          setActive(item, { syncHomePreview: true });
+        });
+      }
+      item.addEventListener('focusin', () => {
+        pointerLocked = true;
+        setActive(item, { syncHomePreview: true });
+      });
+    });
+
+    if (isFinePointer) {
+      list.addEventListener('pointerleave', () => {
+        pointerLocked = false;
+        pickClosestToCenter();
+      });
+    }
+
+    // Resume scroll-based focus seamlessly when user actively scrolls
+    let scrollTick = false;
+    window.addEventListener('scroll', () => {
+      pointerLocked = false;
+      if (!scrollTick) {
+        scrollTick = true;
+        window.requestAnimationFrame(() => {
+          scrollTick = false;
+          pickClosestToCenter();
+        });
+      }
+    }, { passive: true });
+  });
+
+  window.__DP_REFRESH_SCROLL_FOCUS__ = () => {
+    refreshers.forEach((fn) => fn());
+  };
 }
 
 // --------------------------------------------------------------------------
@@ -2177,6 +2350,7 @@ function bootSiteControllers() {
   initPageTransitions();
   initMobileOverlayMenu();
   initHomeFilmographyIndex();
+  initScrollFocusList();
   initDisciplinesAccordion();
   initFilmographyControls();
   initTheaterMode();

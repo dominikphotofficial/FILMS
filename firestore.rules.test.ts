@@ -295,7 +295,7 @@ if (isMain) {
         descriptionEn: 'Natural light portraits in Lithuania.',
         descriptionLt: 'Portretai natūralioje šviesoje Lietuvoje.',
         imageUrl: 'https://portfolio.dominikphotofficial.lt/assets/paslaugos-02.webp',
-        externalUrl: 'https://portfolio.dominikphotofficial.lt/services.html',
+        externalUrl: 'https://dominikphotofficial.lt/services.html',
         published: true
       }
     }),

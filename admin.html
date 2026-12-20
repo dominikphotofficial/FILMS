@@ -165,7 +165,7 @@
         <div id="view-projects" style="display: none;">
           <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 18px;">
             <p style="margin: 0; max-width: 66ch; font-size: 0.92rem;">
-              Photography services and project frames rendered on the Homepage and Projects page. Upload a photo, set EN/LT title, description, price/meta tag, and booking link (default: <code>portfolio.dominikphotofficial.lt/services.html</code>).
+              Photography services and project frames rendered on the Homepage and Projects page. Upload a photo, set EN/LT title, description, price/meta tag, and booking link (default: <code>dominikphotofficial.lt/services.html</code>).
             </p>
             <div style="display: flex; gap: 10px; flex-wrap: wrap;">
               <button type="button" id="btn-seed-projects" class="btn-secondary btn-sm">Sync Verified Items (2)</button>
@@ -332,7 +332,7 @@
                   <div class="form-grid-2">
                     <div>
                       <label class="form-label" for="cont-photo-url">Photography Services URL</label>
-                      <input type="url" id="cont-photo-url" class="form-input" value="https://portfolio.dominikphotofficial.lt/services.html" maxlength="300">
+                      <input type="url" id="cont-photo-url" class="form-input" value="https://dominikphotofficial.lt/services.html" maxlength="300">
                     </div>
                     <div>
                       <label class="form-label" for="cont-imdb-url">IMDb Link</label>
@@ -960,7 +960,7 @@
         <div class="form-grid-2">
           <div>
             <label class="form-label" for="proj-external-url">Service Booking URL (external)</label>
-            <input type="url" id="proj-external-url" class="form-input" placeholder="https://portfolio.dominikphotofficial.lt/services.html" maxlength="500">
+            <input type="url" id="proj-external-url" class="form-input" placeholder="https://dominikphotofficial.lt/services.html" maxlength="500">
           </div>
           <div>
             <label class="form-label" for="proj-ratio">Aspect Ratio *</label>
@@ -2844,7 +2844,7 @@ service firebase.storage {
           if (c.instagramUrl) document.getElementById('cont-ig-url').value = c.instagramUrl;
           if (c.telegramHandle) document.getElementById('cont-tg-handle').value = c.telegramHandle;
           if (c.telegramUrl) document.getElementById('cont-tg-url').value = c.telegramUrl;
-          if (c.photographyUrl) document.getElementById('cont-photo-url').value = c.photographyUrl;
+          if (c.photographyUrl) document.getElementById('cont-photo-url').value = String(c.photographyUrl).replace(/^(https?:\/\/)portfolio\.dominikphotofficial\.lt(\/services\.html\b)/i, '$1dominikphotofficial.lt$2');
           if (c.imdbUrl) document.getElementById('cont-imdb-url').value = c.imdbUrl;
           if (c.festivalUrl) document.getElementById('cont-festival-url').value = c.festivalUrl;
         }
