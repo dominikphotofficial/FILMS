@@ -349,7 +349,6 @@ function initHomeFilmographyIndex() {
   const previewLocationYear = document.getElementById('pinned-preview-location-year');
   const previewLogline = document.getElementById('pinned-preview-logline');
   const previewLink = document.getElementById('pinned-preview-link');
-  const previewPlayBtn = document.getElementById('pinned-preview-play');
   const previewExt = document.getElementById('pinned-preview-ext');
   const viewingPrefix = previewNum?.textContent?.split('·')[0]?.trim() || LANG_PATHS.selectedPrefix[currentLang] || 'Selected';
 
@@ -367,7 +366,6 @@ function initHomeFilmographyIndex() {
     const year = row.dataset.year || '';
     const place = row.dataset.place || '';
     const ytId = row.dataset.youtubeId || '';
-    const vimeoId = row.dataset.vimeoId || '';
     const extUrl = row.dataset.extUrl || '';
     const extLabel = row.dataset.extLabel || (ytId ? LANG_PATHS.openYoutube[currentLang] : LANG_PATHS.openVimeo[currentLang]);
     const logline = row.dataset.logline || '';
@@ -390,17 +388,6 @@ function initHomeFilmographyIndex() {
       previewLogline.hidden = !logline;
     }
     if (previewLink) previewLink.setAttribute('href', href);
-
-    if (previewPlayBtn) {
-      const hasVideo = Boolean(ytId || vimeoId);
-      if (hasVideo) {
-        previewPlayBtn.setAttribute('href', `${href}#film-player-stage`);
-        previewPlayBtn.hidden = false;
-      } else {
-        previewPlayBtn.setAttribute('href', href);
-        previewPlayBtn.hidden = true;
-      }
-    }
 
     if (previewExt) {
       if (extUrl) {

@@ -780,7 +780,6 @@ export function renderHomePage(lang, catalog = FILMS, profile = null, projects =
                     ${filmNote ? `<p class="filmo-drawer-note">${escapeHtml(filmNote)}</p>` : ''}
                     <div class="film-action-group">
                       <a href="${escapeHtml(filmHref)}" class="btn-swiss"><span>${escapeHtml(t.homeSelected.openPage)}</span>${svgIcon('arrow-right')}</a>
-                      <a href="${escapeHtml(filmHref)}#film-player-stage" class="btn-mono-outline">${svgIcon('play')}<span>${escapeHtml(t.homeSelected.watchBtn)}</span></a>
                       ${extUrl ? `<a href="${escapeHtml(extUrl)}" target="_blank" rel="noopener noreferrer" class="btn-tertiary-link"><span>${escapeHtml(film.youtubeId ? t.homeSelected.openYoutube : t.filmDetail.openVimeo)}</span>${svgIcon('arrow-up-right')}</a>` : ''}
                     </div>
                   </div>
@@ -822,7 +821,6 @@ export function renderHomePage(lang, catalog = FILMS, profile = null, projects =
 
             <div class="film-action-group preview-actions">
               <a id="pinned-preview-link" href="${escapeHtml(firstFilmHref)}" class="btn-swiss"><span>${escapeHtml(t.homeSelected.openPage)}</span>${svgIcon('arrow-right')}</a>
-              <a id="pinned-preview-play" href="${escapeHtml(firstFilmHref)}#film-player-stage" class="btn-mono-outline">${svgIcon('play')}<span>${escapeHtml(t.homeSelected.watchBtn)}</span></a>
               <a id="pinned-preview-ext" href="${escapeHtml(firstFilmExtUrl)}" target="_blank" rel="noopener noreferrer" class="btn-tertiary-link" ${firstFilmExtUrl ? '' : 'hidden'}><span>${escapeHtml(t.homeSelected.openYoutube)}</span>${svgIcon('arrow-up-right')}</a>
             </div>
           </aside>
@@ -1143,7 +1141,6 @@ export function renderFilmDetailPage(lang, film, catalog = FILMS, profile = null
   const storyText = film.story?.[safeLang] || '';
   const albumUrl = film.photoAlbum?.[safeLang] || '';
   const albumNote = film.photoAlbumNote?.[safeLang] || '';
-  const showStorySection = Boolean(taglineText || storyText || isWinterFilm);
 
   const metaDescription = (taglineText || storyText || `${displayTitle} (${film.year}) — ${film.location?.[safeLang] || ''}`).slice(0, 160);
 
@@ -1171,15 +1168,10 @@ export function renderFilmDetailPage(lang, film, catalog = FILMS, profile = null
   const inlineProvider = film.youtubeId ? 'youtube' : (film.vimeoId ? 'vimeo' : '');
   const inlineId = film.youtubeId || film.vimeoId || '';
 
+  const stageSynopsisText = storyText || (isWinterFilm ? COPY[safeLang].filmographyPage.winterIntro : '');
+
   const mainHtml = `
     <section class="page-hero page-hero--film theme-dark">
-      <div class="hero-backdrop" aria-hidden="true">
-        ${renderResilientImg(film.poster.primary, film.poster.fallback, displayTitle, 'width="1600" height="900" fetchpriority="high"', '100vw')}
-      </div>
-      <div class="hero-scrim" aria-hidden="true"></div>
-      <div class="glow g1" aria-hidden="true"></div>
-      <div class="glow g2" aria-hidden="true"></div>
-
       <div class="wrap page-hero-inner">
         <a href="${escapeHtml(routePath(safeLang, 'filmography'))}" class="sec-link" style="margin-bottom: 18px; display:inline-flex;">${svgIcon('arrow-left')}<span>${escapeHtml(t.backLink)}</span></a>
         <h1 class="page-hero-h1"><span class="line l1"><span class="hero-title-rise">${escapeHtml(displayTitle)}</span></span></h1>
@@ -1202,13 +1194,12 @@ export function renderFilmDetailPage(lang, film, catalog = FILMS, profile = null
                     id="film-inline-play-btn"
                     data-inline-play-trigger
                     aria-label="${escapeHtml(t.playPrompt)} — ${escapeHtml(displayTitle)}">
-              ${renderResilientImg(film.poster.primary, film.poster.fallback, displayTitle, 'width="1600" height="900"')}
-              <span class="player-play-overlay">
-                <span class="player-play-label">${svgIcon('play')}<span>${escapeHtml(t.playPrompt)}</span></span>
-              </span>
+              ${renderResilientImg(film.poster.primary, film.poster.fallback, displayTitle, 'width="1600" height="900" fetchpriority="high"')}
             </button>
-          ` : renderResilientImg(film.poster.primary, film.poster.fallback, displayTitle, 'width="1600" height="900"')}
+          ` : renderResilientImg(film.poster.primary, film.poster.fallback, displayTitle, 'width="1600" height="900" fetchpriority="high"')}
         </div>
+
+        ${stageSynopsisText ? `<p class="${storyText ? 'film-stage-synopsis' : 'film-stage-synopsis film-stage-synopsis--muted'}">${escapeHtml(stageSynopsisText)}</p>` : ''}
 
         <div class="player-below-actions film-action-group film-action-group--detail">
           ${inlineId ? `<button type="button" class="btn-swiss" data-inline-play-trigger>${svgIcon('play')}<span>${escapeHtml(t.playPrompt)}</span></button>` : ''}
@@ -1222,31 +1213,23 @@ export function renderFilmDetailPage(lang, film, catalog = FILMS, profile = null
             </a>
           ` : ''}
         </div>
+
+        ${albumUrl ? `
+          <div class="winter-series-callout">
+            ${albumNote ? `<p class="winter-series-note">${escapeHtml(albumNote)}</p>` : ''}
+            <a href="${escapeHtml(albumUrl)}"
+               target="_blank"
+               rel="noopener"
+               class="photo-album-btn"
+               data-photo-album-slug="${escapeHtml(film.slug)}"
+               data-photo-album-lang="${escapeHtml(safeLang)}">
+              <span>${escapeHtml(t.photoAlbumLabel)}</span>
+              ${svgIcon('arrow-up-right')}
+            </a>
+          </div>
+        ` : ''}
       </div>
     </section>
-
-    ${showStorySection ? `
-      <section class="band theme-dark film-story-band">
-        <div class="wrap film-story-wrap" data-reveal>
-          ${storyText ? `<p class="film-story-lead">${escapeHtml(storyText)}</p>` : ''}
-          ${isWinterFilm && !storyText ? `<p class="film-story-series">${escapeHtml(COPY[safeLang].filmographyPage.winterIntro)}</p>` : ''}
-          ${albumUrl ? `
-            <div class="winter-series-callout">
-              ${albumNote ? `<p class="winter-series-note">${escapeHtml(albumNote)}</p>` : ''}
-              <a href="${escapeHtml(albumUrl)}"
-                 target="_blank"
-                 rel="noopener"
-                 class="photo-album-btn"
-                 data-photo-album-slug="${escapeHtml(film.slug)}"
-                 data-photo-album-lang="${escapeHtml(safeLang)}">
-                <span>${escapeHtml(t.photoAlbumLabel)}</span>
-                ${svgIcon('arrow-up-right')}
-              </a>
-            </div>
-          ` : ''}
-        </div>
-      </section>
-    ` : ''}
 
     <section class="band theme-dark">
       <div class="wrap film-credits-split">

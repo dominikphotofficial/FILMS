@@ -3105,7 +3105,10 @@ html.js-anim [data-reveal-heading].is-in .reveal-rise {
 }
 
 .page-hero--film {
-  min-height: clamp(360px, 60svh, 620px);
+  min-height: 0;
+  background-color: var(--dark);
+  padding: calc(var(--header-h) + 28px) 0 28px;
+  border-bottom: 1px solid var(--line-dark);
 }
 
 @media (max-width: 640px) {
@@ -3113,7 +3116,8 @@ html.js-anim [data-reveal-heading].is-in .reveal-rise {
     min-height: clamp(280px, 50svh, 420px);
   }
   .page-hero--film {
-    min-height: clamp(320px, 54svh, 460px);
+    min-height: 0;
+    padding: calc(var(--header-h) + 20px) 0 24px;
   }
 }
 
@@ -3123,12 +3127,13 @@ html.js-anim [data-reveal-heading].is-in .reveal-rise {
 }
 
 .film-hero-meta {
-  margin: 20px 0 0;
+  margin: 14px 0 0;
   font-family: var(--font-mono);
   font-size: 12px;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--light);
+  opacity: 0.92;
   display: flex;
   flex-wrap: wrap;
   gap: 8px 14px;
@@ -3374,6 +3379,10 @@ html.js-anim [data-reveal-heading].is-in .reveal-rise {
   height: 100%;
   display: block;
   text-align: left;
+  cursor: pointer;
+  overflow: hidden;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
 }
 
 .player-poster-btn picture,
@@ -3382,6 +3391,30 @@ html.js-anim [data-reveal-heading].is-in .reveal-rise {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  transition: transform 280ms var(--ease-swiss);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .player-poster-btn:hover img {
+    transform: scale(1.02);
+  }
+}
+
+.player-poster-btn:active img {
+  transform: scale(0.985);
+}
+
+.film-stage-synopsis {
+  margin: 24px 0 0;
+  max-width: 62ch;
+  font-size: clamp(16px, 1.4vw, 19px);
+  line-height: 1.55;
+  color: var(--light);
+}
+
+.film-stage-synopsis--muted {
+  color: var(--muted);
+  font-size: clamp(15px, 1.2vw, 17px);
 }
 
 .player-play-overlay {
@@ -6032,6 +6065,7 @@ textarea.field-input {
   #home-filmo-index .filmo-row {
     flex: 0 0 min(86vw, 340px);
     min-width: 0;
+    align-self: flex-start;
     scroll-snap-align: start;
     display: flex;
     flex-direction: column;
@@ -6092,15 +6126,15 @@ textarea.field-input {
     z-index: 2;
     display: flex;
     flex-direction: column;
-    flex: 1 1 auto;
-    gap: 12px;
+    flex: 0 0 auto;
+    gap: 16px;
     padding: 0;
     margin: 0;
   }
 
   #home-filmo-index .film-action-group {
-    margin-top: auto;
-    padding-top: 4px;
+    margin-top: 4px;
+    padding-top: 0;
   }
 
   /* Ensure mobile scroll-focus doesn't dim visible horizontal carousel cards */
