@@ -404,13 +404,24 @@
           <div style="display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; margin-bottom: 16px;">
             <div style="display: flex; gap: 10px; flex: 1; flex-wrap: wrap;">
               <input type="text" id="admin-search" class="form-input" style="max-width: 320px;" placeholder="Search name, country, role, message...">
+              <select id="admin-type-filter" class="form-input" style="max-width: 210px;">
+                <option value="all">All Types</option>
+                <option value="join_project">Join a Film Project</option>
+                <option value="present_idea">Present My Idea</option>
+                <option value="general">General Contact</option>
+              </select>
               <select id="admin-status-filter" class="form-input" style="max-width: 200px;">
                 <option value="all">All Statuses</option>
                 <option value="new">New</option>
-                <option value="reviewing">Reviewing</option>
-                <option value="shortlisted">Shortlisted</option>
+                <option value="under_review">Under Review</option>
+                <option value="contacted">Contacted</option>
+                <option value="discussion">In Discussion</option>
                 <option value="accepted">Accepted</option>
-                <option value="rejected">Rejected</option>
+                <option value="declined">Declined</option>
+                <option value="archived">Archived</option>
+                <option value="reviewing">Reviewing (Legacy)</option>
+                <option value="shortlisted">Shortlisted (Legacy)</option>
+                <option value="rejected">Rejected (Legacy)</option>
               </select>
             </div>
             <div style="display:flex; gap:8px; flex-wrap:wrap;">
@@ -1018,6 +1029,7 @@
               <option value="lt">Lietuvių (LT)</option>
               <option value="fr">Français (FR)</option>
               <option value="pl">Polski (PL)</option>
+              <option value="ar">العربية (AR)</option>
             </select>
           </div>
           <div style="display:flex; align-items:flex-end;">
@@ -1080,6 +1092,7 @@
               <option value="lt">Lietuvių (LT)</option>
               <option value="fr">Français (FR)</option>
               <option value="pl">Polski (PL)</option>
+              <option value="ar">العربية (AR)</option>
             </select>
           </div>
           <div style="display:flex; align-items:flex-end;">
@@ -1274,6 +1287,7 @@
     let fallbackSubmissions = [];
     let selectedId = null;
     let currentCategory = 'all';
+    let currentAppType = 'all';
     let currentStatus = 'all';
     let currentSearch = '';
     let templatesCache = [...defaultMailTemplates];
@@ -3164,13 +3178,26 @@ service firebase.storage {
       });
     }
 
+    const getAppTypeInfo = (item) => {
+      const t = item.applicationType || '';
+      if (t === 'join_project' || String(item.type || '').toLowerCase().includes('join a film')) {
+        return { key: 'join_project', label: 'Join Project', color: 'var(--shine)' };
+      }
+      if (t === 'present_idea' || String(item.type || '').toLowerCase().includes('present my idea')) {
+        return { key: 'present_idea', label: 'Film Idea', color: '#E8C589' };
+      }
+      return { key: 'general', label: 'General', color: 'var(--muted)' };
+    };
+
     function getFilteredSubmissions() {
       return submissions.filter((s) => {
         const cat = normalizeCategory(s);
+        const appInfo = getAppTypeInfo(s);
         if (currentCategory !== 'all' && cat !== currentCategory) return false;
+        if (currentAppType !== 'all' && appInfo.key !== currentAppType) return false;
         if (currentStatus !== 'all' && (s.status || 'new') !== currentStatus) return false;
         if (currentSearch.trim()) {
-          const hay = `${s.name} ${s.country} ${s.role} ${s.message} ${s.handle}`.toLowerCase();
+          const hay = `${s.name} ${s.country} ${s.city || ''} ${s.role} ${s.projectTitle || ''} ${s.skills || ''} ${s.synopsis || ''} ${s.message} ${s.handle}`.toLowerCase();
           if (!hay.includes(currentSearch.trim().toLowerCase())) return false;
         }
         return true;
@@ -3184,18 +3211,22 @@ service firebase.storage {
         tbody.innerHTML = '<tr><td colspan="5" style="text-align:center;">No matching submissions found.</td></tr>';
         return;
       }
-      tbody.innerHTML = rows.map((s) => `
+      tbody.innerHTML = rows.map((s) => {
+        const appInfo = getAppTypeInfo(s);
+        return `
         <tr data-id="${escapeHtml(s.id)}" class="${s.id === selectedId ? 'selected-row' : ''}">
           <td>
             <strong>${escapeHtml(s.name)}</strong>
             ${s.unread ? ' <span class="badge-status" style="margin-left:4px;border-color:var(--accent);color:var(--accent);">NEW</span>' : ''}
+            <br><span class="t-mono" style="font-size:10px;opacity:0.8;color:${appInfo.color};">${escapeHtml(appInfo.label)}</span>
           </td>
-          <td>${escapeHtml(s.role || '')}<br><span class="t-mono" style="opacity:0.7;">${escapeHtml(normalizeCategory(s))}</span></td>
-          <td>${escapeHtml(s.country || '—')}</td>
-          <td class="t-mono" style="color:var(--accent); text-transform:uppercase;">${escapeHtml(s.status || 'new')}</td>
+          <td>${escapeHtml(s.projectTitle || s.role || '')}<br><span class="t-mono" style="opacity:0.7;">${escapeHtml(normalizeCategory(s))}</span></td>
+          <td>${escapeHtml(s.country || s.city || '—')}</td>
+          <td class="t-mono" style="color:var(--accent); text-transform:uppercase;">${escapeHtml(String(s.status || 'new').replace(/_/g, ' '))}</td>
           <td class="t-mono tabular">${escapeHtml(formatDate(s))}</td>
         </tr>
-      `).join('');
+      `;
+      }).join('');
 
       tbody.querySelectorAll('tr[data-id]').forEach((tr) => {
         tr.addEventListener('click', () => {
@@ -3218,31 +3249,80 @@ service firebase.storage {
 
       const panel = document.getElementById('submission-detail-panel');
       const status = item.status || 'new';
+      const appInfo = getAppTypeInfo(item);
+      const extraMeta = [];
+      if (item.lang) extraMeta.push(`<div class="meta-row"><span class="meta-label">Language</span><span class="meta-value">${escapeHtml(String(item.lang).toUpperCase())}</span></div>`);
+      if (item.portfolioUrl) extraMeta.push(`<div class="meta-row"><span class="meta-label">Portfolio</span><span class="meta-value">${escapeHtml(item.portfolioUrl)}</span></div>`);
+      if (appInfo.key === 'join_project') {
+        if (Array.isArray(item.roles) && item.roles.length) extraMeta.push(`<div class="meta-row"><span class="meta-label">Roles</span><span class="meta-value">${escapeHtml(item.roles.join(', '))}</span></div>`);
+        if (item.collaborationFormat) extraMeta.push(`<div class="meta-row"><span class="meta-label">Format</span><span class="meta-value">${escapeHtml(item.collaborationFormat)}</span></div>`);
+        if (item.availability) extraMeta.push(`<div class="meta-row"><span class="meta-label">Availability</span><span class="meta-value">${escapeHtml(item.availability)}</span></div>`);
+        extraMeta.push(`<div class="meta-row"><span class="meta-label">Voluntary Ack</span><span class="meta-value">${item.voluntaryAcknowledged ? 'Yes' : '—'}</span></div>`);
+        if (item.isMinor) {
+          extraMeta.push(`<div class="meta-row"><span class="meta-label">Under 18</span><span class="meta-value">Yes · Consent: ${item.guardianConsent ? 'Confirmed' : 'Pending'}</span></div>`);
+          if (item.guardianContact) extraMeta.push(`<div class="meta-row"><span class="meta-label">Guardian</span><span class="meta-value">${escapeHtml(item.guardianContact)}</span></div>`);
+        }
+      } else if (appInfo.key === 'present_idea') {
+        if (item.projectTitle) extraMeta.push(`<div class="meta-row"><span class="meta-label">Working Title</span><span class="meta-value">${escapeHtml(item.projectTitle)}</span></div>`);
+        if (item.projectType) extraMeta.push(`<div class="meta-row"><span class="meta-label">Project Type</span><span class="meta-value">${escapeHtml(item.projectType)}</span></div>`);
+        if (item.genre) extraMeta.push(`<div class="meta-row"><span class="meta-label">Genre / Tone</span><span class="meta-value">${escapeHtml(item.genre)}</span></div>`);
+        if (item.projectStage) extraMeta.push(`<div class="meta-row"><span class="meta-label">Stage</span><span class="meta-value">${escapeHtml(item.projectStage)}</span></div>`);
+        extraMeta.push(`<div class="meta-row"><span class="meta-label">IP Notice Ack</span><span class="meta-value">${item.ipAcknowledged ? 'Yes' : '—'}</span></div>`);
+      }
+
+      const structuredBlocks = [];
+      const addBlock = (label, val) => {
+        if (val && String(val).trim()) {
+          structuredBlocks.push(`<div style="margin-bottom:14px;"><div class="form-label">${escapeHtml(label)}</div><div class="notice-box" style="white-space:pre-wrap;">${escapeHtml(val)}</div></div>`);
+        }
+      };
+      if (appInfo.key === 'join_project') {
+        addBlock('Skills & Experience', item.skills);
+        addBlock('Previous Projects', item.previousProjects);
+        addBlock('Proposed Contribution', item.contribution);
+        addBlock('Motivation', item.motivation);
+        addBlock('Additional Info', item.additionalInfo);
+      } else if (appInfo.key === 'present_idea') {
+        addBlock('Synopsis', item.synopsis);
+        addBlock('Story Meaning', item.storyMeaning);
+        addBlock('Why Bring It To Life', item.whyBringToLife);
+        addBlock('Collaboration Seeking', item.collaborationSeeking);
+        addBlock('Resources / Skills Offered', item.resourcesContribution);
+      }
+
       panel.innerHTML = `
         <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;flex-wrap:wrap;margin-bottom:16px;">
           <div>
-            <span class="feature-kicker">${escapeHtml(normalizeCategory(item))} · ${escapeHtml(item.id)}</span>
+            <span class="feature-kicker">${escapeHtml(appInfo.label)} · ${escapeHtml(normalizeCategory(item))} · ${escapeHtml(item.id)}</span>
             <h2 class="t-h3" style="margin-top:4px;">${escapeHtml(item.name)}</h2>
           </div>
-          <select id="detail-status-select" class="form-input" style="width:auto;min-width:150px;">
+          <select id="detail-status-select" class="form-input" style="width:auto;min-width:170px;">
             <option value="new" ${status === 'new' ? 'selected' : ''}>New</option>
-            <option value="reviewing" ${status === 'reviewing' ? 'selected' : ''}>Reviewing</option>
-            <option value="shortlisted" ${status === 'shortlisted' ? 'selected' : ''}>Shortlisted</option>
+            <option value="under_review" ${status === 'under_review' ? 'selected' : ''}>Under Review</option>
+            <option value="contacted" ${status === 'contacted' ? 'selected' : ''}>Contacted</option>
+            <option value="discussion" ${status === 'discussion' ? 'selected' : ''}>In Discussion</option>
             <option value="accepted" ${status === 'accepted' ? 'selected' : ''}>Accepted</option>
-            <option value="rejected" ${status === 'rejected' ? 'selected' : ''}>Rejected</option>
+            <option value="declined" ${status === 'declined' ? 'selected' : ''}>Declined</option>
+            <option value="archived" ${status === 'archived' ? 'selected' : ''}>Archived</option>
+            <option value="reviewing" ${status === 'reviewing' ? 'selected' : ''}>Reviewing (Legacy)</option>
+            <option value="shortlisted" ${status === 'shortlisted' ? 'selected' : ''}>Shortlisted (Legacy)</option>
+            <option value="rejected" ${status === 'rejected' ? 'selected' : ''}>Rejected (Legacy)</option>
           </select>
         </div>
 
         <div class="meta-rows" style="margin-bottom:18px;">
+          <div class="meta-row"><span class="meta-label">Type</span><span class="meta-value">${escapeHtml(item.type || appInfo.label)}</span></div>
           <div class="meta-row"><span class="meta-label">Role</span><span class="meta-value">${escapeHtml(item.role || '—')}</span></div>
-          <div class="meta-row"><span class="meta-label">Country</span><span class="meta-value">${escapeHtml(item.country || '—')}</span></div>
-          <div class="meta-row"><span class="meta-label">Proposal</span><span class="meta-value">${escapeHtml(item.type || '—')}</span></div>
+          <div class="meta-row"><span class="meta-label">Location</span><span class="meta-value">${escapeHtml(item.country || item.city || '—')}</span></div>
           <div class="meta-row"><span class="meta-label">Contact</span><span class="meta-value">${escapeHtml(item.contactType || '')}: ${escapeHtml(item.handle || item.contact || '—')}</span></div>
+          ${extraMeta.join('')}
           ${item.fileName ? `<div class="meta-row"><span class="meta-label">Attachment</span><span class="meta-value" id="admin-attachment-slot">${escapeHtml(item.fileName)}</span></div>` : ''}
         </div>
 
+        ${structuredBlocks.join('')}
+
         <div style="margin-bottom:18px;">
-          <div class="form-label">Pitch / Message</div>
+          <div class="form-label">${structuredBlocks.length ? 'Full Summary / Raw Message' : 'Pitch / Message'}</div>
           <div class="notice-box" style="white-space:pre-wrap;">${escapeHtml(item.message)}</div>
         </div>
 
@@ -3480,6 +3560,11 @@ service firebase.storage {
       renderSubmissionsTable();
     });
 
+    document.getElementById('admin-type-filter')?.addEventListener('change', (e) => {
+      currentAppType = e.target.value;
+      renderSubmissionsTable();
+    });
+
     document.getElementById('admin-status-filter')?.addEventListener('change', (e) => {
       currentStatus = e.target.value;
       renderSubmissionsTable();
@@ -3659,7 +3744,7 @@ service firebase.storage {
 
       const langSelect = document.getElementById('send-email-lang');
       if (langSelect) {
-        langSelect.value = ['en', 'lt', 'fr', 'pl'].includes(item.lang) ? item.lang : 'en';
+        langSelect.value = ['en', 'lt', 'fr', 'pl', 'ar'].includes(item.lang) ? item.lang : 'en';
       }
 
       sel.onchange = applyTemplate;
@@ -3736,7 +3821,7 @@ service firebase.storage {
       const fb = document.getElementById('send-email-feedback');
       const subject = document.getElementById('send-email-subject').value.trim();
       const text = document.getElementById('send-email-text').value;
-      const previewLang = document.getElementById('send-email-lang')?.value || (['en', 'lt', 'fr', 'pl'].includes(currentEmailItem?.lang) ? currentEmailItem.lang : 'en');
+      const previewLang = document.getElementById('send-email-lang')?.value || (['en', 'lt', 'fr', 'pl', 'ar'].includes(currentEmailItem?.lang) ? currentEmailItem.lang : 'en');
       const bodyHtml = `<div style="white-space:pre-wrap;font-size:15px;line-height:1.65;">${escapeHtml(text)}</div>`;
       const html = wrapBrandedEmailHtml({
         eyebrow: 'Admin Reply Preview',
@@ -3773,12 +3858,13 @@ service firebase.storage {
       }
       const subject = document.getElementById('send-email-subject').value.trim();
       const text = document.getElementById('send-email-text').value;
-      const replyLang = document.getElementById('send-email-lang')?.value || (['en', 'lt', 'fr', 'pl'].includes(currentEmailItem?.lang) ? currentEmailItem.lang : 'en');
+      const replyLang = document.getElementById('send-email-lang')?.value || (['en', 'lt', 'fr', 'pl', 'ar'].includes(currentEmailItem?.lang) ? currentEmailItem.lang : 'en');
       const eyebrows = {
         en: 'DP FILMS · Studio Reply',
         lt: 'DP FILMS · Atsakymas',
         fr: 'DP FILMS · Réponse',
-        pl: 'DP FILMS · Odpowiedź'
+        pl: 'DP FILMS · Odpowiedź',
+        ar: 'DP FILMS · رد'
       };
       const bodyHtml = `<div style="white-space:pre-wrap;font-size:15px;line-height:1.65;">${escapeHtml(text)}</div>`;
       const html = wrapBrandedEmailHtml({

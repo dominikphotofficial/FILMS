@@ -33,8 +33,15 @@ import {
   buildAdminNotificationMail,
   buildVisitorConfirmationMail
 } from './mail-templates.js';
+import {
+  COLLAB_COPY,
+  COLLAB_ROLES,
+  COLLAB_FORMATS,
+  PROJECT_TYPES,
+  PROJECT_STAGES
+} from './i18n-collab.js';
 
-const SUPPORTED_CLIENT_LANGS = ['en', 'lt', 'fr', 'pl'];
+const SUPPORTED_CLIENT_LANGS = ['en', 'lt', 'fr', 'pl', 'ar'];
 const currentLang = SUPPORTED_CLIENT_LANGS.includes(document.documentElement.lang) ? document.documentElement.lang : 'en';
 const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 const prefersReducedMotion = () => reducedMotionQuery.matches;
@@ -44,37 +51,43 @@ const LANG_PATHS = {
     en: '/en/filmography/',
     lt: '/lt/filmografija/',
     fr: '/fr/filmographie/',
-    pl: '/pl/filmografia/'
+    pl: '/pl/filmografia/',
+    ar: '/ar/filmography/'
   },
   awards: {
     en: '/en/awards',
     lt: '/lt/apdovanojimai',
     fr: '/fr/recompenses',
-    pl: '/pl/wyroznienia'
+    pl: '/pl/wyroznienia',
+    ar: '/ar/awards'
   },
   openYoutube: {
     en: 'Open on YouTube',
     lt: 'Atidaryti YouTube',
     fr: 'Ouvrir sur YouTube',
-    pl: 'Otwórz na YouTube'
+    pl: 'Otwórz na YouTube',
+    ar: 'افتح على يوتيوب'
   },
   openVimeo: {
     en: 'Open on Vimeo',
     lt: 'Atidaryti Vimeo',
     fr: 'Ouvrir sur Vimeo',
-    pl: 'Otwórz na Vimeo'
+    pl: 'Otwórz na Vimeo',
+    ar: 'افتح على فيميو'
   },
   closeLabel: {
     en: 'Close',
     lt: 'Uždaryti',
     fr: 'Fermer',
-    pl: 'Zamknij'
+    pl: 'Zamknij',
+    ar: 'إغلاق'
   },
   selectedPrefix: {
     en: 'Selected',
     lt: 'Pasirinkta',
     fr: 'Sélection',
-    pl: 'Wybrane'
+    pl: 'Wybrane',
+    ar: 'مختار'
   }
 };
 
@@ -146,6 +159,23 @@ const FORM_I18N = {
     errUpload: (email) => `Nie udało się przesłać załącznika. Usuń plik i wklej link w wiadomości lub napisz na ${email}.`,
     errOffline: 'Brak połączenia z internetem. Sprawdź sieć i spróbuj ponownie.',
     errGeneric: (email) => `Nie udało się wysłać. Napisz na ${email}.`
+  },
+  ar: {
+    notice: 'تنبيه',
+    sendAnyway: 'إرسال على أي حال',
+    retry: 'إعادة المحاولة',
+    invalidFileType: 'يُسمح فقط بملفات .pdf أو .doc أو .docx أو .txt.',
+    emptyFile: 'الملف المحدد فارغ (0 بايت). يرجى اختيار مستند صالح.',
+    fileTooLarge: 'يتجاوز الملف حد 25 ميجابايت. يرجى مشاركة رابط داخل رسالتك.',
+    cooldown: (s) => `يرجى الانتظار ${s} ثانية أو الضغط على «إرسال على أي حال».`,
+    required: 'هذا الحقل مطلوب.',
+    invalidEmail: 'يرجى إدخال بريد إلكتروني صحيح.',
+    consentRequired: 'يرجى الموافقة على إشعار الخصوصية للمتابعة.',
+    sending: 'جارٍ الإرسال...',
+    successSent: (name) => `شكراً لك، ${name}. تم إرسال رسالتك بنجاح. سأرد عليك خلال 48 ساعة.`,
+    errUpload: (email) => `تعذّر رفع الملف المرفق. قم بإزالته وشارك رابطاً في رسالتك، أو راسلنا على ${email}.`,
+    errOffline: 'يبدو أنك غير متصل بالإنترنت. تحقق من الاتصال وأعد المحاولة.',
+    errGeneric: (email) => `تعذّر الإرسال الآن. يرجى مراسلتنا على ${email}.`
   }
 };
 const fText = FORM_I18N[currentLang] || FORM_I18N.en;
@@ -1103,6 +1133,7 @@ function initSubmissionForm() {
         role,
         category,
         type,
+        applicationType: 'general',
         contactType,
         handle,
         contact: contactLine,
@@ -1272,6 +1303,843 @@ function initSubmissionForm() {
       if (progressBox) progressBox.style.display = 'none';
     }
   });
+}
+
+// --------------------------------------------------------------------------
+// 6B. Multi-Step Collaboration Application Wizard (Form A & Form B)
+// Reuses the existing Firestore `submissions` + `mail` batch + Storage flow.
+// --------------------------------------------------------------------------
+function computeSimpleHash(str) {
+  let h = 2166136261;
+  for (let i = 0; i < str.length; i += 1) {
+    h ^= str.charCodeAt(i);
+    h = Math.imul(h, 16777619);
+  }
+  return `h_${(h >>> 0).toString(36)}`;
+}
+
+function isValidPortfolioOrHandle(raw) {
+  const val = String(raw || '').trim();
+  if (!val) return true;
+  if (val.startsWith('@') && val.length >= 2 && !/\s/.test(val)) return true;
+  try {
+    const parsed = new URL(val);
+    return parsed.protocol === 'https:' || parsed.protocol === 'http:';
+  } catch {
+    return false;
+  }
+}
+
+function initMultiStepApplicationForm() {
+  const shell = document.querySelector('.wizard-shell[data-wizard-type]');
+  const form = document.getElementById('collab-wizard-form');
+  if (!shell || !form) return;
+
+  const wizardType = shell.dataset.wizardType === 'present_idea' ? 'present_idea' : 'join_project';
+  const totalSteps = Number(shell.dataset.totalSteps || 5);
+  const c = COLLAB_COPY[currentLang] || COLLAB_COPY.en;
+  const w = c.wizard;
+  const fc = wizardType === 'present_idea' ? c.ideaForm : c.joinForm;
+  const fld = fc.fields;
+
+  const DRAFT_KEY = `dp_wizard_draft_${wizardType}_${currentLang}`;
+  const LAST_KEY = `dp_wizard_last_${wizardType}`;
+  const MIN_SUBMIT_MS = 3000;
+  const DUPLICATE_COOLDOWN_MS = 90000;
+  const loadedAt = Date.now();
+
+  let currentStep = 1;
+  let currentFile = null;
+  let isSubmitting = false;
+
+  const stepEls = Array.from(form.querySelectorAll('.wizard-step[data-step]'));
+  const indicatorEls = Array.from(shell.querySelectorAll('[data-step-indicator]'));
+  const stepCounterEl = document.getElementById('wizard-step-counter');
+  const progressPctEl = document.getElementById('wizard-progress-pct');
+  const progressFillEl = document.getElementById('wizard-progress-fill');
+  const draftBanner = document.getElementById('wizard-draft-banner');
+  const clearDraftBtn = document.getElementById('btn-clear-wizard-draft');
+  const alertBox = document.getElementById('wizard-alert-box');
+  const backBtn = document.getElementById('btn-wizard-back');
+  const nextBtn = document.getElementById('btn-wizard-next');
+  const submitBtn = document.getElementById('btn-wizard-submit');
+  const reviewContainer = document.getElementById('wizard-review-container');
+  const confirmPanel = document.getElementById('wizard-confirm-panel');
+  const confirmRefEl = document.getElementById('wizard-confirm-ref');
+  const confirmDescEl = document.getElementById('wizard-confirm-desc');
+
+  // Minor toggle (Form A)
+  const isMinorCb = document.getElementById('jp-is-minor');
+  const guardianBlock = document.getElementById('jp-guardian-block');
+
+  // Optional file upload (Form B)
+  const fileInput = document.getElementById('wizard-file-input');
+  const dropzone = document.getElementById('wizard-dropzone');
+  const fileSelectedRow = document.getElementById('wizard-file-selected');
+  const fileNameEl = document.getElementById('wizard-file-name');
+  const removeFileBtn = document.getElementById('btn-wizard-remove-file');
+  const uploadProgressBox = document.getElementById('wizard-upload-progress');
+  const uploadProgressBar = document.getElementById('wizard-upload-bar');
+
+  const clearAlert = () => {
+    if (!alertBox) return;
+    alertBox.style.display = 'none';
+    alertBox.innerHTML = '';
+  };
+
+  const showAlert = (msg) => {
+    if (!alertBox) return;
+    alertBox.innerHTML = `<div><strong>${escapeHtml(fText.notice)}</strong><div style="margin-top:4px;">${escapeHtml(msg)}</div></div>`;
+    alertBox.style.display = 'block';
+    alertBox.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'nearest' });
+  };
+
+  const setFieldErr = (fieldName, msg) => {
+    const errEl = form.querySelector(`[data-err-for="${fieldName}"]`);
+    if (errEl) {
+      errEl.textContent = msg || '';
+      errEl.classList.toggle('is-visible', Boolean(msg));
+    }
+    const fieldEl = form.elements[fieldName];
+    if (fieldEl && !(fieldEl instanceof RadioNodeList)) {
+      fieldEl.classList.toggle('has-error', Boolean(msg));
+      if (msg) fieldEl.setAttribute('aria-invalid', 'true');
+      else fieldEl.removeAttribute('aria-invalid');
+    }
+  };
+
+  const clearStepErrors = (stepEl) => {
+    stepEl.querySelectorAll('[data-err-for]').forEach((el) => {
+      el.textContent = '';
+      el.classList.remove('is-visible');
+    });
+    stepEl.querySelectorAll('.has-error').forEach((el) => {
+      el.classList.remove('has-error');
+      el.removeAttribute('aria-invalid');
+    });
+  };
+
+  const getFieldValue = (name) => String(form.elements[name]?.value || '').trim();
+  const isFieldChecked = (name) => Boolean(form.elements[name]?.checked);
+  const getSelectedRoleKeys = () => Array.from(form.querySelectorAll('input[name="roles"]:checked')).map((el) => el.value);
+
+  const labelForRole = (key) => {
+    const found = COLLAB_ROLES.find((r) => r.key === key);
+    return found ? (found.label[currentLang] || found.label.en) : key;
+  };
+  const labelForFormat = (val) => {
+    const found = COLLAB_FORMATS.find((f) => f.value === val);
+    return found ? (found.label[currentLang] || found.label.en) : val;
+  };
+  const labelForProjectType = (val) => {
+    const found = PROJECT_TYPES.find((p) => p.value === val);
+    return found ? (found.label[currentLang] || found.label.en) : val;
+  };
+  const labelForProjectStage = (val) => {
+    const found = PROJECT_STAGES.find((p) => p.value === val);
+    return found ? (found.label[currentLang] || found.label.en) : val;
+  };
+
+  const syncMinorVisibility = () => {
+    if (!guardianBlock || !isMinorCb) return;
+    guardianBlock.hidden = !isMinorCb.checked;
+  };
+
+  const saveDraft = () => {
+    try {
+      const data = {};
+      Array.from(form.elements).forEach((el) => {
+        if (!el.name || el.type === 'file' || el.name === 'website_hp') return;
+        if (el.name === 'roles') {
+          data.roles = getSelectedRoleKeys();
+        } else if (el.type === 'checkbox') {
+          data[el.name] = Boolean(el.checked);
+        } else {
+          data[el.name] = el.value;
+        }
+      });
+      window.sessionStorage.setItem(DRAFT_KEY, JSON.stringify({ step: currentStep, data }));
+    } catch {
+      // ignore storage errors
+    }
+  };
+
+  const clearDraftStorage = () => {
+    try {
+      window.sessionStorage.removeItem(DRAFT_KEY);
+    } catch {
+      // ignore
+    }
+  };
+
+  const restoreDraft = () => {
+    try {
+      const raw = window.sessionStorage.getItem(DRAFT_KEY);
+      if (!raw) return false;
+      const parsed = JSON.parse(raw);
+      if (!parsed || typeof parsed !== 'object' || !parsed.data) return false;
+      let hasAnyValue = false;
+      Object.entries(parsed.data).forEach(([k, v]) => {
+        if (k === 'roles' && Array.isArray(v)) {
+          if (v.length) hasAnyValue = true;
+          form.querySelectorAll('input[name="roles"]').forEach((cb) => {
+            cb.checked = v.includes(cb.value);
+          });
+          return;
+        }
+        const el = form.elements[k];
+        if (!el || el instanceof RadioNodeList) return;
+        if (el.type === 'checkbox') {
+          el.checked = Boolean(v);
+          if (v) hasAnyValue = true;
+        } else if (typeof v === 'string') {
+          el.value = v;
+          if (v.trim()) hasAnyValue = true;
+        }
+      });
+      syncMinorVisibility();
+      if (hasAnyValue && draftBanner) draftBanner.hidden = false;
+      return hasAnyValue;
+    } catch {
+      return false;
+    }
+  };
+
+  const buildReview = () => {
+    if (!reviewContainer) return;
+    const renderRows = (rows) => rows
+      .filter(([, val]) => val !== undefined && val !== null && String(val).trim() !== '')
+      .map(([lbl, val, isLtr]) => `<dt>${escapeHtml(lbl)}</dt><dd${isLtr ? ' class="ltr-isolate"' : ''}>${escapeHtml(String(val))}</dd>`)
+      .join('');
+
+    let sections = [];
+    if (wizardType === 'join_project') {
+      const roleLabels = getSelectedRoleKeys().map(labelForRole).join(', ');
+      sections = [
+        {
+          step: 1,
+          title: fc.steps[0],
+          rows: [
+            [fld.name, getFieldValue('name')],
+            [fld.email, getFieldValue('email'), true],
+            [fld.location, getFieldValue('location')],
+            [fld.portfolio, getFieldValue('portfolioUrl'), true],
+            [fld.isMinor, isFieldChecked('isMinor') ? w.yes : w.no],
+            ...(isFieldChecked('isMinor') ? [
+              [fld.guardianContact, getFieldValue('guardianContact'), true],
+              [fld.guardianConsent, isFieldChecked('guardianConsent') ? w.yes : w.no]
+            ] : [])
+          ]
+        },
+        {
+          step: 2,
+          title: fc.steps[1],
+          rows: [
+            [fld.roles, roleLabels],
+            [fld.skills, getFieldValue('skills')],
+            [fld.previousProjects, getFieldValue('previousProjects')]
+          ]
+        },
+        {
+          step: 3,
+          title: fc.steps[2],
+          rows: [
+            [fld.contribution, getFieldValue('contribution')],
+            [fld.motivation, getFieldValue('motivation')]
+          ]
+        },
+        {
+          step: 4,
+          title: fc.steps[3],
+          rows: [
+            [fld.format, labelForFormat(getFieldValue('collaborationFormat'))],
+            [fld.availability, getFieldValue('availability')],
+            [fld.additionalInfo, getFieldValue('additionalInfo')],
+            [fld.voluntaryAck, isFieldChecked('voluntaryAck') ? w.yes : w.no]
+          ]
+        }
+      ];
+    } else {
+      sections = [
+        {
+          step: 1,
+          title: fc.steps[0],
+          rows: [
+            [fld.name, getFieldValue('name')],
+            [fld.email, getFieldValue('email'), true],
+            [fld.location, getFieldValue('location')]
+          ]
+        },
+        {
+          step: 2,
+          title: fc.steps[1],
+          rows: [
+            [fld.projectTitle, getFieldValue('projectTitle')],
+            [fld.projectType, labelForProjectType(getFieldValue('projectType'))],
+            [fld.projectStage, labelForProjectStage(getFieldValue('projectStage'))],
+            [fld.genre, getFieldValue('genre')]
+          ]
+        },
+        {
+          step: 3,
+          title: fc.steps[2],
+          rows: [
+            [fld.synopsis, getFieldValue('synopsis')],
+            [fld.storyMeaning, getFieldValue('storyMeaning')],
+            [fld.whyBringToLife, getFieldValue('whyBringToLife')]
+          ]
+        },
+        {
+          step: 4,
+          title: fc.steps[3],
+          rows: [
+            [fld.collaborationSeeking, getFieldValue('collaborationSeeking')],
+            [fld.resourcesContribution, getFieldValue('resourcesContribution')],
+            [fld.portfolio, getFieldValue('portfolioUrl'), true],
+            ...(currentFile ? [[fld.attachment, `${currentFile.name} (${Math.max(1, Math.round(currentFile.size / 1024))} KB)`, true]] : []),
+            [fld.ipAck, isFieldChecked('ipAck') ? w.yes : w.no]
+          ]
+        }
+      ];
+    }
+
+    reviewContainer.innerHTML = sections.map((sec) => `
+      <section class="wizard-review-card">
+        <div class="wizard-review-head">
+          <h3>${escapeHtml(sec.title)}</h3>
+          <button type="button" class="wizard-edit-btn" data-jump-step="${sec.step}">${escapeHtml(w.edit)}</button>
+        </div>
+        <dl class="wizard-review-dl">${renderRows(sec.rows)}</dl>
+      </section>
+    `).join('');
+
+    reviewContainer.querySelectorAll('[data-jump-step]').forEach((btn) => {
+      btn.addEventListener('click', () => {
+        const target = Number(btn.getAttribute('data-jump-step') || 1);
+        goToStep(target, true);
+      });
+    });
+  };
+
+  const goToStep = (nextStep, shouldScroll = false) => {
+    currentStep = Math.max(1, Math.min(totalSteps, nextStep));
+    const pct = Math.round((currentStep / totalSteps) * 100);
+
+    stepEls.forEach((el) => {
+      const n = Number(el.dataset.step);
+      const isActive = n === currentStep;
+      el.hidden = !isActive;
+      el.classList.toggle('is-active', isActive);
+    });
+
+    indicatorEls.forEach((chip) => {
+      const n = Number(chip.dataset.stepIndicator);
+      chip.classList.toggle('is-current', n === currentStep);
+      chip.classList.toggle('is-done', n < currentStep);
+      if (n === currentStep) chip.setAttribute('aria-current', 'step');
+      else chip.removeAttribute('aria-current');
+    });
+
+    if (stepCounterEl) stepCounterEl.textContent = w.stepLabel(currentStep, totalSteps);
+    if (progressPctEl) progressPctEl.textContent = `${pct}%`;
+    if (progressFillEl) progressFillEl.style.width = `${pct}%`;
+
+    if (backBtn) backBtn.hidden = currentStep === 1;
+    if (nextBtn) nextBtn.hidden = currentStep === totalSteps;
+    if (submitBtn) submitBtn.hidden = currentStep !== totalSteps;
+
+    if (currentStep === totalSteps) {
+      buildReview();
+    }
+
+    saveDraft();
+    clearAlert();
+    if (shouldScroll) {
+      shell.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+    }
+  };
+
+  const validateStep = (stepNum) => {
+    const stepEl = stepEls.find((el) => Number(el.dataset.step) === stepNum);
+    if (!stepEl) return true;
+    clearStepErrors(stepEl);
+
+    let firstBad = null;
+    const markBad = (fieldName, msg) => {
+      setFieldErr(fieldName, msg);
+      if (!firstBad) {
+        const el = form.elements[fieldName];
+        firstBad = el && !(el instanceof RadioNodeList) ? el : stepEl.querySelector(`[data-err-for="${fieldName}"]`);
+      }
+    };
+
+    if (stepNum === 1) {
+      if (!getFieldValue('name')) markBad('name', w.errStepRequired);
+      const email = getFieldValue('email');
+      if (!email) markBad('email', w.errStepRequired);
+      else if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) markBad('email', w.errEmail);
+      if (!getFieldValue('location')) markBad('location', w.errStepRequired);
+      if (wizardType === 'join_project') {
+        const port = getFieldValue('portfolioUrl');
+        if (port && !isValidPortfolioOrHandle(port)) markBad('portfolioUrl', w.errUrl);
+        if (isFieldChecked('isMinor')) {
+          if (!isFieldChecked('guardianConsent')) markBad('guardianConsent', w.errGuardianConsent);
+          if (!getFieldValue('guardianContact')) markBad('guardianContact', w.errStepRequired);
+        }
+      }
+    } else if (stepNum === 2) {
+      if (wizardType === 'join_project') {
+        if (!getSelectedRoleKeys().length) markBad('roles', w.errSelectRole);
+        if (!getFieldValue('skills')) markBad('skills', w.errStepRequired);
+      } else {
+        if (!getFieldValue('genre')) markBad('genre', w.errStepRequired);
+      }
+    } else if (stepNum === 3) {
+      if (wizardType === 'join_project') {
+        if (!getFieldValue('contribution')) markBad('contribution', w.errStepRequired);
+        if (!getFieldValue('motivation')) markBad('motivation', w.errStepRequired);
+      } else {
+        if (!getFieldValue('synopsis')) markBad('synopsis', w.errStepRequired);
+        if (!getFieldValue('storyMeaning')) markBad('storyMeaning', w.errStepRequired);
+        if (!getFieldValue('whyBringToLife')) markBad('whyBringToLife', w.errStepRequired);
+      }
+    } else if (stepNum === 4) {
+      if (wizardType === 'join_project') {
+        if (!getFieldValue('availability')) markBad('availability', w.errStepRequired);
+        if (!isFieldChecked('voluntaryAck')) markBad('voluntaryAck', w.errVoluntaryAck);
+        if (!isFieldChecked('privacyAck')) markBad('privacyAck', w.errPrivacyAck);
+      } else {
+        if (!getFieldValue('collaborationSeeking')) markBad('collaborationSeeking', w.errStepRequired);
+        const port = getFieldValue('portfolioUrl');
+        if (port && !isValidPortfolioOrHandle(port)) markBad('portfolioUrl', w.errUrl);
+        if (!isFieldChecked('ipAck')) markBad('ipAck', w.errIpAck);
+        if (!isFieldChecked('privacyAck')) markBad('privacyAck', w.errPrivacyAck);
+      }
+    }
+
+    if (firstBad) {
+      showAlert(w.errStepRequired);
+      if (typeof firstBad.focus === 'function') firstBad.focus({ preventScroll: false });
+      return false;
+    }
+    return true;
+  };
+
+  // File handling for Form B
+  const handleFile = (file) => {
+    const allowedExt = ['.pdf', '.doc', '.docx', '.txt'];
+    const lower = (file.name || '').toLowerCase();
+    if (!allowedExt.some((ext) => lower.endsWith(ext))) {
+      showAlert(w.fileInvalid);
+      return;
+    }
+    if (file.size === 0) {
+      showAlert(w.fileEmpty);
+      return;
+    }
+    if (file.size > 25 * 1024 * 1024) {
+      showAlert(w.fileTooBig);
+      return;
+    }
+    currentFile = file;
+    if (fileNameEl) fileNameEl.textContent = `${file.name} (${Math.max(1, Math.round(file.size / 1024))} KB)`;
+    if (fileSelectedRow) fileSelectedRow.style.display = 'flex';
+    clearAlert();
+  };
+
+  if (dropzone && fileInput) {
+    dropzone.addEventListener('click', () => fileInput.click());
+    dropzone.addEventListener('keydown', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') {
+        e.preventDefault();
+        fileInput.click();
+      }
+    });
+    dropzone.addEventListener('dragover', (e) => {
+      e.preventDefault();
+      dropzone.classList.add('drag-active');
+    });
+    dropzone.addEventListener('dragleave', () => dropzone.classList.remove('drag-active'));
+    dropzone.addEventListener('drop', (e) => {
+      e.preventDefault();
+      dropzone.classList.remove('drag-active');
+      if (e.dataTransfer?.files?.length) handleFile(e.dataTransfer.files[0]);
+    });
+    fileInput.addEventListener('change', () => {
+      if (fileInput.files?.length) handleFile(fileInput.files[0]);
+    });
+  }
+
+  removeFileBtn?.addEventListener('click', (e) => {
+    e.stopPropagation();
+    currentFile = null;
+    if (fileInput) fileInput.value = '';
+    if (fileSelectedRow) fileSelectedRow.style.display = 'none';
+  });
+
+  // Live error clear & draft autosave
+  form.addEventListener('input', (e) => {
+    if (e.target?.name) setFieldErr(e.target.name, '');
+    saveDraft();
+  });
+  form.addEventListener('change', (e) => {
+    if (e.target === isMinorCb) syncMinorVisibility();
+    if (e.target?.name) setFieldErr(e.target.name, '');
+    saveDraft();
+  });
+
+  clearDraftBtn?.addEventListener('click', () => {
+    clearDraftStorage();
+    form.reset();
+    currentFile = null;
+    if (fileInput) fileInput.value = '';
+    if (fileSelectedRow) fileSelectedRow.style.display = 'none';
+    syncMinorVisibility();
+    if (draftBanner) draftBanner.hidden = true;
+    goToStep(1, true);
+  });
+
+  backBtn?.addEventListener('click', () => goToStep(currentStep - 1, true));
+  nextBtn?.addEventListener('click', () => {
+    if (validateStep(currentStep)) goToStep(currentStep + 1, true);
+  });
+
+  const buildSummaryMessage = (data) => {
+    if (wizardType === 'join_project') {
+      return [
+        '[JOIN A FILM PROJECT — VOLUNTARY COLLABORATION]',
+        `Name: ${data.name}`,
+        `Email: ${data.email}`,
+        `Location: ${data.location}`,
+        data.portfolioUrl ? `Portfolio/Instagram: ${data.portfolioUrl}` : '',
+        `Under 18: ${data.isMinor ? `Yes (Guardian contact: ${data.guardianContact}, Consent confirmed: Yes)` : 'No'}`,
+        `Roles: ${data.roles.map(labelForRole).join(', ')}`,
+        `Format: ${labelForFormat(data.collaborationFormat)}`,
+        `Availability: ${data.availability}`,
+        '',
+        `Skills & Experience:\n${data.skills}`,
+        data.previousProjects ? `\nPrevious Projects:\n${data.previousProjects}` : '',
+        `\nContribution:\n${data.contribution}`,
+        `\nMotivation:\n${data.motivation}`,
+        data.additionalInfo ? `\nAdditional Info:\n${data.additionalInfo}` : '',
+        '\nVoluntary collaboration acknowledged: Yes'
+      ].filter(Boolean).join('\n').slice(0, 8000);
+    }
+    return [
+      '[PRESENT AN IDEA — ORIGINAL CONCEPT]',
+      `Name: ${data.name}`,
+      `Email: ${data.email}`,
+      `Location: ${data.location}`,
+      data.projectTitle ? `Working Title: ${data.projectTitle}` : '',
+      `Type: ${labelForProjectType(data.projectType)}`,
+      `Stage: ${labelForProjectStage(data.projectStage)}`,
+      `Genre / Tone: ${data.genre}`,
+      data.portfolioUrl ? `Reference Link: ${data.portfolioUrl}` : '',
+      '',
+      `Synopsis:\n${data.synopsis}`,
+      `\nWhy This Story Matters:\n${data.storyMeaning}`,
+      `\nWhy Bring It To Life:\n${data.whyBringToLife}`,
+      `\nCollaboration Seeking:\n${data.collaborationSeeking}`,
+      data.resourcesContribution ? `\nResources / Skills Offered:\n${data.resourcesContribution}` : '',
+      '\nIP retention notice acknowledged: Yes'
+    ].filter(Boolean).join('\n').slice(0, 8000);
+  };
+
+  form.addEventListener('submit', async (e) => {
+    e.preventDefault();
+    if (isSubmitting) return;
+    clearAlert();
+
+    // Ensure all steps pass validation
+    for (let s = 1; s <= 4; s += 1) {
+      if (!validateStep(s)) {
+        goToStep(s, true);
+        return;
+      }
+    }
+
+    const honeypot = form.elements['website_hp']?.value;
+    if (honeypot || (Date.now() - loadedAt) < MIN_SUBMIT_MS) {
+      clearDraftStorage();
+      form.hidden = true;
+      if (confirmRefEl) confirmRefEl.textContent = 'DP-OK';
+      if (confirmDescEl) confirmDescEl.textContent = fc.successBody(getFieldValue('name'));
+      if (confirmPanel) confirmPanel.hidden = false;
+      return;
+    }
+
+    const name = getFieldValue('name').slice(0, 120);
+    const email = getFieldValue('email').slice(0, 200);
+    const location = getFieldValue('location').slice(0, 120);
+    const portfolioUrl = getFieldValue('portfolioUrl').slice(0, 500);
+    const contactLine = `Email: ${email}`.slice(0, 250);
+
+    const commonData = { name, email, location, portfolioUrl };
+    const specificData = wizardType === 'join_project'
+      ? {
+          roles: getSelectedRoleKeys().slice(0, 12),
+          skills: getFieldValue('skills').slice(0, 3000),
+          previousProjects: getFieldValue('previousProjects').slice(0, 3000),
+          contribution: getFieldValue('contribution').slice(0, 3000),
+          motivation: getFieldValue('motivation').slice(0, 3000),
+          collaborationFormat: getFieldValue('collaborationFormat').slice(0, 80),
+          availability: getFieldValue('availability').slice(0, 500),
+          additionalInfo: getFieldValue('additionalInfo').slice(0, 2000),
+          isMinor: isFieldChecked('isMinor'),
+          guardianConsent: isFieldChecked('isMinor') ? isFieldChecked('guardianConsent') : false,
+          guardianContact: isFieldChecked('isMinor') ? getFieldValue('guardianContact').slice(0, 200) : '',
+          voluntaryAcknowledged: isFieldChecked('voluntaryAck')
+        }
+      : {
+          projectTitle: getFieldValue('projectTitle').slice(0, 200),
+          projectType: getFieldValue('projectType').slice(0, 80),
+          genre: getFieldValue('genre').slice(0, 120),
+          projectStage: getFieldValue('projectStage').slice(0, 80),
+          synopsis: getFieldValue('synopsis').slice(0, 4000),
+          storyMeaning: getFieldValue('storyMeaning').slice(0, 3000),
+          whyBringToLife: getFieldValue('whyBringToLife').slice(0, 3000),
+          collaborationSeeking: getFieldValue('collaborationSeeking').slice(0, 2000),
+          resourcesContribution: getFieldValue('resourcesContribution').slice(0, 2000),
+          ipAcknowledged: isFieldChecked('ipAck')
+        };
+
+    const summaryMessage = buildSummaryMessage({ ...commonData, ...specificData });
+    const idempotencyKey = computeSimpleHash(`${wizardType}|${email.toLowerCase()}|${summaryMessage.slice(0, 400)}`);
+
+    // Duplicate-submission protection
+    try {
+      const prevRaw = window.localStorage.getItem(LAST_KEY);
+      if (prevRaw) {
+        const prev = JSON.parse(prevRaw);
+        if (prev?.hash === idempotencyKey && (Date.now() - Number(prev.ts || 0)) < DUPLICATE_COOLDOWN_MS) {
+          showAlert(w.errDuplicate);
+          return;
+        }
+      }
+    } catch {
+      // ignore storage errors
+    }
+
+    isSubmitting = true;
+    const origBtnHtml = submitBtn?.innerHTML || '';
+    if (submitBtn) {
+      submitBtn.disabled = true;
+      submitBtn.textContent = w.submitting;
+    }
+
+    try {
+      let fileName = null;
+      let fileSizeBytes = null;
+      let storagePath = null;
+      let storageUploaded = false;
+
+      if (wizardType === 'present_idea' && currentFile) {
+        fileName = (currentFile.name || 'attachment').slice(0, 255);
+        fileSizeBytes = currentFile.size;
+        if (uploadProgressBox) uploadProgressBox.style.display = 'block';
+        if (uploadProgressBar) uploadProgressBar.style.width = '20%';
+        if (!storage) {
+          throw new Error('STORAGE_UNAVAILABLE');
+        }
+        const extMatch = (currentFile.name || '').match(/(\.[^.]+)$/);
+        const lowerExt = extMatch ? extMatch[1].toLowerCase() : '.pdf';
+        const basePart = (currentFile.name || 'attachment').replace(/\.[^.]+$/, '').replace(/[^a-zA-Z0-9._-]/g, '_').slice(0, 150) || 'file';
+        const targetPath = `${STORAGE_FOLDER}/${Date.now()}_${basePart}${lowerExt}`;
+        const storageRef = ref(storage, targetPath);
+
+        try {
+          await new Promise((resolve, reject) => {
+            const timer = setTimeout(() => reject(new Error('storage/timeout')), 25000);
+            const task = uploadBytesResumable(storageRef, currentFile, {
+              contentType: currentFile.type || 'application/octet-stream',
+              customMetadata: {
+                applicantName: name,
+                applicantCountry: location,
+                proposalType: 'Present My Idea'
+              }
+            });
+            task.on(
+              'state_changed',
+              (snapshot) => {
+                if (snapshot.totalBytes > 0 && uploadProgressBar) {
+                  const pct = Math.round((snapshot.bytesTransferred / snapshot.totalBytes) * 100);
+                  uploadProgressBar.style.width = `${Math.min(95, pct)}%`;
+                }
+              },
+              (err) => { clearTimeout(timer); reject(err); },
+              () => {
+                clearTimeout(timer);
+                if (uploadProgressBar) uploadProgressBar.style.width = '100%';
+                storageUploaded = true;
+                storagePath = targetPath;
+                resolve();
+              }
+            );
+          });
+        } catch (uploadErr) {
+          console.error('[DP FILMS] Wizard upload error:', uploadErr);
+          throw new Error('ATTACHMENT_UPLOAD_FAILED');
+        }
+      }
+
+      const roleSummary = wizardType === 'join_project'
+        ? (specificData.roles.join(', ') || 'Collaborator').slice(0, 80)
+        : 'Original Film Idea';
+      const category = wizardType === 'join_project' ? normalizeCategory(roleSummary) : 'Screenwriters';
+      const typeLabel = wizardType === 'join_project' ? 'Join a Film Project' : 'Present My Idea';
+
+      const submissionDoc = {
+        name,
+        country: location,
+        city: location,
+        role: roleSummary,
+        category,
+        type: typeLabel,
+        applicationType: wizardType,
+        portfolioUrl,
+        idempotencyKey,
+        contactType: 'Email',
+        handle: email,
+        contact: contactLine,
+        message: summaryMessage,
+        status: 'new',
+        unread: true,
+        notes: '',
+        lang: currentLang,
+        fileName: fileName || null,
+        fileSizeBytes: fileSizeBytes || null,
+        fileMimeType: currentFile?.type ? currentFile.type.slice(0, 120) : null,
+        storagePath: storageUploaded ? storagePath : null,
+        fileUrl: null,
+        ...specificData
+      };
+
+      if (!db) throw new Error('DB_UNAVAILABLE');
+
+      const subRef = doc(collection(db, FIRESTORE_COLLECTION));
+      const adminMsg = buildAdminNotificationMail({
+        name,
+        country: location,
+        role: roleSummary,
+        category,
+        type: typeLabel,
+        contactType: 'Email',
+        handle: email,
+        message: summaryMessage,
+        submissionId: subRef.id,
+        fileName,
+        fileSizeBytes,
+        storageUploaded,
+        storagePath,
+        lang: currentLang
+      });
+
+      const adminMailPayload = {
+        from: TRIGGER_EMAIL_FROM,
+        to: [NOTIFICATION_EMAIL],
+        replyTo: email,
+        notificationKind: 'admin_alert',
+        submissionId: subRef.id,
+        applicantName: name,
+        applicantCountry: location,
+        applicantRole: roleSummary,
+        proposalType: typeLabel,
+        applicantContactType: 'Email',
+        applicantHandle: email,
+        applicantContact: contactLine,
+        applicantMessage: summaryMessage,
+        fileName: fileName || null,
+        storagePath: storageUploaded ? storagePath : null,
+        lang: currentLang,
+        message: adminMsg,
+        createdAt: serverTimestamp()
+      };
+
+      const visitorMsg = buildVisitorConfirmationMail({
+        name,
+        role: roleSummary,
+        country: location,
+        proposalType: typeLabel,
+        submissionId: subRef.id,
+        lang: currentLang
+      });
+
+      let saved = false;
+      try {
+        const batch = writeBatch(db);
+        batch.set(subRef, { ...submissionDoc, createdAt: serverTimestamp() });
+        batch.set(doc(collection(db, 'mail')), adminMailPayload);
+        batch.set(doc(collection(db, 'mail')), {
+          from: TRIGGER_EMAIL_FROM,
+          to: [email],
+          replyTo: NOTIFICATION_EMAIL,
+          notificationKind: 'visitor_confirmation',
+          submissionId: subRef.id,
+          applicantName: name,
+          proposalType: typeLabel,
+          lang: currentLang,
+          message: visitorMsg,
+          createdAt: serverTimestamp()
+        });
+        await batch.commit();
+        saved = true;
+      } catch (batchErr) {
+        console.warn('[DP FILMS] Wizard dual batch failed, retrying admin-only:', batchErr);
+        try {
+          const fallbackBatch = writeBatch(db);
+          fallbackBatch.set(subRef, { ...submissionDoc, createdAt: serverTimestamp() });
+          const adminOnly = { ...adminMailPayload };
+          delete adminOnly.notificationKind;
+          fallbackBatch.set(doc(collection(db, 'mail')), adminOnly);
+          await fallbackBatch.commit();
+          saved = true;
+        } catch (adminErr) {
+          console.warn('[DP FILMS] Wizard admin-only batch failed, retrying standalone submission:', adminErr);
+          await setDoc(subRef, { ...submissionDoc, createdAt: serverTimestamp() });
+          saved = true;
+        }
+      }
+
+      if (!saved) throw new Error('SUBMISSION_FAILED');
+
+      try {
+        window.localStorage.setItem(LAST_KEY, JSON.stringify({ hash: idempotencyKey, ts: Date.now() }));
+      } catch {
+        // ignore
+      }
+      clearDraftStorage();
+      if (draftBanner) draftBanner.hidden = true;
+      form.hidden = true;
+      if (confirmRefEl) confirmRefEl.textContent = subRef.id;
+      if (confirmDescEl) confirmDescEl.textContent = fc.successBody(name);
+      if (confirmPanel) {
+        confirmPanel.hidden = false;
+        confirmPanel.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'start' });
+      }
+    } catch (err) {
+      const msg = err?.message || '';
+      console.error('[DP FILMS] Wizard submission error:', err);
+      if (msg === 'ATTACHMENT_UPLOAD_FAILED' || msg === 'STORAGE_UNAVAILABLE') {
+        showAlert(w.errUpload(NOTIFICATION_EMAIL));
+      } else if (!navigator.onLine || msg.includes('offline')) {
+        showAlert(w.errOffline);
+      } else {
+        showAlert(w.errGeneric(NOTIFICATION_EMAIL));
+      }
+    } finally {
+      isSubmitting = false;
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.innerHTML = origBtnHtml;
+      }
+      if (uploadProgressBox) uploadProgressBox.style.display = 'none';
+    }
+  });
+
+  // Boot wizard state
+  syncMinorVisibility();
+  restoreDraft();
+  goToStep(1, false);
 }
 
 // --------------------------------------------------------------------------
@@ -2290,6 +3158,7 @@ function bootSiteControllers() {
   initCookieConsent();
   initLinksAnalytics();
   initSubmissionForm();
+  initMultiStepApplicationForm();
   hydrateFromFirestore();
 }
 

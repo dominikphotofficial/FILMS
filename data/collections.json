@@ -5,39 +5,45 @@
       "en": "winter",
       "lt": "ziema",
       "fr": "hiver",
-      "pl": "zima"
+      "pl": "zima",
+      "ar": "winter"
     },
     "pageKey": "winter",
     "kicker": {
       "en": "Winter Series · 4 Films · 2025",
       "lt": "Serija „Winter“ · 4 filmai · 2025",
       "fr": "Série Winter · 4 films · 2025",
-      "pl": "Seria Winter · 4 filmy · 2025"
+      "pl": "Seria Winter · 4 filmy · 2025",
+      "ar": "سلسلة Winter · 4 أفلام · 2025"
     },
     "titleLead": {
       "en": "Winter",
       "lt": "Žiema",
       "fr": "Hiver",
-      "pl": "Zima"
+      "pl": "Zima",
+      "ar": "شتاء"
     },
     "titleAccent": {
       "en": "films",
       "lt": "filmai",
       "fr": "films",
-      "pl": "filmy"
+      "pl": "filmy",
+      "ar": "أفلام"
     },
     "titlePunct": ".",
     "seoTitle": {
       "en": "Winter — 4 Short Films from Lithuania | Dominik Šuškevič",
       "lt": "Žiema — 4 trumpi filmai iš Lietuvos | Dominik Šuškevič",
       "fr": "Hiver — 4 courts métrages de Lituanie | Dominik Šuškevič",
-      "pl": "Zima — 4 krótkie filmy z Litwy | Dominik Šuškevič"
+      "pl": "Zima — 4 krótkie filmy z Litwy | Dominik Šuškevič",
+      "ar": "Winter — 4 أفلام قصيرة من ليتوانيا | Dominik Šuškevič"
     },
     "lead": {
       "en": "Four short films made in winter across Lithuania in 2025.",
       "lt": "Keturi trumpi filmai, nufilmuoti Lietuvoje 2025 m. žiemą.",
       "fr": "Quatre courts métrages tournés en Lituanie durant l’hiver 2025.",
-      "pl": "Cztery krótkie filmy nakręcone na Litwie zimą 2025 roku."
+      "pl": "Cztery krótkie filmy nakręcone na Litwie zimą 2025 roku.",
+      "ar": "أربعة أفلام قصيرة صُوّرت في شتاء ليتوانيا عام 2025."
     },
     "ogImage": "/assets/og/winter-og.jpg",
     "films": [
@@ -47,7 +53,8 @@
           "en": "Forest in Lithuania, 2025.",
           "lt": "Miškas Lietuvoje, 2025.",
           "fr": "Forêt en Lituanie, 2025.",
-          "pl": "Las na Litwie, 2025."
+          "pl": "Las na Litwie, 2025.",
+          "ar": "غابة في ليتوانيا، 2025."
         }
       },
       {
@@ -56,7 +63,8 @@
           "en": "Kauno Marios, 2025.",
           "lt": "Kauno marios, 2025.",
           "fr": "Kauno Marios, 2025.",
-          "pl": "Zalew Kowieński, 2025."
+          "pl": "Zalew Kowieński, 2025.",
+          "ar": "Kauno Marios، 2025."
         }
       },
       {
@@ -65,7 +73,8 @@
           "en": "Šventa, 2025.",
           "lt": "Šventa, 2025.",
           "fr": "Šventa, 2025.",
-          "pl": "Šventa, 2025."
+          "pl": "Šventa, 2025.",
+          "ar": "Šventa، 2025."
         }
       },
       {
@@ -74,7 +83,8 @@
           "en": "Cirkliškis, 2025. Same location as Frozen Time: What If.",
           "lt": "Cirkliškis, 2025. Ta pati vieta, kur filmuotas „Frozen Time: What If“.",
           "fr": "Cirkliškis, 2025. Même lieu que Frozen Time: What If.",
-          "pl": "Cirkliškis, 2025. To samo miejsce co w Frozen Time: What If."
+          "pl": "Cirkliškis, 2025. To samo miejsce co w Frozen Time: What If.",
+          "ar": "Cirkliškis، 2025. نفس الموقع الذي صُوّر فيه Frozen Time: What If."
         }
       }
     ]

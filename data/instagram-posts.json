@@ -6,20 +6,23 @@
       "en": "Winter series",
       "lt": "Serija „Winter“",
       "fr": "Série Winter",
-      "pl": "Seria Winter"
+      "pl": "Seria Winter",
+      "ar": "سلسلة Winter"
     },
     "subtitle": {
       "en": "Four short films from Lithuania (2025).",
       "lt": "Keturi trumpi filmai iš Lietuvos (2025).",
       "fr": "Quatre courts métrages de Lituanie (2025).",
-      "pl": "Cztery krótkie filmy z Litwy (2025)."
+      "pl": "Cztery krótkie filmy z Litwy (2025).",
+      "ar": "أربعة أفلام قصيرة من ليتوانيا (2025)."
     },
     "cover": "/assets/instagram/winter.jpg",
     "target": {
       "en": "/en/winter/",
       "lt": "/lt/ziema/",
       "fr": "/fr/hiver/",
-      "pl": "/pl/zima/"
+      "pl": "/pl/zima/",
+      "ar": "/ar/winter/"
     },
     "visible": true
   },
@@ -30,20 +33,23 @@
       "en": "Frozen Time: What If",
       "lt": "Frozen Time: What If",
       "fr": "Frozen Time: What If",
-      "pl": "Frozen Time: What If"
+      "pl": "Frozen Time: What If",
+      "ar": "Frozen Time: What If"
     },
     "subtitle": {
       "en": "What if winter never ended.",
       "lt": "Kas, jei žiema niekada nesibaigtų.",
       "fr": "Et si l’hiver ne finissait jamais.",
-      "pl": "A gdyby zima nigdy się nie skończyła."
+      "pl": "A gdyby zima nigdy się nie skończyła.",
+      "ar": "ماذا لو لم ينتهِ الشتاء أبدًا."
     },
     "cover": "/assets/instagram/frozen-time.jpg",
     "target": {
       "en": "/en/filmography/frozen-time-what-if",
       "lt": "/lt/filmografija/frozen-time-what-if",
       "fr": "/fr/filmographie/frozen-time-what-if",
-      "pl": "/pl/filmografia/frozen-time-what-if"
+      "pl": "/pl/filmografia/frozen-time-what-if",
+      "ar": "/ar/filmography/frozen-time-what-if"
     },
     "visible": true
   },
@@ -51,23 +57,26 @@
     "id": "open-call",
     "date": "2026-05-01",
     "title": {
-      "en": "Work together",
-      "lt": "Bendradarbiavimas",
-      "fr": "Travailler ensemble",
-      "pl": "Współpraca"
+      "en": "Film Collaboration",
+      "lt": "Kino bendradarbiavimas",
+      "fr": "Collaboration Cinéma",
+      "pl": "Współpraca filmowa",
+      "ar": "التعاون السينمائي"
     },
     "subtitle": {
-      "en": "Send a message about a short film or project.",
-      "lt": "Parašyk dėl trumpo filmo ar projekto.",
-      "fr": "Écrivez-moi pour un court métrage ou un projet.",
-      "pl": "Napisz w sprawie krótkiego filmu lub projektu."
+      "en": "Join a film project or share an original idea.",
+      "lt": "Prisijunkite prie projekto arba pasiūlykite idėją.",
+      "fr": "Rejoignez un projet ou proposez une idée originale.",
+      "pl": "Dołącz do projektu lub zgłoś własny pomysł.",
+      "ar": "انضم إلى مشروع فيلم أو شارك فكرتك الأصلية."
     },
     "cover": "/assets/instagram/open-call.jpg",
     "target": {
-      "en": "/en/contact",
-      "lt": "/lt/kontaktai",
-      "fr": "/fr/contact",
-      "pl": "/pl/kontakt"
+      "en": "/en/collaboration",
+      "lt": "/lt/bendradarbiavimas",
+      "fr": "/fr/collaboration",
+      "pl": "/pl/wspolpraca",
+      "ar": "/ar/collaboration"
     },
     "visible": true
   }

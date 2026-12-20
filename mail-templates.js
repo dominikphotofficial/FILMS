@@ -101,6 +101,28 @@ const EMAIL_LOCALE = {
     resetIgnore: 'Jeśli to nie Ty wysłałeś tę prośbę, możesz zignorować tę wiadomość.',
     resetCta: 'Zresetuj hasło',
     resetText: (email, url, code) => `Cześć,\n\nOtrzymaliśmy prośbę o zresetowanie hasła dla Twojego konta (${email}).\nLink: ${url}\nKod: ${code}\n\nJeśli to nie Ty, zignoruj tę wiadomość.\n\nDominik Šuškevič`
+  },
+  ar: {
+    dir: 'rtl',
+    footer: 'Dominik Šuškevič · كاوناس، ليتوانيا · films.dominikphotofficial.lt',
+    filmoUrl: `${SITE_PUBLIC_URL}/ar/filmography`,
+    ctaFilmo: 'استعراض الأفلام',
+    confirmEyebrow: 'تأكيد الاستلام',
+    confirmSubject: (name) => `تم استلام رسالتك: ${name} — Dominik Šuškevič`,
+    confirmHeading: (sName) => `شكرًا لتواصلك، ${sName}`,
+    confirmGreeting: (name) => `مرحبًا ${name}،`,
+    confirmIntro: (type, role, country) => `شكرًا لمراسلتك (${type} · ${role}${country ? `، ${country}` : ''}).`,
+    confirmBody: 'تم استلام رسالتك أو طلبك بنجاح وسأرد عليك عبر البريد الإلكتروني بعد المراجعة.',
+    confirmRef: 'رقم المرجع',
+    confirmSignoff: 'مع أطيب التحيات،',
+    resetEyebrow: 'أمان الحساب',
+    resetSubject: 'إعادة تعيين كلمة المرور — Dominik Šuškevič Admin',
+    resetHeading: 'إعادة تعيين كلمة المرور',
+    resetBody: (sEmail) => `تلقينا طلبًا لإعادة تعيين كلمة المرور للحساب <strong>${sEmail}</strong>.`,
+    resetCodeLabel: 'رمز التحقق',
+    resetIgnore: 'إذا لم تطلب ذلك، يمكنك تجاهل هذه الرسالة بأمان.',
+    resetCta: 'إعادة تعيين كلمة المرور',
+    resetText: (email, url, code) => `مرحبًا،\n\nتلقينا طلبًا لإعادة تعيين كلمة المرور لحسابك (${email}).\nالرابط: ${url}\nرمز التحقق: ${code}\n\nإذا لم تطلب هذا التغيير، يمكنك تجاهل هذه الرسالة.\n\nDominik Šuškevič`
   }
 };
 
@@ -119,12 +141,17 @@ export function wrapBrandedEmailHtml({
   const safeLogo = escapeEmailHtml(logoUrl || EMAIL_LOGO_URL);
   const loc = getEmailLocale(lang);
 
+  const isRtl = lang === 'ar' || loc.dir === 'rtl';
+  const dirAttr = isRtl ? 'dir="rtl"' : 'dir="ltr"';
+  const alignStyle = isRtl ? 'text-align:right;' : 'text-align:left;';
+  const logoPad = isRtl ? 'padding-right:14px;' : 'padding-left:14px;';
+
   const ctaBlock = ctaLabel && ctaUrl
     ? `
       <tr>
-        <td style="padding: 8px 28px 24px 28px;">
+        <td style="padding: 8px 28px 24px 28px;${alignStyle}">
           <a href="${escapeEmailHtml(ctaUrl)}"
-             style="display:inline-block;padding:14px 24px;background-color:#113939;color:#F1F0EB;text-decoration:none;font-family:Arial,Helvetica,sans-serif;font-size:13px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;border:1px solid #113939;border-radius:0;">
+             style="display:inline-block;padding:14px 24px;background-color:#113939;color:#F1F0EB;text-decoration:none;font-family:Arial,Helvetica,sans-serif;font-size:13px;font-weight:700;letter-spacing:${isRtl ? '0' : '0.08em'};text-transform:${isRtl ? 'none' : 'uppercase'};border:1px solid #113939;border-radius:0;">
             ${ctaLabel}
           </a>
         </td>
@@ -133,8 +160,8 @@ export function wrapBrandedEmailHtml({
     : '';
 
   return `
-<div style="margin:0;padding:24px 12px;background-color:#F1F0EB;font-family:Arial,Helvetica,sans-serif;color:#111313;">
-  <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:600px;margin:0 auto;background-color:#FFFFFF;border:1px solid #111313;border-collapse:collapse;">
+<div ${dirAttr} style="margin:0;padding:24px 12px;background-color:#F1F0EB;font-family:Arial,Helvetica,sans-serif;color:#111313;direction:${isRtl ? 'rtl' : 'ltr'};${alignStyle}">
+  <table role="presentation" ${dirAttr} width="100%" cellspacing="0" cellpadding="0" border="0" style="max-width:600px;margin:0 auto;background-color:#FFFFFF;border:1px solid #111313;border-collapse:collapse;">
     <tr>
       <td style="background-color:#111313;padding:20px 28px;border-bottom:3px solid #113939;">
         <table role="presentation" width="100%" cellspacing="0" cellpadding="0" border="0" style="border-collapse:collapse;">
@@ -144,30 +171,30 @@ export function wrapBrandedEmailHtml({
                 <img src="${safeLogo}" alt="Dominik Šuškevič" width="32" height="32" style="display:block;width:32px;height:32px;object-fit:contain;border:0;">
               </div>
             </td>
-            <td style="vertical-align:middle;padding-left:14px;">
-              <div style="font-size:16px;font-weight:800;letter-spacing:0.04em;color:#F1F0EB;line-height:1;">Dominik Šuškevič</div>
-              <div style="font-size:11px;letter-spacing:0.12em;text-transform:uppercase;color:#8CC7BF;margin-top:4px;">${eyebrow}</div>
+            <td style="vertical-align:middle;${logoPad}${alignStyle}">
+              <div style="font-size:16px;font-weight:800;letter-spacing:${isRtl ? '0' : '0.04em'};color:#F1F0EB;line-height:1;">Dominik Šuškevič</div>
+              <div style="font-size:11px;letter-spacing:${isRtl ? '0' : '0.12em'};text-transform:${isRtl ? 'none' : 'uppercase'};color:#8CC7BF;margin-top:4px;">${eyebrow}</div>
             </td>
           </tr>
         </table>
       </td>
     </tr>
     <tr>
-      <td style="padding:28px 28px 14px 28px;border-bottom:1px solid #D9DAD5;">
-        <h2 style="margin:0;font-size:22px;line-height:1.2;color:#111313;font-weight:800;letter-spacing:-0.02em;">${heading}</h2>
+      <td style="padding:28px 28px 14px 28px;border-bottom:1px solid #D9DAD5;${alignStyle}">
+        <h2 style="margin:0;font-size:22px;line-height:1.25;color:#111313;font-weight:800;letter-spacing:${isRtl ? '0' : '-0.02em'};">${heading}</h2>
       </td>
     </tr>
     <tr>
-      <td style="padding:22px 28px;font-size:15px;line-height:1.62;color:#111313;">
+      <td style="padding:22px 28px;font-size:15px;line-height:1.68;color:#111313;${alignStyle}">
         ${bodyHtml}
       </td>
     </tr>
     ${ctaBlock}
     <tr>
-      <td style="background-color:#113939;padding:18px 28px;color:#F1F0EB;font-size:12px;line-height:1.55;">
-        <div style="font-weight:700;letter-spacing:0.06em;text-transform:uppercase;color:#8CC7BF;margin-bottom:4px;">Dominik Šuškevič</div>
+      <td style="background-color:#113939;padding:18px 28px;color:#F1F0EB;font-size:12px;line-height:1.55;${alignStyle}">
+        <div style="font-weight:700;letter-spacing:${isRtl ? '0' : '0.06em'};text-transform:${isRtl ? 'none' : 'uppercase'};color:#8CC7BF;margin-bottom:4px;">Dominik Šuškevič</div>
         <div style="color:#D9DAD5;">${footerNote || loc.footer}</div>
-        <div style="margin-top:6px;">
+        <div style="margin-top:6px;direction:ltr;display:inline-block;">
           <a href="${SITE_PUBLIC_URL}" style="color:#F1F0EB;text-decoration:underline;">films.dominikphotofficial.lt</a>
           &nbsp;&middot;&nbsp;
           <a href="mailto:${CONTACT_PUBLIC_EMAIL}" style="color:#F1F0EB;text-decoration:underline;">${CONTACT_PUBLIC_EMAIL}</a>
@@ -192,9 +219,6 @@ export function buildVisitorConfirmationMail({
 } = {}) {
   const loc = getEmailLocale(lang);
   const sName = escapeEmailHtml(name);
-  const sRole = escapeEmailHtml(role);
-  const sCountry = escapeEmailHtml(country);
-  const sType = escapeEmailHtml(proposalType);
   const sId = escapeEmailHtml(submissionId);
 
   const subject = loc.confirmSubject(name).slice(0, 250);
@@ -212,11 +236,12 @@ export function buildVisitorConfirmationMail({
     CONTACT_PUBLIC_EMAIL
   ].filter((line, idx, arr) => !(line === '' && arr[idx - 1] === '')).join('\n').slice(0, 15000);
 
+  const borderSide = lang === 'ar' ? 'border-right:3px solid #113939;' : 'border-left:3px solid #113939;';
   const bodyHtml = `
     <p style="margin:0 0 14px;">${escapeEmailHtml(loc.confirmGreeting(name))}</p>
-    <p style="margin:0 0 14px;">${escapeEmailHtml(loc.confirmIntro(sType, sRole, sCountry))}</p>
+    <p style="margin:0 0 14px;">${escapeEmailHtml(loc.confirmIntro(proposalType, role, country))}</p>
     <p style="margin:0 0 18px;">${escapeEmailHtml(loc.confirmBody)}</p>
-    ${sId ? `<div style="padding:12px 16px;background-color:#F1F0EB;border-left:3px solid #113939;font-size:12px;color:#111313;"><strong>${escapeEmailHtml(loc.confirmRef)}:</strong> ${sId}</div>` : ''}
+    ${sId ? `<div style="padding:12px 16px;background-color:#F1F0EB;${borderSide}font-size:12px;color:#111313;"><strong>${escapeEmailHtml(loc.confirmRef)}:</strong> <span dir="ltr">${sId}</span></div>` : ''}
   `;
 
   const html = wrapBrandedEmailHtml({

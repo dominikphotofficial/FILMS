@@ -6,6 +6,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en"/>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
@@ -16,6 +17,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en"/>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
@@ -26,6 +28,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en"/>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
@@ -36,6 +39,18 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en"/>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://films.dominikphotofficial.lt/ar</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en"/>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
@@ -46,6 +61,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/filmography"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography"/>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -56,6 +72,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/filmography"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography"/>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -66,6 +83,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/filmography"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography"/>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -76,6 +94,18 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/filmography"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://films.dominikphotofficial.lt/ar/filmography</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/filmography"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/filmography"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography"/>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -86,6 +116,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/ziema/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/hiver/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/zima/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/winter/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/winter/"/>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
@@ -96,6 +127,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/ziema/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/hiver/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/zima/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/winter/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/winter/"/>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
@@ -106,6 +138,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/ziema/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/hiver/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/zima/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/winter/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/winter/"/>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
@@ -116,6 +149,18 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/ziema/"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/hiver/"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/zima/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/winter/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/winter/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://films.dominikphotofficial.lt/ar/winter/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/winter/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/ziema/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/hiver/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/zima/"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/winter/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/winter/"/>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
@@ -126,6 +171,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/projektai"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/projets"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/projekty"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/projects"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/projects"/>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
@@ -136,6 +182,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/projektai"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/projets"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/projekty"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/projects"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/projects"/>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
@@ -146,6 +193,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/projektai"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/projets"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/projekty"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/projects"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/projects"/>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
@@ -156,6 +204,18 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/projektai"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/projets"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/projekty"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/projects"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/projects"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://films.dominikphotofficial.lt/ar/projects</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/projects"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/projektai"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/projets"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/projekty"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/projects"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/projects"/>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
@@ -166,6 +226,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/apie"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/moi"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/ja"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/about"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/about"/>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
@@ -176,6 +237,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/apie"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/moi"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/ja"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/about"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/about"/>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
@@ -186,6 +248,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/apie"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/moi"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/ja"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/about"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/about"/>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
@@ -196,6 +259,18 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/apie"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/moi"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/ja"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/about"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/about"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://films.dominikphotofficial.lt/ar/about</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/about"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/apie"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/moi"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/ja"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/about"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/about"/>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
@@ -206,6 +281,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/apdovanojimai"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/recompenses"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/wyroznienia"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/awards"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/awards"/>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
@@ -216,6 +292,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/apdovanojimai"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/recompenses"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/wyroznienia"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/awards"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/awards"/>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
@@ -226,6 +303,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/apdovanojimai"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/recompenses"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/wyroznienia"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/awards"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/awards"/>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
@@ -236,6 +314,18 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/apdovanojimai"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/recompenses"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/wyroznienia"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/awards"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/awards"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://films.dominikphotofficial.lt/ar/awards</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/awards"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/apdovanojimai"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/recompenses"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/wyroznienia"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/awards"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/awards"/>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
@@ -246,9 +336,10 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/bendradarbiavimas"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/collaboration"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/wspolpraca"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/collaboration"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/collaboration"/>
     <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://films.dominikphotofficial.lt/lt/bendradarbiavimas</loc>
@@ -256,9 +347,10 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/bendradarbiavimas"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/collaboration"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/wspolpraca"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/collaboration"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/collaboration"/>
     <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://films.dominikphotofficial.lt/fr/collaboration</loc>
@@ -266,9 +358,10 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/bendradarbiavimas"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/collaboration"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/wspolpraca"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/collaboration"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/collaboration"/>
     <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://films.dominikphotofficial.lt/pl/wspolpraca</loc>
@@ -276,9 +369,131 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/bendradarbiavimas"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/collaboration"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/wspolpraca"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/collaboration"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/collaboration"/>
     <changefreq>monthly</changefreq>
-    <priority>0.75</priority>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://films.dominikphotofficial.lt/ar/collaboration</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/collaboration"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/bendradarbiavimas"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/collaboration"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/wspolpraca"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/collaboration"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/collaboration"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://films.dominikphotofficial.lt/en/collaboration/join-project</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/collaboration/join-project"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/bendradarbiavimas/prisijungti"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/collaboration/rejoindre-projet"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/wspolpraca/dolacz-do-projektu"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/collaboration/join-project"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/collaboration/join-project"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://films.dominikphotofficial.lt/lt/bendradarbiavimas/prisijungti</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/collaboration/join-project"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/bendradarbiavimas/prisijungti"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/collaboration/rejoindre-projet"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/wspolpraca/dolacz-do-projektu"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/collaboration/join-project"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/collaboration/join-project"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://films.dominikphotofficial.lt/fr/collaboration/rejoindre-projet</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/collaboration/join-project"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/bendradarbiavimas/prisijungti"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/collaboration/rejoindre-projet"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/wspolpraca/dolacz-do-projektu"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/collaboration/join-project"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/collaboration/join-project"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://films.dominikphotofficial.lt/pl/wspolpraca/dolacz-do-projektu</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/collaboration/join-project"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/bendradarbiavimas/prisijungti"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/collaboration/rejoindre-projet"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/wspolpraca/dolacz-do-projektu"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/collaboration/join-project"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/collaboration/join-project"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://films.dominikphotofficial.lt/ar/collaboration/join-project</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/collaboration/join-project"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/bendradarbiavimas/prisijungti"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/collaboration/rejoindre-projet"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/wspolpraca/dolacz-do-projektu"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/collaboration/join-project"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/collaboration/join-project"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://films.dominikphotofficial.lt/en/collaboration/present-idea</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/collaboration/present-idea"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/bendradarbiavimas/pasiulyti-ideja"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/collaboration/proposer-idee"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/wspolpraca/zglos-pomysl"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/collaboration/present-idea"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/collaboration/present-idea"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://films.dominikphotofficial.lt/lt/bendradarbiavimas/pasiulyti-ideja</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/collaboration/present-idea"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/bendradarbiavimas/pasiulyti-ideja"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/collaboration/proposer-idee"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/wspolpraca/zglos-pomysl"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/collaboration/present-idea"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/collaboration/present-idea"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://films.dominikphotofficial.lt/fr/collaboration/proposer-idee</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/collaboration/present-idea"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/bendradarbiavimas/pasiulyti-ideja"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/collaboration/proposer-idee"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/wspolpraca/zglos-pomysl"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/collaboration/present-idea"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/collaboration/present-idea"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://films.dominikphotofficial.lt/pl/wspolpraca/zglos-pomysl</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/collaboration/present-idea"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/bendradarbiavimas/pasiulyti-ideja"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/collaboration/proposer-idee"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/wspolpraca/zglos-pomysl"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/collaboration/present-idea"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/collaboration/present-idea"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
+  <url>
+    <loc>https://films.dominikphotofficial.lt/ar/collaboration/present-idea</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/collaboration/present-idea"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/bendradarbiavimas/pasiulyti-ideja"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/collaboration/proposer-idee"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/wspolpraca/zglos-pomysl"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/collaboration/present-idea"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/collaboration/present-idea"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
   </url>
   <url>
     <loc>https://films.dominikphotofficial.lt/en/contact</loc>
@@ -286,6 +501,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/kontaktai"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/contact"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/kontakt"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/contact"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/contact"/>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -296,6 +512,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/kontaktai"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/contact"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/kontakt"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/contact"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/contact"/>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -306,6 +523,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/kontaktai"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/contact"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/kontakt"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/contact"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/contact"/>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -316,6 +534,18 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/kontaktai"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/contact"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/kontakt"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/contact"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/contact"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://films.dominikphotofficial.lt/ar/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/contact"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/kontaktai"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/contact"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/kontakt"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/contact"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/contact"/>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -326,6 +556,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/svetaines-zemelapis"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/plan-du-site"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/mapa-strony"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/sitemap"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/sitemap"/>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -336,6 +567,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/svetaines-zemelapis"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/plan-du-site"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/mapa-strony"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/sitemap"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/sitemap"/>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -346,6 +578,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/svetaines-zemelapis"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/plan-du-site"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/mapa-strony"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/sitemap"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/sitemap"/>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -356,6 +589,18 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/svetaines-zemelapis"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/plan-du-site"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/mapa-strony"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/sitemap"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/sitemap"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://films.dominikphotofficial.lt/ar/sitemap</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/sitemap"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/svetaines-zemelapis"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/plan-du-site"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/mapa-strony"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/sitemap"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/sitemap"/>
     <changefreq>monthly</changefreq>
     <priority>0.5</priority>
@@ -366,6 +611,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/privatumas"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/confidentialite"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/prywatnosc"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/privacy"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/privacy"/>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
@@ -376,6 +622,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/privatumas"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/confidentialite"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/prywatnosc"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/privacy"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/privacy"/>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
@@ -386,6 +633,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/privatumas"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/confidentialite"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/prywatnosc"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/privacy"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/privacy"/>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
@@ -396,6 +644,18 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/privatumas"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/confidentialite"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/prywatnosc"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/privacy"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://films.dominikphotofficial.lt/ar/privacy</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/privatumas"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/confidentialite"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/prywatnosc"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/privacy"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/privacy"/>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
@@ -406,6 +666,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/salygos"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/conditions"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/regulamin"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/terms"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/terms"/>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
@@ -416,6 +677,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/salygos"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/conditions"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/regulamin"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/terms"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/terms"/>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
@@ -426,6 +688,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/salygos"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/conditions"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/regulamin"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/terms"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/terms"/>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
@@ -436,6 +699,18 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/salygos"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/conditions"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/regulamin"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/terms"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://films.dominikphotofficial.lt/ar/terms</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/terms"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/salygos"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/conditions"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/regulamin"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/terms"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/terms"/>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
@@ -446,6 +721,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/frozen-time-what-if"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/frozen-time-what-if"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/frozen-time-what-if"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/filmography/frozen-time-what-if"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/frozen-time-what-if"/>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -463,6 +739,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/frozen-time-what-if"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/frozen-time-what-if"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/frozen-time-what-if"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/filmography/frozen-time-what-if"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/frozen-time-what-if"/>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -480,6 +757,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/frozen-time-what-if"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/frozen-time-what-if"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/frozen-time-what-if"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/filmography/frozen-time-what-if"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/frozen-time-what-if"/>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -497,6 +775,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/frozen-time-what-if"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/frozen-time-what-if"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/frozen-time-what-if"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/filmography/frozen-time-what-if"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/frozen-time-what-if"/>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
@@ -509,11 +788,30 @@
     </video:video>
   </url>
   <url>
+    <loc>https://films.dominikphotofficial.lt/ar/filmography/frozen-time-what-if</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/filmography/frozen-time-what-if"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/frozen-time-what-if"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/frozen-time-what-if"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/frozen-time-what-if"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/filmography/frozen-time-what-if"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/frozen-time-what-if"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <video:video>
+      <video:thumbnail_loc>https://films.dominikphotofficial.lt/assets/og/frozen-time-what-if-og.jpg</video:thumbnail_loc>
+      <video:title>Frozen Time: What If</video:title>
+      <video:description>ماذا لو لم ينتهِ الشتاء أبدًا.</video:description>
+      <video:player_loc>https://www.youtube.com/watch?v=bcLq-VXBpzI</video:player_loc>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
     <loc>https://films.dominikphotofficial.lt/en/filmography/winter-cirkliskis-2025</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/filmography/winter-cirkliskis-2025"/>
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/winter-cirkliskis-2025"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/winter-cirkliskis-2025"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/winter-cirkliskis-2025"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/filmography/winter-cirkliskis-2025"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/winter-cirkliskis-2025"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -531,6 +829,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/winter-cirkliskis-2025"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/winter-cirkliskis-2025"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/winter-cirkliskis-2025"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/filmography/winter-cirkliskis-2025"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/winter-cirkliskis-2025"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -548,6 +847,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/winter-cirkliskis-2025"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/winter-cirkliskis-2025"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/winter-cirkliskis-2025"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/filmography/winter-cirkliskis-2025"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/winter-cirkliskis-2025"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -565,6 +865,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/winter-cirkliskis-2025"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/winter-cirkliskis-2025"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/winter-cirkliskis-2025"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/filmography/winter-cirkliskis-2025"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/winter-cirkliskis-2025"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -577,11 +878,30 @@
     </video:video>
   </url>
   <url>
+    <loc>https://films.dominikphotofficial.lt/ar/filmography/winter-cirkliskis-2025</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/filmography/winter-cirkliskis-2025"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/winter-cirkliskis-2025"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/winter-cirkliskis-2025"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/winter-cirkliskis-2025"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/filmography/winter-cirkliskis-2025"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/winter-cirkliskis-2025"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/UHx5LrClink/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Winter | Cirkliškis</video:title>
+      <video:description>صُوّر في Cirkliškis حيث يعيش جزء من عائلتي. وقد استُخدمت لقطات من نفس الموقع لاحقًا في فيلم Frozen Time: What If.</video:description>
+      <video:player_loc>https://www.youtube.com/watch?v=UHx5LrClink</video:player_loc>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
     <loc>https://films.dominikphotofficial.lt/en/filmography/winter-sventa-2025</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/filmography/winter-sventa-2025"/>
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/winter-sventa-2025"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/winter-sventa-2025"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/winter-sventa-2025"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/filmography/winter-sventa-2025"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/winter-sventa-2025"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -599,6 +919,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/winter-sventa-2025"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/winter-sventa-2025"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/winter-sventa-2025"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/filmography/winter-sventa-2025"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/winter-sventa-2025"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -616,6 +937,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/winter-sventa-2025"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/winter-sventa-2025"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/winter-sventa-2025"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/filmography/winter-sventa-2025"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/winter-sventa-2025"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -633,6 +955,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/winter-sventa-2025"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/winter-sventa-2025"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/winter-sventa-2025"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/filmography/winter-sventa-2025"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/winter-sventa-2025"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -645,11 +968,30 @@
     </video:video>
   </url>
   <url>
+    <loc>https://films.dominikphotofficial.lt/ar/filmography/winter-sventa-2025</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/filmography/winter-sventa-2025"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/winter-sventa-2025"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/winter-sventa-2025"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/winter-sventa-2025"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/filmography/winter-sventa-2025"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/winter-sventa-2025"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/XRJbHKVramA/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Winter | Šventa</video:title>
+      <video:description>صُوّر في Šventa حيث نشأت وحيث يعيش أجدادي.</video:description>
+      <video:player_loc>https://www.youtube.com/watch?v=XRJbHKVramA</video:player_loc>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
     <loc>https://films.dominikphotofficial.lt/en/filmography/winter-kauno-marios-2025</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/filmography/winter-kauno-marios-2025"/>
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/winter-kauno-marios-2025"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/winter-kauno-marios-2025"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/winter-kauno-marios-2025"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/filmography/winter-kauno-marios-2025"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/winter-kauno-marios-2025"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -667,6 +1009,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/winter-kauno-marios-2025"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/winter-kauno-marios-2025"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/winter-kauno-marios-2025"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/filmography/winter-kauno-marios-2025"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/winter-kauno-marios-2025"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -684,6 +1027,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/winter-kauno-marios-2025"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/winter-kauno-marios-2025"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/winter-kauno-marios-2025"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/filmography/winter-kauno-marios-2025"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/winter-kauno-marios-2025"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -701,6 +1045,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/winter-kauno-marios-2025"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/winter-kauno-marios-2025"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/winter-kauno-marios-2025"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/filmography/winter-kauno-marios-2025"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/winter-kauno-marios-2025"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -713,11 +1058,30 @@
     </video:video>
   </url>
   <url>
+    <loc>https://films.dominikphotofficial.lt/ar/filmography/winter-kauno-marios-2025</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/filmography/winter-kauno-marios-2025"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/winter-kauno-marios-2025"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/winter-kauno-marios-2025"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/winter-kauno-marios-2025"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/filmography/winter-kauno-marios-2025"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/winter-kauno-marios-2025"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/z02gKOaMJxw/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Winter | Kauno Marios</video:title>
+      <video:description>Winter | Kauno Marios (2025) — تصوير · مونتاج · سيناريو by Dominik Šuškevič</video:description>
+      <video:player_loc>https://www.youtube.com/watch?v=z02gKOaMJxw</video:player_loc>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
     <loc>https://films.dominikphotofficial.lt/en/filmography/winter-forest-2025</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/filmography/winter-forest-2025"/>
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/winter-forest-2025"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/winter-forest-2025"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/winter-forest-2025"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/filmography/winter-forest-2025"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/winter-forest-2025"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -735,6 +1099,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/winter-forest-2025"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/winter-forest-2025"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/winter-forest-2025"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/filmography/winter-forest-2025"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/winter-forest-2025"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -752,6 +1117,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/winter-forest-2025"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/winter-forest-2025"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/winter-forest-2025"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/filmography/winter-forest-2025"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/winter-forest-2025"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -769,6 +1135,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/winter-forest-2025"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/winter-forest-2025"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/winter-forest-2025"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/filmography/winter-forest-2025"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/winter-forest-2025"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -781,11 +1148,30 @@
     </video:video>
   </url>
   <url>
+    <loc>https://films.dominikphotofficial.lt/ar/filmography/winter-forest-2025</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/filmography/winter-forest-2025"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/winter-forest-2025"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/winter-forest-2025"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/winter-forest-2025"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/filmography/winter-forest-2025"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/winter-forest-2025"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/auGtquFMqBg/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Winter | Forest</video:title>
+      <video:description>Winter | Forest (2025) — تصوير · مونتاج · سيناريو by Dominik Šuškevič</video:description>
+      <video:player_loc>https://www.youtube.com/watch?v=auGtquFMqBg</video:player_loc>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
     <loc>https://films.dominikphotofficial.lt/en/filmography/the-village-kaimas-2024</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/filmography/the-village-kaimas-2024"/>
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/the-village-kaimas-2024"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/the-village-kaimas-2024"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/the-village-kaimas-2024"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/filmography/the-village-kaimas-2024"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/the-village-kaimas-2024"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -803,6 +1189,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/the-village-kaimas-2024"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/the-village-kaimas-2024"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/the-village-kaimas-2024"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/filmography/the-village-kaimas-2024"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/the-village-kaimas-2024"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -820,6 +1207,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/the-village-kaimas-2024"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/the-village-kaimas-2024"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/the-village-kaimas-2024"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/filmography/the-village-kaimas-2024"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/the-village-kaimas-2024"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -837,6 +1225,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/the-village-kaimas-2024"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/the-village-kaimas-2024"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/the-village-kaimas-2024"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/filmography/the-village-kaimas-2024"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/the-village-kaimas-2024"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -849,11 +1238,30 @@
     </video:video>
   </url>
   <url>
+    <loc>https://films.dominikphotofficial.lt/ar/filmography/the-village-kaimas-2024</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/filmography/the-village-kaimas-2024"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/the-village-kaimas-2024"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/the-village-kaimas-2024"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/the-village-kaimas-2024"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/filmography/the-village-kaimas-2024"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/the-village-kaimas-2024"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/VIl8znMZYEA/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>The Village (Kaimas)</video:title>
+      <video:description>The Village (Kaimas) (2024) — تصوير · مونتاج · سيناريو by Dominik Šuškevič</video:description>
+      <video:player_loc>https://www.youtube.com/watch?v=VIl8znMZYEA</video:player_loc>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
     <loc>https://films.dominikphotofficial.lt/en/filmography/mikio-kelione-2024</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/filmography/mikio-kelione-2024"/>
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/mikio-kelione-2024"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/mikio-kelione-2024"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/mikio-kelione-2024"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/filmography/mikio-kelione-2024"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/mikio-kelione-2024"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -871,6 +1279,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/mikio-kelione-2024"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/mikio-kelione-2024"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/mikio-kelione-2024"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/filmography/mikio-kelione-2024"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/mikio-kelione-2024"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -888,6 +1297,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/mikio-kelione-2024"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/mikio-kelione-2024"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/mikio-kelione-2024"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/filmography/mikio-kelione-2024"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/mikio-kelione-2024"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -905,6 +1315,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/mikio-kelione-2024"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/mikio-kelione-2024"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/mikio-kelione-2024"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/filmography/mikio-kelione-2024"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/mikio-kelione-2024"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -917,11 +1328,30 @@
     </video:video>
   </url>
   <url>
+    <loc>https://films.dominikphotofficial.lt/ar/filmography/mikio-kelione-2024</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/filmography/mikio-kelione-2024"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/mikio-kelione-2024"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/mikio-kelione-2024"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/mikio-kelione-2024"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/filmography/mikio-kelione-2024"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/mikio-kelione-2024"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/qbA6W_XckMI/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Mikio Kelionė</video:title>
+      <video:description>Mikio Kelionė (2024) — تصوير · مونتاج · سيناريو by Dominik Šuškevič</video:description>
+      <video:player_loc>https://www.youtube.com/watch?v=qbA6W_XckMI</video:player_loc>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
     <loc>https://films.dominikphotofficial.lt/en/filmography/nature-video-2024</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/filmography/nature-video-2024"/>
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/nature-video-2024"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/nature-video-2024"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/nature-video-2024"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/filmography/nature-video-2024"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/nature-video-2024"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -939,6 +1369,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/nature-video-2024"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/nature-video-2024"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/nature-video-2024"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/filmography/nature-video-2024"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/nature-video-2024"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -956,6 +1387,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/nature-video-2024"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/nature-video-2024"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/nature-video-2024"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/filmography/nature-video-2024"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/nature-video-2024"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -973,6 +1405,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/nature-video-2024"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/nature-video-2024"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/nature-video-2024"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/filmography/nature-video-2024"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/nature-video-2024"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -985,11 +1418,30 @@
     </video:video>
   </url>
   <url>
+    <loc>https://films.dominikphotofficial.lt/ar/filmography/nature-video-2024</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/filmography/nature-video-2024"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/nature-video-2024"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/nature-video-2024"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/nature-video-2024"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/filmography/nature-video-2024"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/nature-video-2024"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/ROSzuN4vsiE/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Nature Video</video:title>
+      <video:description>Nature Video (2024) — تصوير · مونتاج · سيناريو by Dominik Šuškevič</video:description>
+      <video:player_loc>https://www.youtube.com/watch?v=ROSzuN4vsiE</video:player_loc>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
     <loc>https://films.dominikphotofficial.lt/en/filmography/exit-2024</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/filmography/exit-2024"/>
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/exit-2024"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/exit-2024"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/exit-2024"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/filmography/exit-2024"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/exit-2024"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1007,6 +1459,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/exit-2024"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/exit-2024"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/exit-2024"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/filmography/exit-2024"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/exit-2024"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1024,6 +1477,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/exit-2024"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/exit-2024"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/exit-2024"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/filmography/exit-2024"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/exit-2024"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1041,6 +1495,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/exit-2024"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/exit-2024"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/exit-2024"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/filmography/exit-2024"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/exit-2024"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1053,11 +1508,30 @@
     </video:video>
   </url>
   <url>
+    <loc>https://films.dominikphotofficial.lt/ar/filmography/exit-2024</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/filmography/exit-2024"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/exit-2024"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/exit-2024"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/exit-2024"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/filmography/exit-2024"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/exit-2024"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/buw2uCYHTfA/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>EXIT</video:title>
+      <video:description>EXIT (2024) — تصوير · مونتاج · سيناريو by Dominik Šuškevič</video:description>
+      <video:player_loc>https://www.youtube.com/watch?v=buw2uCYHTfA</video:player_loc>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
     <loc>https://films.dominikphotofficial.lt/en/filmography/cirkliskis-2024</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/filmography/cirkliskis-2024"/>
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/cirkliskis-2024"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/cirkliskis-2024"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/cirkliskis-2024"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/filmography/cirkliskis-2024"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/cirkliskis-2024"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1075,6 +1549,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/cirkliskis-2024"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/cirkliskis-2024"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/cirkliskis-2024"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/filmography/cirkliskis-2024"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/cirkliskis-2024"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1092,6 +1567,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/cirkliskis-2024"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/cirkliskis-2024"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/cirkliskis-2024"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/filmography/cirkliskis-2024"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/cirkliskis-2024"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1109,6 +1585,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/cirkliskis-2024"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/cirkliskis-2024"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/cirkliskis-2024"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/filmography/cirkliskis-2024"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/cirkliskis-2024"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1121,11 +1598,30 @@
     </video:video>
   </url>
   <url>
+    <loc>https://films.dominikphotofficial.lt/ar/filmography/cirkliskis-2024</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/filmography/cirkliskis-2024"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/cirkliskis-2024"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/cirkliskis-2024"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/cirkliskis-2024"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/filmography/cirkliskis-2024"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/cirkliskis-2024"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/U9eYg2HCX08/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Cirkliškis</video:title>
+      <video:description>Cirkliškis (2024) — تصوير · مونتاج · سيناريو by Dominik Šuškevič</video:description>
+      <video:player_loc>https://www.youtube.com/watch?v=U9eYg2HCX08</video:player_loc>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
     <loc>https://films.dominikphotofficial.lt/en/filmography/ruduo-prie-gimnazijos-2024</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/filmography/ruduo-prie-gimnazijos-2024"/>
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/ruduo-prie-gimnazijos-2024"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/ruduo-prie-gimnazijos-2024"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/ruduo-prie-gimnazijos-2024"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/filmography/ruduo-prie-gimnazijos-2024"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/ruduo-prie-gimnazijos-2024"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1143,6 +1639,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/ruduo-prie-gimnazijos-2024"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/ruduo-prie-gimnazijos-2024"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/ruduo-prie-gimnazijos-2024"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/filmography/ruduo-prie-gimnazijos-2024"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/ruduo-prie-gimnazijos-2024"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1160,6 +1657,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/ruduo-prie-gimnazijos-2024"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/ruduo-prie-gimnazijos-2024"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/ruduo-prie-gimnazijos-2024"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/filmography/ruduo-prie-gimnazijos-2024"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/ruduo-prie-gimnazijos-2024"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1177,6 +1675,7 @@
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/ruduo-prie-gimnazijos-2024"/>
     <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/ruduo-prie-gimnazijos-2024"/>
     <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/ruduo-prie-gimnazijos-2024"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/filmography/ruduo-prie-gimnazijos-2024"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/ruduo-prie-gimnazijos-2024"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -1184,6 +1683,24 @@
       <video:thumbnail_loc>https://i.ytimg.com/vi/779CwbrvWpA/maxresdefault.jpg</video:thumbnail_loc>
       <video:title>Ruduo Prie Gimnazijos</video:title>
       <video:description>Ruduo Prie Gimnazijos (2024) — Zdjęcia · Montaż · Scenariusz by Dominik Šuškevič</video:description>
+      <video:player_loc>https://www.youtube.com/watch?v=779CwbrvWpA</video:player_loc>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://films.dominikphotofficial.lt/ar/filmography/ruduo-prie-gimnazijos-2024</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/filmography/ruduo-prie-gimnazijos-2024"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/ruduo-prie-gimnazijos-2024"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/ruduo-prie-gimnazijos-2024"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/ruduo-prie-gimnazijos-2024"/>
+    <xhtml:link rel="alternate" hreflang="ar" href="https://films.dominikphotofficial.lt/ar/filmography/ruduo-prie-gimnazijos-2024"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/ruduo-prie-gimnazijos-2024"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/779CwbrvWpA/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Ruduo Prie Gimnazijos</video:title>
+      <video:description>Ruduo Prie Gimnazijos (2024) — تصوير · مونتاج · سيناريو by Dominik Šuškevič</video:description>
       <video:player_loc>https://www.youtube.com/watch?v=779CwbrvWpA</video:player_loc>
       <video:family_friendly>yes</video:family_friendly>
     </video:video>

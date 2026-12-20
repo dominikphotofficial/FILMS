@@ -42,7 +42,15 @@ service cloud.firestore {
     function isValidSubmission(data) {
       return data.keys().hasAll(['name', 'handle', 'contact', 'message', 'createdAt'])
           && data.keys().hasOnly([
-            'name', 'country', 'role', 'category', 'type',
+            'name', 'country', 'city', 'role', 'category', 'type',
+            'applicationType', 'portfolioUrl', 'roles', 'skills',
+            'previousProjects', 'contribution', 'motivation',
+            'collaborationFormat', 'availability', 'additionalInfo',
+            'isMinor', 'guardianConsent', 'guardianContact', 'voluntaryAcknowledged',
+            'projectTitle', 'projectType', 'genre', 'projectStage',
+            'synopsis', 'storyMeaning', 'whyBringToLife',
+            'collaborationSeeking', 'resourcesContribution', 'ipAcknowledged',
+            'idempotencyKey',
             'contactType', 'handle', 'contact', 'message',
             'status', 'unread', 'notes', 'lang',
             'fileName', 'fileSizeBytes', 'fileMimeType',
@@ -53,14 +61,40 @@ service cloud.firestore {
           && data.contact is string && data.contact.size() > 0 && data.contact.size() <= 250
           && data.message is string && data.message.size() > 0 && data.message.size() <= 8000
           && (!('country' in data) || (data.country is string && data.country.size() <= 120))
+          && (!('city' in data) || (data.city is string && data.city.size() <= 120))
           && (!('role' in data) || (data.role is string && data.role.size() <= 80))
           && (!('category' in data) || (data.category is string && data.category.size() <= 40))
           && (!('type' in data) || (data.type is string && data.type.size() <= 80))
+          && (!('applicationType' in data) || data.applicationType in ['general', 'join_project', 'present_idea'])
+          && (!('portfolioUrl' in data) || (data.portfolioUrl is string && data.portfolioUrl.size() <= 500))
+          && (!('roles' in data) || (data.roles is list && data.roles.size() <= 12 && (data.roles.size() == 0 || data.roles[0] is string)))
+          && (!('skills' in data) || (data.skills is string && data.skills.size() <= 3000))
+          && (!('previousProjects' in data) || (data.previousProjects is string && data.previousProjects.size() <= 3000))
+          && (!('contribution' in data) || (data.contribution is string && data.contribution.size() <= 3000))
+          && (!('motivation' in data) || (data.motivation is string && data.motivation.size() <= 3000))
+          && (!('collaborationFormat' in data) || (data.collaborationFormat is string && data.collaborationFormat.size() <= 80))
+          && (!('availability' in data) || (data.availability is string && data.availability.size() <= 500))
+          && (!('additionalInfo' in data) || (data.additionalInfo is string && data.additionalInfo.size() <= 2000))
+          && (!('isMinor' in data) || data.isMinor is bool)
+          && (!('guardianConsent' in data) || data.guardianConsent is bool)
+          && (!('guardianContact' in data) || (data.guardianContact is string && data.guardianContact.size() <= 200))
+          && (!('voluntaryAcknowledged' in data) || data.voluntaryAcknowledged is bool)
+          && (!('projectTitle' in data) || (data.projectTitle is string && data.projectTitle.size() <= 200))
+          && (!('projectType' in data) || (data.projectType is string && data.projectType.size() <= 80))
+          && (!('genre' in data) || (data.genre is string && data.genre.size() <= 120))
+          && (!('projectStage' in data) || (data.projectStage is string && data.projectStage.size() <= 80))
+          && (!('synopsis' in data) || (data.synopsis is string && data.synopsis.size() <= 4000))
+          && (!('storyMeaning' in data) || (data.storyMeaning is string && data.storyMeaning.size() <= 3000))
+          && (!('whyBringToLife' in data) || (data.whyBringToLife is string && data.whyBringToLife.size() <= 3000))
+          && (!('collaborationSeeking' in data) || (data.collaborationSeeking is string && data.collaborationSeeking.size() <= 2000))
+          && (!('resourcesContribution' in data) || (data.resourcesContribution is string && data.resourcesContribution.size() <= 2000))
+          && (!('ipAcknowledged' in data) || data.ipAcknowledged is bool)
+          && (!('idempotencyKey' in data) || (data.idempotencyKey is string && data.idempotencyKey.size() <= 80))
           && (!('contactType' in data) || (data.contactType is string && data.contactType.size() <= 40))
           && (!('status' in data) || data.status == 'new')
           && (!('unread' in data) || data.unread == true)
           && (!('notes' in data) || data.notes == '')
-          && (!('lang' in data) || data.lang in ['en', 'lt', 'fr', 'pl'])
+          && (!('lang' in data) || data.lang in ['en', 'lt', 'fr', 'pl', 'ar'])
           && (!('fileName' in data) || data.fileName == null || (data.fileName is string && data.fileName.size() <= 255))
           && (!('fileSizeBytes' in data) || data.fileSizeBytes == null || (data.fileSizeBytes is number && data.fileSizeBytes >= 0 && data.fileSizeBytes <= 26214400))
           && (!('fileMimeType' in data) || data.fileMimeType == null || (data.fileMimeType is string && data.fileMimeType.size() <= 120))
@@ -72,7 +106,15 @@ service cloud.firestore {
     function isValidSubmissionAdminUpdate(data) {
       return data.keys().hasAll(['name', 'handle', 'contact', 'message'])
           && data.keys().hasOnly([
-            'name', 'country', 'role', 'category', 'type',
+            'name', 'country', 'city', 'role', 'category', 'type',
+            'applicationType', 'portfolioUrl', 'roles', 'skills',
+            'previousProjects', 'contribution', 'motivation',
+            'collaborationFormat', 'availability', 'additionalInfo',
+            'isMinor', 'guardianConsent', 'guardianContact', 'voluntaryAcknowledged',
+            'projectTitle', 'projectType', 'genre', 'projectStage',
+            'synopsis', 'storyMeaning', 'whyBringToLife',
+            'collaborationSeeking', 'resourcesContribution', 'ipAcknowledged',
+            'idempotencyKey',
             'contactType', 'handle', 'contact', 'message',
             'status', 'unread', 'notes', 'lang',
             'fileName', 'fileSizeBytes', 'fileMimeType',
@@ -82,7 +124,10 @@ service cloud.firestore {
           && data.handle is string && data.handle.size() > 0 && data.handle.size() <= 200
           && data.contact is string && data.contact.size() > 0 && data.contact.size() <= 250
           && data.message is string && data.message.size() > 0 && data.message.size() <= 8000
-          && (!('status' in data) || data.status in ['new', 'reviewing', 'shortlisted', 'accepted', 'rejected'])
+          && (!('status' in data) || data.status in [
+            'new', 'under_review', 'contacted', 'discussion', 'accepted', 'declined', 'archived',
+            'reviewing', 'shortlisted', 'rejected'
+          ])
           && (!('unread' in data) || data.unread is bool)
           && (!('notes' in data) || (data.notes is string && data.notes.size() <= 5000));
     }
@@ -131,7 +176,7 @@ service cloud.firestore {
           && (!('applicantHandle' in data) || (data.applicantHandle is string && data.applicantHandle.size() <= 200))
           && (!('fileName' in data) || data.fileName == null || (data.fileName is string && data.fileName.size() <= 255))
           && (!('storagePath' in data) || data.storagePath == null || (data.storagePath is string && data.storagePath.size() <= 500))
-          && (!('lang' in data) || data.lang in ['en', 'lt', 'fr', 'pl'])
+          && (!('lang' in data) || data.lang in ['en', 'lt', 'fr', 'pl', 'ar'])
           && isValidMailMessagePayload(data.message)
           && (!('createdAt' in data) || data.createdAt == request.time);
     }
@@ -156,7 +201,7 @@ service cloud.firestore {
           && data.to[0] == getAfter(/databases/$(database)/documents/submissions/$(data.submissionId)).data.handle
           && data.applicantName is string && data.applicantName.size() > 0 && data.applicantName.size() <= 120
           && (!('proposalType' in data) || (data.proposalType is string && data.proposalType.size() <= 80))
-          && (!('lang' in data) || data.lang in ['en', 'lt', 'fr', 'pl'])
+          && (!('lang' in data) || data.lang in ['en', 'lt', 'fr', 'pl', 'ar'])
           && isValidMailMessagePayload(data.message)
           && (!('createdAt' in data) || data.createdAt == request.time);
     }
@@ -173,7 +218,7 @@ service cloud.firestore {
           && (!('notificationKind' in data) || data.notificationKind in ['admin_alert', 'visitor_confirmation', 'admin_reply', 'password_reset'])
           && (!('submissionId' in data) || isValidId(data.submissionId))
           && (!('applicantName' in data) || (data.applicantName is string && data.applicantName.size() <= 120))
-          && (!('lang' in data) || data.lang in ['en', 'lt', 'fr', 'pl'])
+          && (!('lang' in data) || data.lang in ['en', 'lt', 'fr', 'pl', 'ar'])
           && isValidMailMessagePayload(data.message);
     }
 

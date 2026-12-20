@@ -4,21 +4,38 @@
 // Film titles stay in the original. Zero brand lines or unconfirmed claims.
 // ==========================================================================
 
-export const SUPPORTED_LANGS = ['en', 'lt', 'fr', 'pl'];
+import { COLLAB_COPY, COLLAB_ROLES, COLLAB_FORMATS, PROJECT_TYPES, PROJECT_STAGES } from './i18n-collab.js';
+export { COLLAB_COPY, COLLAB_ROLES, COLLAB_FORMATS, PROJECT_TYPES, PROJECT_STAGES };
+
+export const SUPPORTED_LANGS = ['en', 'lt', 'fr', 'pl', 'ar'];
+
+export const LANG_META = {
+  en: { label: 'EN', nativeName: 'English', dir: 'ltr', locale: 'en_US' },
+  lt: { label: 'LT', nativeName: 'Lietuvių', dir: 'ltr', locale: 'lt_LT' },
+  fr: { label: 'FR', nativeName: 'Français', dir: 'ltr', locale: 'fr_FR' },
+  pl: { label: 'PL', nativeName: 'Polski', dir: 'ltr', locale: 'pl_PL' },
+  ar: { label: 'AR', nativeName: 'العربية', dir: 'rtl', locale: 'ar_AR' }
+};
+
+export function isRtlLang(lang) {
+  return normalizeLang(lang) === 'ar';
+}
 
 export const ROUTE_SEGMENTS = {
-  home: { en: '/en', lt: '/lt', fr: '/fr', pl: '/pl' },
-  filmography: { en: '/en/filmography', lt: '/lt/filmografija', fr: '/fr/filmographie', pl: '/pl/filmografia' },
-  projects: { en: '/en/projects', lt: '/lt/projektai', fr: '/fr/projets', pl: '/pl/projekty' },
-  about: { en: '/en/about', lt: '/lt/apie', fr: '/fr/moi', pl: '/pl/ja' },
-  contact: { en: '/en/contact', lt: '/lt/kontaktai', fr: '/fr/contact', pl: '/pl/kontakt' },
-  awards: { en: '/en/awards', lt: '/lt/apdovanojimai', fr: '/fr/recompenses', pl: '/pl/wyroznienia' },
-  collaboration: { en: '/en/collaboration', lt: '/lt/bendradarbiavimas', fr: '/fr/collaboration', pl: '/pl/wspolpraca' },
-  privacy: { en: '/en/privacy', lt: '/lt/privatumas', fr: '/fr/confidentialite', pl: '/pl/prywatnosc' },
-  terms: { en: '/en/terms', lt: '/lt/salygos', fr: '/fr/conditions', pl: '/pl/regulamin' },
-  links: { en: '/en/links/', lt: '/lt/nuorodos/', fr: '/fr/liens/', pl: '/pl/linki/' },
-  winter: { en: '/en/winter/', lt: '/lt/ziema/', fr: '/fr/hiver/', pl: '/pl/zima/' },
-  sitemap: { en: '/en/sitemap', lt: '/lt/svetaines-zemelapis', fr: '/fr/plan-du-site', pl: '/pl/mapa-strony' }
+  home: { en: '/en', lt: '/lt', fr: '/fr', pl: '/pl', ar: '/ar' },
+  filmography: { en: '/en/filmography', lt: '/lt/filmografija', fr: '/fr/filmographie', pl: '/pl/filmografia', ar: '/ar/filmography' },
+  projects: { en: '/en/projects', lt: '/lt/projektai', fr: '/fr/projets', pl: '/pl/projekty', ar: '/ar/projects' },
+  about: { en: '/en/about', lt: '/lt/apie', fr: '/fr/moi', pl: '/pl/ja', ar: '/ar/about' },
+  contact: { en: '/en/contact', lt: '/lt/kontaktai', fr: '/fr/contact', pl: '/pl/kontakt', ar: '/ar/contact' },
+  awards: { en: '/en/awards', lt: '/lt/apdovanojimai', fr: '/fr/recompenses', pl: '/pl/wyroznienia', ar: '/ar/awards' },
+  collaboration: { en: '/en/collaboration', lt: '/lt/bendradarbiavimas', fr: '/fr/collaboration', pl: '/pl/wspolpraca', ar: '/ar/collaboration' },
+  collaborateJoin: { en: '/en/collaboration/join-project', lt: '/lt/bendradarbiavimas/prisijungti', fr: '/fr/collaboration/rejoindre-projet', pl: '/pl/wspolpraca/dolacz-do-projektu', ar: '/ar/collaboration/join-project' },
+  collaborateIdea: { en: '/en/collaboration/present-idea', lt: '/lt/bendradarbiavimas/pasiulyti-ideja', fr: '/fr/collaboration/proposer-idee', pl: '/pl/wspolpraca/zglos-pomysl', ar: '/ar/collaboration/present-idea' },
+  privacy: { en: '/en/privacy', lt: '/lt/privatumas', fr: '/fr/confidentialite', pl: '/pl/prywatnosc', ar: '/ar/privacy' },
+  terms: { en: '/en/terms', lt: '/lt/salygos', fr: '/fr/conditions', pl: '/pl/regulamin', ar: '/ar/terms' },
+  links: { en: '/en/links/', lt: '/lt/nuorodos/', fr: '/fr/liens/', pl: '/pl/linki/', ar: '/ar/links/' },
+  winter: { en: '/en/winter/', lt: '/lt/ziema/', fr: '/fr/hiver/', pl: '/pl/zima/', ar: '/ar/winter/' },
+  sitemap: { en: '/en/sitemap', lt: '/lt/svetaines-zemelapis', fr: '/fr/plan-du-site', pl: '/pl/mapa-strony', ar: '/ar/sitemap' }
 };
 
 export function normalizeLang(lang) {
@@ -1639,6 +1656,406 @@ export const COPY = {
     collectionPage: {
       backToLinks: 'Wróć do linków',
       watchCta: 'Strona filmu'
+    }
+  },
+
+  ar: {
+    langName: 'العربية',
+    locale: 'ar_AR',
+    langSwitchLabel: 'اختيار اللغة',
+    nav: {
+      home: 'الرئيسية',
+      filmography: 'الأفلام',
+      projects: 'المشاريع',
+      about: 'نبذة عني',
+      contact: 'تواصل',
+      awards: 'الجوائز',
+      sitemap: 'خريطة الموقع',
+      menuBtn: 'القائمة',
+      closeBtn: 'إغلاق',
+      skipToMain: 'الانتقال إلى المحتوى الرئيسي'
+    },
+    mailto: {
+      subject: 'رسالة من films.dominikphotofficial.lt',
+      body: 'مرحبًا دومينيك،\n\nأكتب إليك بخصوص:\n'
+    },
+    hero: {
+      words: ['المساحة.', 'الضوء.', 'المشاعر.'],
+      trio: 'المساحة. الضوء. المشاعر.',
+      trioSpaced: 'المساحة · الضوء · المشاعر',
+      roleLine: 'مخرج · مدير تصوير · مونتير',
+      practiceLine: 'ليتوانيا · 2024–2026',
+      filmsUnit: '11 فيلمًا قصيرًا · 2024–2026',
+      headlineLead: 'المساحة.',
+      headlineTail: 'الضوء. المشاعر.',
+      headline: 'المساحة. الضوء. المشاعر.',
+      substatement: 'أفلام قصيرة من إخراج Dominik Šuškevič صُوّرت في ليتوانيا بين عامي 2024 و2026.',
+      ctaPrimary: 'افتح Frozen Time',
+      ctaSecondary: 'كل الأفلام',
+      figCaption: 'Frozen Time: What If',
+      figMeta: '2026 · قصر Cirkliškis'
+    },
+    homeSelected: {
+      kicker: 'أفلام مختارة',
+      headingTop: 'أعمال',
+      headingBottom: 'مختارة',
+      heading: 'أعمال مختارة',
+      allWorksLink: 'استعراض كل الأفلام',
+      mobileTapHint: 'اسحب لتصفّح الأفلام أو اضغط على عنوان.',
+      roleLabel: 'الدور',
+      locationYearLabel: 'المكان · السنة',
+      openPage: 'صفحة الفيلم',
+      watchBtn: 'شاهد الفيلم',
+      openYoutube: 'افتح على YouTube',
+      yearCol: 'السنة',
+      emptyHint: 'اختر فيلمًا لفتح صفحته.'
+    },
+    homeProjects: {
+      kicker: 'الخدمات والمشاريع',
+      headingTop: 'المشاريع',
+      headingBottom: 'والخدمات',
+      heading: 'المشاريع والخدمات',
+      ratioNote: 'خدمات التصوير الفوتوغرافي وملصق مهرجان فيلم Frozen Time.',
+      allProjectsLink: 'كل المشاريع والخدمات'
+    },
+    homeAbout: {
+      kicker: 'عنّي',
+      heading: 'Dominik Šuškevič',
+      bio: 'أنا Dominik Šuškevič، صانع أفلام ومصور فوتوغرافي مقيم في ليتوانيا. بدأت صناعة الأفلام القصيرة عام 2024 وأصدرت فيلم Frozen Time: What If عام 2026.',
+      readProfile: 'المزيد عني'
+    },
+    homeDisciplines: {
+      kicker: 'المجالات',
+      headingTop: 'المجالات',
+      headingBottom: '',
+      heading: 'المجالات',
+      collabHeading: 'العمل معًا',
+      applyCta: 'تواصل'
+    },
+    footer: {
+      headline: 'هل ترغب في التعاون على فيلم قصير؟',
+      cta: 'تواصل',
+      links: {
+        recognition: 'الجوائز',
+        sitemap: 'خريطة الموقع',
+        privacy: 'الخصوصية',
+        terms: 'الشروط',
+        cookies: 'ملفات الارتباط'
+      }
+    },
+    cookies: {
+      regionLabel: 'إعدادات ملفات تعريف الارتباط',
+      kicker: 'الخصوصية',
+      title: 'إعدادات ملفات الارتباط',
+      summary: 'التخزين الأساسي يحافظ على عمل الموقع. تبقى التحليلات الاختيارية متوقفة ما لم تقم بتفعيلها.',
+      privacyLink: 'سياسة الخصوصية',
+      acceptAll: 'قبول الكل',
+      rejectAll: 'الأساسية فقط',
+      customize: 'تخصيص',
+      save: 'حفظ التفضيلات',
+      close: 'إغلاق',
+      essentialTitle: 'الأساسية',
+      essentialStatus: 'مفعّلة دائمًا',
+      essentialDesc: 'تحفظ اختيارك لملفات الارتباط واللغة المختارة في متصفحك.',
+      analyticsTitle: 'التحليلات',
+      analyticsDesc: 'تساعد في إحصاء زيارات الصفحات عبر Google Analytics (وضع الموافقة v2).',
+      analyticsToggleAria: 'السماح بملفات تعريف الارتباط للتحليلات'
+    },
+    filmographyPage: {
+      kicker: 'الأرشيف · 2024–2026',
+      heading: 'الأفلام',
+      lead: 'أفلام قصيرة ودراسات بصرية أُنجزت في ليتوانيا بين عامي 2024 و2026.',
+      winterIntro: 'Winter مجموعة من أربعة أفلام قصيرة صُوّرت في مواقع مختلفة من ليتوانيا عام 2025.',
+      filterAll: 'الكل',
+      filterRoleLabel: 'التخصص',
+      filterYearLabel: 'السنة',
+      filterGenreLabel: 'النوع',
+      filters: [
+        { key: 'all', label: 'الكل' },
+        { key: 'directing', label: 'الإخراج' },
+        { key: 'cinematography', label: 'التصوير' },
+        { key: 'editing', label: 'المونتاج' }
+      ],
+      yearFilters: [
+        { key: 'all', label: 'كل السنوات' },
+        { key: '2026', label: '2026' },
+        { key: '2025', label: '2025' },
+        { key: '2024', label: '2024' }
+      ],
+      genreFilters: [
+        { key: 'all', label: 'كل الأنواع' },
+        { key: 'short-drama', label: 'دراما قصيرة' },
+        { key: 'visual-study', label: 'دراسة بصرية' }
+      ],
+      resetFilters: 'عرض الكل',
+      emptyTitle: 'لا توجد أفلام تطابق هذه الفلاتر.',
+      emptyBody: 'أعد ضبط الفلاتر لعرض جميع الأفلام.',
+      emptyCta: 'تواصل'
+    },
+    filmDetail: {
+      backLink: 'الأفلام',
+      playPrompt: 'شاهد الفيلم',
+      playShort: 'شاهد الفيلم',
+      openExternal: 'افتح على YouTube',
+      openVimeo: 'افتح على Vimeo',
+      storyHeading: 'عن الفيلم',
+      creditsHeading: 'التفاصيل',
+      stillsHeading: 'لقطات',
+      relatedHeading: 'أفلام أخرى',
+      awardPrefix: 'التكريم',
+      awardLinks: {
+        imdb: 'IMDb (tt42315532)',
+        youtube: 'افتح على YouTube',
+        festival: 'صفحة FEST 2026'
+      },
+      festivalLink: 'صفحة FEST 2026',
+      photoAlbumLabel: 'شاهد المكان نفسه في الشتاء',
+      prevWork: 'السابق',
+      nextWork: 'التالي',
+      labels: {
+        year: 'السنة',
+        runtime: 'المدة',
+        genre: 'النوع',
+        location: 'المكان',
+        roles: 'الدور',
+        music: 'الموسيقى',
+        award: 'التكريم',
+        imdb: 'IMDb',
+        festival: 'المهرجان'
+      }
+    },
+    projectsPage: {
+      kicker: 'المشاريع والخدمات',
+      heading: 'المشاريع والخدمات',
+      lead: 'خدمات التصوير الفوتوغرافي وملصق فيلم Frozen Time: What If.',
+      photoBannerTitle: 'احجز تصويرًا فوتوغرافيًا أو فيديو',
+      photoBannerHeading: 'خدمات التصوير الفوتوغرافي والفيديو',
+      photoBannerDesc: 'جلسات بورتريه وسيارات وفعاليات وتعاون TFP وطلبات فيديو عبر dominikphotofficial.lt/services.html.',
+      photoBannerServicesCta: 'فتح الخدمات'
+    },
+    aboutPage: {
+      kicker: 'ليتوانيا · 2024–2026',
+      heading: 'Dominik Šuškevič',
+      lead: 'صانع أفلام ومصور فوتوغرافي مقيم في ليتوانيا.',
+      greeting: 'مرحبًا، أنا Dominik Šuškevič.',
+      paragraphs: [
+        'أعيش في ليتوانيا وأصنع أفلامًا قصيرة، معظمها في أماكن أعرفها جيدًا: Šventa وCirkliškis وKaunas.',
+        'بدأت تصوير الفيديوهات القصيرة عام 2024. وفي عام 2025 أعددت أربع دراسات شتوية قصيرة ضمن سلسلة Winter. وفي عام 2026 أنجزت Frozen Time: What If، وهو فيلم دراما قصير مدته 3 دقائق صُوّر في قصر Cirkliškis.',
+        'إلى جانب أفلامي الشخصية القصيرة، أعمل على مشاريع التصوير الفوتوغرافي والفيديو. يتركز عملي على الإخراج والتصوير السينمائي والمونتاج.'
+      ],
+      disciplinesTitle: 'ماذا أفعل',
+      timelineTitle: 'المسار الزمني',
+      awardsTitle: 'الجوائز والتكريم',
+      awardsLead: 'تكريمات مهرجانية مؤكدة.',
+      collabTitle: 'التعاون السينمائي',
+      servicesLinkLabel: 'خدمات التصوير والفيديو التجارية',
+      badge: {
+        kicker: 'PASS · 01',
+        role: 'مخرج · مدير تصوير · مونتير',
+        location: 'ليتوانيا',
+        hint: 'اسحب · اضغط للقلب',
+        backHint: 'اضغط للعودة',
+        focusLabel: 'التركيز',
+        focusValue: 'الإخراج · التصوير · المونتاج',
+        emailLabel: 'البريد',
+        domainLabel: 'الموقع',
+        frontAria: 'بطاقة Dominik Šuškevič، الوجه الأمامي. اسحب للتحريك أو اضغط للقلب.',
+        backAria: 'بطاقة Dominik Šuškevič، الوجه الخلفي. اضغط للعودة.'
+      },
+      guarantees: [
+        { num: '01', title: 'حقوق المؤلف', desc: 'يحتفظ كتّاب السيناريو والملحنون بملكية كاملة لأعمالهم الأصلية.' },
+        { num: '02', title: 'الاسم في التترات', desc: 'إدراج كامل للاسم في تترات البداية والنهاية لكل عرض عام.' },
+        { num: '03', title: 'اتفاق مكتوب', desc: 'يُتفق على النطاق والجدول والمخرجات كتابيًا قبل التصوير.' },
+        { num: '04', title: 'نسخ لملف الأعمال', desc: 'تُشارك ملفات الفيديو النهائية واللقطات لاستخدامك الشخصي في ملف أعمالك.' }
+      ]
+    },
+    contactPage: {
+      kicker: 'تواصل',
+      heading: 'تواصل',
+      lead: 'راسلني بخصوص الاستفسارات العامة أو مشاريع التصوير والفيديو في ليتوانيا. أرد خلال 48 ساعة.',
+      channelsTitle: 'روابط مباشرة',
+      formTitle: 'أرسل رسالة',
+      emailLabel: 'البريد الإلكتروني',
+      servicesLabel: 'الخدمات',
+      removeFileAria: 'إزالة الملف',
+      roles: [
+        { value: 'Screenwriter', label: 'كاتب سيناريو' },
+        { value: 'Actor', label: 'ممثل / مؤدٍّ' },
+        { value: 'Director', label: 'مخرج / مخرج مشارك' },
+        { value: 'Sound Designer / Composer', label: 'صوت / ملحن' },
+        { value: 'Crew / Producer', label: 'طاقم عمل / منتج' }
+      ],
+      types: [
+        { value: 'Join the Film Team', label: 'الانضمام إلى مشروع فيلم' },
+        { value: 'Film Idea', label: 'فكرة فيلم' },
+        { value: 'Screenplay', label: 'سيناريو' },
+        { value: 'Commercial/Videography Collaboration', label: 'طلب فيديو تجاري' },
+        { value: 'Other', label: 'أخرى' }
+      ],
+      contactTypes: [
+        { value: 'Email', label: 'البريد الإلكتروني' },
+        { value: 'Telegram', label: 'Telegram' },
+        { value: 'Instagram', label: 'Instagram' },
+        { value: 'Phone / WhatsApp', label: 'هاتف / WhatsApp' }
+      ],
+      labels: {
+        name: 'الاسم الكامل *',
+        namePh: 'اسمك',
+        country: 'الدولة / المدينة *',
+        countryPh: 'مثال: ليتوانيا، بولندا، فرنسا',
+        role: 'الدور *',
+        type: 'الموضوع *',
+        contactType: 'وسيلة التواصل المفضلة *',
+        handle: 'البريد الإلكتروني أو اسم المستخدم *',
+        handlePh: 'you@example.com أو @handle',
+        message: 'الرسالة *',
+        messagePh: 'اكتب فكرتك أو سؤالك أو رابط أعمالك...',
+        file: 'مرفق (.pdf, .doc, .docx, .txt، بحد أقصى 25 ميجابايت)',
+        dropzone: 'انقر أو أسقط ملفًا هنا',
+        consentPrefix: 'أوافق على معالجة البيانات وفقًا لـ',
+        consentAnd: 'و',
+        submit: 'إرسال الرسالة',
+        successTitle: 'تم إرسال الرسالة',
+        successBody: 'شكرًا لتواصلك. وصلت رسالتك وسأرد عبر البريد الإلكتروني أو الوسيلة التي اخترتها.',
+        sendAnother: 'إرسال رسالة أخرى'
+      },
+      validation: {
+        requiredName: 'يرجى إدخال اسمك.',
+        requiredCountry: 'يرجى إدخال دولتك أو مدينتك.',
+        requiredHandle: 'يرجى إدخال بريدك الإلكتروني أو اسم المستخدم.',
+        requiredMessage: 'يرجى كتابة رسالة قصيرة.',
+        requiredConsent: 'يرجى الموافقة على سياسة الخصوصية والشروط.',
+        fileTooBig: 'حجم الملف أكبر من 25 ميجابايت.',
+        fileBadType: 'الصيغ المسموح بها: .pdf, .doc, .docx, .txt.',
+        submitError: 'تعذّر إرسال الرسالة. يرجى مراسلة info@dominikphotofficial.lt مباشرة.'
+      }
+    },
+    sitemapPage: {
+      heading: 'خريطة الموقع',
+      lead: 'جميع الصفحات متاحة باللغات الإنجليزية والليتوانية والفرنسية والبولندية والعربية.',
+      sections: {
+        main: 'الصفحات',
+        films: 'الأفلام',
+        languages: 'اللغات'
+      }
+    },
+    notFound: {
+      kicker: '404',
+      heading: 'هذه الصفحة غير موجودة.',
+      body: 'قد يكون الرابط قديمًا أو تم نقله.',
+      cta: 'العودة إلى الرئيسية'
+    },
+    privacyPage: {
+      kicker: 'الخصوصية',
+      title: 'سياسة الخصوصية',
+      lead: 'كيف يتعامل موقع films.dominikphotofficial.lt مع الرسائل وطلبات التعاون والمرفقات الاختيارية.',
+      updatedLabel: 'آخر تحديث',
+      updatedValue: '2026',
+      jurisdictionLabel: 'الاختصاص القانوني',
+      jurisdictionValue: 'ليتوانيا (GDPR الأوروبي)',
+      indexTitle: 'المحتويات',
+      switchLabel: 'شروط الاستخدام',
+      sideTitle: 'طلبات البيانات',
+      sideDesc: 'يمكنك طلب الوصول إلى بياناتك أو تعديلها أو حذفها في أي وقت.',
+      sideCta: 'تواصل',
+      summary: [
+        { label: 'المسؤول عن البيانات', value: 'Dominik Šuškevič' },
+        { label: 'الأساس القانوني', value: 'الموافقة (المادة 6(1)(أ) من GDPR)' },
+        { label: 'التخزين', value: 'Google Firebase (Firestore وStorage)' },
+        { label: 'مدة الاحتفاظ', value: 'حتى 12 شهرًا أو أقل عند الطلب' }
+      ],
+      clauses: [
+        {
+          num: '01',
+          id: 'controller',
+          title: 'من يتولى معالجة بياناتك',
+          paragraphs: [
+            'يُدار هذا الموقع (films.dominikphotofficial.lt) بواسطة Dominik Šuškevič في ليتوانيا.',
+            'لطلبات الخصوصية أو حذف البيانات، راسل info@dominikphotofficial.lt.'
+          ]
+        },
+        {
+          num: '02',
+          id: 'collected-data',
+          title: 'ما البيانات التي نجمعها',
+          paragraphs: [
+            'يمكنك تصفح جميع الصفحات دون حساب. لا تُحفظ أي بيانات إلا إذا أرسلت نموذج التواصل أو طلب التعاون.',
+            'تبقى التحليلات الاختيارية (Google Analytics عبر GTM مع وضع الموافقة v2) متوقفة ما لم توافق عليها.'
+          ],
+          bullets: [
+            'الاسم والبريد الإلكتروني والدولة والمدينة.',
+            'الأدوار الإبداعية والمهارات وتفاصيل الطلب أو فكرة المشروع.',
+            'المرفقات الاختيارية (.pdf, .doc, .docx, .txt حتى 25 ميجابايت).'
+          ]
+        },
+        {
+          num: '03',
+          id: 'purpose-basis',
+          title: 'لماذا نستخدمها',
+          paragraphs: [
+            'تُستخدم المعلومات فقط للرد على رسالتك أو مراجعة طلب التعاون أو مناقشة مشروع فيلم أو خدمة.'
+          ]
+        }
+      ],
+      ctaHeading: 'أسئلة حول الخصوصية؟',
+      ctaBody: 'راسل info@dominikphotofficial.lt أو استخدم نموذج التواصل.',
+      ctaPrimary: 'تواصل',
+      ctaSecondary: 'شروط الاستخدام'
+    },
+    termsPage: {
+      kicker: 'الشروط',
+      title: 'شروط الاستخدام',
+      lead: 'القواعد الأساسية لاستخدام موقع films.dominikphotofficial.lt.',
+      updatedLabel: 'آخر تحديث',
+      updatedValue: '2026',
+      jurisdictionLabel: 'الاختصاص القانوني',
+      jurisdictionValue: 'ليتوانيا',
+      indexTitle: 'المحتويات',
+      switchLabel: 'سياسة الخصوصية',
+      sideTitle: 'أسئلة',
+      sideDesc: 'راسلني قبل إعادة نشر أي أفلام أو لقطات أو ملصقات.',
+      sideCta: 'تواصل',
+      summary: [
+        { label: 'المشغّل', value: 'Dominik Šuškevič' },
+        { label: 'المحتوى', value: 'أفلام ولقطات وملصقات' },
+        { label: 'النصوص المقدّمة', value: 'يحتفظ المؤلف بملكية 100%' },
+        { label: 'التواصل', value: 'info@dominikphotofficial.lt' }
+      ],
+      clauses: [
+        {
+          num: '01',
+          id: 'use',
+          title: 'حقوق النشر',
+          paragraphs: [
+            'الأفلام واللقطات والملصقات المعروضة في هذا الموقع مملوكة لـ Dominik Šuškevič ما لم يُذكر خلاف ذلك.',
+            'يمكنك مشاركة الروابط بحرية، ولكن لا تُعد رفع الملفات دون إذن.'
+          ]
+        },
+        {
+          num: '02',
+          id: 'submissions',
+          title: 'السيناريوهات والأفكار والتعاون التطوعي',
+          paragraphs: [
+            'إرسال سيناريو أو فكرة أو طلب تعاون لا ينقل أي حقوق ملكية فكرية ولا يُعد عقد توظيف أو التزامًا مدفوعًا. أي تعاون يتم فقط باتفاق مكتوب.'
+          ]
+        }
+      ],
+      ctaHeading: 'تحتاج إذنًا لاستخدام لقطة أو ملصق؟',
+      ctaBody: 'أرسل ملاحظة قصيرة وسأرد عليك.',
+      ctaPrimary: 'تواصل',
+      ctaSecondary: 'سياسة الخصوصية'
+    },
+    linksPage: {
+      title: 'روابط — Dominik Šuškevič',
+      description: 'أفلام قصيرة من ليتوانيا وأحدث الروابط.',
+      handle: '@films.dominikphotofficial.lt',
+      bio: 'أفلام قصيرة من ليتوانيا.',
+      seeAllFilms: 'استعراض كل الأفلام',
+      postsLabel: 'روابط مختارة'
+    },
+    collectionPage: {
+      backToLinks: 'العودة إلى الروابط',
+      watchCta: 'صفحة الفيلم'
     }
   }
 };

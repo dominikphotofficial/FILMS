@@ -163,8 +163,16 @@ function evaluateMirrorRule(tc, context = { atomicSubmissions: new Set(['sub_1']
     if (op === 'create') {
       if (!isValidId(id) || !payload) return 'PERMISSION_DENIED';
       const allowed = new Set([
-        'name', 'country', 'role', 'category', 'type', 'contactType',
-        'handle', 'contact', 'message', 'status', 'unread', 'notes', 'lang',
+        'name', 'country', 'city', 'role', 'category', 'type',
+        'applicationType', 'portfolioUrl', 'roles', 'skills',
+        'previousProjects', 'contribution', 'motivation',
+        'collaborationFormat', 'availability', 'additionalInfo',
+        'isMinor', 'guardianConsent', 'guardianContact', 'voluntaryAcknowledged',
+        'projectTitle', 'projectType', 'genre', 'projectStage',
+        'synopsis', 'storyMeaning', 'whyBringToLife',
+        'collaborationSeeking', 'resourcesContribution', 'ipAcknowledged',
+        'idempotencyKey',
+        'contactType', 'handle', 'contact', 'message', 'status', 'unread', 'notes', 'lang',
         'fileName', 'fileSizeBytes', 'fileMimeType', 'storagePath', 'fileUrl', 'createdAt'
       ]);
       const keys = Object.keys(payload);
@@ -173,7 +181,10 @@ function evaluateMirrorRule(tc, context = { atomicSubmissions: new Set(['sub_1']
       if (payload.status && payload.status !== 'new') return 'PERMISSION_DENIED';
       if ('unread' in payload && payload.unread !== true) return 'PERMISSION_DENIED';
       if ('notes' in payload && payload.notes !== '') return 'PERMISSION_DENIED';
-      if ('lang' in payload && !['en', 'lt', 'fr', 'pl'].includes(payload.lang)) return 'PERMISSION_DENIED';
+      if ('lang' in payload && !['en', 'lt', 'fr', 'pl', 'ar'].includes(payload.lang)) return 'PERMISSION_DENIED';
+      if ('applicationType' in payload && !['general', 'join_project', 'present_idea'].includes(payload.applicationType)) return 'PERMISSION_DENIED';
+      if ('roles' in payload && (!Array.isArray(payload.roles) || payload.roles.length > 12 || (payload.roles.length > 0 && typeof payload.roles[0] !== 'string'))) return 'PERMISSION_DENIED';
+      if ('ipAcknowledged' in payload && typeof payload.ipAcknowledged !== 'boolean') return 'PERMISSION_DENIED';
       if (typeof payload.message !== 'string' || payload.message.length > 8000) return 'PERMISSION_DENIED';
       if (payload.createdAt !== '__SERVER_TIME__') return 'PERMISSION_DENIED';
       return 'ALLOW';
@@ -240,10 +251,123 @@ if (isMain) {
   assert.equal(rulesText.includes("'descriptionEn'"), true, 'Firestore rules must support photography service descriptionEn');
   assert.equal(rulesText.includes("'externalUrl'"), true, 'Firestore rules must support photography service externalUrl');
 
+  assert.equal(rulesText.includes("'applicationType'"), true, 'Firestore rules must support applicationType');
+  assert.equal(rulesText.includes("'ar'"), true, 'Firestore rules must allow Arabic (ar) submissions');
+  assert.equal(rulesText.includes("'under_review'"), true, 'Firestore rules must allow under_review status');
+  assert.equal(rulesText.includes("'discussion'"), true, 'Firestore rules must allow discussion status');
+  assert.equal(rulesText.includes("'declined'"), true, 'Firestore rules must allow declined status');
+  assert.equal(rulesText.includes("'archived'"), true, 'Firestore rules must allow archived status');
+
   for (const tc of DIRTY_DOZEN_CASES) {
     const result = evaluateMirrorRule(tc);
     assert.equal(result, tc.expected, `Failed adversarial rule case: ${tc.name}`);
   }
+
+  // Collaboration Form A & B + Arabic + Adversarial cases
+  assert.equal(
+    evaluateMirrorRule({
+      auth: null,
+      op: 'create',
+      collection: 'submissions',
+      id: 'sub_join_ar',
+      payload: {
+        name: 'Tariq',
+        handle: 'tariq@example.com',
+        contact: 'Email: tariq@example.com',
+        message: 'Joining as sound designer',
+        applicationType: 'join_project',
+        roles: ['sound', 'composer'],
+        lang: 'ar',
+        status: 'new',
+        unread: true,
+        notes: '',
+        voluntaryAcknowledged: true,
+        createdAt: '__SERVER_TIME__'
+      }
+    }),
+    'ALLOW',
+    'Valid Arabic Join Project submission must be allowed'
+  );
+  assert.equal(
+    evaluateMirrorRule({
+      auth: null,
+      op: 'create',
+      collection: 'submissions',
+      id: 'sub_idea_ok',
+      payload: {
+        name: 'Asta',
+        handle: 'asta@example.com',
+        contact: 'Email: asta@example.com',
+        message: 'Short winter documentary idea',
+        applicationType: 'present_idea',
+        projectType: 'documentary',
+        ipAcknowledged: true,
+        lang: 'lt',
+        status: 'new',
+        unread: true,
+        notes: '',
+        createdAt: '__SERVER_TIME__'
+      }
+    }),
+    'ALLOW',
+    'Valid Present Idea submission must be allowed'
+  );
+  assert.equal(
+    evaluateMirrorRule({
+      auth: null,
+      op: 'create',
+      collection: 'submissions',
+      id: 'sub_bad_type',
+      payload: {
+        name: 'Eve',
+        handle: 'eve@example.com',
+        contact: 'Email: eve@example.com',
+        message: 'Bad type',
+        applicationType: 'paid_job_hack',
+        createdAt: '__SERVER_TIME__'
+      }
+    }),
+    'PERMISSION_DENIED',
+    'Invalid applicationType must be rejected'
+  );
+  assert.equal(
+    evaluateMirrorRule({
+      auth: null,
+      op: 'create',
+      collection: 'submissions',
+      id: 'sub_roles_overflow',
+      payload: {
+        name: 'Eve',
+        handle: 'eve@example.com',
+        contact: 'Email: eve@example.com',
+        message: 'Too many roles',
+        applicationType: 'join_project',
+        roles: new Array(20).fill('actor'),
+        createdAt: '__SERVER_TIME__'
+      }
+    }),
+    'PERMISSION_DENIED',
+    'Oversized roles array must be rejected'
+  );
+  assert.equal(
+    evaluateMirrorRule({
+      auth: null,
+      op: 'create',
+      collection: 'submissions',
+      id: 'sub_bad_ip_type',
+      payload: {
+        name: 'Eve',
+        handle: 'eve@example.com',
+        contact: 'Email: eve@example.com',
+        message: 'Forged ipAcknowledged',
+        applicationType: 'present_idea',
+        ipAcknowledged: 'yes',
+        createdAt: '__SERVER_TIME__'
+      }
+    }),
+    'PERMISSION_DENIED',
+    'Non-boolean ipAcknowledged must be rejected'
+  );
 
   // Positive assertions for valid Owner Admin & valid Guest flows
   assert.equal(

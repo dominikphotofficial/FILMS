@@ -25,7 +25,9 @@ import {
   render404Page,
   renderLinksPage,
   renderCollectionPage,
-  renderSitemapPage
+  renderSitemapPage,
+  renderJoinProjectPage,
+  renderPresentIdeaPage
 } from './render.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -470,7 +472,8 @@ const TRANSLATION_LANG_NAMES = {
   en: 'English',
   lt: 'Lithuanian',
   fr: 'French',
-  pl: 'Polish'
+  pl: 'Polish',
+  ar: 'Arabic'
 };
 
 app.post('/api/translate-email', async (req, res) => {
@@ -492,7 +495,7 @@ app.post('/api/translate-email', async (req, res) => {
     if (!TRANSLATION_LANG_NAMES[targetLang]) {
       return res.status(400).json({
         success: false,
-        error: 'Invalid targetLang. Allowed: en, lt, fr, pl.'
+        error: 'Invalid targetLang. Allowed: en, lt, fr, pl, ar.'
       });
     }
 
@@ -624,7 +627,7 @@ app.all('/api/admin/*', (req, res) => {
 });
 
 // ==========================================================================
-// Dynamic Sitemap (4 languages: EN / LT / FR / PL with hreflang alternates)
+// Dynamic Sitemap (5 languages: EN / LT / FR / PL / AR with hreflang alternates)
 // ==========================================================================
 app.get('/sitemap.xml', async (req, res) => {
   const { films } = await getLiveCmsState();
@@ -635,7 +638,9 @@ app.get('/sitemap.xml', async (req, res) => {
     { key: 'projects', priority: '0.85', freq: 'monthly' },
     { key: 'about', priority: '0.85', freq: 'monthly' },
     { key: 'awards', priority: '0.75', freq: 'monthly' },
-    { key: 'collaboration', priority: '0.75', freq: 'monthly' },
+    { key: 'collaboration', priority: '0.8', freq: 'monthly' },
+    { key: 'collaborateJoin', priority: '0.8', freq: 'monthly' },
+    { key: 'collaborateIdea', priority: '0.8', freq: 'monthly' },
     { key: 'contact', priority: '0.85', freq: 'weekly' },
     { key: 'sitemap', priority: '0.5', freq: 'monthly' },
     { key: 'privacy', priority: '0.4', freq: 'monthly' },
@@ -701,7 +706,7 @@ ${altXml}
 });
 
 // ==========================================================================
-// SSR 4-Language Routes (EN / LT / FR / PL) + Static Assets
+// SSR 5-Language Routes (EN / LT / FR / PL / AR) + Static Assets
 // ==========================================================================
 function readJsonDataFile(filename, fallback) {
   try {
@@ -719,10 +724,11 @@ app.get(['/', '/index.html'], async (req, res) => {
 });
 
 const LANG_ROUTE_MAP = [
-  { code: 'en', film: '/en/filmography', proj: '/en/projects', about: '/en/about', awards: '/en/awards', collab: '/en/collaboration', contact: ['/en/contact', '/en/contact/', '/en/submit', '/en/submit/'], privacy: '/en/privacy', terms: '/en/terms', links: '/en/links', winter: '/en/winter', sitemap: '/en/sitemap' },
-  { code: 'lt', film: '/lt/filmografija', proj: '/lt/projektai', about: '/lt/apie', awards: '/lt/apdovanojimai', collab: '/lt/bendradarbiavimas', contact: ['/lt/kontaktai', '/lt/kontaktai/', '/lt/pateikti', '/lt/pateikti/'], privacy: '/lt/privatumas', terms: '/lt/salygos', links: '/lt/nuorodos', winter: '/lt/ziema', sitemap: '/lt/svetaines-zemelapis' },
-  { code: 'fr', film: '/fr/filmographie', proj: '/fr/projets', about: '/fr/moi', awards: '/fr/recompenses', collab: '/fr/collaboration', contact: ['/fr/contact', '/fr/contact/'], privacy: '/fr/confidentialite', terms: '/fr/conditions', links: '/fr/liens', winter: '/fr/hiver', sitemap: '/fr/plan-du-site' },
-  { code: 'pl', film: '/pl/filmografia', proj: '/pl/projekty', about: '/pl/ja', awards: '/pl/wyroznienia', collab: '/pl/wspolpraca', contact: ['/pl/kontakt', '/pl/kontakt/'], privacy: '/pl/prywatnosc', terms: '/pl/regulamin', links: '/pl/linki', winter: '/pl/zima', sitemap: '/pl/mapa-strony' }
+  { code: 'en', film: '/en/filmography', proj: '/en/projects', about: '/en/about', awards: '/en/awards', collab: '/en/collaboration', collabJoin: '/en/collaboration/join-project', collabIdea: '/en/collaboration/present-idea', contact: ['/en/contact', '/en/contact/', '/en/submit', '/en/submit/'], privacy: '/en/privacy', terms: '/en/terms', links: '/en/links', winter: '/en/winter', sitemap: '/en/sitemap' },
+  { code: 'lt', film: '/lt/filmografija', proj: '/lt/projektai', about: '/lt/apie', awards: '/lt/apdovanojimai', collab: '/lt/bendradarbiavimas', collabJoin: '/lt/bendradarbiavimas/prisijungti', collabIdea: '/lt/bendradarbiavimas/pasiulyti-ideja', contact: ['/lt/kontaktai', '/lt/kontaktai/', '/lt/pateikti', '/lt/pateikti/'], privacy: '/lt/privatumas', terms: '/lt/salygos', links: '/lt/nuorodos', winter: '/lt/ziema', sitemap: '/lt/svetaines-zemelapis' },
+  { code: 'fr', film: '/fr/filmographie', proj: '/fr/projets', about: '/fr/moi', awards: '/fr/recompenses', collab: '/fr/collaboration', collabJoin: '/fr/collaboration/rejoindre-projet', collabIdea: '/fr/collaboration/proposer-idee', contact: ['/fr/contact', '/fr/contact/'], privacy: '/fr/confidentialite', terms: '/fr/conditions', links: '/fr/liens', winter: '/fr/hiver', sitemap: '/fr/plan-du-site' },
+  { code: 'pl', film: '/pl/filmografia', proj: '/pl/projekty', about: '/pl/ja', awards: '/pl/wyroznienia', collab: '/pl/wspolpraca', collabJoin: '/pl/wspolpraca/dolacz-do-projektu', collabIdea: '/pl/wspolpraca/zglos-pomysl', contact: ['/pl/kontakt', '/pl/kontakt/'], privacy: '/pl/prywatnosc', terms: '/pl/regulamin', links: '/pl/linki', winter: '/pl/zima', sitemap: '/pl/mapa-strony' },
+  { code: 'ar', film: '/ar/filmography', proj: '/ar/projects', about: '/ar/about', awards: '/ar/awards', collab: '/ar/collaboration', collabJoin: '/ar/collaboration/join-project', collabIdea: '/ar/collaboration/present-idea', contact: ['/ar/contact', '/ar/contact/'], privacy: '/ar/privacy', terms: '/ar/terms', links: '/ar/links', winter: '/ar/winter', sitemap: '/ar/sitemap' }
 ];
 
 LANG_ROUTE_MAP.forEach((r) => {
@@ -764,6 +770,16 @@ LANG_ROUTE_MAP.forEach((r) => {
   app.get([r.collab, `${r.collab}/`], async (req, res) => {
     const { profile } = await getLiveCmsState();
     res.type('html').send(renderAboutPage(r.code, profile, 'collaboration'));
+  });
+
+  app.get([r.collabJoin, `${r.collabJoin}/`], async (req, res) => {
+    const { profile } = await getLiveCmsState();
+    res.type('html').send(renderJoinProjectPage(r.code, profile));
+  });
+
+  app.get([r.collabIdea, `${r.collabIdea}/`], async (req, res) => {
+    const { profile } = await getLiveCmsState();
+    res.type('html').send(renderPresentIdeaPage(r.code, profile));
   });
 
   app.get(r.contact, async (req, res) => {
@@ -907,7 +923,7 @@ app.use('/assets/media', express.static(path.join(__dirname, 'assets', 'media'),
 app.use('/assets', express.static(path.join(__dirname, 'assets'), { maxAge: '7d', etag: true }));
 app.use(express.static(__dirname, { index: false, maxAge: '1h', etag: true }));
 
-// Branded 404 handler (detects EN / LT / FR / PL prefix)
+// Branded 404 handler (detects EN / LT / FR / PL / AR prefix)
 app.use(async (req, res) => {
   const firstSeg = (req.path.split('/')[1] || '').toLowerCase();
   const errLang = SUPPORTED_LANGS.includes(firstSeg) ? firstSeg : 'en';

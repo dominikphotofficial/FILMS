@@ -18,11 +18,20 @@ import {
 } from './catalog.js';
 import {
   SUPPORTED_LANGS,
+  LANG_META,
+  isRtlLang,
   normalizeLang,
   routePath,
   alternateLangHref,
-  COPY
+  COPY,
+  COLLAB_COPY
 } from './i18n.js';
+import {
+  renderHomeCollabSection,
+  renderCollaborationHubPage,
+  renderJoinProjectPage as renderJoinProjectView,
+  renderPresentIdeaPage as renderPresentIdeaView
+} from './render-collab.js';
 
 export function escapeHtml(str) {
   return String(str ?? '')
@@ -93,7 +102,8 @@ function buildWebsiteAndPersonNodes(lang, profile = null) {
     en: 'Director, Cinematographer, Editor, Photographer',
     lt: 'Režisierius, operatorius, montuotojas, fotografas',
     fr: 'Réalisateur, chef opérateur, monteur, photographe',
-    pl: 'Reżyser, operator, montażysta, fotograf'
+    pl: 'Reżyser, operator, montażysta, fotograf',
+    ar: 'مخرج ومدير تصوير ومونتير ومصور فوتوغرافي'
   };
   return [
     {
@@ -334,7 +344,8 @@ function renderLangSwitch(lang, pageKey, slug, queryStr = '') {
       ${SUPPORTED_LANGS.map((code, idx) => {
         const href = alternateLangHref(code, resolvedPage, slug, queryStr);
         const active = code === safeLang;
-        return `${idx > 0 ? '<span aria-hidden="true">/</span>' : ''}<a href="${escapeHtml(href)}" data-set-lang="${code}" class="${active ? 'is-active' : ''}" hreflang="${code}"${active ? ' aria-current="page"' : ''}>${code.toUpperCase()}</a>`;
+        const nativeName = LANG_META[code]?.nativeName || code.toUpperCase();
+        return `${idx > 0 ? '<span aria-hidden="true">/</span>' : ''}<a href="${escapeHtml(href)}" data-set-lang="${code}" title="${escapeHtml(nativeName)}" aria-label="${escapeHtml(nativeName)}" class="${active ? 'is-active' : ''}" hreflang="${code}"${active ? ' aria-current="page"' : ''}>${code.toUpperCase()}</a>`;
       }).join('')}
     </div>
   `.trim();
@@ -360,7 +371,7 @@ function renderHeader(lang, pageKey, slug = '', queryStr = '', profile = null) {
 
   const isNavActive = (key) => {
     if (key === 'filmography' && (pageKey === 'filmography' || pageKey === 'film')) return true;
-    if (key === 'about' && (pageKey === 'about' || pageKey === 'awards' || pageKey === 'collaboration')) return true;
+    if (key === 'about' && (pageKey === 'about' || pageKey === 'awards' || pageKey === 'collaboration' || pageKey === 'collaborateJoin' || pageKey === 'collaborateIdea')) return true;
     return pageKey === key;
   };
 
@@ -449,6 +460,8 @@ function renderFooter(lang, pageKey, slug = '', queryStr = '', profile = null) {
         <div class="footer-bottom">
           <div class="footer-meta-line">
             <span>© 2026 Dominik Šuškevič</span>
+            <span class="footer-dot" aria-hidden="true">·</span>
+            <a href="${escapeHtml(routePath(safeLang, 'collaboration'))}">${escapeHtml(COLLAB_COPY[safeLang]?.navCollab || 'Collaboration')}</a>
             <span class="footer-dot" aria-hidden="true">·</span>
             <a href="${escapeHtml(routePath(safeLang, 'awards'))}">${escapeHtml(f.links.recognition)}</a>
             <span class="footer-dot" aria-hidden="true">·</span>
@@ -577,8 +590,13 @@ export function renderShell({
   const xDefaultHref = is404 ? `${SITE_URL}/en` : `${SITE_URL}${routePath('en', pageKey, slug)}`;
   const altLocales = SUPPORTED_LANGS.filter((c) => c !== safeLang).map((c) => `<meta property="og:locale:alternate" content="${COPY[c].locale}">`).join('\n  ');
 
+  const isRtl = isRtlLang(safeLang);
+  const arabicFontLinks = isRtl
+    ? `\n  <link rel="preconnect" href="https://fonts.googleapis.com">\n  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">`
+    : '';
+
   return `<!DOCTYPE html>
-<html lang="${safeLang}">
+<html lang="${safeLang}" dir="${isRtl ? 'rtl' : 'ltr'}">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
@@ -613,8 +631,8 @@ export function renderShell({
   ${preloadImage ? `<link rel="preload" as="image" href="${escapeHtml(preloadImage)}" fetchpriority="high">` : ''}
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/archivo-latin-800-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/archivo-latin-400-normal.woff2" crossorigin>
-  <link rel="preload" as="style" href="/style.css?v=3">
-  <link rel="stylesheet" href="/style.css?v=3">
+  <link rel="preload" as="style" href="/style.css?v=4">
+  <link rel="stylesheet" href="/style.css?v=4">${arabicFontLinks}
   ${jsonLd ? `<script type="application/ld+json">${safeJsonLd(jsonLd)}</script>` : ''}
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -929,17 +947,21 @@ export function renderHomePage(lang, catalog = FILMS, profile = null, projects =
     </section>
   `;
 
+  const homeCollabHtml = renderHomeCollabSection(safeLang, { svgIcon, escapeHtml });
+
   const titles = {
     en: 'Dominik Šuškevič — Space. Light. Emotion.',
     lt: 'Dominik Šuškevič — Erdvė. Šviesa. Emocija.',
     fr: 'Dominik Šuškevič — Espace. Lumière. Émotion.',
-    pl: 'Dominik Šuškevič — Przestrzeń. Światło. Emocje.'
+    pl: 'Dominik Šuškevič — Przestrzeń. Światło. Emocje.',
+    ar: 'Dominik Šuškevič — المساحة. الضوء. المشاعر.'
   };
   const descriptions = {
-    en: 'Short films by Dominik Šuškevič filmed in Lithuania between 2024 and 2026.',
-    lt: 'Dominik Šuškevič trumpi filmai, nufilmuoti Lietuvoje 2024–2026 m.',
-    fr: 'Courts métrages de Dominik Šuškevič tournés en Lituanie entre 2024 et 2026.',
-    pl: 'Krótkie filmy Dominika Šuškeviča nakręcone na Litwie w latach 2024–2026.'
+    en: 'Short films and independent creative collaboration by Dominik Šuškevič in Lithuania (2024–2026).',
+    lt: 'Dominik Šuškevič trumpi filmai ir kūrybinis bendradarbiavimas Lietuvoje (2024–2026 m.).',
+    fr: 'Courts métrages et collaboration créative indépendante par Dominik Šuškevič en Lituanie (2024–2026).',
+    pl: 'Krótkie filmy i niezależna współpraca twórcza Dominika Šuškeviča na Litwie (2024–2026).',
+    ar: 'أفلام قصيرة وتعاون سينمائي إبداعي مستقل من Dominik Šuškevič في ليتوانيا (2024–2026).'
   };
 
   return renderShell({
@@ -955,7 +977,7 @@ export function renderHomePage(lang, catalog = FILMS, profile = null, projects =
       '@graph': buildWebsiteAndPersonNodes(safeLang, profile)
     },
     profile,
-    mainHtml: `${heroHtml}${filmographyHtml}${projectsHtml}${aboutHtml}${disciplinesHtml}`
+    mainHtml: `${heroHtml}${filmographyHtml}${projectsHtml}${aboutHtml}${disciplinesHtml}${homeCollabHtml}`
   });
 }
 
@@ -1445,9 +1467,18 @@ export function renderProjectsPage(lang, profile = null, projects = CREATIVE_PRO
 // --------------------------------------------------------------------------
 export function renderAboutPage(lang, profile = null, subPageKey = 'about') {
   const safeLang = normalizeLang(lang);
+  if (subPageKey === 'collaboration') {
+    return renderCollaborationHubPage(safeLang, profile, {
+      renderShell,
+      svgIcon,
+      escapeHtml,
+      buildWebsiteAndPersonNodes,
+      buildBreadcrumbNode
+    });
+  }
   const t = COPY[safeLang].aboutPage;
   const displayName = profile?.name || CREATOR.name;
-  const safeKey = ['about', 'awards', 'collaboration'].includes(subPageKey) ? subPageKey : 'about';
+  const safeKey = ['about', 'awards'].includes(subPageKey) ? subPageKey : 'about';
   const pageUrl = `${SITE_URL}${routePath(safeLang, safeKey)}`;
 
   const headingBySub = {
@@ -1625,6 +1656,24 @@ export function renderAboutPage(lang, profile = null, subPageKey = 'about') {
   });
 }
 
+export function renderJoinProjectPage(lang, profile = null) {
+  return renderJoinProjectView(lang, profile, {
+    renderShell,
+    svgIcon,
+    escapeHtml,
+    buildBreadcrumbNode
+  });
+}
+
+export function renderPresentIdeaPage(lang, profile = null) {
+  return renderPresentIdeaView(lang, profile, {
+    renderShell,
+    svgIcon,
+    escapeHtml,
+    buildBreadcrumbNode
+  });
+}
+
 // --------------------------------------------------------------------------
 // 6. CONTACT & FORM PAGE
 // --------------------------------------------------------------------------
@@ -1675,6 +1724,13 @@ export function renderContactPage(lang, profile = null) {
         </div>
 
         <div class="col-6-12">
+          <div class="contact-collab-callout">
+            <span class="sec-kicker">${escapeHtml((COLLAB_COPY[safeLang] || COLLAB_COPY.en).homeSection.kicker)}</span>
+            <div class="contact-collab-links">
+              <a href="${escapeHtml(routePath(safeLang, 'collaborateJoin'))}" class="sec-link"><span>${escapeHtml((COLLAB_COPY[safeLang] || COLLAB_COPY.en).homeSection.joinCard.title)}</span>${svgIcon('arrow-right')}</a>
+              <a href="${escapeHtml(routePath(safeLang, 'collaborateIdea'))}" class="sec-link"><span>${escapeHtml((COLLAB_COPY[safeLang] || COLLAB_COPY.en).homeSection.ideaCard.title)}</span>${svgIcon('arrow-right')}</a>
+            </div>
+          </div>
           <span class="sec-kicker">${escapeHtml(t.formTitle)}</span>
           <div id="form-alert-box" class="form-alert" role="alert" aria-live="polite" style="margin-top: 16px; margin-bottom: 16px;"></div>
 
@@ -1811,11 +1867,15 @@ export function renderSitemapPage(lang, catalog = FILMS, profile = null) {
   const f = COPY[safeLang].footer.links;
   const pageUrl = `${SITE_URL}${routePath(safeLang, 'sitemap')}`;
 
+  const cc = COLLAB_COPY[safeLang] || COLLAB_COPY.en;
   const mainPages = [
     { label: nav.home, href: routePath(safeLang, 'home') },
     { label: nav.filmography, href: routePath(safeLang, 'filmography') },
     { label: 'Winter', href: routePath(safeLang, 'winter') },
     { label: nav.projects, href: routePath(safeLang, 'projects') },
+    { label: cc.hubPage.heading, href: routePath(safeLang, 'collaboration') },
+    { label: cc.joinForm.pageTitle, href: routePath(safeLang, 'collaborateJoin') },
+    { label: cc.ideaForm.pageTitle, href: routePath(safeLang, 'collaborateIdea') },
     { label: nav.about, href: routePath(safeLang, 'about') },
     { label: nav.awards, href: routePath(safeLang, 'awards') },
     { label: nav.contact, href: routePath(safeLang, 'contact') },

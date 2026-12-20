@@ -8,6 +8,8 @@ import {
   renderFilmDetailPage,
   renderProjectsPage,
   renderAboutPage,
+  renderJoinProjectPage,
+  renderPresentIdeaPage,
   renderContactPage,
   renderLegalPage,
   render404Page,
@@ -41,7 +43,7 @@ function renderRedirectPage(targetPath, title) {
   <link rel="icon" href="/favicon.ico?v=4" sizes="any">
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png?v=4">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=4">
-  <link rel="stylesheet" href="/style.css?v=3">
+  <link rel="stylesheet" href="/style.css?v=4">
 </head>
 <body class="theme-dark">
   <main class="wrap" style="padding-block: 64px;">
@@ -76,6 +78,8 @@ SUPPORTED_LANGS.forEach((lang) => {
   const aboutHtml = renderAboutPage(lang, null, 'about');
   const awardsHtml = renderAboutPage(lang, null, 'awards');
   const collabHtml = renderAboutPage(lang, null, 'collaboration');
+  const collabJoinHtml = renderJoinProjectPage(lang, null);
+  const collabIdeaHtml = renderPresentIdeaPage(lang, null);
   const contactHtml = renderContactPage(lang, null);
   const privacyHtml = renderLegalPage(lang, 'privacy', null);
   const termsHtml = renderLegalPage(lang, 'terms', null);
@@ -94,6 +98,8 @@ SUPPORTED_LANGS.forEach((lang) => {
     ['about', aboutHtml],
     ['awards', awardsHtml],
     ['collaboration', collabHtml],
+    ['collaborateJoin', collabJoinHtml],
+    ['collaborateIdea', collabIdeaHtml],
     ['contact', contactHtml],
     ['privacy', privacyHtml],
     ['terms', termsHtml],
@@ -182,7 +188,9 @@ const sitemapPairs = [
   { key: 'projects', priority: '0.85', freq: 'monthly' },
   { key: 'about', priority: '0.85', freq: 'monthly' },
   { key: 'awards', priority: '0.75', freq: 'monthly' },
-  { key: 'collaboration', priority: '0.75', freq: 'monthly' },
+  { key: 'collaboration', priority: '0.8', freq: 'monthly' },
+  { key: 'collaborateJoin', priority: '0.8', freq: 'monthly' },
+  { key: 'collaborateIdea', priority: '0.8', freq: 'monthly' },
   { key: 'contact', priority: '0.85', freq: 'weekly' },
   { key: 'sitemap', priority: '0.5', freq: 'monthly' },
   { key: 'privacy', priority: '0.4', freq: 'monthly' },
@@ -242,4 +250,4 @@ writeHtmlFile(
   `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">\n${sitemapUrls.join('\n')}\n</urlset>\n`
 );
 
-console.log(`Static SSG build complete: generated EN/LT/FR/PL HTML routes, ${FILMS.length} films per language, HTML sitemaps, sitemap.xml, and 404.html.`);
+console.log(`Static SSG build complete: generated EN/LT/FR/PL/AR HTML routes (incl. collaboration hub & Form A/B), ${FILMS.length} films per language, HTML sitemaps, sitemap.xml, and 404.html.`);
