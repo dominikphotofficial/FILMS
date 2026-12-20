@@ -4,6 +4,8 @@
     <loc>https://films.dominikphotofficial.lt/en</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en"/>
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en"/>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
@@ -12,6 +14,28 @@
     <loc>https://films.dominikphotofficial.lt/lt</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en"/>
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en"/>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://films.dominikphotofficial.lt/fr</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en"/>
+    <changefreq>weekly</changefreq>
+    <priority>1.0</priority>
+  </url>
+  <url>
+    <loc>https://films.dominikphotofficial.lt/pl</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en"/>
     <changefreq>weekly</changefreq>
     <priority>1.0</priority>
@@ -20,6 +44,8 @@
     <loc>https://films.dominikphotofficial.lt/en/filmography</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/filmography"/>
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography"/>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -28,6 +54,28 @@
     <loc>https://films.dominikphotofficial.lt/lt/filmografija</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/filmography"/>
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://films.dominikphotofficial.lt/fr/filmographie</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/filmography"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
+  <url>
+    <loc>https://films.dominikphotofficial.lt/pl/filmografia</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/filmography"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography"/>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
@@ -36,6 +84,8 @@
     <loc>https://films.dominikphotofficial.lt/en/winter/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/winter/"/>
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/ziema/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/hiver/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/zima/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/winter/"/>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
@@ -44,6 +94,28 @@
     <loc>https://films.dominikphotofficial.lt/lt/ziema/</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/winter/"/>
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/ziema/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/hiver/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/zima/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/winter/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://films.dominikphotofficial.lt/fr/hiver/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/winter/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/ziema/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/hiver/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/zima/"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/winter/"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://films.dominikphotofficial.lt/pl/zima/</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/winter/"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/ziema/"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/hiver/"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/zima/"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/winter/"/>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
@@ -52,6 +124,8 @@
     <loc>https://films.dominikphotofficial.lt/en/projects</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/projects"/>
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/projektai"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/projets"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/projekty"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/projects"/>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
@@ -60,6 +134,28 @@
     <loc>https://films.dominikphotofficial.lt/lt/projektai</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/projects"/>
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/projektai"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/projets"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/projekty"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/projects"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://films.dominikphotofficial.lt/fr/projets</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/projects"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/projektai"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/projets"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/projekty"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/projects"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://films.dominikphotofficial.lt/pl/projekty</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/projects"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/projektai"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/projets"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/projekty"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/projects"/>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
@@ -68,6 +164,8 @@
     <loc>https://films.dominikphotofficial.lt/en/about</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/about"/>
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/apie"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/moi"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/ja"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/about"/>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
@@ -76,6 +174,28 @@
     <loc>https://films.dominikphotofficial.lt/lt/apie</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/about"/>
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/apie"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/moi"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/ja"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/about"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://films.dominikphotofficial.lt/fr/moi</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/about"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/apie"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/moi"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/ja"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/about"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://films.dominikphotofficial.lt/pl/ja</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/about"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/apie"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/moi"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/ja"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/about"/>
     <changefreq>monthly</changefreq>
     <priority>0.85</priority>
@@ -84,6 +204,8 @@
     <loc>https://films.dominikphotofficial.lt/en/awards</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/awards"/>
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/apdovanojimai"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/recompenses"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/wyroznienia"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/awards"/>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
@@ -92,6 +214,28 @@
     <loc>https://films.dominikphotofficial.lt/lt/apdovanojimai</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/awards"/>
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/apdovanojimai"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/recompenses"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/wyroznienia"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/awards"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://films.dominikphotofficial.lt/fr/recompenses</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/awards"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/apdovanojimai"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/recompenses"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/wyroznienia"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/awards"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://films.dominikphotofficial.lt/pl/wyroznienia</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/awards"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/apdovanojimai"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/recompenses"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/wyroznienia"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/awards"/>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
@@ -100,6 +244,8 @@
     <loc>https://films.dominikphotofficial.lt/en/collaboration</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/collaboration"/>
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/bendradarbiavimas"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/collaboration"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/wspolpraca"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/collaboration"/>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
@@ -108,6 +254,28 @@
     <loc>https://films.dominikphotofficial.lt/lt/bendradarbiavimas</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/collaboration"/>
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/bendradarbiavimas"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/collaboration"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/wspolpraca"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/collaboration"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://films.dominikphotofficial.lt/fr/collaboration</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/collaboration"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/bendradarbiavimas"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/collaboration"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/wspolpraca"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/collaboration"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.75</priority>
+  </url>
+  <url>
+    <loc>https://films.dominikphotofficial.lt/pl/wspolpraca</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/collaboration"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/bendradarbiavimas"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/collaboration"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/wspolpraca"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/collaboration"/>
     <changefreq>monthly</changefreq>
     <priority>0.75</priority>
@@ -116,6 +284,8 @@
     <loc>https://films.dominikphotofficial.lt/en/contact</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/contact"/>
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/kontaktai"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/contact"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/kontakt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/contact"/>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
@@ -124,14 +294,78 @@
     <loc>https://films.dominikphotofficial.lt/lt/kontaktai</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/contact"/>
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/kontaktai"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/contact"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/kontakt"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/contact"/>
     <changefreq>weekly</changefreq>
     <priority>0.85</priority>
   </url>
   <url>
+    <loc>https://films.dominikphotofficial.lt/fr/contact</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/contact"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/kontaktai"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/contact"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/kontakt"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/contact"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://films.dominikphotofficial.lt/pl/kontakt</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/contact"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/kontaktai"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/contact"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/kontakt"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/contact"/>
+    <changefreq>weekly</changefreq>
+    <priority>0.85</priority>
+  </url>
+  <url>
+    <loc>https://films.dominikphotofficial.lt/en/sitemap</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/sitemap"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/svetaines-zemelapis"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/plan-du-site"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/mapa-strony"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/sitemap"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://films.dominikphotofficial.lt/lt/svetaines-zemelapis</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/sitemap"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/svetaines-zemelapis"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/plan-du-site"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/mapa-strony"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/sitemap"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://films.dominikphotofficial.lt/fr/plan-du-site</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/sitemap"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/svetaines-zemelapis"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/plan-du-site"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/mapa-strony"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/sitemap"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
+    <loc>https://films.dominikphotofficial.lt/pl/mapa-strony</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/sitemap"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/svetaines-zemelapis"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/plan-du-site"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/mapa-strony"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/sitemap"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.5</priority>
+  </url>
+  <url>
     <loc>https://films.dominikphotofficial.lt/en/privacy</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/privacy"/>
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/privatumas"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/confidentialite"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/prywatnosc"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/privacy"/>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
@@ -140,6 +374,28 @@
     <loc>https://films.dominikphotofficial.lt/lt/privatumas</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/privacy"/>
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/privatumas"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/confidentialite"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/prywatnosc"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/privacy"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://films.dominikphotofficial.lt/fr/confidentialite</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/privatumas"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/confidentialite"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/prywatnosc"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/privacy"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://films.dominikphotofficial.lt/pl/prywatnosc</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/privacy"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/privatumas"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/confidentialite"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/prywatnosc"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/privacy"/>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
@@ -148,6 +404,8 @@
     <loc>https://films.dominikphotofficial.lt/en/terms</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/terms"/>
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/salygos"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/conditions"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/regulamin"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/terms"/>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
@@ -156,6 +414,28 @@
     <loc>https://films.dominikphotofficial.lt/lt/salygos</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/terms"/>
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/salygos"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/conditions"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/regulamin"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/terms"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://films.dominikphotofficial.lt/fr/conditions</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/terms"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/salygos"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/conditions"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/regulamin"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/terms"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.4</priority>
+  </url>
+  <url>
+    <loc>https://films.dominikphotofficial.lt/pl/regulamin</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/terms"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/salygos"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/conditions"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/regulamin"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/terms"/>
     <changefreq>monthly</changefreq>
     <priority>0.4</priority>
@@ -164,13 +444,15 @@
     <loc>https://films.dominikphotofficial.lt/en/filmography/frozen-time-what-if</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/filmography/frozen-time-what-if"/>
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/frozen-time-what-if"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/frozen-time-what-if"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/frozen-time-what-if"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/frozen-time-what-if"/>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <video:video>
       <video:thumbnail_loc>https://films.dominikphotofficial.lt/assets/og/frozen-time-what-if-og.jpg</video:thumbnail_loc>
       <video:title>Frozen Time: What If</video:title>
-      <video:description>Frozen Time: What If (2026) — Directing · Screenwriting · Filming · Editing by Dominik Šuškevič</video:description>
+      <video:description>What if winter never ended.</video:description>
       <video:player_loc>https://www.youtube.com/watch?v=bcLq-VXBpzI</video:player_loc>
       <video:family_friendly>yes</video:family_friendly>
     </video:video>
@@ -179,13 +461,49 @@
     <loc>https://films.dominikphotofficial.lt/lt/filmografija/frozen-time-what-if</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/filmography/frozen-time-what-if"/>
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/frozen-time-what-if"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/frozen-time-what-if"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/frozen-time-what-if"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/frozen-time-what-if"/>
     <changefreq>monthly</changefreq>
     <priority>0.9</priority>
     <video:video>
       <video:thumbnail_loc>https://films.dominikphotofficial.lt/assets/og/frozen-time-what-if-og.jpg</video:thumbnail_loc>
       <video:title>Frozen Time: What If</video:title>
-      <video:description>Frozen Time: What If (2026) — Režisūra · Scenarijus · Filmavimas · Montažas by Dominik Šuškevič</video:description>
+      <video:description>Kas, jei žiema niekada nesibaigtų.</video:description>
+      <video:player_loc>https://www.youtube.com/watch?v=bcLq-VXBpzI</video:player_loc>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://films.dominikphotofficial.lt/fr/filmographie/frozen-time-what-if</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/filmography/frozen-time-what-if"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/frozen-time-what-if"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/frozen-time-what-if"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/frozen-time-what-if"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/frozen-time-what-if"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <video:video>
+      <video:thumbnail_loc>https://films.dominikphotofficial.lt/assets/og/frozen-time-what-if-og.jpg</video:thumbnail_loc>
+      <video:title>Frozen Time: What If</video:title>
+      <video:description>Et si l’hiver ne finissait jamais.</video:description>
+      <video:player_loc>https://www.youtube.com/watch?v=bcLq-VXBpzI</video:player_loc>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://films.dominikphotofficial.lt/pl/filmografia/frozen-time-what-if</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/filmography/frozen-time-what-if"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/frozen-time-what-if"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/frozen-time-what-if"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/frozen-time-what-if"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/frozen-time-what-if"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.9</priority>
+    <video:video>
+      <video:thumbnail_loc>https://films.dominikphotofficial.lt/assets/og/frozen-time-what-if-og.jpg</video:thumbnail_loc>
+      <video:title>Frozen Time: What If</video:title>
+      <video:description>A gdyby zima nigdy się nie skończyła.</video:description>
       <video:player_loc>https://www.youtube.com/watch?v=bcLq-VXBpzI</video:player_loc>
       <video:family_friendly>yes</video:family_friendly>
     </video:video>
@@ -194,17 +512,15 @@
     <loc>https://films.dominikphotofficial.lt/en/filmography/winter-cirkliskis-2025</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/filmography/winter-cirkliskis-2025"/>
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/winter-cirkliskis-2025"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/winter-cirkliskis-2025"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/winter-cirkliskis-2025"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/winter-cirkliskis-2025"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/UHx5LrClink/maxresdefault.jpg</video:thumbnail_loc>
       <video:title>Winter | Cirkliškis</video:title>
-      <video:description>Cirkliškis is the other place Dominik grew up, where part of his family lives. His summers here were spent with his cousin — walking, finding interesting places and filming together. This is where he really started making things.
-
-For him the best part of Cirkliškis is the chance to walk and stay alone with his thoughts, especially in winter.
-
-The same winter footage later became the film Frozen Time: What If.</video:description>
+      <video:description>Filmed in Cirkliškis, where part of my family lives. Footage from the same location later became part of Frozen Time: What If.</video:description>
       <video:player_loc>https://www.youtube.com/watch?v=UHx5LrClink</video:player_loc>
       <video:family_friendly>yes</video:family_friendly>
     </video:video>
@@ -213,17 +529,49 @@ The same winter footage later became the film Frozen Time: What If.</video:descr
     <loc>https://films.dominikphotofficial.lt/lt/filmografija/winter-cirkliskis-2025</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/filmography/winter-cirkliskis-2025"/>
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/winter-cirkliskis-2025"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/winter-cirkliskis-2025"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/winter-cirkliskis-2025"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/winter-cirkliskis-2025"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/UHx5LrClink/maxresdefault.jpg</video:thumbnail_loc>
       <video:title>Winter | Cirkliškis</video:title>
-      <video:description>Cirkliškis yra kita vieta, kur Dominik užaugo ir kur gyvena dalis jo šeimos. Vasaras čia jis praleisdavo su pusbroliu — vaikštinėdami, ieškodami įdomių vietų ir kartu filmuodami. Būtent čia jis iš tikrųjų pradėjo kurti.
-
-Jam geriausia Cirkliškio dalis yra galimybė vaikščioti ir likti vienam su savo mintimis, ypač žiemą.
-
-Ta pati žiemos medžiaga vėliau tapo filmu „Frozen Time: What If“.</video:description>
+      <video:description>Nufilmuota Cirkliškyje, kur gyvena dalis mano šeimos. Tos pačios vietos medžiaga vėliau tapo filmo „Frozen Time: What If“ dalimi.</video:description>
+      <video:player_loc>https://www.youtube.com/watch?v=UHx5LrClink</video:player_loc>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://films.dominikphotofficial.lt/fr/filmographie/winter-cirkliskis-2025</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/filmography/winter-cirkliskis-2025"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/winter-cirkliskis-2025"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/winter-cirkliskis-2025"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/winter-cirkliskis-2025"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/winter-cirkliskis-2025"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/UHx5LrClink/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Winter | Cirkliškis</video:title>
+      <video:description>Tourné à Cirkliškis, où vit une partie de ma famille. Des images du même lieu ont ensuite servi dans Frozen Time: What If.</video:description>
+      <video:player_loc>https://www.youtube.com/watch?v=UHx5LrClink</video:player_loc>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://films.dominikphotofficial.lt/pl/filmografia/winter-cirkliskis-2025</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/filmography/winter-cirkliskis-2025"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/winter-cirkliskis-2025"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/winter-cirkliskis-2025"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/winter-cirkliskis-2025"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/winter-cirkliskis-2025"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/UHx5LrClink/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Winter | Cirkliškis</video:title>
+      <video:description>Nakręcone w Cirkliškis, gdzie mieszka część mojej rodziny. Materiał z tego samego miejsca trafił później do filmu Frozen Time: What If.</video:description>
       <video:player_loc>https://www.youtube.com/watch?v=UHx5LrClink</video:player_loc>
       <video:family_friendly>yes</video:family_friendly>
     </video:video>
@@ -232,15 +580,15 @@ Ta pati žiemos medžiaga vėliau tapo filmu „Frozen Time: What If“.</video:
     <loc>https://films.dominikphotofficial.lt/en/filmography/winter-sventa-2025</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/filmography/winter-sventa-2025"/>
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/winter-sventa-2025"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/winter-sventa-2025"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/winter-sventa-2025"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/winter-sventa-2025"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/XRJbHKVramA/maxresdefault.jpg</video:thumbnail_loc>
       <video:title>Winter | Šventa</video:title>
-      <video:description>Šventa is where Dominik grew up — the home of his grandparents and his mother’s family. A large part of his childhood happened here.
-
-He filmed the forest and the winter landscape around it. When he watches it now, it feels like being there again: alone with his thoughts, the way he often was here — thinking, walking and filming.</video:description>
+      <video:description>Filmed in Šventa, where I grew up and where my grandparents live.</video:description>
       <video:player_loc>https://www.youtube.com/watch?v=XRJbHKVramA</video:player_loc>
       <video:family_friendly>yes</video:family_friendly>
     </video:video>
@@ -249,15 +597,49 @@ He filmed the forest and the winter landscape around it. When he watches it now,
     <loc>https://films.dominikphotofficial.lt/lt/filmografija/winter-sventa-2025</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/filmography/winter-sventa-2025"/>
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/winter-sventa-2025"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/winter-sventa-2025"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/winter-sventa-2025"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/winter-sventa-2025"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
     <video:video>
       <video:thumbnail_loc>https://i.ytimg.com/vi/XRJbHKVramA/maxresdefault.jpg</video:thumbnail_loc>
       <video:title>Winter | Šventa</video:title>
-      <video:description>Šventoje Dominik užaugo — tai jo senelių ir mamos šeimos namai. Didelė jo vaikystės dalis prabėgo čia.
-
-Jis nufilmavo mišką ir aplinkinį žiemos kraštovaizdį. Žiūrint dabar atrodo, tarsi vėl būtum ten: vienas su savo mintimis, kaip dažnai čia ir būdavo — mąstant, vaikštant ir filmuojant.</video:description>
+      <video:description>Nufilmuota Šventoje, kur užaugau ir kur gyvena mano seneliai.</video:description>
+      <video:player_loc>https://www.youtube.com/watch?v=XRJbHKVramA</video:player_loc>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://films.dominikphotofficial.lt/fr/filmographie/winter-sventa-2025</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/filmography/winter-sventa-2025"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/winter-sventa-2025"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/winter-sventa-2025"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/winter-sventa-2025"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/winter-sventa-2025"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/XRJbHKVramA/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Winter | Šventa</video:title>
+      <video:description>Tourné à Šventa, où j’ai grandi et où vivent mes grands-parents.</video:description>
+      <video:player_loc>https://www.youtube.com/watch?v=XRJbHKVramA</video:player_loc>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://films.dominikphotofficial.lt/pl/filmografia/winter-sventa-2025</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/filmography/winter-sventa-2025"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/winter-sventa-2025"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/winter-sventa-2025"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/winter-sventa-2025"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/winter-sventa-2025"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/XRJbHKVramA/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Winter | Šventa</video:title>
+      <video:description>Nakręcone w miejscowości Šventa, gdzie dorastałem i gdzie mieszkają moi dziadkowie.</video:description>
       <video:player_loc>https://www.youtube.com/watch?v=XRJbHKVramA</video:player_loc>
       <video:family_friendly>yes</video:family_friendly>
     </video:video>
@@ -266,6 +648,8 @@ Jis nufilmavo mišką ir aplinkinį žiemos kraštovaizdį. Žiūrint dabar atro
     <loc>https://films.dominikphotofficial.lt/en/filmography/winter-kauno-marios-2025</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/filmography/winter-kauno-marios-2025"/>
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/winter-kauno-marios-2025"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/winter-kauno-marios-2025"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/winter-kauno-marios-2025"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/winter-kauno-marios-2025"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -281,6 +665,8 @@ Jis nufilmavo mišką ir aplinkinį žiemos kraštovaizdį. Žiūrint dabar atro
     <loc>https://films.dominikphotofficial.lt/lt/filmografija/winter-kauno-marios-2025</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/filmography/winter-kauno-marios-2025"/>
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/winter-kauno-marios-2025"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/winter-kauno-marios-2025"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/winter-kauno-marios-2025"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/winter-kauno-marios-2025"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -293,9 +679,45 @@ Jis nufilmavo mišką ir aplinkinį žiemos kraštovaizdį. Žiūrint dabar atro
     </video:video>
   </url>
   <url>
+    <loc>https://films.dominikphotofficial.lt/fr/filmographie/winter-kauno-marios-2025</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/filmography/winter-kauno-marios-2025"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/winter-kauno-marios-2025"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/winter-kauno-marios-2025"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/winter-kauno-marios-2025"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/winter-kauno-marios-2025"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/z02gKOaMJxw/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Winter | Kauno Marios</video:title>
+      <video:description>Winter | Kauno Marios (2025) — Prise de vue · Montage · Scénario by Dominik Šuškevič</video:description>
+      <video:player_loc>https://www.youtube.com/watch?v=z02gKOaMJxw</video:player_loc>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://films.dominikphotofficial.lt/pl/filmografia/winter-kauno-marios-2025</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/filmography/winter-kauno-marios-2025"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/winter-kauno-marios-2025"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/winter-kauno-marios-2025"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/winter-kauno-marios-2025"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/winter-kauno-marios-2025"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/z02gKOaMJxw/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Winter | Kauno Marios</video:title>
+      <video:description>Winter | Kauno Marios (2025) — Zdjęcia · Montaż · Scenariusz by Dominik Šuškevič</video:description>
+      <video:player_loc>https://www.youtube.com/watch?v=z02gKOaMJxw</video:player_loc>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
     <loc>https://films.dominikphotofficial.lt/en/filmography/winter-forest-2025</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/filmography/winter-forest-2025"/>
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/winter-forest-2025"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/winter-forest-2025"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/winter-forest-2025"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/winter-forest-2025"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -311,6 +733,8 @@ Jis nufilmavo mišką ir aplinkinį žiemos kraštovaizdį. Žiūrint dabar atro
     <loc>https://films.dominikphotofficial.lt/lt/filmografija/winter-forest-2025</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/filmography/winter-forest-2025"/>
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/winter-forest-2025"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/winter-forest-2025"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/winter-forest-2025"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/winter-forest-2025"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -323,9 +747,45 @@ Jis nufilmavo mišką ir aplinkinį žiemos kraštovaizdį. Žiūrint dabar atro
     </video:video>
   </url>
   <url>
+    <loc>https://films.dominikphotofficial.lt/fr/filmographie/winter-forest-2025</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/filmography/winter-forest-2025"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/winter-forest-2025"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/winter-forest-2025"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/winter-forest-2025"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/winter-forest-2025"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/auGtquFMqBg/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Winter | Forest</video:title>
+      <video:description>Winter | Forest (2025) — Prise de vue · Montage · Scénario by Dominik Šuškevič</video:description>
+      <video:player_loc>https://www.youtube.com/watch?v=auGtquFMqBg</video:player_loc>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://films.dominikphotofficial.lt/pl/filmografia/winter-forest-2025</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/filmography/winter-forest-2025"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/winter-forest-2025"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/winter-forest-2025"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/winter-forest-2025"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/winter-forest-2025"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/auGtquFMqBg/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Winter | Forest</video:title>
+      <video:description>Winter | Forest (2025) — Zdjęcia · Montaż · Scenariusz by Dominik Šuškevič</video:description>
+      <video:player_loc>https://www.youtube.com/watch?v=auGtquFMqBg</video:player_loc>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
     <loc>https://films.dominikphotofficial.lt/en/filmography/the-village-kaimas-2024</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/filmography/the-village-kaimas-2024"/>
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/the-village-kaimas-2024"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/the-village-kaimas-2024"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/the-village-kaimas-2024"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/the-village-kaimas-2024"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -341,6 +801,8 @@ Jis nufilmavo mišką ir aplinkinį žiemos kraštovaizdį. Žiūrint dabar atro
     <loc>https://films.dominikphotofficial.lt/lt/filmografija/the-village-kaimas-2024</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/filmography/the-village-kaimas-2024"/>
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/the-village-kaimas-2024"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/the-village-kaimas-2024"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/the-village-kaimas-2024"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/the-village-kaimas-2024"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -353,9 +815,45 @@ Jis nufilmavo mišką ir aplinkinį žiemos kraštovaizdį. Žiūrint dabar atro
     </video:video>
   </url>
   <url>
+    <loc>https://films.dominikphotofficial.lt/fr/filmographie/the-village-kaimas-2024</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/filmography/the-village-kaimas-2024"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/the-village-kaimas-2024"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/the-village-kaimas-2024"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/the-village-kaimas-2024"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/the-village-kaimas-2024"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/VIl8znMZYEA/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>The Village (Kaimas)</video:title>
+      <video:description>The Village (Kaimas) (2024) — Prise de vue · Montage · Scénario by Dominik Šuškevič</video:description>
+      <video:player_loc>https://www.youtube.com/watch?v=VIl8znMZYEA</video:player_loc>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://films.dominikphotofficial.lt/pl/filmografia/the-village-kaimas-2024</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/filmography/the-village-kaimas-2024"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/the-village-kaimas-2024"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/the-village-kaimas-2024"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/the-village-kaimas-2024"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/the-village-kaimas-2024"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/VIl8znMZYEA/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>The Village (Kaimas)</video:title>
+      <video:description>The Village (Kaimas) (2024) — Zdjęcia · Montaż · Scenariusz by Dominik Šuškevič</video:description>
+      <video:player_loc>https://www.youtube.com/watch?v=VIl8znMZYEA</video:player_loc>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
     <loc>https://films.dominikphotofficial.lt/en/filmography/mikio-kelione-2024</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/filmography/mikio-kelione-2024"/>
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/mikio-kelione-2024"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/mikio-kelione-2024"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/mikio-kelione-2024"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/mikio-kelione-2024"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -371,6 +869,8 @@ Jis nufilmavo mišką ir aplinkinį žiemos kraštovaizdį. Žiūrint dabar atro
     <loc>https://films.dominikphotofficial.lt/lt/filmografija/mikio-kelione-2024</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/filmography/mikio-kelione-2024"/>
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/mikio-kelione-2024"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/mikio-kelione-2024"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/mikio-kelione-2024"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/mikio-kelione-2024"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -383,9 +883,45 @@ Jis nufilmavo mišką ir aplinkinį žiemos kraštovaizdį. Žiūrint dabar atro
     </video:video>
   </url>
   <url>
+    <loc>https://films.dominikphotofficial.lt/fr/filmographie/mikio-kelione-2024</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/filmography/mikio-kelione-2024"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/mikio-kelione-2024"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/mikio-kelione-2024"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/mikio-kelione-2024"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/mikio-kelione-2024"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/qbA6W_XckMI/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Mikio Kelionė</video:title>
+      <video:description>Mikio Kelionė (2024) — Prise de vue · Montage · Scénario by Dominik Šuškevič</video:description>
+      <video:player_loc>https://www.youtube.com/watch?v=qbA6W_XckMI</video:player_loc>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://films.dominikphotofficial.lt/pl/filmografia/mikio-kelione-2024</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/filmography/mikio-kelione-2024"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/mikio-kelione-2024"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/mikio-kelione-2024"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/mikio-kelione-2024"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/mikio-kelione-2024"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/qbA6W_XckMI/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Mikio Kelionė</video:title>
+      <video:description>Mikio Kelionė (2024) — Zdjęcia · Montaż · Scenariusz by Dominik Šuškevič</video:description>
+      <video:player_loc>https://www.youtube.com/watch?v=qbA6W_XckMI</video:player_loc>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
     <loc>https://films.dominikphotofficial.lt/en/filmography/nature-video-2024</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/filmography/nature-video-2024"/>
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/nature-video-2024"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/nature-video-2024"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/nature-video-2024"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/nature-video-2024"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -401,6 +937,8 @@ Jis nufilmavo mišką ir aplinkinį žiemos kraštovaizdį. Žiūrint dabar atro
     <loc>https://films.dominikphotofficial.lt/lt/filmografija/nature-video-2024</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/filmography/nature-video-2024"/>
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/nature-video-2024"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/nature-video-2024"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/nature-video-2024"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/nature-video-2024"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -413,9 +951,45 @@ Jis nufilmavo mišką ir aplinkinį žiemos kraštovaizdį. Žiūrint dabar atro
     </video:video>
   </url>
   <url>
+    <loc>https://films.dominikphotofficial.lt/fr/filmographie/nature-video-2024</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/filmography/nature-video-2024"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/nature-video-2024"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/nature-video-2024"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/nature-video-2024"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/nature-video-2024"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/ROSzuN4vsiE/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Nature Video</video:title>
+      <video:description>Nature Video (2024) — Prise de vue · Montage · Scénario by Dominik Šuškevič</video:description>
+      <video:player_loc>https://www.youtube.com/watch?v=ROSzuN4vsiE</video:player_loc>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://films.dominikphotofficial.lt/pl/filmografia/nature-video-2024</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/filmography/nature-video-2024"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/nature-video-2024"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/nature-video-2024"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/nature-video-2024"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/nature-video-2024"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/ROSzuN4vsiE/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Nature Video</video:title>
+      <video:description>Nature Video (2024) — Zdjęcia · Montaż · Scenariusz by Dominik Šuškevič</video:description>
+      <video:player_loc>https://www.youtube.com/watch?v=ROSzuN4vsiE</video:player_loc>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
     <loc>https://films.dominikphotofficial.lt/en/filmography/exit-2024</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/filmography/exit-2024"/>
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/exit-2024"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/exit-2024"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/exit-2024"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/exit-2024"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -431,6 +1005,8 @@ Jis nufilmavo mišką ir aplinkinį žiemos kraštovaizdį. Žiūrint dabar atro
     <loc>https://films.dominikphotofficial.lt/lt/filmografija/exit-2024</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/filmography/exit-2024"/>
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/exit-2024"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/exit-2024"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/exit-2024"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/exit-2024"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -443,9 +1019,45 @@ Jis nufilmavo mišką ir aplinkinį žiemos kraštovaizdį. Žiūrint dabar atro
     </video:video>
   </url>
   <url>
+    <loc>https://films.dominikphotofficial.lt/fr/filmographie/exit-2024</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/filmography/exit-2024"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/exit-2024"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/exit-2024"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/exit-2024"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/exit-2024"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/buw2uCYHTfA/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>EXIT</video:title>
+      <video:description>EXIT (2024) — Prise de vue · Montage · Scénario by Dominik Šuškevič</video:description>
+      <video:player_loc>https://www.youtube.com/watch?v=buw2uCYHTfA</video:player_loc>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://films.dominikphotofficial.lt/pl/filmografia/exit-2024</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/filmography/exit-2024"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/exit-2024"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/exit-2024"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/exit-2024"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/exit-2024"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/buw2uCYHTfA/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>EXIT</video:title>
+      <video:description>EXIT (2024) — Zdjęcia · Montaż · Scenariusz by Dominik Šuškevič</video:description>
+      <video:player_loc>https://www.youtube.com/watch?v=buw2uCYHTfA</video:player_loc>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
     <loc>https://films.dominikphotofficial.lt/en/filmography/cirkliskis-2024</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/filmography/cirkliskis-2024"/>
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/cirkliskis-2024"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/cirkliskis-2024"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/cirkliskis-2024"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/cirkliskis-2024"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -461,6 +1073,8 @@ Jis nufilmavo mišką ir aplinkinį žiemos kraštovaizdį. Žiūrint dabar atro
     <loc>https://films.dominikphotofficial.lt/lt/filmografija/cirkliskis-2024</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/filmography/cirkliskis-2024"/>
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/cirkliskis-2024"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/cirkliskis-2024"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/cirkliskis-2024"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/cirkliskis-2024"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -473,9 +1087,45 @@ Jis nufilmavo mišką ir aplinkinį žiemos kraštovaizdį. Žiūrint dabar atro
     </video:video>
   </url>
   <url>
+    <loc>https://films.dominikphotofficial.lt/fr/filmographie/cirkliskis-2024</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/filmography/cirkliskis-2024"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/cirkliskis-2024"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/cirkliskis-2024"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/cirkliskis-2024"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/cirkliskis-2024"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/U9eYg2HCX08/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Cirkliškis</video:title>
+      <video:description>Cirkliškis (2024) — Prise de vue · Montage · Scénario by Dominik Šuškevič</video:description>
+      <video:player_loc>https://www.youtube.com/watch?v=U9eYg2HCX08</video:player_loc>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://films.dominikphotofficial.lt/pl/filmografia/cirkliskis-2024</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/filmography/cirkliskis-2024"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/cirkliskis-2024"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/cirkliskis-2024"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/cirkliskis-2024"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/cirkliskis-2024"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/U9eYg2HCX08/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Cirkliškis</video:title>
+      <video:description>Cirkliškis (2024) — Zdjęcia · Montaż · Scenariusz by Dominik Šuškevič</video:description>
+      <video:player_loc>https://www.youtube.com/watch?v=U9eYg2HCX08</video:player_loc>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
     <loc>https://films.dominikphotofficial.lt/en/filmography/ruduo-prie-gimnazijos-2024</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/filmography/ruduo-prie-gimnazijos-2024"/>
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/ruduo-prie-gimnazijos-2024"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/ruduo-prie-gimnazijos-2024"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/ruduo-prie-gimnazijos-2024"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/ruduo-prie-gimnazijos-2024"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -491,6 +1141,8 @@ Jis nufilmavo mišką ir aplinkinį žiemos kraštovaizdį. Žiūrint dabar atro
     <loc>https://films.dominikphotofficial.lt/lt/filmografija/ruduo-prie-gimnazijos-2024</loc>
     <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/filmography/ruduo-prie-gimnazijos-2024"/>
     <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/ruduo-prie-gimnazijos-2024"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/ruduo-prie-gimnazijos-2024"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/ruduo-prie-gimnazijos-2024"/>
     <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/ruduo-prie-gimnazijos-2024"/>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
@@ -498,6 +1150,40 @@ Jis nufilmavo mišką ir aplinkinį žiemos kraštovaizdį. Žiūrint dabar atro
       <video:thumbnail_loc>https://i.ytimg.com/vi/779CwbrvWpA/maxresdefault.jpg</video:thumbnail_loc>
       <video:title>Ruduo Prie Gimnazijos</video:title>
       <video:description>Ruduo Prie Gimnazijos (2024) — Filmavimas · Montažas · Scenarijus by Dominik Šuškevič</video:description>
+      <video:player_loc>https://www.youtube.com/watch?v=779CwbrvWpA</video:player_loc>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://films.dominikphotofficial.lt/fr/filmographie/ruduo-prie-gimnazijos-2024</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/filmography/ruduo-prie-gimnazijos-2024"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/ruduo-prie-gimnazijos-2024"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/ruduo-prie-gimnazijos-2024"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/ruduo-prie-gimnazijos-2024"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/ruduo-prie-gimnazijos-2024"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/779CwbrvWpA/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Ruduo Prie Gimnazijos</video:title>
+      <video:description>Ruduo Prie Gimnazijos (2024) — Prise de vue · Montage · Scénario by Dominik Šuškevič</video:description>
+      <video:player_loc>https://www.youtube.com/watch?v=779CwbrvWpA</video:player_loc>
+      <video:family_friendly>yes</video:family_friendly>
+    </video:video>
+  </url>
+  <url>
+    <loc>https://films.dominikphotofficial.lt/pl/filmografia/ruduo-prie-gimnazijos-2024</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://films.dominikphotofficial.lt/en/filmography/ruduo-prie-gimnazijos-2024"/>
+    <xhtml:link rel="alternate" hreflang="lt" href="https://films.dominikphotofficial.lt/lt/filmografija/ruduo-prie-gimnazijos-2024"/>
+    <xhtml:link rel="alternate" hreflang="fr" href="https://films.dominikphotofficial.lt/fr/filmographie/ruduo-prie-gimnazijos-2024"/>
+    <xhtml:link rel="alternate" hreflang="pl" href="https://films.dominikphotofficial.lt/pl/filmografia/ruduo-prie-gimnazijos-2024"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://films.dominikphotofficial.lt/en/filmography/ruduo-prie-gimnazijos-2024"/>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <video:video>
+      <video:thumbnail_loc>https://i.ytimg.com/vi/779CwbrvWpA/maxresdefault.jpg</video:thumbnail_loc>
+      <video:title>Ruduo Prie Gimnazijos</video:title>
+      <video:description>Ruduo Prie Gimnazijos (2024) — Zdjęcia · Montaż · Scenariusz by Dominik Šuškevič</video:description>
       <video:player_loc>https://www.youtube.com/watch?v=779CwbrvWpA</video:player_loc>
       <video:family_friendly>yes</video:family_friendly>
     </video:video>

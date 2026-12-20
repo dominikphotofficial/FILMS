@@ -34,9 +34,141 @@ import {
   buildVisitorConfirmationMail
 } from './mail-templates.js';
 
-const currentLang = document.documentElement.lang === 'lt' ? 'lt' : 'en';
+const SUPPORTED_CLIENT_LANGS = ['en', 'lt', 'fr', 'pl'];
+const currentLang = SUPPORTED_CLIENT_LANGS.includes(document.documentElement.lang) ? document.documentElement.lang : 'en';
 const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
 const prefersReducedMotion = () => reducedMotionQuery.matches;
+
+const LANG_PATHS = {
+  filmBase: {
+    en: '/en/filmography/',
+    lt: '/lt/filmografija/',
+    fr: '/fr/filmographie/',
+    pl: '/pl/filmografia/'
+  },
+  awards: {
+    en: '/en/awards',
+    lt: '/lt/apdovanojimai',
+    fr: '/fr/recompenses',
+    pl: '/pl/wyroznienia'
+  },
+  openYoutube: {
+    en: 'Open on YouTube',
+    lt: 'Atidaryti YouTube',
+    fr: 'Ouvrir sur YouTube',
+    pl: 'Otwórz na YouTube'
+  },
+  openVimeo: {
+    en: 'Open on Vimeo',
+    lt: 'Atidaryti Vimeo',
+    fr: 'Ouvrir sur Vimeo',
+    pl: 'Otwórz na Vimeo'
+  },
+  closeLabel: {
+    en: 'Close',
+    lt: 'Uždaryti',
+    fr: 'Fermer',
+    pl: 'Zamknij'
+  },
+  selectedPrefix: {
+    en: 'Selected',
+    lt: 'Pasirinkta',
+    fr: 'Sélection',
+    pl: 'Wybrane'
+  }
+};
+
+const FORM_I18N = {
+  en: {
+    notice: 'Notice',
+    diagnostics: 'Technical details',
+    sendAnyway: 'Send anyway',
+    retry: 'Retry',
+    invalidFileType: 'Only .pdf, .doc, .docx, or .txt files are allowed.',
+    emptyFile: 'The selected file is empty (0 B). Please attach a valid document.',
+    fileTooLarge: 'File exceeds the 25 MB limit. Please share a link in your message.',
+    cooldown: (s) => `Please wait ${s}s or click "Send anyway".`,
+    required: 'This field is required.',
+    invalidEmail: 'Enter a valid email address.',
+    consentRequired: 'Please accept the Privacy Notice to submit.',
+    sending: 'Sending...',
+    successQueued: (name, role) => `Thank you, ${name}. Your message (${role}) was saved and queued for email delivery. I will reply within 48 hours.`,
+    successSavedNoMail: (name, id) => `Thank you, ${name}. Your message was saved (ID: ${id}), though email queuing was blocked by project rules.`,
+    successFallback: (name) => `Thank you, ${name}. Your message was saved to the server queue.`,
+    routeNote: (via, id, err) => `Route: ${via} · ID: ${id || 'n/a'}${err ? ` · Notice: ${err}` : ''}`,
+    errUpload: 'Could not upload your attached file. Remove the file and share a link in your message.',
+    errOffline: 'You appear to be offline. Check your connection and retry.',
+    errPerm: (proj, email) => `Database rules on "${proj}" rejected this write. Please retry or email ${email}.`,
+    errGeneric: (stage, email) => `Could not send your message (${stage}). Please retry or email ${email}.`
+  },
+  lt: {
+    notice: 'Pranešimas',
+    diagnostics: 'Techninė informacija',
+    sendAnyway: 'Siųsti vis tiek',
+    retry: 'Bandyti dar kartą',
+    invalidFileType: 'Leidžiami tik .pdf, .doc, .docx arba .txt failai.',
+    emptyFile: 'Pasirinktas failas yra tuščias (0 B). Pasirinkite kitą failą.',
+    fileTooLarge: 'Failas viršija 25 MB limitą. Prašome įdėti nuorodą žinutėje.',
+    cooldown: (s) => `Palaukite ${s} s arba spauskite „Siųsti vis tiek“.`,
+    required: 'Užpildykite šį lauką.',
+    invalidEmail: 'Įveskite teisingą el. pašto adresą.',
+    consentRequired: 'Patvirtinkite sutikimą su privatumo sąlygomis.',
+    sending: 'Siunčiama...',
+    successQueued: (name, role) => `Ačiū, ${name}. Jūsų žinutė (${role}) išsaugota ir įtraukta į el. pašto eilę. Atsakysiu per 48 valandas.`,
+    successSavedNoMail: (name, id) => `Ačiū, ${name}. Žinutė išsaugota (ID: ${id}), tačiau el. laiško eilė nebuvo sukurta.`,
+    successFallback: (name) => `Ačiū, ${name}. Žinutė išsaugota serverio atsarginėje eilėje.`,
+    routeNote: (via, id, err) => `Maršrutas: ${via} · ID: ${id || 'nėra'}${err ? ` · Pastaba: ${err}` : ''}`,
+    errUpload: 'Nepavyko įkelti pridėto failo. Pašalinkite failą ir pasidalinkite nuoroda žinutėje.',
+    errOffline: 'Nėra interneto ryšio. Patikrinkite ryšį ir spauskite „Bandyti dar kartą“.',
+    errPerm: (proj, email) => `Duomenų bazės taisyklės projekte „${proj}“ atmetė įrašymą. Rašykite ${email}.`,
+    errGeneric: (stage, email) => `Nepavyko išsiųsti žinutės (${stage}). Bandykite dar kartą arba rašykite ${email}.`
+  },
+  fr: {
+    notice: 'Avis',
+    diagnostics: 'Détails techniques',
+    sendAnyway: 'Envoyer quand même',
+    retry: 'Réessayer',
+    invalidFileType: 'Seuls les fichiers .pdf, .doc, .docx ou .txt sont acceptés.',
+    emptyFile: 'Le fichier sélectionné est vide (0 o). Veuillez choisir un autre fichier.',
+    fileTooLarge: 'Le fichier dépasse la limite de 25 Mo. Partagez un lien dans votre message.',
+    cooldown: (s) => `Veuillez patienter ${s} s ou cliquer sur « Envoyer quand même ».`,
+    required: 'Ce champ est obligatoire.',
+    invalidEmail: 'Saisissez une adresse e-mail valide.',
+    consentRequired: 'Veuillez accepter la notice de confidentialité.',
+    sending: 'Envoi...',
+    successQueued: (name, role) => `Merci, ${name}. Votre message (${role}) est enregistré et mis en file d’envoi. Je vous répondrai sous 48 heures.`,
+    successSavedNoMail: (name, id) => `Merci, ${name}. Votre message est enregistré (ID : ${id}), mais l’envoi d’e-mail est bloqué par les règles du projet.`,
+    successFallback: (name) => `Merci, ${name}. Votre message a été enregistré dans la file de secours du serveur.`,
+    routeNote: (via, id, err) => `Voie : ${via} · ID : ${id || 'n/a'}${err ? ` · Remarque : ${err}` : ''}`,
+    errUpload: 'Impossible de téléverser le fichier joint. Retirez-le et partagez un lien dans votre message.',
+    errOffline: 'Vous semblez hors ligne. Vérifiez votre connexion et réessayez.',
+    errPerm: (proj, email) => `Les règles de la base « ${proj} » ont refusé l’écriture. Écrivez à ${email}.`,
+    errGeneric: (stage, email) => `Impossible d’envoyer votre message (${stage}). Réessayez ou écrivez à ${email}.`
+  },
+  pl: {
+    notice: 'Uwaga',
+    diagnostics: 'Szczegóły techniczne',
+    sendAnyway: 'Wyślij mimo to',
+    retry: 'Spróbuj ponownie',
+    invalidFileType: 'Dozwolone są tylko pliki .pdf, .doc, .docx lub .txt.',
+    emptyFile: 'Wybrany plik jest pusty (0 B). Wybierz inny dokument.',
+    fileTooLarge: 'Plik przekracza limit 25 MB. Podaj link w treści wiadomości.',
+    cooldown: (s) => `Poczekaj ${s} s lub kliknij „Wyślij mimo to”.`,
+    required: 'To pole jest wymagane.',
+    invalidEmail: 'Podaj poprawny adres e-mail.',
+    consentRequired: 'Zaakceptuj informację o prywatności.',
+    sending: 'Wysyłanie...',
+    successQueued: (name, role) => `Dziękuję, ${name}. Wiadomość (${role}) została zapisana i dodana do kolejki e-mail. Odpowiem w ciągu 48 godzin.`,
+    successSavedNoMail: (name, id) => `Dziękuję, ${name}. Wiadomość została zapisana (ID: ${id}), jednak kolejka e-mail została zablokowana przez reguły projektu.`,
+    successFallback: (name) => `Dziękuję, ${name}. Wiadomość została zapisana w kolejce zapasowej serwera.`,
+    routeNote: (via, id, err) => `Trasa: ${via} · ID: ${id || 'brak'}${err ? ` · Uwaga: ${err}` : ''}`,
+    errUpload: 'Nie udało się przesłać załącznika. Usuń plik i wklej link w wiadomości.',
+    errOffline: 'Brak połączenia z internetem. Sprawdź sieć i spróbuj ponownie.',
+    errPerm: (proj, email) => `Reguły bazy danych „${proj}” odrzuciły zapis. Napisz na ${email}.`,
+    errGeneric: (stage, email) => `Nie udało się wysłać wiadomości (${stage}). Spróbuj ponownie lub napisz na ${email}.`
+  }
+};
+const fText = FORM_I18N[currentLang] || FORM_I18N.en;
 
 let app = null;
 let db = null;
@@ -69,7 +201,7 @@ try {
         } catch {
           // Fall through to status record
         }
-        console.error('[DP FILMS] Please check your Firebase configuration.');
+        console.error('[Site] Please check your Firebase configuration.');
       }
       window.__DP_FIREBASE_STATUS__ = {
         ok: false,
@@ -81,7 +213,7 @@ try {
     }
   })();
 } catch (err) {
-  console.error('[DP FILMS] Firebase init error:', err);
+  console.error('[Site] Firebase init error:', err);
   window.__DP_FIREBASE_STATUS__ = { ok: false, code: 'init-error', message: err?.message || String(err) };
 }
 
@@ -112,6 +244,21 @@ function initLangLinkSync() {
       anchor.setAttribute('href', `${u.pathname}${search}`);
     } catch {
       // ignore relative edge case
+    }
+  });
+}
+
+function initLangPreference() {
+  document.addEventListener('click', (e) => {
+    const link = e.target.closest('[data-set-lang]');
+    if (!link) return;
+    const code = link.getAttribute('data-set-lang') || '';
+    if (SUPPORTED_CLIENT_LANGS.includes(code)) {
+      try {
+        window.localStorage.setItem('dp_lang', code);
+      } catch {
+        // ignore storage quota / private mode restriction
+      }
     }
   });
 }
@@ -203,7 +350,8 @@ function initHomeFilmographyIndex() {
   const previewLogline = document.getElementById('pinned-preview-logline');
   const previewLink = document.getElementById('pinned-preview-link');
   const previewPlayBtn = document.getElementById('pinned-preview-play');
-  const viewingPrefix = previewNum?.textContent?.split('·')[0]?.trim() || (currentLang === 'lt' ? 'Pasirinkta' : 'Selected');
+  const previewExt = document.getElementById('pinned-preview-ext');
+  const viewingPrefix = previewNum?.textContent?.split('·')[0]?.trim() || LANG_PATHS.selectedPrefix[currentLang] || 'Selected';
 
   const activateRow = (row) => {
     if (!row) return;
@@ -220,6 +368,8 @@ function initHomeFilmographyIndex() {
     const place = row.dataset.place || '';
     const ytId = row.dataset.youtubeId || '';
     const vimeoId = row.dataset.vimeoId || '';
+    const extUrl = row.dataset.extUrl || '';
+    const extLabel = row.dataset.extLabel || (ytId ? LANG_PATHS.openYoutube[currentLang] : LANG_PATHS.openVimeo[currentLang]);
     const logline = row.dataset.logline || '';
     const href = row.dataset.href || '#';
 
@@ -242,19 +392,25 @@ function initHomeFilmographyIndex() {
     if (previewLink) previewLink.setAttribute('href', href);
 
     if (previewPlayBtn) {
-      previewPlayBtn.setAttribute('data-film-title', title);
-      if (ytId) {
-        previewPlayBtn.setAttribute('data-youtube-id', ytId);
-        previewPlayBtn.removeAttribute('data-vimeo-id');
-        previewPlayBtn.hidden = false;
-      } else if (vimeoId) {
-        previewPlayBtn.setAttribute('data-vimeo-id', vimeoId);
-        previewPlayBtn.removeAttribute('data-youtube-id');
+      const hasVideo = Boolean(ytId || vimeoId);
+      if (hasVideo) {
+        previewPlayBtn.setAttribute('href', `${href}#film-player-stage`);
         previewPlayBtn.hidden = false;
       } else {
-        previewPlayBtn.removeAttribute('data-youtube-id');
-        previewPlayBtn.removeAttribute('data-vimeo-id');
+        previewPlayBtn.setAttribute('href', href);
         previewPlayBtn.hidden = true;
+      }
+    }
+
+    if (previewExt) {
+      if (extUrl) {
+        previewExt.setAttribute('href', extUrl);
+        const span = previewExt.querySelector('span');
+        if (span) span.textContent = extLabel;
+        previewExt.hidden = false;
+      } else {
+        previewExt.removeAttribute('href');
+        previewExt.hidden = true;
       }
     }
 
@@ -512,48 +668,47 @@ function initFilmographyControls() {
 }
 
 // --------------------------------------------------------------------------
-// 4B. Theater Mode on Individual Film Pages
+// 5. Inline Click-to-Play Video Embed (youtube-nocookie.com / Vimeo)
+// No modal takeover and no iframe/autoplay until the visitor clicks play.
 // --------------------------------------------------------------------------
-function initTheaterMode() {
-  const toggleBtn = document.getElementById('film-theater-toggle');
-  const backdrop = document.getElementById('theater-backdrop');
-  if (!toggleBtn) return;
+function initInlineFilmPlayer() {
+  const frame = document.getElementById('film-player-frame');
+  if (!frame) return;
 
-  const enterLabel = toggleBtn.dataset.labelEnter || 'Theater Mode';
-  const exitLabel = toggleBtn.dataset.labelExit || 'Exit Theater';
-  const spanEl = toggleBtn.querySelector('span') || toggleBtn;
+  const provider = frame.getAttribute('data-inline-provider') || 'youtube';
+  const videoId = frame.getAttribute('data-inline-id') || '';
+  const title = frame.getAttribute('data-inline-title') || 'Dominik Šuškevič';
+  if (!videoId) return;
 
-  const setTheater = (active) => {
-    document.body.classList.toggle('is-theater-mode', active);
-    toggleBtn.setAttribute('aria-pressed', active ? 'true' : 'false');
-    spanEl.textContent = active ? exitLabel : enterLabel;
-    if (active) {
-      document.getElementById('film-player-frame')?.scrollIntoView({
-        behavior: prefersReducedMotion() ? 'auto' : 'smooth',
-        block: 'center'
-      });
-    }
+  const loadInline = () => {
+    if (frame.dataset.loaded === '1') return;
+    frame.dataset.loaded = '1';
+    const src = provider === 'vimeo'
+      ? `https://player.vimeo.com/video/${encodeURIComponent(videoId)}?autoplay=1&dnt=1`
+      : `https://www.youtube-nocookie.com/embed/${encodeURIComponent(videoId)}?autoplay=1&rel=0&modestbranding=1`;
+    const iframe = document.createElement('iframe');
+    iframe.className = 'player-inline-iframe';
+    iframe.src = src;
+    iframe.title = title;
+    iframe.setAttribute('allow', 'accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share');
+    iframe.setAttribute('allowfullscreen', '');
+    iframe.setAttribute('referrerpolicy', 'strict-origin-when-cross-origin');
+    frame.innerHTML = '';
+    frame.appendChild(iframe);
+    frame.scrollIntoView({ behavior: prefersReducedMotion() ? 'auto' : 'smooth', block: 'center' });
   };
 
-  toggleBtn.addEventListener('click', () => {
-    setTheater(!document.body.classList.contains('is-theater-mode'));
-  });
-
-  backdrop?.addEventListener('click', () => setTheater(false));
-
-  document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && document.body.classList.contains('is-theater-mode')) {
-      const lightboxOpen = document.getElementById('video-overlay')?.classList.contains('open');
-      if (!lightboxOpen) setTheater(false);
-    }
+  document.addEventListener('click', (e) => {
+    const trigger = e.target.closest('[data-inline-play-trigger]');
+    if (!trigger) return;
+    e.preventDefault();
+    loadInline();
   });
 }
 
-// --------------------------------------------------------------------------
-// 5. YouTube / Vimeo Lightbox Player
-// --------------------------------------------------------------------------
+// Keep export name for backwards compatibility with any external script reference
 export function createYouTubeLightbox(options = {}) {
-  const lang = options.lang === 'lt' ? 'lt' : 'en';
+  const lang = SUPPORTED_CLIENT_LANGS.includes(options.lang) ? options.lang : 'en';
   let overlay = document.getElementById('video-overlay');
 
   if (!overlay) {
@@ -565,15 +720,15 @@ export function createYouTubeLightbox(options = {}) {
     overlay.setAttribute('aria-hidden', 'true');
     overlay.innerHTML = `
       <div class="video-lightbox-top">
-        <span class="t-mono" id="video-overlay-title">DP FILMS</span>
+        <span class="t-mono" id="video-overlay-title">Dominik Šuškevič</span>
         <div style="display:flex; align-items:center; gap:16px;">
           <a href="#" target="_blank" rel="noopener noreferrer" class="sec-link" id="video-overlay-yt">
-            <span>${lang === 'lt' ? 'Atidaryti YouTube' : 'Open on YouTube'}</span>
+            <span>${escapeHtml(LANG_PATHS.openYoutube[lang])}</span>
             ${SVG_ICONS.arrowUpRight}
           </a>
           <button type="button" class="nav-overlay-close" id="video-overlay-close">
             ${SVG_ICONS.close}
-            <span>${lang === 'lt' ? 'Uždaryti' : 'Close'}</span>
+            <span>${escapeHtml(LANG_PATHS.closeLabel[lang])}</span>
           </button>
         </div>
       </div>
@@ -588,7 +743,7 @@ export function createYouTubeLightbox(options = {}) {
   const closeBtn = overlay.querySelector('#video-overlay-close');
   let lastFocus = null;
 
-  const open = (videoId, title = 'DP FILMS', provider = 'youtube') => {
+  const open = (videoId, title = 'Dominik Šuškevič', provider = 'youtube') => {
     if (!videoId) return;
     lastFocus = document.activeElement;
     if (titleEl) titleEl.textContent = title;
@@ -596,9 +751,7 @@ export function createYouTubeLightbox(options = {}) {
       ytLink.href = provider === 'vimeo'
         ? `https://vimeo.com/${encodeURIComponent(videoId)}`
         : `https://www.youtube.com/watch?v=${encodeURIComponent(videoId)}`;
-      const label = provider === 'vimeo'
-        ? (lang === 'lt' ? 'Atidaryti Vimeo' : 'Open on Vimeo')
-        : (lang === 'lt' ? 'Atidaryti YouTube' : 'Open on YouTube');
+      const label = provider === 'vimeo' ? LANG_PATHS.openVimeo[lang] : LANG_PATHS.openYoutube[lang];
       ytLink.innerHTML = `<span>${escapeHtml(label)}</span>${SVG_ICONS.arrowUpRight}`;
     }
     if (stage) {
@@ -633,16 +786,6 @@ export function createYouTubeLightbox(options = {}) {
     document.addEventListener('keydown', (e) => {
       if (!overlay.classList.contains('open')) return;
       if (e.key === 'Escape') close();
-    });
-    document.addEventListener('click', (e) => {
-      const trigger = e.target.closest('[data-youtube-id], [data-vimeo-id]');
-      if (!trigger) return;
-      e.preventDefault();
-      const ytId = trigger.getAttribute('data-youtube-id');
-      const vimeoId = trigger.getAttribute('data-vimeo-id');
-      const title = trigger.getAttribute('data-film-title') || 'DP FILMS';
-      if (ytId) open(ytId, title, 'youtube');
-      else if (vimeoId) open(vimeoId, title, 'vimeo');
     });
   }
 
@@ -764,7 +907,7 @@ function initSubmissionForm() {
     if (!alertBox) return;
     const diagHtml = diagDetail
       ? `<details style="margin-top:10px;padding-top:8px;border-top:1px solid rgba(241,240,235,0.25);">
-           <summary class="t-mono" style="cursor:pointer;font-size:0.75rem;">${currentLang === 'lt' ? 'Techninė diagnostika' : 'Technical diagnostics'}</summary>
+           <summary class="t-mono" style="cursor:pointer;font-size:0.75rem;">${escapeHtml(fText.diagnostics)}</summary>
            <pre style="margin:8px 0 0;font-family:var(--font-mono);font-size:0.72rem;white-space:pre-wrap;word-break:break-word;">${escapeHtml(JSON.stringify(diagDetail, null, 2))}</pre>
          </details>`
       : '';
@@ -772,14 +915,14 @@ function initSubmissionForm() {
     alertBox.innerHTML = `
       <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;">
         <div style="flex:1;min-width:220px;">
-          <strong>${currentLang === 'lt' ? 'Pranešimas' : 'Notice'}</strong>
+          <strong>${escapeHtml(fText.notice)}</strong>
           <div style="margin-top:4px;">${escapeHtml(msg)}</div>
           ${diagHtml}
         </div>
         ${(canRetry || allowBypassCooldown) ? `
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
-            ${allowBypassCooldown ? `<button type="button" id="btn-alert-bypass" class="btn-swiss">${currentLang === 'lt' ? 'Siųsti vis tiek' : 'Send anyway'}</button>` : ''}
-            ${canRetry ? `<button type="button" id="btn-alert-retry" class="btn-swiss">${currentLang === 'lt' ? 'Bandyti dar kartą' : 'Retry'}</button>` : ''}
+            ${allowBypassCooldown ? `<button type="button" id="btn-alert-bypass" class="btn-swiss">${escapeHtml(fText.sendAnyway)}</button>` : ''}
+            ${canRetry ? `<button type="button" id="btn-alert-retry" class="btn-swiss">${escapeHtml(fText.retry)}</button>` : ''}
           </div>
         ` : ''}
       </div>
@@ -804,21 +947,15 @@ function initSubmissionForm() {
     const allowedExt = ['.pdf', '.doc', '.docx', '.txt'];
     const lowerName = file.name.toLowerCase();
     if (!allowedExt.some((ext) => lowerName.endsWith(ext))) {
-      showAlert(currentLang === 'lt'
-        ? 'Leidžiami tik .pdf, .doc, .docx arba .txt failai.'
-        : 'Only .pdf, .doc, .docx, or .txt files are allowed.');
+      showAlert(fText.invalidFileType);
       return;
     }
     if (file.size === 0) {
-      showAlert(currentLang === 'lt'
-        ? 'Pasirinktas failas yra tuščias (0 B). Pasirinkite kitą failą.'
-        : 'The selected file is empty (0 B). Please attach a valid document.');
+      showAlert(fText.emptyFile);
       return;
     }
     if (file.size > 25 * 1024 * 1024) {
-      showAlert(currentLang === 'lt'
-        ? 'Failas viršija 25 MB limitą. Prašome įdėti nuorodą žinutėje.'
-        : 'File exceeds the 25 MB limit. Please share a link in your message.');
+      showAlert(fText.fileTooLarge);
       return;
     }
     currentFile = file;
@@ -890,17 +1027,12 @@ function initSubmissionForm() {
     const now = Date.now();
     if (!bypassCooldownOnce && !isTestSubmission && lastSubmit && now - parseInt(lastSubmit, 10) < 15000) {
       const waitSec = Math.ceil((15000 - (now - parseInt(lastSubmit, 10))) / 1000);
-      showAlert(
-        currentLang === 'lt'
-          ? `Prašome palaukti ${waitSec} s arba spauskite „Siųsti vis tiek“, jei testuojate.`
-          : `Please wait ${waitSec}s or click "Send anyway" if sending a test brief.`,
-        { allowBypassCooldown: true }
-      );
+      showAlert(fText.cooldown(waitSec), { allowBypassCooldown: true });
       return;
     }
     bypassCooldownOnce = false;
 
-    const reqMsg = currentLang === 'lt' ? 'Užpildykite šį lauką.' : 'This field is required.';
+    const reqMsg = fText.required;
     let firstInvalidId = null;
 
     if (!name) {
@@ -915,11 +1047,7 @@ function initSubmissionForm() {
       setFieldError('input-handle', 'err-handle', reqMsg);
       firstInvalidId = firstInvalidId || 'input-handle';
     } else if (contactType === 'Email' && !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(handle)) {
-      setFieldError(
-        'input-handle',
-        'err-handle',
-        currentLang === 'lt' ? 'Įveskite teisingą el. pašto adresą.' : 'Enter a valid email address.'
-      );
+      setFieldError('input-handle', 'err-handle', fText.invalidEmail);
       firstInvalidId = firstInvalidId || 'input-handle';
     }
     if (!message) {
@@ -927,11 +1055,7 @@ function initSubmissionForm() {
       firstInvalidId = firstInvalidId || 'input-message';
     }
     if (!consent) {
-      setFieldError(
-        'input-consent',
-        'err-consent',
-        currentLang === 'lt' ? 'Patvirtinkite sutikimą su privatumo sąlygomis.' : 'Please accept the Privacy Notice to submit.'
-      );
+      setFieldError('input-consent', 'err-consent', fText.consentRequired);
       firstInvalidId = firstInvalidId || 'input-consent';
     }
 
@@ -944,7 +1068,7 @@ function initSubmissionForm() {
     const origText = submitBtn?.innerHTML || '';
     if (submitBtn) {
       submitBtn.disabled = true;
-      submitBtn.textContent = currentLang === 'lt' ? 'Siunčiama...' : 'Sending...';
+      submitBtn.textContent = fText.sending;
     }
 
     const diagTrace = {
@@ -1217,25 +1341,17 @@ function initSubmissionForm() {
       form.style.display = 'none';
       if (successDesc) {
         if (emailQueued) {
-          successDesc.textContent = currentLang === 'lt'
-            ? `Ačiū, ${name}. Jūsų paraiška (${role}) sėkmingai išsaugota Firestore ir įtraukta į el. pašto eilę. Dominik atsakys per 48 valandas.`
-            : `Thank you, ${name}. Your application (${role}) was saved to Firestore and queued for email delivery. Dominik will reply within 48 hours.`;
+          successDesc.textContent = fText.successQueued(name, role);
         } else if (savedVia === 'firestore-submission-only') {
-          successDesc.textContent = currentLang === 'lt'
-            ? `Ačiū, ${name}. Paraiška išsaugota Firestore duomenų bazėje (ID: ${savedSubId}), tačiau „mail“ kolekcijos taisyklės neleido sukurti el. laiško eilės.`
-            : `Thank you, ${name}. Your brief was saved to Firestore (ID: ${savedSubId}), though email queue ("mail") write was blocked by project rules.`;
+          successDesc.textContent = fText.successSavedNoMail(name, savedSubId);
         } else {
-          successDesc.textContent = currentLang === 'lt'
-            ? `Ačiū, ${name}. Paraiška įrašyta į serverio atsarginę eilę — ją matysite Admin portale.`
-            : `Thank you, ${name}. Saved to the server backup queue — visible inside the Admin portal.`;
+          successDesc.textContent = fText.successFallback(name);
         }
       }
 
       if (successDiag && (!emailQueued || diagMode)) {
         successDiag.style.display = 'block';
-        successDiag.textContent = currentLang === 'lt'
-          ? `Maršrutas: ${savedVia} · ID: ${savedSubId || 'nėra'}${diagTrace.batchError ? ` · Pastaba: ${diagTrace.batchError}` : ''}`
-          : `Route: ${savedVia} · ID: ${savedSubId || 'n/a'}${diagTrace.batchError ? ` · Mail notice: ${diagTrace.batchError}` : ''}`;
+        successDiag.textContent = fText.routeNote(savedVia, savedSubId, diagTrace.batchError);
       }
 
       if (successCard) {
@@ -1249,21 +1365,13 @@ function initSubmissionForm() {
         .some((v) => String(v || '').toLowerCase().includes('permission') || String(v || '').toLowerCase().includes('unauthorized'));
       let readable;
       if (msg === 'ATTACHMENT_UPLOAD_FAILED' || msg === 'STORAGE_UNAVAILABLE') {
-        readable = currentLang === 'lt'
-          ? 'Nepavyko įkelti pridėto failo į Firebase Storage. Pašalinkite failą ir pasidalinkite nuoroda žinutėje arba paskelbkite storage.rules Firebase konsolėje.'
-          : 'Could not upload your attached file to Firebase Storage. Remove the file and share a link in your message, or verify storage.rules in Firebase Console.';
+        readable = fText.errUpload;
       } else if (!navigator.onLine || msg.includes('offline')) {
-        readable = currentLang === 'lt'
-          ? 'Nėra interneto ryšio. Patikrinkite ryšį ir spauskite „Bandyti dar kartą“.'
-          : 'You appear to be offline. Check your connection and retry.';
+        readable = fText.errOffline;
       } else if (permDenied) {
-        readable = currentLang === 'lt'
-          ? `Firebase taisyklės projekte „${firebaseConfig.projectId}“ dar neleidžia viešo įrašymo. Atidarykite /admin.html Diagnostics ir nukopijuokite firestore.rules, arba rašykite ${NOTIFICATION_EMAIL}.`
-          : `Firebase rules on "${firebaseConfig.projectId}" rejected this write. Open /admin.html Diagnostics to publish firestore.rules, or email ${NOTIFICATION_EMAIL}.`;
+        readable = fText.errPerm(firebaseConfig.projectId, NOTIFICATION_EMAIL);
       } else {
-        readable = currentLang === 'lt'
-          ? `Nepavyko išsaugoti paraiškos (${detail.stage}). Bandykite dar kartą arba rašykite ${NOTIFICATION_EMAIL}.`
-          : `Could not save your application (${detail.stage}). Please retry or email ${NOTIFICATION_EMAIL}.`;
+        readable = fText.errGeneric(detail.stage, NOTIFICATION_EMAIL);
       }
       showAlert(readable, { canRetry: true, diagDetail: detail });
     } finally {
@@ -1330,8 +1438,8 @@ function hydrateLiveProjects(rawDocs) {
       const rawExt = String(d.externalUrl || '').trim().replace(/^(https?:\/\/)portfolio\.dominikphotofficial\.lt(\/services\.html\b)/i, '$1dominikphotofficial.lt$2');
       const safeExt = safeExternalHref(rawExt && !isLegacyPlainPortfolioUrl(rawExt) ? rawExt : fb.externalUrl || '');
       const kind = d.kind === 'service' || d.kind === 'project' ? d.kind : (fb.kind || (safeExt ? 'service' : 'project'));
-      const filmBase = currentLang === 'lt' ? '/lt/filmografija/' : '/en/filmography/';
-      const awardsHref = currentLang === 'lt' ? '/lt/apdovanojimai' : '/en/awards';
+      const filmBase = LANG_PATHS.filmBase[currentLang] || '/en/filmography/';
+      const awardsHref = LANG_PATHS.awards[currentLang] || '/en/awards';
       const slug = String(d.filmSlug || '').trim();
       let href = '#';
       let external = false;
@@ -1479,27 +1587,8 @@ async function hydrateFromFirestore() {
       });
     }
 
-    if (about) {
-      const heroSub = currentLang === 'lt' ? about.heroSubLt : about.heroSubEn;
-      const heroSubEl = document.getElementById('hero-substatement-el');
-      if (heroSub && heroSubEl) heroSubEl.textContent = heroSub;
-
-      const bio = currentLang === 'lt' ? about.bioLt : about.bioEn;
-      ['home-about-bio', 'about-page-bio'].forEach((id) => {
-        const el = document.getElementById(id);
-        if (bio && el) el.textContent = bio;
-      });
-
-      const quote = currentLang === 'lt' ? about.quoteLt : about.quoteEn;
-      ['home-about-quote', 'about-page-quote'].forEach((id) => {
-        const el = document.getElementById(id);
-        if (!el) return;
-        if (quote) {
-          el.textContent = quote;
-          el.hidden = false;
-        }
-      });
-
+    // Guard: keep static factual copy on FR/PL and do not resurrect removed brand/quote elements from legacy Firestore docs
+    if (about && (currentLang === 'en' || currentLang === 'lt')) {
       const safePortrait = safeExternalHref(about.portraitUrl);
       if (safePortrait) {
         document.querySelectorAll('[data-lanyard-portrait]').forEach((img) => {
@@ -1512,64 +1601,10 @@ async function hydrateFromFirestore() {
           img.setAttribute('src', safePortrait);
         });
       }
-
-      const roleText = currentLang === 'lt' ? about.titleLt : about.titleEn;
-      if (roleText) {
-        document.querySelectorAll('.lanyard-card-role').forEach((el) => {
-          el.textContent = roleText;
-        });
-      }
-
-      if (Array.isArray(about.timeline) && about.timeline.length) {
-        const tlList = document.getElementById('about-timeline-list');
-        if (tlList) {
-          tlList.innerHTML = about.timeline.map((entry) => `
-            <li class="timeline-row">
-              <span class="timeline-year t-mono tabular">${escapeHtml(entry.year || '')}</span>
-              <div class="timeline-body">
-                <h3 class="timeline-title">${escapeHtml((currentLang === 'lt' ? entry.titleLt : entry.titleEn) || entry.title?.[currentLang] || '')}</h3>
-                <p class="timeline-detail">${escapeHtml((currentLang === 'lt' ? entry.detailLt : entry.detailEn) || entry.detail?.[currentLang] || '')}</p>
-              </div>
-            </li>
-          `).join('');
-        }
-      }
     }
 
-    const ledger = awardsDoc?.awardsLedger || about?.awardsLedger;
-    if (Array.isArray(ledger) && ledger.length) {
-      const awardsList = document.getElementById('about-awards-list');
-      if (awardsList) {
-        const filmBase = currentLang === 'lt' ? '/lt/filmografija/' : '/en/filmography/';
-        awardsList.innerHTML = ledger.map((item) => `
-          <div class="filmo-list-item filmo-list-item--static">
-            <a href="${escapeHtml(`${filmBase}${encodeURIComponent(item.slug || 'frozen-time-what-if')}`)}" class="filmo-list-row about-awards-row">
-              <span class="t-mono tabular" style="color: var(--muted);">${escapeHtml(item.year || '')}</span>
-              <span class="filmo-list-title">${escapeHtml(item.work || '')}</span>
-              <span style="color: var(--light);">${escapeHtml((currentLang === 'lt' ? item.awardLt : item.awardEn) || item.award?.[currentLang] || '')}</span>
-              <span class="t-mono" style="color: var(--muted); display:inline-flex; align-items:center; gap:8px;"><span>${escapeHtml((currentLang === 'lt' ? item.festivalLt : item.festivalEn) || item.festival?.[currentLang] || '')}</span>${SVG_ICONS.arrowRight}</span>
-            </a>
-          </div>
-        `).join('');
-      }
-    }
-
-    if (projectsSnap?.docs?.length) {
+    if (projectsSnap?.docs?.length && (currentLang === 'en' || currentLang === 'lt')) {
       hydrateLiveProjects(projectsSnap.docs.map((d) => ({ id: d.id, ...d.data() })));
-    }
-
-    // Also keep current Film Detail page aligned if its CMS film doc has live updates
-    if (pageKey === 'film' && document.body?.dataset?.slug) {
-      const filmSlug = document.body.dataset.slug;
-      const filmSnap = await getDocs(
-        query(collection(db, 'films'), where('slug', '==', filmSlug), where('published', '==', true))
-      ).catch(() => null);
-      const liveFilm = filmSnap?.docs?.[0]?.data?.();
-      if (liveFilm) {
-        const awardEl = document.querySelector('.film-hero-award');
-        const awardText = currentLang === 'lt' ? liveFilm.awardLt : liveFilm.awardEn;
-        if (awardEl && awardText) awardEl.textContent = awardText;
-      }
     }
   } catch {
     // Live CMS hydration is non-blocking; static SSR HTML remains complete
@@ -1934,7 +1969,7 @@ function initPageTransitions() {
 
   document.addEventListener('click', (e) => {
     if (e.defaultPrevented || e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-    if (e.target.closest('[data-youtube-id], [data-vimeo-id]')) return;
+    if (e.target.closest('[data-inline-play-trigger], [data-youtube-id], [data-vimeo-id]')) return;
     const link = e.target.closest('a[href]');
     if (!link) return;
     if (link.hasAttribute('download') || link.target === '_blank') return;
@@ -2197,10 +2232,6 @@ function initScrollFocusList() {
     const isHomeList = list.id === 'home-filmo-index';
     const itemSelector = isHomeList ? '.filmo-row' : '.filmo-list-item';
     const activeClass = isHomeList ? 'is-active' : 'is-scroll-active';
-    const counterId = list.getAttribute('data-counter-id') || '';
-    const counterEl = counterId ? document.getElementById(counterId) : null;
-    const counterNumEl = counterEl?.querySelector('.filmo-scroll-counter-num');
-    const counterTitleEl = counterEl?.querySelector('.filmo-scroll-counter-title');
 
     let activeItem = null;
     let pointerLocked = false;
@@ -2208,29 +2239,9 @@ function initScrollFocusList() {
 
     const getVisibleItems = () => Array.from(list.querySelectorAll(itemSelector)).filter((el) => !el.hidden);
 
-    const updateCounter = (el) => {
-      if (!counterEl) return;
-      const visible = getVisibleItems();
-      if (!visible.length) {
-        counterEl.hidden = true;
-        return;
-      }
-      counterEl.hidden = false;
-      const idx = Math.max(0, visible.indexOf(el));
-      const pad = (n) => String(n).padStart(2, '0');
-      if (counterNumEl) counterNumEl.textContent = `${pad(idx + 1)} / ${pad(visible.length)}`;
-      if (counterTitleEl) {
-        const title = el?.dataset?.title || el?.querySelector('.filmo-list-title, .filmo-row-title')?.textContent?.trim() || '';
-        counterTitleEl.textContent = title;
-      }
-    };
-
     const setActive = (el, { syncHomePreview = false } = {}) => {
       if (!el || el.hidden) return;
-      if (activeItem === el) {
-        updateCounter(el);
-        return;
-      }
+      if (activeItem === el) return;
       activeItem = el;
       const all = Array.from(list.querySelectorAll(itemSelector));
       all.forEach((item) => {
@@ -2241,7 +2252,6 @@ function initScrollFocusList() {
       if (isHomeList && syncHomePreview && typeof window.__DP_ACTIVATE_HOME_ROW__ === 'function') {
         window.__DP_ACTIVATE_HOME_ROW__(el);
       }
-      updateCounter(el);
     };
 
     const pickClosestToCenter = () => {
@@ -2289,11 +2299,7 @@ function initScrollFocusList() {
         if (visible.length) {
           activeItem = null;
           setActive(visible[0], { syncHomePreview: false });
-        } else {
-          updateCounter(null);
         }
-      } else {
-        updateCounter(activeItem);
       }
     };
 
@@ -2380,6 +2386,7 @@ function initScrollFocusList() {
 // --------------------------------------------------------------------------
 function bootSiteControllers() {
   initLangLinkSync();
+  initLangPreference();
   initSmartHeader();
   initScrollReveals();
   initPageTransitions();
@@ -2388,11 +2395,10 @@ function bootSiteControllers() {
   initScrollFocusList();
   initDisciplinesAccordion();
   initFilmographyControls();
-  initTheaterMode();
+  initInlineFilmPlayer();
   initLanyardBadge();
   initCookieConsent();
   initLinksAnalytics();
-  window.DPYouTubeLightbox = createYouTubeLightbox({ lang: currentLang });
   initSubmissionForm();
   hydrateFromFirestore();
 }

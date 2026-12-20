@@ -1,25 +1,33 @@
 // ==========================================================================
-// DP FILMS — Bilingual Route & Copy System (EN / LT)
-// Preserves exact page and slug when switching EN <-> LT
-// Strictly verified facts only; zero invented filler copy or emojis
+// Dominik Šuškevič — 4-Language Route & Copy System (EN / LT / FR / PL)
+// Offline static translations. Tone: plain, direct, human, no marketing.
+// Film titles stay in the original. Zero brand lines or unconfirmed claims.
 // ==========================================================================
 
+export const SUPPORTED_LANGS = ['en', 'lt', 'fr', 'pl'];
+
 export const ROUTE_SEGMENTS = {
-  home: { en: '/en', lt: '/lt' },
-  filmography: { en: '/en/filmography', lt: '/lt/filmografija' },
-  projects: { en: '/en/projects', lt: '/lt/projektai' },
-  about: { en: '/en/about', lt: '/lt/apie' },
-  contact: { en: '/en/contact', lt: '/lt/kontaktai' },
-  awards: { en: '/en/awards', lt: '/lt/apdovanojimai' },
-  collaboration: { en: '/en/collaboration', lt: '/lt/bendradarbiavimas' },
-  privacy: { en: '/en/privacy', lt: '/lt/privatumas' },
-  terms: { en: '/en/terms', lt: '/lt/salygos' },
-  links: { en: '/en/links/', lt: '/lt/nuorodos/' },
-  winter: { en: '/en/winter/', lt: '/lt/ziema/' }
+  home: { en: '/en', lt: '/lt', fr: '/fr', pl: '/pl' },
+  filmography: { en: '/en/filmography', lt: '/lt/filmografija', fr: '/fr/filmographie', pl: '/pl/filmografia' },
+  projects: { en: '/en/projects', lt: '/lt/projektai', fr: '/fr/projets', pl: '/pl/projekty' },
+  about: { en: '/en/about', lt: '/lt/apie', fr: '/fr/moi', pl: '/pl/ja' },
+  contact: { en: '/en/contact', lt: '/lt/kontaktai', fr: '/fr/contact', pl: '/pl/kontakt' },
+  awards: { en: '/en/awards', lt: '/lt/apdovanojimai', fr: '/fr/recompenses', pl: '/pl/wyroznienia' },
+  collaboration: { en: '/en/collaboration', lt: '/lt/bendradarbiavimas', fr: '/fr/collaboration', pl: '/pl/wspolpraca' },
+  privacy: { en: '/en/privacy', lt: '/lt/privatumas', fr: '/fr/confidentialite', pl: '/pl/prywatnosc' },
+  terms: { en: '/en/terms', lt: '/lt/salygos', fr: '/fr/conditions', pl: '/pl/regulamin' },
+  links: { en: '/en/links/', lt: '/lt/nuorodos/', fr: '/fr/liens/', pl: '/pl/linki/' },
+  winter: { en: '/en/winter/', lt: '/lt/ziema/', fr: '/fr/hiver/', pl: '/pl/zima/' },
+  sitemap: { en: '/en/sitemap', lt: '/lt/svetaines-zemelapis', fr: '/fr/plan-du-site', pl: '/pl/mapa-strony' }
 };
 
+export function normalizeLang(lang) {
+  const clean = String(lang || '').toLowerCase().trim();
+  return SUPPORTED_LANGS.includes(clean) ? clean : 'en';
+}
+
 export function routePath(lang, pageKey, slug = '') {
-  const safeLang = lang === 'lt' ? 'lt' : 'en';
+  const safeLang = normalizeLang(lang);
   if (pageKey === 'film' && slug) {
     const base = ROUTE_SEGMENTS.filmography[safeLang];
     return `${base}/${encodeURIComponent(slug)}`;
@@ -27,149 +35,124 @@ export function routePath(lang, pageKey, slug = '') {
   return ROUTE_SEGMENTS[pageKey]?.[safeLang] || ROUTE_SEGMENTS.home[safeLang];
 }
 
-export function alternateLangHref(currentLang, pageKey, slug = '', queryStr = '') {
-  const targetLang = currentLang === 'lt' ? 'en' : 'lt';
-  const base = routePath(targetLang, pageKey, slug);
+export function alternateLangHref(targetLang, pageKey, slug = '', queryStr = '') {
+  const safeLang = normalizeLang(targetLang);
+  const base = routePath(safeLang, pageKey, slug);
   return queryStr ? `${base}${queryStr}` : base;
 }
 
 export const COPY = {
   en: {
     langName: 'English',
+    locale: 'en_US',
+    langSwitchLabel: 'Language selector',
     nav: {
+      home: 'Home',
       filmography: 'Filmography',
       projects: 'Projects',
       about: 'About',
       contact: 'Contact',
+      awards: 'Recognition',
+      sitemap: 'Sitemap',
       menuBtn: 'Menu',
       closeBtn: 'Close',
       skipToMain: 'Skip to main content'
+    },
+    mailto: {
+      subject: 'Message from films.dominikphotofficial.lt',
+      body: 'Hi Dominik,\n\nI am writing about:\n'
     },
     hero: {
       words: ['Space.', 'Light.', 'Emotion.'],
       trio: 'SPACE. LIGHT. EMOTION.',
       trioSpaced: 'SPACE · LIGHT · EMOTION',
-      roleLine: 'Director · DOP · Photographer',
-      practiceLine: 'Lithuania · Since 2026',
+      roleLine: 'Director · Cinematographer · Editor',
+      practiceLine: 'Lithuania · 2024–2026',
       filmsUnit: '11 short films · 2024–2026',
       headlineLead: 'Space.',
       headlineTail: 'Light. Emotion.',
       headline: 'Space. Light. Emotion.',
-      substatement: 'Short films by Dominik\u00A0Šuškevič about the light and silence of places he\u00A0lived\u00A0— shot on a phone.',
-      awardDesktopLines: ['Frozen Time: What If, 2026', '1st Place, Student Category\u00A0— FEST 2026'],
-      awardMobileLine: 'Frozen Time: What If · 1st Place, Student Category, FEST 2026',
-      meta: [
-        { label: 'Award 2026', value: '1st Place, Student Category, FEST 2026 (Frozen Time)' },
-        { label: 'Practice', value: 'Lithuania (2026–)' },
-        { label: 'Focus', value: 'Short Films · Cinematography · Stills' }
-      ],
-      awardRibbon: {
-        date: '2026.04.30',
-        work: 'Frozen Time: What If',
-        award: '1st Place\u00A0— Student Category',
-        festival: '6th Ąžuolynas International Student Film Festival (FEST 2026), Kaunas International Gymnasium'
-      },
-      ctaPrimary: 'Play film',
-      ctaSecondary: 'About the film',
+      substatement: 'Short films by Dominik Šuškevič, filmed in Lithuania between 2024 and 2026.',
+      ctaPrimary: 'Open Frozen Time',
+      ctaSecondary: 'All films',
       figCaption: 'Frozen Time: What If',
-      figMeta: '2026.04.30 · Cirkliškis Manor'
+      figMeta: '2026 · Cirkliškis Manor'
     },
     homeSelected: {
-      kicker: 'Filmography',
+      kicker: 'Selected films',
       headingTop: 'Selected',
       headingBottom: 'Works',
       heading: 'Selected Works',
-      allWorksLink: 'View all works',
-      mobileTapHint: 'Select a title to preview.',
-      nowViewing: 'Selected',
+      allWorksLink: 'See all films',
+      mobileTapHint: 'Swipe through films or tap a title.',
       roleLabel: 'Role',
       locationYearLabel: 'Location · Year',
       openPage: 'Film page',
-      watchBtn: 'Play',
+      watchBtn: 'Watch film',
+      openYoutube: 'Open on YouTube',
       yearCol: 'Year',
-      emptyHint: 'Select a title to inspect frame and credits.'
+      emptyHint: 'Select a film to open its page.'
     },
     homeProjects: {
       kicker: 'Services & Projects',
       headingTop: 'Projects &',
       headingBottom: 'Services',
       heading: 'Projects & Services',
-      ratioNote: 'Photography services, official festival posters, and selected creative projects.',
-      servicesKicker: 'Photography & Video Services',
+      ratioNote: 'Photography services and the Frozen Time festival poster.',
       allProjectsLink: 'All Projects & Services'
     },
     homeAbout: {
-      kicker: 'About',
-      heading: 'Dominik\u00A0Šuškevič',
-      quote: '',
-      bio: 'Dominik\u00A0Šuškevič films, edits, writes, and directs short films in Lithuania\u00A0— shot on a phone in natural light. His short film Frozen Time: What If won 1st Place in the Student Category at the 6th Ąžuolynas International Student Film Festival (FEST 2026), hosted by Kaunas International Gymnasium.',
-      beginnings: 'Every film here was shot on a phone. Dominik started in 2024 with a Samsung Galaxy A34, making short videos about nature and the world around him. In 2025 he moved to an iPhone 15 and filmed the Winter series. The places are personal: Šventa, where he grew up, and Cirkliškis, where much of his family lives.',
-      facts: [
-        { label: 'Brand', value: 'DP\u00A0FILMS' },
-        { label: 'Based In', value: 'Lithuania' },
-        { label: 'Medium', value: 'Phone · Natural Light' },
-        { label: 'IMDb', value: 'Dominik Šuškevič' }
-      ],
-      readProfile: 'Biography, Awards & Collaboration'
+      kicker: 'Me',
+      heading: 'Dominik Šuškevič',
+      bio: 'I am Dominik Šuškevič, a filmmaker and photographer based in Lithuania. I started making short videos in 2024 and released Frozen Time: What If in 2026.',
+      readProfile: 'More about me'
     },
     homeDisciplines: {
-      kicker: 'Practice & Crew',
+      kicker: 'Disciplines',
       headingTop: 'Disciplines',
       headingBottom: '',
       heading: 'Disciplines',
-      practicesCount: '',
-      filterLinkPrefix: 'View matching films',
-      proposeLink: 'Collaborate',
-      termsTitle: 'How Collaboration Works'
+      collabHeading: 'Working together',
+      applyCta: 'Contact'
     },
     footer: {
-      kicker: 'Direct contact',
-      headline: 'Have a script, role, or visual idea?',
-      subtext: 'Open call for screenwriters, actors, directors, sound artists, and commissioned filming.',
-      cta: 'Submit Proposal / Contact',
-      cols: {
-        nav: 'Navigation',
-        works: 'Practice',
-        channels: 'Direct'
-      },
+      headline: 'Want to work on a short film together?',
+      cta: 'Contact',
       links: {
-        awards: 'Awards & Recognition',
-        collaboration: 'Collaboration Terms',
-        photography: 'Photography Portfolio',
-        privacy: 'Privacy Policy',
-        terms: 'Terms of Service',
-        cookies: 'Cookie Settings'
-      },
-      copyright: '© 2026 Dominik\u00A0Šuškevič · DP\u00A0FILMS'
+        recognition: 'Recognition',
+        sitemap: 'Sitemap',
+        privacy: 'Privacy',
+        terms: 'Terms',
+        cookies: 'Cookies'
+      }
     },
     cookies: {
-      regionLabel: 'Cookie and privacy preferences',
-      kicker: 'Cookies & Telemetry',
-      title: 'Privacy preferences',
-      summary: 'Essential storage preserves your language route and contact form security. Optional Google Analytics (via Google Tag Manager) measures portfolio visits and runs only with your permission.',
-      privacyLink: 'Privacy Policy',
+      regionLabel: 'Cookie preferences',
+      kicker: 'Privacy',
+      title: 'Cookie preferences',
+      summary: 'Essential storage keeps the site working. Optional analytics stays off unless you enable it.',
+      privacyLink: 'Privacy policy',
       acceptAll: 'Accept all',
       rejectAll: 'Essential only',
-      customize: 'Preferences',
+      customize: 'Customize',
       save: 'Save preferences',
       close: 'Close',
-      essentialTitle: 'Essential storage',
+      essentialTitle: 'Essential',
       essentialStatus: 'Always active',
-      essentialDesc: 'Keeps language routing, your consent record, and form submission integrity working.',
-      analyticsTitle: 'Analytics (Google Tag Manager / GA4)',
-      analyticsDesc: 'Measures film page and portfolio visits via Google Consent Mode v2 without advertising profiles.',
-      analyticsToggleAria: 'Enable optional analytics cookies'
+      essentialDesc: 'Stores your cookie choice and selected language in your browser.',
+      analyticsTitle: 'Analytics',
+      analyticsDesc: 'Helps count page visits through Google Analytics (Consent Mode v2).',
+      analyticsToggleAria: 'Allow analytics cookies'
     },
     filmographyPage: {
-      title: 'Filmography',
       kicker: 'Archive · 2024–2026',
       heading: 'Filmography',
-      lead: '2024–2026 short narrative films and visual studies across Lithuania\u00A0— from Cirkliškis and Šventa to Kauno Marios and Kaunas.',
-      winterIntro: 'Winter is a series filmed on an iPhone 15 in the places that matter most to Dominik. Each film stands on its own: the same season, a different place.',
+      lead: 'Short films and visual studies made in Lithuania from 2024 to 2026.',
+      winterIntro: 'Winter is a group of four short films made in different places across Lithuania in 2025.',
       filterAll: 'All',
       filterRoleLabel: 'Discipline',
       filterYearLabel: 'Year',
-      filterGenreLabel: 'Genre',
+      filterGenreLabel: 'Type',
       filters: [
         { key: 'all', label: 'All' },
         { key: 'directing', label: 'Directing' },
@@ -183,450 +166,393 @@ export const COPY = {
         { key: '2024', label: '2024' }
       ],
       genreFilters: [
-        { key: 'all', label: 'All genres' },
+        { key: 'all', label: 'All types' },
         { key: 'short-drama', label: 'Short Drama' },
         { key: 'visual-study', label: 'Visual Study' }
       ],
       resetFilters: 'Show all',
-      emptyTitle: 'No works match this filter.',
-      emptyBody: 'Reset the active filters to view all works.',
-      emptyCta: 'Inquire Directly',
-      scrollCounterLabel: 'Active film'
+      emptyTitle: 'No films match these filters.',
+      emptyBody: 'Reset the filters to see all films.',
+      emptyCta: 'Contact'
     },
     filmDetail: {
       backLink: 'Filmography',
-      playPrompt: 'Play film',
-      playShort: 'Play',
-      theaterEnter: 'Cinema mode',
-      theaterExit: 'Exit cinema mode',
-      privacyNote: '',
-      openExternal: 'Watch on YouTube',
-      storyHeading: 'Storyline',
-      quoteHeading: 'Quote',
-      quoteOrigLabel: 'LT',
-      quoteTransLabel: 'EN',
-      creditsHeading: 'Credits',
-      noteHeading: 'Director’s Note',
+      playPrompt: 'Watch film',
+      playShort: 'Watch film',
+      openExternal: 'Open on YouTube',
+      openVimeo: 'Open on Vimeo',
+      storyHeading: 'About the film',
+      creditsHeading: 'Details',
       stillsHeading: 'Stills',
-      relatedHeading: 'Related Projects & Works',
-      awardPrefix: 'Award',
-      awardBody: '1st Place, Student Category — 6th Ąžuolynas International Student Film Festival (FEST 2026), hosted by Kaunas International Gymnasium. Awarded 30 April 2026.',
+      relatedHeading: 'More films',
+      awardPrefix: 'Recognition',
       awardLinks: {
         imdb: 'IMDb (tt42315532)',
-        youtube: 'YouTube',
-        festival: 'FEST 2026 Festival Page'
+        youtube: 'Open on YouTube',
+        festival: 'FEST 2026 page'
       },
-      festivalLink: 'FEST 2026 Festival Page',
-      photoAlbumLabel: 'Photos from this shoot',
-      shotOnPrefix: 'Shot on',
-      prevWork: 'PREV',
-      nextWork: 'NEXT',
+      festivalLink: 'FEST 2026 page',
+      photoAlbumLabel: 'See the same place in winter',
+      prevWork: 'Previous',
+      nextWork: 'Next',
       labels: {
-        year: 'Premiere',
+        year: 'Year',
         runtime: 'Runtime',
-        genre: 'Genre',
+        genre: 'Type',
         location: 'Location',
         roles: 'Role',
         music: 'Music',
-        award: 'Award',
+        award: 'Recognition',
         imdb: 'IMDb',
-        format: 'Format',
-        shotOn: 'Shot on',
         festival: 'Festival'
       }
     },
     projectsPage: {
-      kicker: 'Services & Projects · 2024–2026',
+      kicker: 'Projects & Services',
       heading: 'Projects & Services',
-      lead: 'Photography services, film posters, and visual commissions across Lithuania.',
-      photoBannerTitle: 'Book Photography & Video',
+      lead: 'Photography services and the poster for Frozen Time: What If.',
+      photoBannerTitle: 'Book photography or video',
       photoBannerHeading: 'Photography & Video Services',
-      photoBannerDesc: 'Personal portraits, automotive shoots, events, TFP collaborations, and commercial video packages booked via dominikphotofficial.lt/services.html.',
-      photoBannerServicesCta: 'Open Services & Pricing'
+      photoBannerDesc: 'Portraits, automotive shoots, events, TFP collaborations, and video commissions at dominikphotofficial.lt/services.html.',
+      photoBannerServicesCta: 'Open services'
     },
     aboutPage: {
-      kicker: 'About · Awards · Collaboration',
-      heading: 'Dominik\u00A0Šuškevič',
-      lead: 'Independent filmmaker, cinematographer, and photographer leading DP\u00A0FILMS in Lithuania.',
-      profileTitle: 'Verified Profile',
-      timelineTitle: 'Chronology',
+      kicker: 'Lithuania · 2024–2026',
+      heading: 'Dominik Šuškevič',
+      lead: 'Filmmaker and photographer based in Lithuania.',
+      greeting: 'Hi, I am Dominik Šuškevič.',
+      paragraphs: [
+        'I live in Lithuania and make short films, mostly in places I know well: Šventa, Cirkliškis, and Kaunas.',
+        'I started filming short videos in 2024. In 2025 I put together four short winter studies under the Winter series. In 2026 I made Frozen Time: What If, a 3-minute short drama filmed at Cirkliškis Manor.',
+        'Outside of personal short films, I work on photography and video commissions. My focus is directing, cinematography, and editing.'
+      ],
+      disciplinesTitle: 'What I do',
+      timelineTitle: 'Timeline',
       awardsTitle: 'Recognition',
-      collabTitle: 'Collaboration Guarantees',
+      awardsLead: 'Confirmed festival recognition.',
+      collabTitle: 'Working together',
+      servicesLinkLabel: 'Photography & video services',
       badge: {
-        kicker: 'CREATOR PASS · 01',
-        role: 'Director · DOP · Photographer',
-        location: 'Lithuania · DP FILMS',
-        hint: 'Drag to swing · Tap to flip',
+        kicker: 'PASS · 01',
+        role: 'Director · Cinematographer · Editor',
+        location: 'Lithuania',
+        hint: 'Drag · Tap to flip',
         backHint: 'Tap to return',
-        awardLabel: 'Recognition',
-        awardValue: '1st Place, Student Category — FEST 2026',
-        mediumLabel: 'Medium',
-        mediumValue: 'Phone · Natural Light',
-        frontAria: 'Dominik Šuškevič creator badge, front side. Drag to swing or press to flip.',
-        backAria: 'Dominik Šuškevič creator badge, back side with verified credentials. Press to flip back.'
+        focusLabel: 'Focus',
+        focusValue: 'Directing · Cinematography · Editing',
+        emailLabel: 'Email',
+        domainLabel: 'Website',
+        frontAria: 'Dominik Šuškevič card, front side. Drag to swing or press to flip.',
+        backAria: 'Dominik Šuškevič card, back side. Press to flip back.'
       },
       guarantees: [
-        { num: '01', title: '100% Author Copyright', desc: 'Screenwriters and composers keep full ownership of their original material.' },
-        { num: '02', title: 'Guaranteed Screen Credit', desc: 'Opening and closing title credit across every festival and public release.' },
-        { num: '03', title: 'Written Deal Memo', desc: 'Scope, schedule, and deliverables agreed clearly in writing before production.' },
-        { num: '04', title: 'Master Stills & Copy', desc: 'Exported deliverables and stills shared for your own portfolio and showreel.' }
+        { num: '01', title: 'Author copyright', desc: 'Screenwriters and composers keep full ownership of their original work.' },
+        { num: '02', title: 'Screen credit', desc: 'Full credit in opening and closing titles for every public release.' },
+        { num: '03', title: 'Written agreement', desc: 'Scope, schedule, and deliverables agreed in writing before filming.' },
+        { num: '04', title: 'Copies for your portfolio', desc: 'Final video files and stills shared for your own portfolio.' }
       ]
     },
     contactPage: {
-      kicker: 'Crew & Commissions',
+      kicker: 'Contact',
       heading: 'Contact',
-      lead: 'Open to screenwriters, actors, directors, and sound artists for upcoming short films, as well as commissioned filming in Lithuania. Reply within 48\u00A0hours.',
-      channelsTitle: 'Direct Channels',
-      formTitle: 'Send a Proposal or Application',
+      lead: 'Write to me about short film collaborations, scripts, or filming commissions in Lithuania. I reply within 48 hours.',
+      channelsTitle: 'Direct links',
+      formTitle: 'Send a message',
+      emailLabel: 'Email',
+      servicesLabel: 'Services',
+      removeFileAria: 'Remove file',
+      roles: [
+        { value: 'Screenwriter', label: 'Screenwriter' },
+        { value: 'Actor', label: 'Actor / Performer' },
+        { value: 'Director', label: 'Director / Co-director' },
+        { value: 'Sound Designer / Composer', label: 'Sound / Composer' },
+        { value: 'Crew / Producer', label: 'Crew / Producer' }
+      ],
+      types: [
+        { value: 'Join the Film Team', label: 'Join a film project' },
+        { value: 'Film Idea', label: 'Film idea' },
+        { value: 'Screenplay', label: 'Screenplay' },
+        { value: 'Commercial/Videography Collaboration', label: 'Video commission' },
+        { value: 'Other', label: 'Other' }
+      ],
+      contactTypes: [
+        { value: 'Email', label: 'Email' },
+        { value: 'Telegram', label: 'Telegram' },
+        { value: 'Instagram', label: 'Instagram' },
+        { value: 'Phone / WhatsApp', label: 'Phone / WhatsApp' }
+      ],
       labels: {
-        name: 'Full Name *',
-        namePh: 'Your full name',
-        country: 'Country / City *',
-        countryPh: 'e.g. Lithuania, Poland, UK',
-        role: 'Primary Role *',
-        type: 'Inquiry Type *',
-        contactType: 'Preferred Channel *',
-        handle: 'Email or Handle *',
+        name: 'Full name *',
+        namePh: 'Your name',
+        country: 'Country / city *',
+        countryPh: 'e.g. Lithuania, Poland, France',
+        role: 'Role *',
+        type: 'Topic *',
+        contactType: 'Preferred channel *',
+        handle: 'Email or handle *',
         handlePh: 'you@example.com or @handle',
-        message: 'Message, Logline, or Link *',
-        messagePh: 'Share your script idea, experience, or link to previous work...',
-        file: 'Attachment (.pdf, .doc, .docx, .txt — max 25\u00A0MB)',
-        dropzone: 'Click or drop a screenplay / PDF here',
+        message: 'Message *',
+        messagePh: 'Write your idea, question, or link to your work...',
+        file: 'Attachment (.pdf, .doc, .docx, .txt, max 25 MB)',
+        dropzone: 'Click or drop a file here',
         consentPrefix: 'I agree to data processing under the',
         consentAnd: 'and',
-        submit: 'Send Application',
-        successTitle: 'Application Received',
-        successBody: 'Thank you. Your submission has been saved and queued for review.',
-        sendAnother: 'Send Another Brief'
+        submit: 'Send message',
+        successTitle: 'Message sent',
+        successBody: 'Thanks for writing. I received your message and will reply by email or your chosen channel.',
+        sendAnother: 'Send another message'
+      },
+      validation: {
+        requiredName: 'Please enter your name.',
+        requiredCountry: 'Please enter your country or city.',
+        requiredHandle: 'Please enter your email or handle.',
+        requiredMessage: 'Please write a short message.',
+        requiredConsent: 'Please accept the privacy policy and terms.',
+        fileTooBig: 'The file is larger than 25 MB.',
+        fileBadType: 'Allowed formats: .pdf, .doc, .docx, .txt.',
+        submitError: 'Could not send the message. Please email info@dominikphotofficial.lt directly.'
+      }
+    },
+    sitemapPage: {
+      heading: 'Sitemap',
+      lead: 'All pages available in English, Lithuanian, French, and Polish.',
+      sections: {
+        main: 'Pages',
+        films: 'Films',
+        languages: 'Languages'
       }
     },
     notFound: {
       kicker: '404',
-      heading: 'This page could not be found.',
-      body: 'The requested link has moved or does not exist.',
+      heading: 'This page does not exist.',
+      body: 'The link may be outdated or moved.',
       cta: 'Back to home'
     },
     privacyPage: {
-      kicker: 'Legal · GDPR & Data Protection',
+      kicker: 'Privacy',
       title: 'Privacy Policy',
-      lead: 'How DP\u00A0FILMS collects, safeguards, and deletes contact details and optional screenplay attachments submitted through films.dominikphotofficial.lt.',
-      updatedLabel: 'Effective Date',
-      updatedValue: 'May 2026',
+      lead: 'How films.dominikphotofficial.lt handles messages and optional attachments.',
+      updatedLabel: 'Updated',
+      updatedValue: '2026',
       jurisdictionLabel: 'Jurisdiction',
-      jurisdictionValue: 'Republic of Lithuania (EU\u00A0GDPR)',
-      indexTitle: 'Document Index',
-      switchLabel: 'Read Terms of Service',
-      sideTitle: 'Data Protection Requests',
-      sideDesc: 'Request access, correction, or immediate deletion of your submission at any time.',
-      sideCta: 'Open Contact Form',
+      jurisdictionValue: 'Lithuania (EU GDPR)',
+      indexTitle: 'Contents',
+      switchLabel: 'Terms of Service',
+      sideTitle: 'Data requests',
+      sideDesc: 'Ask for access, edits, or deletion of your message at any time.',
+      sideCta: 'Contact',
       summary: [
-        { label: 'Data Controller', value: 'Dominik\u00A0Šuškevič · DP\u00A0FILMS' },
-        { label: 'Legal Basis', value: 'Explicit Consent (GDPR Art.\u00A06(1)(a))' },
-        { label: 'Infrastructure', value: 'Google Firebase (Firestore & Storage)' },
-        { label: 'Retention Period', value: 'Up to 12\u00A0months or earlier upon request' }
+        { label: 'Controller', value: 'Dominik Šuškevič' },
+        { label: 'Legal basis', value: 'Consent (GDPR Art. 6(1)(a))' },
+        { label: 'Storage', value: 'Google Firebase (Firestore & Storage)' },
+        { label: 'Retention', value: 'Up to 12 months or earlier on request' }
       ],
       clauses: [
         {
           num: '01',
           id: 'controller',
-          title: 'Data Controller & Scope',
+          title: 'Who handles your data',
           paragraphs: [
-            'This Privacy Policy applies to films.dominikphotofficial.lt and its English and Lithuanian routes (/en and /lt), operated by independent filmmaker and photographer Dominik\u00A0Šuškevič under registered independent practice (Individuali veikla) in the Republic of Lithuania.',
-            'For all privacy inquiries, access requests, or data erasure demands, write to info@dominikphotofficial.lt.'
+            'This site (films.dominikphotofficial.lt) is run by Dominik Šuškevič in Lithuania.',
+            'For privacy or deletion requests, email info@dominikphotofficial.lt.'
           ]
         },
         {
           num: '02',
           id: 'collected-data',
-          title: 'Information You Provide',
+          title: 'What data is collected',
           paragraphs: [
-            'DP\u00A0FILMS follows strict data minimization. Visitors can browse films, stills, and biographies without an account or login. Personal data is collected only when you submit a contact proposal:',
-            'Optional visit analytics (Google Analytics via Google Tag Manager, configured with Google Consent Mode v2) remain disabled until you explicitly opt in. No behavioral advertising profiles run on this site.'
+            'You can browse every page without an account. Data is saved only if you send the contact form.',
+            'Optional analytics (Google Analytics via GTM with Consent Mode v2) stays off unless you accept it.'
           ],
           bullets: [
-            'Identity & location: your name and country or city.',
-            'Creative discipline & contact: primary role, collaboration category, preferred reply channel, and handle or email address.',
-            'Project details: your message, logline, portfolio links, and optional script attachments (.pdf, .doc, .docx, .txt up to 25\u00A0MB).'
+            'Name and country or city.',
+            'Role, topic, preferred contact channel, and email or handle.',
+            'Your message and any optional attachment (.pdf, .doc, .docx, .txt up to 25 MB).'
           ]
         },
         {
           num: '03',
           id: 'purpose-basis',
-          title: 'Purpose & GDPR Legal Basis',
+          title: 'Why it is used',
           paragraphs: [
-            'Submitted details are used solely to evaluate film crew applications, review creative pitches or screenplays, coordinate commercial filming, and send you a confirmation or reply.',
-            'Processing relies on your explicit opt-in consent via the form checkbox (GDPR Art.\u00A06(1)(a)), and for commissioned projects, pre-contractual necessity (GDPR Art.\u00A06(1)(b)).'
-          ]
-        },
-        {
-          num: '04',
-          id: 'processors',
-          title: 'Storage, Email Delivery & Security',
-          paragraphs: [
-            'Form entries and uploaded files are transmitted over HTTPS and stored inside Google Firebase (dominikphotofficial-films) using Cloud Firestore and Firebase Storage with role-based access rules.',
-            'Submission notifications are sent from films@dominikphotofficial.lt. We never sell, rent, or share submitted materials with marketers or third parties.'
-          ]
-        },
-        {
-          num: '05',
-          id: 'video-embeds',
-          title: 'Video Playback',
-          paragraphs: [
-            'Embedded film players initialize only when you actively click to play a film.',
-            'When watching embedded videos via YouTube privacy-enhanced embeds, external player requests occur only after playback starts.'
-          ]
-        },
-        {
-          num: '06',
-          id: 'retention-rights',
-          title: 'Retention & Your GDPR Rights',
-          paragraphs: [
-            'Collaboration inquiries and script attachments are retained only as long as needed to review the project, and no longer than 12\u00A0months unless a signed production agreement requires archival records.',
-            'At any time, you may exercise your rights under EU\u00A0GDPR by emailing info@dominikphotofficial.lt:'
-          ],
-          bullets: [
-            'Right of access, correction, and data portability.',
-            'Right to withdraw consent and request permanent deletion of your entry and uploaded file.',
-            'Right to lodge a complaint with the State Data Protection Inspectorate of Lithuania (VDAI).'
+            'Information is used only to reply to your message or discuss a film project or commission.'
           ]
         }
       ],
-      ctaHeading: 'Need to update or delete a submission?',
+      ctaHeading: 'Questions about privacy?',
       ctaBody: 'Email info@dominikphotofficial.lt or use the contact form.',
-      ctaPrimary: 'Contact DP\u00A0FILMS',
-      ctaSecondary: 'Read Terms of Service'
+      ctaPrimary: 'Contact',
+      ctaSecondary: 'Terms of Service'
     },
     termsPage: {
-      kicker: 'Legal · Copyright & Collaboration Rules',
+      kicker: 'Terms',
       title: 'Terms of Service',
-      lead: 'Clear rules governing screenplay copyright, collaboration agreements, commissioned filming, and use of the DP\u00A0FILMS website.',
-      updatedLabel: 'Effective Date',
-      updatedValue: 'May 2026',
+      lead: 'Basic rules for using films.dominikphotofficial.lt.',
+      updatedLabel: 'Updated',
+      updatedValue: '2026',
       jurisdictionLabel: 'Jurisdiction',
-      jurisdictionValue: 'Republic of Lithuania',
-      indexTitle: 'Document Index',
-      switchLabel: 'Read Privacy Policy',
-      sideTitle: 'Questions Before Pitching?',
-      sideDesc: 'Need written NDA or credit clarification before sending a treatment or screenplay?',
-      sideCta: 'Inquire Directly',
+      jurisdictionValue: 'Lithuania',
+      indexTitle: 'Contents',
+      switchLabel: 'Privacy Policy',
+      sideTitle: 'Questions',
+      sideDesc: 'Write before republishing films, stills, or posters.',
+      sideCta: 'Contact',
       summary: [
-        { label: 'Publisher', value: 'Dominik\u00A0Šuškevič · DP\u00A0FILMS' },
-        { label: 'Author Copyright', value: '100% retained by original creator' },
-        { label: 'Production Rule', value: 'Written bilateral Deal Memo required' },
-        { label: 'Festival Note', value: 'Portfolio only\u00A0— not a festival portal' }
+        { label: 'Operator', value: 'Dominik Šuškevič' },
+        { label: 'Content', value: 'Films, stills, and posters' },
+        { label: 'Submitted scripts', value: 'Author keeps 100% ownership' },
+        { label: 'Contact', value: 'info@dominikphotofficial.lt' }
       ],
       clauses: [
         {
           num: '01',
-          id: 'portfolio-scope',
-          title: 'Portfolio Scope & Festival Clarification',
+          id: 'use',
+          title: 'Copyright',
           paragraphs: [
-            'films.dominikphotofficial.lt is the official filmography portfolio and collaboration hub of independent filmmaker Dominik\u00A0Šuškevič (DP\u00A0FILMS).',
-            'While Frozen Time: What If won 1st Place in the Student Category at the 6th Ąžuolynas International Student Film Festival (FEST 2026) hosted by Kaunas International Gymnasium on 30\u00A0April\u00A02026, this site does not represent the festival organizer and does not accept festival competition entries.'
+            'Films, stills, and posters shown on this site belong to Dominik Šuškevič unless credited otherwise.',
+            'You may share links freely, but do not re-upload files without permission.'
           ]
         },
         {
           num: '02',
-          id: 'author-copyright',
-          title: 'Screenplay & Idea Ownership (100% Rights)',
+          id: 'submissions',
+          title: 'Scripts and ideas',
           paragraphs: [
-            'Submitting a screenplay, logline, treatment, music demo, or concept via the contact form does not transfer copyright or exploitation rights to DP\u00A0FILMS.',
-            'Every author retains 100% ownership of their original work. Submitted files remain confidential for review and are never produced or shared without written agreement.'
-          ]
-        },
-        {
-          num: '03',
-          id: 'collaboration-terms',
-          title: 'Creative Collaboration & Written Agreements',
-          paragraphs: [
-            'No film collaboration enters production without a signed written Deal Memo defining scope, dates, distribution rights, and compensation.',
-            'Every credited collaborator receives official opening and closing title credits across festival and public releases, alongside stills and video deliverables for personal portfolios.'
-          ]
-        },
-        {
-          num: '04',
-          id: 'commercial-commissions',
-          title: 'Commissioned Filming (Registered Practice)',
-          paragraphs: [
-            'Paid cinematography, videography, and photography services are contracted under Dominik\u00A0Šuškevič’s registered independent practice (Individuali veikla) in Lithuania.',
-            'Budgets, licensing scope, delivery dates, and revisions are confirmed in writing by quote and invoice before production.'
-          ]
-        },
-        {
-          num: '05',
-          id: 'site-ip',
-          title: 'Intellectual Property & Acceptable Use',
-          paragraphs: [
-            'All directed films, stills, photography, and DP\u00A0FILMS typography published here are protected by copyright held by Dominik\u00A0Šuškevič and credited co-authors.',
-            'Automated scraping, unauthorized commercial redistribution, impersonation, or uploading unlawful files through the contact form is prohibited.'
-          ]
-        },
-        {
-          num: '06',
-          id: 'links-law',
-          title: 'External Platforms & Governing Law',
-          paragraphs: [
-            'External links (YouTube, Vimeo, IMDb, Instagram, Telegram, dominikphotofficial.lt/services.html) are governed by their respective platform terms.',
-            'These Terms are governed by the laws of the Republic of Lithuania. For credit updates or licensing requests, contact info@dominikphotofficial.lt.'
+            'Sending a script or idea does not transfer rights. You keep full ownership of your work.'
           ]
         }
       ],
-      ctaHeading: 'Ready to collaborate on a film or commission?',
-      ctaBody: 'Review our privacy policy or send a direct brief to Dominik\u00A0Šuškevič.',
-      ctaPrimary: 'Go to Contact Form',
-      ctaSecondary: 'Read Privacy Policy'
+      ctaHeading: 'Need permission for a still or poster?',
+      ctaBody: 'Send a quick note and I will reply.',
+      ctaPrimary: 'Contact',
+      ctaSecondary: 'Privacy Policy'
     },
     linksPage: {
-      title: 'Links — DP FILMS',
-      description: 'Short films from Lithuania, shot on a phone. Latest posts and featured links from @films.dominikphotofficial.lt.',
+      title: 'Links — Dominik Šuškevič',
+      description: 'Short films from Lithuania and latest links.',
       handle: '@films.dominikphotofficial.lt',
-      bio: 'Short films from Lithuania, shot on a phone in natural light.',
+      bio: 'Short films from Lithuania.',
       seeAllFilms: 'See all films',
-      postsLabel: 'From Instagram',
-      openPostAria: 'Open post'
+      postsLabel: 'Featured links'
     },
     collectionPage: {
       backToLinks: 'Back to links',
-      watchCta: 'Watch',
-      filmCountSuffix: 'films'
+      watchCta: 'Film page'
     }
   },
+
   lt: {
     langName: 'Lietuvių',
+    locale: 'lt_LT',
+    langSwitchLabel: 'Kalbos pasirinkimas',
     nav: {
+      home: 'Pradžia',
       filmography: 'Filmografija',
       projects: 'Projektai',
       about: 'Apie',
       contact: 'Kontaktai',
+      awards: 'Įvertinimai',
+      sitemap: 'Svetainės žemėlapis',
       menuBtn: 'Meniu',
       closeBtn: 'Uždaryti',
       skipToMain: 'Pereiti prie turinio'
+    },
+    mailto: {
+      subject: 'Žinutė iš films.dominikphotofficial.lt',
+      body: 'Sveiki, Dominik,\n\nRašau dėl:\n'
     },
     hero: {
       words: ['Erdvė.', 'Šviesa.', 'Emocija.'],
       trio: 'ERDVĖ. ŠVIESA. EMOCIJA.',
       trioSpaced: 'ERDVĖ · ŠVIESA · EMOCIJA',
-      roleLine: 'Režisierius · DOP · Fotografas',
-      practiceLine: 'Lietuva · Nuo 2026',
+      roleLine: 'Režisierius · Operatorius · Montuotojas',
+      practiceLine: 'Lietuva · 2024–2026',
       filmsUnit: '11 trumpų filmų · 2024–2026',
       headlineLead: 'Erdvė.',
       headlineTail: 'Šviesa. Emocija.',
       headline: 'Erdvė. Šviesa. Emocija.',
-      substatement: 'Trumpi Dominik\u00A0Šuškevič filmai apie vietų, kuriose jis\u00A0gyveno, šviesą ir\u00A0tylą\u00A0— nufilmuoti telefonu.',
-      awardDesktopLines: ['Frozen Time: What If, 2026', '1 vieta, studentų kategorija\u00A0— FEST 2026'],
-      awardMobileLine: 'Frozen Time: What If · 1 vieta, studentų kategorija, FEST 2026',
-      meta: [
-        { label: 'Įvertinimas (2026)', value: '1 vieta, studentų kategorija, FEST 2026 („Frozen Time“)' },
-        { label: 'Veiklos forma', value: 'Individuali veikla, Lietuva (nuo 2026)' },
-        { label: 'Kryptys', value: 'Kinas · Kinematografija · Fotografija' }
-      ],
-      awardRibbon: {
-        date: '2026.04.30',
-        work: 'Frozen Time: What If',
-        award: '1 vieta\u00A0— studentų kategorija',
-        festival: '6-asis „Ąžuolyno“ tarptautinis mokinių kino festivalis (FEST 2026), Kaunas International Gymnasium'
-      },
-      ctaPrimary: 'Žiūrėti filmą',
-      ctaSecondary: 'Apie filmą',
+      substatement: 'Dominik Šuškevič trumpi filmai, nufilmuoti Lietuvoje 2024–2026 m.',
+      ctaPrimary: 'Atidaryti Frozen Time',
+      ctaSecondary: 'Visi filmai',
       figCaption: 'Frozen Time: What If',
-      figMeta: '2026.04.30 · Cirkliškio dvaras'
+      figMeta: '2026 · Cirkliškio dvaras'
     },
     homeSelected: {
-      kicker: 'Filmografija',
+      kicker: 'Atrinkti filmai',
       headingTop: 'Atrinkti',
       headingBottom: 'darbai',
       heading: 'Atrinkti darbai',
-      allWorksLink: 'Visi darbai',
-      mobileTapHint: 'Pasirinkite pavadinimą peržiūrai.',
-      nowViewing: 'Pasirinkta',
-      roleLabel: 'Rolė',
+      allWorksLink: 'Visi filmai',
+      mobileTapHint: 'Braukite per filmus arba paspauskite pavadinimą.',
+      roleLabel: 'Vaidmuo',
       locationYearLabel: 'Vieta · Metai',
-      openPage: 'Apie filmą',
-      watchBtn: 'Žiūrėti',
+      openPage: 'Filmo puslapis',
+      watchBtn: 'Žiūrėti filmą',
+      openYoutube: 'Atidaryti YouTube',
       yearCol: 'Metai',
-      emptyHint: 'Pasirinkite filmą kadrui ir\u00A0duomenims peržiūrėti.'
+      emptyHint: 'Pasirinkite filmą.'
     },
     homeProjects: {
-      kicker: 'Paslaugos ir\u00A0projektai',
+      kicker: 'Paslaugos ir projektai',
       headingTop: 'Projektai ir',
       headingBottom: 'paslaugos',
-      heading: 'Projektai ir\u00A0paslaugos',
-      ratioNote: 'Fotografijos paslaugos, oficialūs festivalių plakatai ir\u00A0atrinkti kūrybiniai projektai.',
-      servicesKicker: 'Fotosesijų ir\u00A0video paslaugos',
-      allProjectsLink: 'Visi projektai ir\u00A0paslaugos'
+      heading: 'Projektai ir paslaugos',
+      ratioNote: 'Fotografijos paslaugos ir filmo „Frozen Time“ plakatas.',
+      allProjectsLink: 'Visi projektai ir paslaugos'
     },
     homeAbout: {
-      kicker: 'Apie kūrėją',
-      heading: 'Dominik\u00A0Šuškevič',
-      quote: '',
-      bio: 'Dominik\u00A0Šuškevič filmuoja, montuoja, rašo scenarijus ir\u00A0režisuoja trumpametražius filmus Lietuvoje\u00A0— viskas sukurta telefonu natūralioje šviesoje. Filmas „Frozen Time: What If“ pelnė 1 vietą studentų kategorijoje 6-ajame „Ąžuolyno“ tarptautiniame mokinių kino festivalyje (FEST 2026), kurį rengė Kaunas International Gymnasium.',
-      beginnings: 'Kiekvienas čia esantis filmas nufilmuotas telefonu. Dominik pradėjo 2024\u00A0m. su „Samsung Galaxy A34“, kurdamas trumpus vaizdo įrašus apie gamtą ir aplinkinį pasaulį. 2025\u00A0m. jis perėjo prie „iPhone 15“ ir nufilmavo seriją „Winter“. Šios vietos yra asmeniškos: Šventa, kur jis užaugo, ir Cirkliškis, kur gyvena didelė jo šeimos dalis.',
-      facts: [
-        { label: 'Ženklas', value: 'DP\u00A0FILMS' },
-        { label: 'Šalis', value: 'Lietuva' },
-        { label: 'Formatas', value: 'Telefonas · Natūrali šviesa' },
-        { label: 'IMDb', value: 'Dominik Šuškevič' }
-      ],
-      readProfile: 'Biografija, apdovanojimai ir\u00A0sąlygos'
+      kicker: 'Aš',
+      heading: 'Dominik Šuškevič',
+      bio: 'Esu Dominik Šuškevič, kino kūrėjas ir fotografas iš Lietuvos. Trumpus vaizdo darbus pradėjau kurti 2024 m., o 2026 m. išleidau filmą „Frozen Time: What If“.',
+      readProfile: 'Daugiau apie mane'
     },
     homeDisciplines: {
-      kicker: 'Sritys ir\u00A0komanda',
-      headingTop: 'Disciplinos',
+      kicker: 'Sritys',
+      headingTop: 'Sritys',
       headingBottom: '',
-      heading: 'Disciplinos',
-      practicesCount: '',
-      filterLinkPrefix: 'Rodyti šios srities filmus',
-      proposeLink: 'Bendradarbiauti',
-      termsTitle: 'Bendradarbiavimo principai'
+      heading: 'Sritys',
+      collabHeading: 'Bendradarbiavimas',
+      applyCta: 'Kontaktai'
     },
     footer: {
-      kicker: 'Tiesioginis ryšys',
-      headline: 'Turite scenarijų, rolę ar\u00A0vizualinę idėją?',
-      subtext: 'Kviečiu scenaristus, aktorius, režisierius, garso kūrėjus ir\u00A0užsakovus.',
-      cta: 'Pateikti paraišką / Kontaktai',
-      cols: {
-        nav: 'Navigacija',
-        works: 'Veikla',
-        channels: 'Kontaktai'
-      },
+      headline: 'Norėtum kartu sukurti trumpą filmą?',
+      cta: 'Kontaktai',
       links: {
-        awards: 'Apdovanojimai',
-        collaboration: 'Bendradarbiavimas',
-        photography: 'Fotografijos portfolio',
-        privacy: 'Privatumo politika',
-        terms: 'Naudojimosi taisyklės',
-        cookies: 'Slapukų nustatymai'
-      },
-      copyright: '© 2026 Dominik\u00A0Šuškevič · DP\u00A0FILMS'
+        recognition: 'Įvertinimai',
+        sitemap: 'Svetainės žemėlapis',
+        privacy: 'Privatumas',
+        terms: 'Sąlygos',
+        cookies: 'Slapukai'
+      }
     },
     cookies: {
-      regionLabel: 'Slapukų ir privatumo nustatymai',
-      kicker: 'Slapukai ir\u00A0analitika',
-      title: 'Privatumo pasirinkimai',
-      summary: 'Būtinoji naršyklės saugykla išlaiko kalbos pasirinkimą ir\u00A0kontaktinės formos veikimą. Pasirenkama „Google Analytics“ (per „Google Tag Manager“) padeda įvertinti filmų peržiūras ir\u00A0įjungiama tik gavus jūsų sutikimą.',
+      regionLabel: 'Slapukų nustatymai',
+      kicker: 'Privatumas',
+      title: 'Slapukų nustatymai',
+      summary: 'Būtinieji slapukai užtikrina svetainės veikimą. Analitika lieka išjungta, kol jos neįjungsite.',
       privacyLink: 'Privatumo politika',
       acceptAll: 'Priimti visus',
       rejectAll: 'Tik būtinieji',
-      customize: 'Nustatymai',
-      save: 'Išsaugoti pasirinkimus',
+      customize: 'Pasirinkti',
+      save: 'Išsaugoti',
       close: 'Uždaryti',
-      essentialTitle: 'Būtinoji saugykla',
-      essentialStatus: 'Visada aktyvu',
-      essentialDesc: 'Išsaugo kalbos parinktį, sutikimo būseną ir\u00A0formos siuntimo saugumą.',
-      analyticsTitle: 'Analitika (Google Tag Manager / GA4)',
-      analyticsDesc: 'Skaičiuoja apsilankymus per „Google Consent Mode v2“ be reklaminio profiliavimo.',
-      analyticsToggleAria: 'Įjungti pasirenkamus analitikos slapukus'
+      essentialTitle: 'Būtinieji',
+      essentialStatus: 'Visada aktyvūs',
+      essentialDesc: 'Išsaugo jūsų slapukų pasirinkimą ir kalbą naršyklėje.',
+      analyticsTitle: 'Analitika',
+      analyticsDesc: 'Padeda skaičiuoti apsilankymus per Google Analytics (Consent Mode v2).',
+      analyticsToggleAria: 'Leisti analitikos slapukus'
     },
     filmographyPage: {
-      title: 'Filmografija',
       kicker: 'Archyvas · 2024–2026',
       heading: 'Filmografija',
-      lead: '2024–2026\u00A0m. trumpi vaidybiniai filmai ir\u00A0vaizdo etiudai iš Cirkliškio, Šventos, Kauno marių ir\u00A0Kauno.',
-      winterIntro: '„Winter“ — tai serija, nufilmuota „iPhone 15“ telefonu vietose, kurios Dominik reiškia daugiausia. Kiekvienas filmas yra savarankiškas: tas pats metų laikas, kita vieta.',
+      lead: 'Trumpi filmai ir vaizdo etiudai, nufilmuoti Lietuvoje 2024–2026 m.',
+      winterIntro: '„Winter“ — keturi trumpi filmai, nufilmuoti skirtingose Lietuvos vietose 2025 m.',
       filterAll: 'Visi',
       filterRoleLabel: 'Sritis',
       filterYearLabel: 'Metai',
-      filterGenreLabel: 'Žanras',
+      filterGenreLabel: 'Tipas',
       filters: [
         { key: 'all', label: 'Visi' },
         { key: 'directing', label: 'Režisūra' },
@@ -640,312 +566,1079 @@ export const COPY = {
         { key: '2024', label: '2024' }
       ],
       genreFilters: [
-        { key: 'all', label: 'Visi žanrai' },
+        { key: 'all', label: 'Visi tipai' },
         { key: 'short-drama', label: 'Trumpametražė drama' },
         { key: 'visual-study', label: 'Vaizdo etiudas' }
       ],
       resetFilters: 'Rodyti visus',
-      emptyTitle: 'Pagal šią atranką darbų nėra.',
-      emptyBody: 'Atstatykite filtrus, kad matytumėte visus darbus.',
-      emptyCta: 'Susisiekti tiesiogiai',
-      scrollCounterLabel: 'Aktyvus filmas'
+      emptyTitle: 'Pagal šiuos filtrus filmų nėra.',
+      emptyBody: 'Išvalykite filtrus, kad matytumėte visus darbus.',
+      emptyCta: 'Kontaktai'
     },
     filmDetail: {
       backLink: 'Filmografija',
       playPrompt: 'Žiūrėti filmą',
-      playShort: 'Žiūrėti',
-      theaterEnter: 'Kino režimas',
-      theaterExit: 'Išeiti iš kino režimo',
-      privacyNote: '',
-      openExternal: 'Žiūrėti YouTube',
-      storyHeading: 'Siužetas',
-      quoteHeading: 'Citata',
-      quoteOrigLabel: 'LT',
-      quoteTransLabel: 'EN',
-      creditsHeading: 'Kūrybinė komanda',
-      noteHeading: 'Režisieriaus pastaba',
+      playShort: 'Žiūrėti filmą',
+      openExternal: 'Atidaryti YouTube',
+      openVimeo: 'Atidaryti Vimeo',
+      storyHeading: 'Apie filmą',
+      creditsHeading: 'Duomenys',
       stillsHeading: 'Kadrai',
-      relatedHeading: 'Susiję projektai ir darbai',
+      relatedHeading: 'Kiti filmai',
       awardPrefix: 'Įvertinimas',
-      awardBody: '1 vieta, studentų kategorija — 6-asis „Ąžuolyno“ tarptautinis mokinių kino festivalis (FEST 2026), Kaunas International Gymnasium. Apdovanota 2026\u00A0m. balandžio 30\u00A0d.',
       awardLinks: {
         imdb: 'IMDb (tt42315532)',
-        youtube: 'YouTube',
-        festival: 'FEST 2026 festivalio puslapis'
+        youtube: 'Atidaryti YouTube',
+        festival: 'FEST 2026 puslapis'
       },
-      festivalLink: 'FEST 2026 festivalio puslapis',
-      photoAlbumLabel: 'Nuotraukos iš šios filmavimo dienos',
-      shotOnPrefix: 'Nufilmuota',
-      prevWork: 'ANKSTESNIS',
-      nextWork: 'KITAS',
+      festivalLink: 'FEST 2026 puslapis',
+      photoAlbumLabel: 'Ta pati vieta žiemą (nuotraukos)',
+      prevWork: 'Ankstesnis',
+      nextWork: 'Kitas',
       labels: {
-        year: 'Premjera',
+        year: 'Metai',
         runtime: 'Trukmė',
-        genre: 'Žanras',
+        genre: 'Tipas',
         location: 'Vieta',
-        roles: 'Rolė',
+        roles: 'Vaidmuo',
         music: 'Muzika',
-        award: 'Apdovanojimas',
+        award: 'Įvertinimas',
         imdb: 'IMDb',
-        format: 'Formatas',
-        shotOn: 'Kamera',
         festival: 'Festivalis'
       }
     },
     projectsPage: {
-      kicker: 'Paslaugos ir\u00A0projektai · 2024–2026',
-      heading: 'Projektai ir\u00A0paslaugos',
-      lead: 'Fotosesijų paslaugos, festivalių plakatai ir\u00A0kūrybiniai projektai Lietuvoje.',
-      photoBannerTitle: 'Užsakyti fotografiją ar\u00A0video',
-      photoBannerHeading: 'Fotosesijų ir\u00A0video paslaugos',
-      photoBannerDesc: 'Asmeninės, automobilių ir\u00A0renginių fotosesijos, TFP bendradarbiavimas bei komercinis filmavimas svetainėje dominikphotofficial.lt/services.html.',
-      photoBannerServicesCta: 'Atidaryti paslaugas ir\u00A0kainas'
+      kicker: 'Projektai ir paslaugos',
+      heading: 'Projektai ir paslaugos',
+      lead: 'Fotografijos paslaugos ir filmo „Frozen Time: What If“ plakatas.',
+      photoBannerTitle: 'Užsisakyti fotosesiją arba filmavimą',
+      photoBannerHeading: 'Fotografijos ir video paslaugos',
+      photoBannerDesc: 'Portretų, automobilių ir renginių fotosesijos, TFP ir video užsakymai svetainėje dominikphotofficial.lt/services.html.',
+      photoBannerServicesCta: 'Atidaryti paslaugas'
     },
     aboutPage: {
-      kicker: 'Biografija · Apdovanojimai · Sąlygos',
-      heading: 'Dominik\u00A0Šuškevič',
-      lead: 'Nepriklausomas kino kūrėjas ir\u00A0fotografas, Lietuvoje vykdantis veiklą po DP\u00A0FILMS ženklu.',
-      profileTitle: 'Patvirtinti faktai',
-      timelineTitle: 'Kūrybinė chronologija',
+      kicker: 'Lietuva · 2024–2026',
+      heading: 'Dominik Šuškevič',
+      lead: 'Kino kūrėjas ir fotografas iš Lietuvos.',
+      greeting: 'Labas, aš esu Dominik Šuškevič.',
+      paragraphs: [
+        'Gyvenu Lietuvoje ir kuriu trumpus filmus, dažniausiai vietose, kurias gerai pažįstu: Šventoje, Cirkliškyje ir Kaune.',
+        'Trumpus vaizdo darbus pradėjau filmuoti 2024 m. 2025 m. sudėjau keturis žiemos etiudus į seriją „Winter“. 2026 m. sukūriau 3 min. filmą „Frozen Time: What If“, filmuotą Cirkliškio dvare.',
+        'Be autorinių filmų, dirbu su fotografijos ir video užsakymais. Mano pagrindinės sritys: režisūra, kinematografija ir montažas.'
+      ],
+      disciplinesTitle: 'Ką darau',
+      timelineTitle: 'Laiko juosta',
       awardsTitle: 'Įvertinimai',
-      collabTitle: 'Bendradarbiavimo garantijos',
+      awardsLead: 'Patvirtintas festivalio įvertinimas.',
+      collabTitle: 'Bendradarbiavimas',
+      servicesLinkLabel: 'Fotografijos ir video paslaugos',
       badge: {
-        kicker: 'KŪRĖJO KORTELĖ · 01',
-        role: 'Režisierius · Operatorius · Fotografas',
-        location: 'Lietuva · DP FILMS',
-        hint: 'Tempkite supti · Spauskite apversti',
-        backHint: 'Spauskite grįžti',
-        awardLabel: 'Įvertinimas',
-        awardValue: '1 vieta, studentų kategorija — FEST 2026',
-        mediumLabel: 'Formatas',
-        mediumValue: 'Telefonas · Natūrali šviesa',
-        frontAria: 'Dominik Šuškevič kūrėjo kortelė, priekinė pusė. Tempkite arba spauskite apversti.',
-        backAria: 'Dominik Šuškevič kūrėjo kortelė, antroji pusė su patvirtintais duomenimis. Spauskite grįžti.'
+        kicker: 'KORTELĖ · 01',
+        role: 'Režisierius · Operatorius · Montuotojas',
+        location: 'Lietuva',
+        hint: 'Temti · Apversti',
+        backHint: 'Grįžti',
+        focusLabel: 'Sritys',
+        focusValue: 'Režisūra · Kinematografija · Montažas',
+        emailLabel: 'El. paštas',
+        domainLabel: 'Svetainė',
+        frontAria: 'Dominik Šuškevič kortelės priekis. Tempkite arba paspauskite, kad apverstumėte.',
+        backAria: 'Dominik Šuškevič kortelės kita pusė. Paspauskite, kad grįžtumėte.'
       },
       guarantees: [
-        { num: '01', title: '100\u00A0% autorinės teisės', desc: 'Scenaristai ir\u00A0kompozitoriai išlaiko visas autorines teises į\u00A0savo kūrinį.' },
-        { num: '02', title: 'Garantuoti titrai', desc: 'Oficialūs pradžios ir\u00A0pabaigos titrai visuose festivalių bei viešuose rodymuose.' },
-        { num: '03', title: 'Rašytinis susitarimas', desc: 'Aiškus planas, terminai ir\u00A0teisės patvirtinami raštu prieš filmavimus.' },
-        { num: '04', title: 'Kadrai ir\u00A0kopija jums', desc: 'Paruošti filmo failai ir\u00A0kadrai jūsų asmeniniam darbų rinkiniui.' }
+        { num: '01', title: 'Autorinės teisės', desc: 'Scenaristai ir kompozitoriai išlaiko visas teises į savo kūrinius.' },
+        { num: '02', title: 'Titrai', desc: 'Pilni titrai kiekviename viešame filmo rodyme.' },
+        { num: '03', title: 'Rašytinis susitarimas', desc: 'Darbų apimtis ir terminai aptariami raštu prieš filmavimą.' },
+        { num: '04', title: 'Kopijos portfolio', desc: 'Galutiniai vaizdo failai ir kadrai dalijami jūsų darbų rinkiniui.' }
       ]
     },
     contactPage: {
-      kicker: 'Komanda ir\u00A0užsakymai',
+      kicker: 'Kontaktai',
       heading: 'Kontaktai',
-      lead: 'Ieškau scenaristų, aktorių, režisierių bei garso kūrėjų naujiems filmams ir\u00A0vykdau filmavimo užsakymus pagal individualią veiklą. Atsakau per 48\u00A0val.',
-      channelsTitle: 'Tiesioginiai kanalai',
-      formTitle: 'Pateikti paraišką ar\u00A0užklausą',
+      lead: 'Parašykite dėl bendrų trumpų filmų, scenarijų arba filmavimo Lietuvoje. Atsakau per 48 valandas.',
+      channelsTitle: 'Tiesioginiai kontaktai',
+      formTitle: 'Siųsti žinutę',
+      emailLabel: 'El. paštas',
+      servicesLabel: 'Paslaugos',
+      removeFileAria: 'Pašalinti failą',
+      roles: [
+        { value: 'Screenwriter', label: 'Scenaristas (-ė)' },
+        { value: 'Actor', label: 'Aktorius (-ė)' },
+        { value: 'Director', label: 'Režisierius (-ė)' },
+        { value: 'Sound Designer / Composer', label: 'Garsas / Kompozitorius' },
+        { value: 'Crew / Producer', label: 'Komanda / Prodiuseris' }
+      ],
+      types: [
+        { value: 'Join the Film Team', label: 'Prisijungti prie filmo projekto' },
+        { value: 'Film Idea', label: 'Filmo idėja' },
+        { value: 'Screenplay', label: 'Scenarijus' },
+        { value: 'Commercial/Videography Collaboration', label: 'Filmavimo užsakymas' },
+        { value: 'Other', label: 'Kita' }
+      ],
+      contactTypes: [
+        { value: 'Email', label: 'El. paštas' },
+        { value: 'Telegram', label: 'Telegram' },
+        { value: 'Instagram', label: 'Instagram' },
+        { value: 'Phone / WhatsApp', label: 'Telefonas / WhatsApp' }
+      ],
       labels: {
-        name: 'Vardas, pavardė *',
-        namePh: 'Jūsų vardas ir pavardė',
-        country: 'Šalis / Miestas *',
-        countryPh: 'pvz. Lietuva, Kaunas',
-        role: 'Jūsų rolė *',
-        type: 'Pasiūlymo tipas *',
+        name: 'Vardas ir pavardė *',
+        namePh: 'Jūsų vardas',
+        country: 'Šalis / miestas *',
+        countryPh: 'pvz. Lietuva, Lenkija, Prancūzija',
+        role: 'Rolė *',
+        type: 'Tema *',
         contactType: 'Susisiekimo būdas *',
         handle: 'El. paštas arba paskyra *',
-        handlePh: 'vardas@pavyzdys.lt arba @vartotojas',
-        message: 'Žinutė, idėja arba nuoroda *',
-        messagePh: 'Aprašykite patirtį, siužetą arba įdėkite darbų nuorodą...',
-        file: 'Priedas (.pdf, .doc, .docx, .txt — iki 25\u00A0MB)',
-        dropzone: 'Paspauskite arba įtempkite scenarijų / PDF čia',
-        consentPrefix: 'Sutinku su\u00A0duomenų tvarkymu pagal',
+        handlePh: 'jus@pavyzdys.lt arba @paskyra',
+        message: 'Žinutė *',
+        messagePh: 'Trumpai aprašykite idėją, klausimą arba įdėkite nuorodą...',
+        file: 'Failas (.pdf, .doc, .docx, .txt, iki 25 MB)',
+        dropzone: 'Paspauskite arba įkelkite failą čia',
+        consentPrefix: 'Sutinku su duomenų tvarkymu pagal',
         consentAnd: 'ir',
-        submit: 'Siųsti paraišką',
-        successTitle: 'Paraiška gauta',
-        successBody: 'Ačiū. Jūsų paraiška sėkmingai išsaugota ir\u00A0perduota peržiūrai.',
-        sendAnother: 'Siųsti dar vieną užklausą'
+        submit: 'Siųsti žinutę',
+        successTitle: 'Žinutė gauta',
+        successBody: 'Ačiū. Gavau jūsų žinutę ir atsakysiu el. paštu arba pasirinktu būdu.',
+        sendAnother: 'Siųsti kitą žinutę'
+      },
+      validation: {
+        requiredName: 'Įrašykite savo vardą.',
+        requiredCountry: 'Įrašykite šalį arba miestą.',
+        requiredHandle: 'Įrašykite el. paštą arba paskyrą.',
+        requiredMessage: 'Parašykite trumpą žinutę.',
+        requiredConsent: 'Pažymėkite sutikimą su privatumo politika ir sąlygomis.',
+        fileTooBig: 'Failas didesnis nei 25 MB.',
+        fileBadType: 'Leidžiami formatai: .pdf, .doc, .docx, .txt.',
+        submitError: 'Nepavyko išsiųsti. Parašykite tiesiogiai į info@dominikphotofficial.lt.'
+      }
+    },
+    sitemapPage: {
+      heading: 'Svetainės žemėlapis',
+      lead: 'Visi puslapiai anglų, lietuvių, prancūzų ir lenkų kalbomis.',
+      sections: {
+        main: 'Puslapiai',
+        films: 'Filmai',
+        languages: 'Kalbos'
       }
     },
     notFound: {
       kicker: '404',
-      heading: 'Šio puslapio rasti nepavyko.',
-      body: 'Nuoroda nebeegzistuoja arba buvo perkelta.',
-      cta: 'Grįžti į\u00A0pradžią'
+      heading: 'Šio puslapio nėra.',
+      body: 'Nuoroda galėjo pasenti arba būti perkelta.',
+      cta: 'Grįžti į pradžią'
     },
     privacyPage: {
-      kicker: 'Teisinė informacija · BDAR ir\u00A0duomenų apsauga',
+      kicker: 'Privatumas',
       title: 'Privatumo politika',
-      lead: 'Kaip DP\u00A0FILMS renka, saugo ir\u00A0ištrina jūsų kontaktinius duomenis bei pasirinktinai prisegtus scenarijus, pateiktus per films.dominikphotofficial.lt.',
-      updatedLabel: 'Galioja nuo',
-      updatedValue: '2026\u00A0m. gegužės mėn.',
+      lead: 'Kaip films.dominikphotofficial.lt tvarko kontaktų formos žinutes ir failus.',
+      updatedLabel: 'Atnaujinta',
+      updatedValue: '2026',
       jurisdictionLabel: 'Jurisdikcija',
-      jurisdictionValue: 'Lietuvos Respublika (ES\u00A0BDAR)',
-      indexTitle: 'Dokumento turinys',
-      switchLabel: 'Skaityti naudojimosi taisykles',
-      sideTitle: 'Duomenų apsaugos užklausos',
-      sideDesc: 'Bet kada galite paprašyti susipažinti su\u00A0pateiktais duomenimis, juos ištaisyti arba ištrinti.',
-      sideCta: 'Atidaryti kontaktų formą',
+      jurisdictionValue: 'Lietuva (BDAR)',
+      indexTitle: 'Turinys',
+      switchLabel: 'Naudojimosi sąlygos',
+      sideTitle: 'Duomenų užklausos',
+      sideDesc: 'Galite bet kada paprašyti prieiti prie duomenų, juos pataisyti arba ištrinti.',
+      sideCta: 'Kontaktai',
       summary: [
-        { label: 'Duomenų valdytojas', value: 'Dominik\u00A0Šuškevič · DP\u00A0FILMS (Individuali veikla)' },
-        { label: 'Teisinis pagrindas', value: 'Aiškus sutikimas (BDAR 6\u00A0str. 1\u00A0d. a\u00A0p.)' },
-        { label: 'Saugojimo aplinka', value: 'Google Firebase (Firestore ir\u00A0Storage)' },
-        { label: 'Saugojimo terminas', value: 'Iki 12\u00A0mėn. arba trumpiau pagal prašymą' }
+        { label: 'Valdytojas', value: 'Dominik Šuškevič' },
+        { label: 'Pagrindas', value: 'Sutikimas (BDAR 6 str. 1 d. a p.)' },
+        { label: 'Saugojimas', value: 'Google Firebase (Firestore ir Storage)' },
+        { label: 'Terminas', value: 'Iki 12 mėn. arba trumpiau pagal prašymą' }
       ],
       clauses: [
         {
           num: '01',
           id: 'controller',
-          title: 'Duomenų valdytojas ir\u00A0taikymas',
+          title: 'Kas tvarko duomenis',
           paragraphs: [
-            'Ši privatumo politika taikoma svetainei films.dominikphotofficial.lt bei jos lietuviškoms ir\u00A0angliškoms skiltims (/lt ir\u00A0/en), kurias administruoja nepriklausomas kino režisierius ir\u00A0fotografas Dominik\u00A0Šuškevič, vykdantis individualią veiklą Lietuvoje.',
-            'Visais privatumo, prieigos prie duomenų ar\u00A0jų ištrynimo klausimais rašykite tiesiogiai adresu info@dominikphotofficial.lt.'
+            'Svetainę films.dominikphotofficial.lt administruoja Dominik Šuškevič (Lietuva).',
+            'Dėl privatumo klausimų rašykite į info@dominikphotofficial.lt.'
           ]
         },
         {
           num: '02',
           id: 'collected-data',
-          title: 'Kokius duomenis renkame',
+          title: 'Kokie duomenys renkami',
           paragraphs: [
-            'DP\u00A0FILMS laikosi griežto duomenų minimizavimo principo. Naršyti filmus, kadrus ir\u00A0biografiją galite be jokios registracijos. Asmens duomenys renkami tik tada, kai patys užpildote paraiškos ar\u00A0užklausos formą:',
-            'Pasirenkama lankomumo analitika („Google Analytics“ per „Google Tag Manager“ su „Google Consent Mode v2“) pagal nutylėjimą yra išjungta ir\u00A0įjungiama tik jums sutikus slapukų nustatymuose. Reklaminis profiliavimas nevykdomas.'
+            'Svetainę galima naršyti be paskyros. Duomenys išsaugomi tik užpildžius kontaktų formą.',
+            'Analitika (Google Analytics per GTM su Consent Mode v2) įsijungia tik davus sutikimą.'
           ],
           bullets: [
-            'Tapatybė ir\u00A0vieta: jūsų vardas, pavardė ir\u00A0šalis ar\u00A0miestas.',
-            'Kūrybinė rolė ir\u00A0kontaktas: pasirinkta sritis, pasiūlymo tipas, pageidaujamas susisiekimo būdas ir\u00A0el. paštas arba paskyra.',
-            'Projekto informacija: žinutė, siužeto aprašymas, darbų nuorodos ir\u00A0pasirinktinis scenarijaus failas (.pdf, .doc, .docx, .txt iki 25\u00A0MB).'
+            'Vardas ir šalis arba miestas.',
+            'Rolė, tema, susisiekimo būdas ir el. paštas arba paskyra.',
+            'Žinutė ir pasirinktinis failas (.pdf, .doc, .docx, .txt iki 25 MB).'
           ]
         },
         {
           num: '03',
           id: 'purpose-basis',
-          title: 'Tvarkymo tikslas ir\u00A0BDAR pagrindas',
+          title: 'Tikslas',
           paragraphs: [
-            'Pateikti duomenys naudojami tik komandos paraiškoms vertinti, scenarijams ar\u00A0kino idėjoms peržiūrėti, komerciniams filmavimo užsakymams derinti ir\u00A0atsakymui išsiųsti.',
-            'Duomenys tvarkomi remiantis jūsų aiškiu sutikimu formos žymimajame langelyje (BDAR 6\u00A0str. 1\u00A0d. a\u00A0p.), o\u00A0sudarant paslaugų sutartį\u00A0— ikisutartinių veiksmų pagrindu (BDAR 6\u00A0str. 1\u00A0d. b\u00A0p.).'
-          ]
-        },
-        {
-          num: '04',
-          id: 'processors',
-          title: 'Saugojimas, el. laiškų siuntimas ir\u00A0apsauga',
-          paragraphs: [
-            'Formos įrašai ir\u00A0įkelti failai perduodami šifruotu HTTPS ryšiu ir\u00A0saugomi dedikuotoje „Google Firebase“ aplinkoje (dominikphotofficial-films: „Cloud Firestore“ ir\u00A0„Firebase Storage“), apsaugotoje prieigos taisyklėmis.',
-            'Automatiniai pranešimai siunčiami iš\u00A0films@dominikphotofficial.lt. Jūsų duomenys ar\u00A0prisegti scenarijai niekada neparduodami ir\u00A0neperduodami tretiesiems asmenims rinkodaros tikslais.'
-          ]
-        },
-        {
-          num: '05',
-          id: 'video-embeds',
-          title: 'Vaizdo įrašų paleidimas',
-          paragraphs: [
-            'Visi integruoti filmų grotuvai įkeliami tik tuomet, kai patys paspaudžiate paleisti filmą.',
-            'Leidžiant „YouTube“ vaizdo įrašus naudojamas privatumą saugantis įterpimo režimas.'
-          ]
-        },
-        {
-          num: '06',
-          id: 'retention-rights',
-          title: 'Saugojimo terminas ir\u00A0jūsų teisės',
-          paragraphs: [
-            'Paraiškos ir\u00A0prisegti scenarijai saugomi tik tol, kol reikalingi bendradarbiavimui įvertinti, bet ne\u00A0ilgiau kaip 12\u00A0mėnesių (nebent pasirašyta gamybos sutartis numato ilgesnę apskaitą).',
-            'Bet kuriuo metu galite pasinaudoti ES\u00A0BDAR suteiktomis teisėmis parašę el. paštu info@dominikphotofficial.lt:'
-          ],
-          bullets: [
-            'Teisė susipažinti su\u00A0savo duomenimis, juos ištaisyti arba gauti perkeliamu formatu.',
-            'Teisė bet kada atšaukti sutikimą ir\u00A0reikalauti nedelsiant ištrinti paraišką bei prisegtą failą.',
-            'Teisė pateikti skundą Lietuvos Respublikos Valstybinei duomenų apsaugos inspekcijai (VDAI).'
+            'Duomenys naudojami tik atsakyti į žinutę arba aptarti filmavimo projektą.'
           ]
         }
       ],
-      ctaHeading: 'Norite atnaujinti ar\u00A0ištrinti savo paraišką?',
-      ctaBody: 'Parašykite tiesiogiai adresu info@dominikphotofficial.lt arba susisiekite per kontaktų puslapį.',
-      ctaPrimary: 'Susisiekti su DP\u00A0FILMS',
-      ctaSecondary: 'Skaityti naudojimosi taisykles'
+      ctaHeading: 'Turite klausimų dėl privatumo?',
+      ctaBody: 'Parašykite į info@dominikphotofficial.lt arba per kontaktų formą.',
+      ctaPrimary: 'Kontaktai',
+      ctaSecondary: 'Naudojimosi sąlygos'
     },
     termsPage: {
-      kicker: 'Teisinė informacija · Autorinės teisės ir\u00A0taisyklės',
-      title: 'Naudojimosi taisyklės',
-      lead: 'Aiškios nuostatos dėl scenarijų autorinių teisių, kūrybinio bendradarbiavimo sutarčių, komercinių filmavimų ir\u00A0DP\u00A0FILMS svetainės naudojimo.',
-      updatedLabel: 'Galioja nuo',
-      updatedValue: '2026\u00A0m. gegužės mėn.',
+      kicker: 'Sąlygos',
+      title: 'Naudojimosi sąlygos',
+      lead: 'Pagrindinės films.dominikphotofficial.lt naudojimosi taisyklės.',
+      updatedLabel: 'Atnaujinta',
+      updatedValue: '2026',
       jurisdictionLabel: 'Jurisdikcija',
-      jurisdictionValue: 'Lietuvos Respublika',
-      indexTitle: 'Dokumento turinys',
-      switchLabel: 'Skaityti privatumo politiką',
-      sideTitle: 'Klausimai prieš siunčiant idėją?',
-      sideDesc: 'Reikia rašytinio konfidencialumo ar\u00A0titrų patvirtinimo prieš pateikiant scenarijų?',
-      sideCta: 'Susisiekti tiesiogiai',
+      jurisdictionValue: 'Lietuva',
+      indexTitle: 'Turinys',
+      switchLabel: 'Privatumo politika',
+      sideTitle: 'Klausimai',
+      sideDesc: 'Parašykite prieš perpublikuodami filmus, kadrus ar plakatus.',
+      sideCta: 'Kontaktai',
       summary: [
-        { label: 'Svetainės savininkas', value: 'Dominik\u00A0Šuškevič · DP\u00A0FILMS' },
-        { label: 'Autorinės teisės', value: '100\u00A0% lieka originaliam kūrėjui' },
-        { label: 'Gamybos sąlyga', value: 'Būtinas rašytinis abipusis susitarimas' },
-        { label: 'Festivalių pastaba', value: 'Tik asmeninis portfolio\u00A0— paraiškos festivaliams nepriimamos' }
+        { label: 'Operatorius', value: 'Dominik Šuškevič' },
+        { label: 'Turinys', value: 'Filmai, kadrai ir plakatai' },
+        { label: 'Scenarijai', value: 'Autorius išlaiko 100 % teisių' },
+        { label: 'Kontaktas', value: 'info@dominikphotofficial.lt' }
       ],
       clauses: [
         {
           num: '01',
-          id: 'portfolio-scope',
-          title: 'Svetainės paskirtis ir\u00A0festivalių patikslinimas',
+          id: 'use',
+          title: 'Autorinės teisės',
           paragraphs: [
-            'films.dominikphotofficial.lt yra oficialus nepriklausomo kino kūrėjo Dominik\u00A0Šuškevič (DP\u00A0FILMS) darbų archyvas, portfolio ir\u00A0komandos paieškos puslapis.',
-            'Nors trumpametražis filmas „Frozen Time: What If“ pelnė 1 vietą studentų kategorijoje 6-ajame „Ąžuolyno“ tarptautiniame mokinių kino festivalyje (FEST 2026), rengtame Kaunas International Gymnasium 2026\u00A0m. balandžio 30\u00A0d., ši svetainė nėra festivalio organizatorių portalas ir\u00A0nepriima paraiškų pačiam festivaliui.'
+            'Svetainės filmai, kadrai ir plakatai priklauso Dominik Šuškevič, jei nenurodyta kitaip.',
+            'Nuorodomis galite dalintis laisvai, bet failų neįkelkite iš naujo be leidimo.'
           ]
         },
         {
           num: '02',
-          id: 'author-copyright',
-          title: 'Scenarijų ir\u00A0idėjų nuosavybė (100\u00A0% teisės)',
+          id: 'submissions',
+          title: 'Scenarijai ir idėjos',
           paragraphs: [
-            'Pateikdami scenarijų, sinopsį, idėją ar\u00A0garso įrašo demo per DP\u00A0FILMS kontaktinę formą, neperleidžiate jokių autorinių, turtinių ar\u00A0išimtinių teisių.',
-            'Kiekvienas autorius išlaiko 100\u00A0% teisių į\u00A0savo originalų kūrinį. Atsiųsta medžiaga peržiūrima konfidencialiai ir\u00A0be atskiro abipusio rašytinio susitarimo nėra filmuojama, keičiama ar\u00A0viešinama.'
+            'Atsiųstas scenarijus ar idėja neperduoda teisių. Autorystė lieka jūsų.'
+          ]
+        }
+      ],
+      ctaHeading: 'Reikia leidimo kadrui ar plakatui?',
+      ctaBody: 'Parašykite trumpą žinutę ir atsakysiu.',
+      ctaPrimary: 'Kontaktai',
+      ctaSecondary: 'Privatumo politika'
+    },
+    linksPage: {
+      title: 'Nuorodos — Dominik Šuškevič',
+      description: 'Trumpi filmai iš Lietuvos ir naujausios nuorodos.',
+      handle: '@films.dominikphotofficial.lt',
+      bio: 'Trumpi filmai iš Lietuvos.',
+      seeAllFilms: 'Visi filmai',
+      postsLabel: 'Nuorodos'
+    },
+    collectionPage: {
+      backToLinks: 'Atgal į nuorodas',
+      watchCta: 'Filmo puslapis'
+    }
+  },
+
+  fr: {
+    langName: 'Français',
+    locale: 'fr_FR',
+    langSwitchLabel: 'Choix de la langue',
+    nav: {
+      home: 'Accueil',
+      filmography: 'Filmographie',
+      projects: 'Projets',
+      about: 'À propos',
+      contact: 'Contact',
+      awards: 'Distinctions',
+      sitemap: 'Plan du site',
+      menuBtn: 'Menu',
+      closeBtn: 'Fermer',
+      skipToMain: 'Aller au contenu principal'
+    },
+    mailto: {
+      subject: 'Message depuis films.dominikphotofficial.lt',
+      body: 'Bonjour Dominik,\n\nJe vous écris au sujet de :\n'
+    },
+    hero: {
+      words: ['Espace.', 'Lumière.', 'Émotion.'],
+      trio: 'ESPACE. LUMIÈRE. ÉMOTION.',
+      trioSpaced: 'ESPACE · LUMIÈRE · ÉMOTION',
+      roleLine: 'Réalisateur · Chef opérateur · Monteur',
+      practiceLine: 'Lituanie · 2024–2026',
+      filmsUnit: '11 courts métrages · 2024–2026',
+      headlineLead: 'Espace.',
+      headlineTail: 'Lumière. Émotion.',
+      headline: 'Espace. Lumière. Émotion.',
+      substatement: 'Courts métrages de Dominik Šuškevič, tournés en Lituanie entre 2024 et 2026.',
+      ctaPrimary: 'Ouvrir Frozen Time',
+      ctaSecondary: 'Tous les films',
+      figCaption: 'Frozen Time: What If',
+      figMeta: '2026 · Manoir de Cirkliškis'
+    },
+    homeSelected: {
+      kicker: 'Sélection de films',
+      headingTop: 'Œuvres',
+      headingBottom: 'choisies',
+      heading: 'Œuvres choisies',
+      allWorksLink: 'Voir tous les films',
+      mobileTapHint: 'Faites glisser ou touchez un titre.',
+      roleLabel: 'Rôle',
+      locationYearLabel: 'Lieu · Année',
+      openPage: 'Fiche du film',
+      watchBtn: 'Voir le film',
+      openYoutube: 'Ouvrir sur YouTube',
+      yearCol: 'Année',
+      emptyHint: 'Sélectionnez un film pour ouvrir sa fiche.'
+    },
+    homeProjects: {
+      kicker: 'Services et projets',
+      headingTop: 'Projets et',
+      headingBottom: 'services',
+      heading: 'Projets et services',
+      ratioNote: 'Services photographiques et affiche du film Frozen Time.',
+      allProjectsLink: 'Tous les projets et services'
+    },
+    homeAbout: {
+      kicker: 'Moi',
+      heading: 'Dominik Šuškevič',
+      bio: 'Je suis Dominik Šuškevič, réalisateur et photographe en Lituanie. J’ai commencé à tourner de courtes vidéos en 2024 et sorti Frozen Time: What If en 2026.',
+      readProfile: 'En savoir plus'
+    },
+    homeDisciplines: {
+      kicker: 'Disciplines',
+      headingTop: 'Disciplines',
+      headingBottom: '',
+      heading: 'Disciplines',
+      collabHeading: 'Collaborer',
+      applyCta: 'Contact'
+    },
+    footer: {
+      headline: 'Envie de faire un court métrage ensemble ?',
+      cta: 'Contact',
+      links: {
+        recognition: 'Distinctions',
+        sitemap: 'Plan du site',
+        privacy: 'Confidentialité',
+        terms: 'Conditions',
+        cookies: 'Cookies'
+      }
+    },
+    cookies: {
+      regionLabel: 'Préférences de cookies',
+      kicker: 'Confidentialité',
+      title: 'Préférences de cookies',
+      summary: 'Le stockage essentiel permet au site de fonctionner. Les statistiques restent désactivées sans votre accord.',
+      privacyLink: 'Politique de confidentialité',
+      acceptAll: 'Tout accepter',
+      rejectAll: 'Essentiel uniquement',
+      customize: 'Personnaliser',
+      save: 'Enregistrer',
+      close: 'Fermer',
+      essentialTitle: 'Essentiels',
+      essentialStatus: 'Toujours actifs',
+      essentialDesc: 'Enregistre votre choix de cookies et la langue sélectionnée.',
+      analyticsTitle: 'Statistiques',
+      analyticsDesc: 'Permet de mesurer les visites via Google Analytics (Consent Mode v2).',
+      analyticsToggleAria: 'Autoriser les cookies statistiques'
+    },
+    filmographyPage: {
+      kicker: 'Archives · 2024–2026',
+      heading: 'Filmographie',
+      lead: 'Courts métrages et études visuelles réalisés en Lituanie de 2024 à 2026.',
+      winterIntro: 'Winter regroupe quatre courts métrages tournés dans différents lieux de Lituanie en 2025.',
+      filterAll: 'Tous',
+      filterRoleLabel: 'Discipline',
+      filterYearLabel: 'Année',
+      filterGenreLabel: 'Type',
+      filters: [
+        { key: 'all', label: 'Tous' },
+        { key: 'directing', label: 'Réalisation' },
+        { key: 'cinematography', label: 'Image' },
+        { key: 'editing', label: 'Montage' }
+      ],
+      yearFilters: [
+        { key: 'all', label: 'Toutes années' },
+        { key: '2026', label: '2026' },
+        { key: '2025', label: '2025' },
+        { key: '2024', label: '2024' }
+      ],
+      genreFilters: [
+        { key: 'all', label: 'Tous types' },
+        { key: 'short-drama', label: 'Court drame' },
+        { key: 'visual-study', label: 'Étude visuelle' }
+      ],
+      resetFilters: 'Tout afficher',
+      emptyTitle: 'Aucun film ne correspond à ces filtres.',
+      emptyBody: 'Réinitialisez les filtres pour tout voir.',
+      emptyCta: 'Contact'
+    },
+    filmDetail: {
+      backLink: 'Filmographie',
+      playPrompt: 'Voir le film',
+      playShort: 'Voir le film',
+      openExternal: 'Ouvrir sur YouTube',
+      openVimeo: 'Ouvrir sur Vimeo',
+      storyHeading: 'À propos du film',
+      creditsHeading: 'Détails',
+      stillsHeading: 'Images',
+      relatedHeading: 'Autres films',
+      awardPrefix: 'Distinction',
+      awardLinks: {
+        imdb: 'IMDb (tt42315532)',
+        youtube: 'Ouvrir sur YouTube',
+        festival: 'Page FEST 2026'
+      },
+      festivalLink: 'Page FEST 2026',
+      photoAlbumLabel: 'Voir le même lieu en hiver',
+      prevWork: 'Précédent',
+      nextWork: 'Suivant',
+      labels: {
+        year: 'Année',
+        runtime: 'Durée',
+        genre: 'Type',
+        location: 'Lieu',
+        roles: 'Rôle',
+        music: 'Musique',
+        award: 'Distinction',
+        imdb: 'IMDb',
+        festival: 'Festival'
+      }
+    },
+    projectsPage: {
+      kicker: 'Projets et services',
+      heading: 'Projets et services',
+      lead: 'Services photographiques et affiche du film Frozen Time: What If.',
+      photoBannerTitle: 'Réserver une séance photo ou vidéo',
+      photoBannerHeading: 'Services photo et vidéo',
+      photoBannerDesc: 'Portraits, shootings automobiles, événements, TFP et commandes vidéo sur dominikphotofficial.lt/services.html.',
+      photoBannerServicesCta: 'Voir les services'
+    },
+    aboutPage: {
+      kicker: 'Lituanie · 2024–2026',
+      heading: 'Dominik Šuškevič',
+      lead: 'Réalisateur et photographe basé en Lituanie.',
+      greeting: 'Bonjour, je suis Dominik Šuškevič.',
+      paragraphs: [
+        'Je vis en Lituanie et réalise des courts métrages, surtout dans des lieux que je connais bien : Šventa, Cirkliškis et Kaunas.',
+        'J’ai commencé à filmer en 2024. En 2025 j’ai réuni quatre courtes études d’hiver dans la série Winter. En 2026 j’ai réalisé Frozen Time: What If, un court métrage de 3 minutes tourné au manoir de Cirkliškis.',
+        'À côté de mes films personnels, je propose des services de photo et vidéo. Je travaille surtout en réalisation, image et montage.'
+      ],
+      disciplinesTitle: 'Ce que je fais',
+      timelineTitle: 'Parcours',
+      awardsTitle: 'Distinctions',
+      awardsLead: 'Distinction de festival confirmée.',
+      collabTitle: 'Collaborer',
+      servicesLinkLabel: 'Services photo et vidéo',
+      badge: {
+        kicker: 'CARTE · 01',
+        role: 'Réalisateur · Image · Montage',
+        location: 'Lituanie',
+        hint: 'Glisser · Retourner',
+        backHint: 'Revenir',
+        focusLabel: 'Axes',
+        focusValue: 'Réalisation · Image · Montage',
+        emailLabel: 'E-mail',
+        domainLabel: 'Site web',
+        frontAria: 'Carte de Dominik Šuškevič, recto. Glissez ou touchez pour retourner.',
+        backAria: 'Carte de Dominik Šuškevič, verso. Touchez pour revenir.'
+      },
+      guarantees: [
+        { num: '01', title: 'Droits d’auteur', desc: 'Les scénaristes et compositeurs gardent tous les droits sur leurs œuvres.' },
+        { num: '02', title: 'Crédit à l’écran', desc: 'Mention complète au générique pour chaque diffusion publique.' },
+        { num: '03', title: 'Accord écrit', desc: 'Contenu, calendrier et livrables définis par écrit avant le tournage.' },
+        { num: '04', title: 'Fichiers pour portfolio', desc: 'Versions finales et images partagées pour votre portfolio.' }
+      ]
+    },
+    contactPage: {
+      kicker: 'Contact',
+      heading: 'Contact',
+      lead: 'Écrivez-moi pour collaborer sur un court métrage, proposer un scénario ou commander un tournage en Lituanie. Réponse sous 48 heures.',
+      channelsTitle: 'Contacts directs',
+      formTitle: 'Envoyer un message',
+      emailLabel: 'E-mail',
+      servicesLabel: 'Services',
+      removeFileAria: 'Supprimer le fichier',
+      roles: [
+        { value: 'Screenwriter', label: 'Scénariste' },
+        { value: 'Actor', label: 'Acteur / Actrice' },
+        { value: 'Director', label: 'Réalisateur / Coréalisateur' },
+        { value: 'Sound Designer / Composer', label: 'Son / Compositeur' },
+        { value: 'Crew / Producer', label: 'Équipe / Producteur' }
+      ],
+      types: [
+        { value: 'Join the Film Team', label: 'Rejoindre un projet' },
+        { value: 'Film Idea', label: 'Idée de film' },
+        { value: 'Screenplay', label: 'Scénario' },
+        { value: 'Commercial/Videography Collaboration', label: 'Commande vidéo' },
+        { value: 'Other', label: 'Autre' }
+      ],
+      contactTypes: [
+        { value: 'Email', label: 'E-mail' },
+        { value: 'Telegram', label: 'Telegram' },
+        { value: 'Instagram', label: 'Instagram' },
+        { value: 'Phone / WhatsApp', label: 'Téléphone / WhatsApp' }
+      ],
+      labels: {
+        name: 'Nom complet *',
+        namePh: 'Votre nom',
+        country: 'Pays / ville *',
+        countryPh: 'ex. France, Lituanie, Pologne',
+        role: 'Rôle *',
+        type: 'Sujet *',
+        contactType: 'Canal préféré *',
+        handle: 'E-mail ou pseudo *',
+        handlePh: 'vous@exemple.fr ou @pseudo',
+        message: 'Message *',
+        messagePh: 'Décrivez brièvement votre idée, question ou ajoutez un lien...',
+        file: 'Pièce jointe (.pdf, .doc, .docx, .txt, max 25 Mo)',
+        dropzone: 'Cliquez ou déposez un fichier ici',
+        consentPrefix: 'J’accepte le traitement des données selon la',
+        consentAnd: 'et les',
+        submit: 'Envoyer',
+        successTitle: 'Message reçu',
+        successBody: 'Merci. Votre message est bien arrivé et je vous répondrai bientôt.',
+        sendAnother: 'Envoyer un autre message'
+      },
+      validation: {
+        requiredName: 'Veuillez indiquer votre nom.',
+        requiredCountry: 'Veuillez indiquer votre pays ou ville.',
+        requiredHandle: 'Veuillez indiquer votre e-mail ou pseudo.',
+        requiredMessage: 'Veuillez écrire un court message.',
+        requiredConsent: 'Veuillez accepter la politique de confidentialité et les conditions.',
+        fileTooBig: 'Le fichier dépasse 25 Mo.',
+        fileBadType: 'Formats acceptés : .pdf, .doc, .docx, .txt.',
+        submitError: 'Envoi impossible. Écrivez directement à info@dominikphotofficial.lt.'
+      }
+    },
+    sitemapPage: {
+      heading: 'Plan du site',
+      lead: 'Toutes les pages en anglais, lituanien, français et polonais.',
+      sections: {
+        main: 'Pages',
+        films: 'Films',
+        languages: 'Langues'
+      }
+    },
+    notFound: {
+      kicker: '404',
+      heading: 'Cette page n’existe pas.',
+      body: 'Le lien est peut-être déplacé ou obsolète.',
+      cta: 'Retour à l’accueil'
+    },
+    privacyPage: {
+      kicker: 'Confidentialité',
+      title: 'Politique de confidentialité',
+      lead: 'Comment films.dominikphotofficial.lt traite les messages du formulaire et les pièces jointes.',
+      updatedLabel: 'Mise à jour',
+      updatedValue: '2026',
+      jurisdictionLabel: 'Juridiction',
+      jurisdictionValue: 'Lituanie (RGPD)',
+      indexTitle: 'Sommaire',
+      switchLabel: 'Conditions d’utilisation',
+      sideTitle: 'Demandes liées aux données',
+      sideDesc: 'Demandez l’accès, la correction ou la suppression de vos données à tout moment.',
+      sideCta: 'Contact',
+      summary: [
+        { label: 'Responsable', value: 'Dominik Šuškevič' },
+        { label: 'Base légale', value: 'Consentement (RGPD Art. 6(1)(a))' },
+        { label: 'Stockage', value: 'Google Firebase (Firestore & Storage)' },
+        { label: 'Conservation', value: 'Jusqu’à 12 mois ou moins sur demande' }
+      ],
+      clauses: [
+        {
+          num: '01',
+          id: 'controller',
+          title: 'Responsable du traitement',
+          paragraphs: [
+            'Ce site (films.dominikphotofficial.lt) est géré par Dominik Šuškevič en Lituanie.',
+            'Pour toute demande liée à vos données, écrivez à info@dominikphotofficial.lt.'
+          ]
+        },
+        {
+          num: '02',
+          id: 'collected-data',
+          title: 'Données collectées',
+          paragraphs: [
+            'Vous pouvez consulter le site sans compte. Les données ne sont enregistrées que si vous utilisez le formulaire.',
+            'Les statistiques optionnelles (Google Analytics via GTM avec Consent Mode v2) restent inactives sans votre accord.'
+          ],
+          bullets: [
+            'Nom et pays ou ville.',
+            'Rôle, sujet, canal de contact et e-mail ou pseudo.',
+            'Message et pièce jointe optionnelle (.pdf, .doc, .docx, .txt jusqu’à 25 Mo).'
           ]
         },
         {
           num: '03',
-          id: 'collaboration-terms',
-          title: 'Kūrybinis bendradarbiavimas ir\u00A0rašytinis susitarimas',
+          id: 'purpose-basis',
+          title: 'Utilisation',
           paragraphs: [
-            'Joks bendras kino projektas nepradedamas be aiškaus rašytinio susitarimo, kuriame iš\u00A0anksto aptariamos atsakomybės, filmavimo grafikas, platinimo teisės ir\u00A0atsiskaitymo sąlygos.',
-            'Visiems prie filmo prisidėjusiems kūrėjams garantuojami oficialūs pradžios ir\u00A0pabaigos titrai visuose festivalių bei viešuose rodymuose, taip pat pateikiami paruošti aukštos raiškos kadrai ir\u00A0filmo failas asmeniniam portfolio.'
-          ]
-        },
-        {
-          num: '04',
-          id: 'commercial-commissions',
-          title: 'Komerciniai filmavimai (Individuali veikla)',
-          paragraphs: [
-            'Komercinės videografijos, operatoriaus (DOP) ir\u00A0fotografijos paslaugos teikiamos pagal Dominik\u00A0Šuškevič Lietuvoje registruotą individualią veiklą.',
-            'Kiekvieno užsakymo biudžetas, naudojimo licencija, terminai ir\u00A0korekcijų apimtis suderinami raštu ir\u00A0įforminami sąskaita faktūra prieš pradedant darbus.'
-          ]
-        },
-        {
-          num: '05',
-          id: 'site-ip',
-          title: 'Svetainės turinys ir\u00A0leistinas naudojimas',
-          paragraphs: [
-            'Visi šioje svetainėje publikuojami filmai, kadrai, fotografijos, dizaino sprendimai ir\u00A0DP\u00A0FILMS ženklas yra saugomi Lietuvos ir\u00A0tarptautinių autorių teisių įstatymų.',
-            'Draudžiamas automatinis turinio kopijavimas, komercinis platinimas be leidimo bei piktnaudžiavimas kontaktine forma siunčiant nepageidaujamą ar\u00A0kenkėjišką turinį.'
-          ]
-        },
-        {
-          num: '06',
-          id: 'links-law',
-          title: 'Išorinės platformos ir\u00A0taikoma teisė',
-          paragraphs: [
-            'Nuorodoms į\u00A0išorines platformas (YouTube, Vimeo, IMDb, Instagram, Telegram, dominikphotofficial.lt/services.html) galioja tų paslaugų teikėjų taisyklės.',
-            'Šioms taisyklėms taikoma Lietuvos Respublikos teisė. Dėl titrų patikslinimų, turinio licencijavimo ar\u00A0kitų teisinių klausimų kreipkitės el. paštu info@dominikphotofficial.lt.'
+            'Ces informations servent uniquement à répondre à votre message ou à préparer un projet.'
           ]
         }
       ],
-      ctaHeading: 'Turite scenarijų, idėją ar\u00A0filmavimo užsakymą?',
-      ctaBody: 'Peržiūrėkite privatumo politiką arba pateikite pasiūlymą tiesiogiai Dominik\u00A0Šuškevič.',
-      ctaPrimary: 'Pereiti į\u00A0kontaktus',
-      ctaSecondary: 'Skaityti privatumo politiką'
+      ctaHeading: 'Questions sur la confidentialité ?',
+      ctaBody: 'Écrivez à info@dominikphotofficial.lt ou utilisez le formulaire.',
+      ctaPrimary: 'Contact',
+      ctaSecondary: 'Conditions d’utilisation'
+    },
+    termsPage: {
+      kicker: 'Conditions',
+      title: 'Conditions d’utilisation',
+      lead: 'Règles de base pour l’utilisation de films.dominikphotofficial.lt.',
+      updatedLabel: 'Mise à jour',
+      updatedValue: '2026',
+      jurisdictionLabel: 'Juridiction',
+      jurisdictionValue: 'Lituanie',
+      indexTitle: 'Sommaire',
+      switchLabel: 'Politique de confidentialité',
+      sideTitle: 'Questions',
+      sideDesc: 'Écrivez avant de republier un film, une image ou une affiche.',
+      sideCta: 'Contact',
+      summary: [
+        { label: 'Éditeur', value: 'Dominik Šuškevič' },
+        { label: 'Contenu', value: 'Films, images et affiches' },
+        { label: 'Scénarios envoyés', value: 'L’auteur garde 100 % des droits' },
+        { label: 'Contact', value: 'info@dominikphotofficial.lt' }
+      ],
+      clauses: [
+        {
+          num: '01',
+          id: 'use',
+          title: 'Droits d’auteur',
+          paragraphs: [
+            'Les films, images et affiches appartiennent à Dominik Šuškevič sauf mention contraire.',
+            'Vous pouvez partager les liens librement, mais pas republier les fichiers sans accord.'
+          ]
+        },
+        {
+          num: '02',
+          id: 'submissions',
+          title: 'Scénarios et idées',
+          paragraphs: [
+            'Envoyer un scénario ou une idée ne transfère aucun droit. Vous restez propriétaire de votre texte.'
+          ]
+        }
+      ],
+      ctaHeading: 'Besoin d’une image ou affiche ?',
+      ctaBody: 'Envoyez un message et je vous répondrai.',
+      ctaPrimary: 'Contact',
+      ctaSecondary: 'Politique de confidentialité'
     },
     linksPage: {
-      title: 'Nuorodos — DP FILMS',
-      description: 'Trumpi filmai iš Lietuvos, nufilmuoti telefonu. Naujausi @films.dominikphotofficial.lt įrašai ir nuorodos.',
+      title: 'Liens — Dominik Šuškevič',
+      description: 'Courts métrages de Lituanie et liens récents.',
       handle: '@films.dominikphotofficial.lt',
-      bio: 'Trumpi filmai iš Lietuvos, nufilmuoti telefonu natūralioje šviesoje.',
-      seeAllFilms: 'Visi filmai',
-      postsLabel: 'Iš Instagram',
-      openPostAria: 'Atidaryti įrašą'
+      bio: 'Courts métrages de Lituanie.',
+      seeAllFilms: 'Voir tous les films',
+      postsLabel: 'Liens'
     },
     collectionPage: {
-      backToLinks: 'Grįžti į nuorodas',
-      watchCta: 'Žiūrėti',
-      filmCountSuffix: 'filmai'
+      backToLinks: 'Retour aux liens',
+      watchCta: 'Fiche du film'
+    }
+  },
+
+  pl: {
+    langName: 'Polski',
+    locale: 'pl_PL',
+    langSwitchLabel: 'Wybór języka',
+    nav: {
+      home: 'Start',
+      filmography: 'Filmografia',
+      projects: 'Projekty',
+      about: 'O mnie',
+      contact: 'Kontakt',
+      awards: 'Wyróżnienia',
+      sitemap: 'Mapa strony',
+      menuBtn: 'Menu',
+      closeBtn: 'Zamknij',
+      skipToMain: 'Przejdź do treści'
+    },
+    mailto: {
+      subject: 'Wiadomość z films.dominikphotofficial.lt',
+      body: 'Cześć Dominik,\n\nPiszę w sprawie:\n'
+    },
+    hero: {
+      words: ['Przestrzeń.', 'Światło.', 'Emocje.'],
+      trio: 'PRZESTRZEŃ. ŚWIATŁO. EMOCJE.',
+      trioSpaced: 'PRZESTRZEŃ · ŚWIATŁO · EMOCJE',
+      roleLine: 'Reżyser · Operator · Montażysta',
+      practiceLine: 'Litwa · 2024–2026',
+      filmsUnit: '11 krótkich filmów · 2024–2026',
+      headlineLead: 'Przestrzeń.',
+      headlineTail: 'Światło. Emocje.',
+      headline: 'Przestrzeń. Światło. Emocje.',
+      substatement: 'Krótkie filmy Dominika Šuškeviča nakręcone na Litwie w latach 2024–2026.',
+      ctaPrimary: 'Otwórz Frozen Time',
+      ctaSecondary: 'Wszystkie filmy',
+      figCaption: 'Frozen Time: What If',
+      figMeta: '2026 · Dwór w Cirkliškis'
+    },
+    homeSelected: {
+      kicker: 'Wybrane filmy',
+      headingTop: 'Wybrane',
+      headingBottom: 'filmy',
+      heading: 'Wybrane filmy',
+      allWorksLink: 'Zobacz wszystkie filmy',
+      mobileTapHint: 'Przesuwaj filmy albo kliknij tytuł.',
+      roleLabel: 'Rola',
+      locationYearLabel: 'Miejsce · Rok',
+      openPage: 'Strona filmu',
+      watchBtn: 'Obejrzyj film',
+      openYoutube: 'Otwórz na YouTube',
+      yearCol: 'Rok',
+      emptyHint: 'Wybierz film, aby otworzyć jego stronę.'
+    },
+    homeProjects: {
+      kicker: 'Usługi i projekty',
+      headingTop: 'Projekty i',
+      headingBottom: 'usługi',
+      heading: 'Projekty i usługi',
+      ratioNote: 'Usługi fotograficzne oraz plakat filmu Frozen Time.',
+      allProjectsLink: 'Wszystkie projekty i usługi'
+    },
+    homeAbout: {
+      kicker: 'Ja',
+      heading: 'Dominik Šuškevič',
+      bio: 'Nazywam się Dominik Šuškevič. Jestem twórcą filmowym i fotografem z Litwy. Pierwsze krótkie filmy zacząłem nagrywać w 2024 roku, a w 2026 roku wydałem Frozen Time: What If.',
+      readProfile: 'Więcej o mnie'
+    },
+    homeDisciplines: {
+      kicker: 'Dziedziny',
+      headingTop: 'Dziedziny',
+      headingBottom: '',
+      heading: 'Dziedziny',
+      collabHeading: 'Współpraca',
+      applyCta: 'Kontakt'
+    },
+    footer: {
+      headline: 'Chcesz zrobić krótki film razem?',
+      cta: 'Kontakt',
+      links: {
+        recognition: 'Wyróżnienia',
+        sitemap: 'Mapa strony',
+        privacy: 'Prywatność',
+        terms: 'Regulamin',
+        cookies: 'Pliki cookie'
+      }
+    },
+    cookies: {
+      regionLabel: 'Ustawienia plików cookie',
+      kicker: 'Prywatność',
+      title: 'Ustawienia plików cookie',
+      summary: 'Niezbędne dane pozwalają stronie działać. Statystyki pozostają wyłączone, dopóki się na nie nie zgodzisz.',
+      privacyLink: 'Polityka prywatności',
+      acceptAll: 'Akceptuj wszystko',
+      rejectAll: 'Tylko niezbędne',
+      customize: 'Dostosuj',
+      save: 'Zapisz',
+      close: 'Zamknij',
+      essentialTitle: 'Niezbędne',
+      essentialStatus: 'Zawsze aktywne',
+      essentialDesc: 'Zapisuje wybór plików cookie i język w przeglądarce.',
+      analyticsTitle: 'Statystyki',
+      analyticsDesc: 'Pomaga liczyć odwiedziny przez Google Analytics (Consent Mode v2).',
+      analyticsToggleAria: 'Zezwól na pliki cookie statystyk'
+    },
+    filmographyPage: {
+      kicker: 'Archiwum · 2024–2026',
+      heading: 'Filmografia',
+      lead: 'Krótkie filmy i etiudy wizualne zrealizowane na Litwie w latach 2024–2026.',
+      winterIntro: 'Winter to cztery krótkie filmy nakręcone w różnych miejscach na Litwie w 2025 roku.',
+      filterAll: 'Wszystkie',
+      filterRoleLabel: 'Dziedzina',
+      filterYearLabel: 'Rok',
+      filterGenreLabel: 'Typ',
+      filters: [
+        { key: 'all', label: 'Wszystkie' },
+        { key: 'directing', label: 'Reżyseria' },
+        { key: 'cinematography', label: 'Zdjęcia' },
+        { key: 'editing', label: 'Montaż' }
+      ],
+      yearFilters: [
+        { key: 'all', label: 'Wszystkie lata' },
+        { key: '2026', label: '2026' },
+        { key: '2025', label: '2025' },
+        { key: '2024', label: '2024' }
+      ],
+      genreFilters: [
+        { key: 'all', label: 'Wszystkie typy' },
+        { key: 'short-drama', label: 'Krótki dramat' },
+        { key: 'visual-study', label: 'Etiuda wizualna' }
+      ],
+      resetFilters: 'Pokaż wszystkie',
+      emptyTitle: 'Brak filmów pasujących do tych filtrów.',
+      emptyBody: 'Wyczyść filtry, aby zobaczyć wszystkie filmy.',
+      emptyCta: 'Kontakt'
+    },
+    filmDetail: {
+      backLink: 'Filmografia',
+      playPrompt: 'Obejrzyj film',
+      playShort: 'Obejrzyj film',
+      openExternal: 'Otwórz na YouTube',
+      openVimeo: 'Otwórz na Vimeo',
+      storyHeading: 'O filmie',
+      creditsHeading: 'Szczegóły',
+      stillsHeading: 'Kadry',
+      relatedHeading: 'Więcej filmów',
+      awardPrefix: 'Wyróżnienie',
+      awardLinks: {
+        imdb: 'IMDb (tt42315532)',
+        youtube: 'Otwórz na YouTube',
+        festival: 'Strona FEST 2026'
+      },
+      festivalLink: 'Strona FEST 2026',
+      photoAlbumLabel: 'Zobacz to samo miejsce zimą',
+      prevWork: 'Poprzedni',
+      nextWork: 'Następny',
+      labels: {
+        year: 'Rok',
+        runtime: 'Czas',
+        genre: 'Typ',
+        location: 'Miejsce',
+        roles: 'Rola',
+        music: 'Muzyka',
+        award: 'Wyróżnienie',
+        imdb: 'IMDb',
+        festival: 'Festiwal'
+      }
+    },
+    projectsPage: {
+      kicker: 'Projekty i usługi',
+      heading: 'Projekty i usługi',
+      lead: 'Usługi fotograficzne oraz plakat filmu Frozen Time: What If.',
+      photoBannerTitle: 'Zamów zdjęcia lub wideo',
+      photoBannerHeading: 'Usługi fotograficzne i wideo',
+      photoBannerDesc: 'Portrety, sesje motoryzacyjne, wydarzenia, współpraca TFP i zlecenia wideo na dominikphotofficial.lt/services.html.',
+      photoBannerServicesCta: 'Otwórz usługi'
+    },
+    aboutPage: {
+      kicker: 'Litwa · 2024–2026',
+      heading: 'Dominik Šuškevič',
+      lead: 'Twórca filmowy i fotograf mieszkający na Litwie.',
+      greeting: 'Cześć, jestem Dominik Šuškevič.',
+      paragraphs: [
+        'Mieszkam na Litwie i robię krótkie filmy, głównie w miejscach, które dobrze znam: w miejscowościach Šventa, Cirkliškis i w Kownie.',
+        'Zacząłem filmować w 2024 roku. W 2025 roku zebrałem cztery zimowe etiudy w serii Winter. W 2026 roku zrealizowałem 3-minutowy film Frozen Time: What If we dworze w Cirkliškis.',
+        'Poza własnymi filmami wykonuję zlecenia fotograficzne i wideo. Najbardziej interesują mnie reżyseria, zdjęcia i montaż.'
+      ],
+      disciplinesTitle: 'Czym się zajmuję',
+      timelineTitle: 'Oś czasu',
+      awardsTitle: 'Wyróżnienia',
+      awardsLead: 'Potwierdzone wyróżnienie festiwalowe.',
+      collabTitle: 'Współpraca',
+      servicesLinkLabel: 'Usługi fotograficzne i wideo',
+      badge: {
+        kicker: 'KARTA · 01',
+        role: 'Reżyser · Operator · Montażysta',
+        location: 'Litwa',
+        hint: 'Przeciągnij · Obróć',
+        backHint: 'Wróć',
+        focusLabel: 'Zakres',
+        focusValue: 'Reżyseria · Zdjęcia · Montaż',
+        emailLabel: 'E-mail',
+        domainLabel: 'Strona',
+        frontAria: 'Karta Dominika Šuškeviča, przód. Przeciągnij lub kliknij, aby obrócić.',
+        backAria: 'Karta Dominika Šuškeviča, tył. Kliknij, aby wrócić.'
+      },
+      guarantees: [
+        { num: '01', title: 'Prawa autorskie', desc: 'Scenarzyści i kompozytorzy zachowują pełne prawa do swoich prac.' },
+        { num: '02', title: 'Napisy końcowe', desc: 'Pełne wymienienie w napisach przy każdym publicznym pokazie.' },
+        { num: '03', title: 'Umowa na piśmie', desc: 'Zakres, terminy i materiały ustalamy pisemnie przed zdjęciami.' },
+        { num: '04', title: 'Pliki do portfolio', desc: 'Gotowe pliki wideo i kadry udostępniam do Twojego portfolio.' }
+      ]
+    },
+    contactPage: {
+      kicker: 'Kontakt',
+      heading: 'Kontakt',
+      lead: 'Napisz w sprawie wspólnego krótkiego filmu, scenariusza albo nagrań na Litwie. Odpowiadam w ciągu 48 godzin.',
+      channelsTitle: 'Bezpośrednie kontakty',
+      formTitle: 'Wyślij wiadomość',
+      emailLabel: 'E-mail',
+      servicesLabel: 'Usługi',
+      removeFileAria: 'Usuń plik',
+      roles: [
+        { value: 'Screenwriter', label: 'Scenarzysta / Scenarzystka' },
+        { value: 'Actor', label: 'Aktor / Aktorka' },
+        { value: 'Director', label: 'Reżyser / Współreżyser' },
+        { value: 'Sound Designer / Composer', label: 'Dźwięk / Kompozytor' },
+        { value: 'Crew / Producer', label: 'Ekipa / Producent' }
+      ],
+      types: [
+        { value: 'Join the Film Team', label: 'Dołącz do projektu' },
+        { value: 'Film Idea', label: 'Pomysł na film' },
+        { value: 'Screenplay', label: 'Scenariusz' },
+        { value: 'Commercial/Videography Collaboration', label: 'Zlecenie wideo' },
+        { value: 'Other', label: 'Inne' }
+      ],
+      contactTypes: [
+        { value: 'Email', label: 'E-mail' },
+        { value: 'Telegram', label: 'Telegram' },
+        { value: 'Instagram', label: 'Instagram' },
+        { value: 'Phone / WhatsApp', label: 'Telefon / WhatsApp' }
+      ],
+      labels: {
+        name: 'Imię i nazwisko *',
+        namePh: 'Twoje imię',
+        country: 'Kraj / miasto *',
+        countryPh: 'np. Polska, Litwa, Francja',
+        role: 'Rola *',
+        type: 'Temat *',
+        contactType: 'Preferowany kontakt *',
+        handle: 'E-mail lub profil *',
+        handlePh: 'ty@przyklad.pl lub @profil',
+        message: 'Wiadomość *',
+        messagePh: 'Opisz krótko pomysł, pytanie lub wklej link...',
+        file: 'Załącznik (.pdf, .doc, .docx, .txt, maks. 25 MB)',
+        dropzone: 'Kliknij lub upuść plik tutaj',
+        consentPrefix: 'Zgadzam się na przetwarzanie danych zgodnie z',
+        consentAnd: 'i',
+        submit: 'Wyślij',
+        successTitle: 'Wiadomość dotarła',
+        successBody: 'Dziękuję. Otrzymałem Twoją wiadomość i odpowiem najszybciej, jak to możliwe.',
+        sendAnother: 'Wyślij kolejną wiadomość'
+      },
+      validation: {
+        requiredName: 'Podaj swoje imię.',
+        requiredCountry: 'Podaj kraj lub miasto.',
+        requiredHandle: 'Podaj adres e-mail lub profil.',
+        requiredMessage: 'Napisz krótką wiadomość.',
+        requiredConsent: 'Zaakceptuj politykę prywatności i regulamin.',
+        fileTooBig: 'Plik przekracza 25 MB.',
+        fileBadType: 'Dozwolone formaty: .pdf, .doc, .docx, .txt.',
+        submitError: 'Nie udało się wysłać wiadomości. Napisz bezpośrednio na info@dominikphotofficial.lt.'
+      }
+    },
+    sitemapPage: {
+      heading: 'Mapa strony',
+      lead: 'Wszystkie strony po angielsku, litewsku, francusku i polsku.',
+      sections: {
+        main: 'Strony',
+        films: 'Filmy',
+        languages: 'Języki'
+      }
+    },
+    notFound: {
+      kicker: '404',
+      heading: 'Nie ma takiej strony.',
+      body: 'Link mógł się zmienić albo zostać usunięty.',
+      cta: 'Wróć na stronę główną'
+    },
+    privacyPage: {
+      kicker: 'Prywatność',
+      title: 'Polityka prywatności',
+      lead: 'Jak films.dominikphotofficial.lt obsługuje wiadomości i załączniki z formularza.',
+      updatedLabel: 'Aktualizacja',
+      updatedValue: '2026',
+      jurisdictionLabel: 'Jurysdykcja',
+      jurisdictionValue: 'Litwa (RODO)',
+      indexTitle: 'Spis treści',
+      switchLabel: 'Regulamin',
+      sideTitle: 'Żądania dotyczące danych',
+      sideDesc: 'Możesz w każdej chwili poprosić o wgląd, poprawę lub usunięcie swoich danych.',
+      sideCta: 'Kontakt',
+      summary: [
+        { label: 'Administrator', value: 'Dominik Šuškevič' },
+        { label: 'Podstawa prawna', value: 'Zgoda (RODO art. 6 ust. 1 lit. a)' },
+        { label: 'Przechowywanie', value: 'Google Firebase (Firestore i Storage)' },
+        { label: 'Okres', value: 'Do 12 miesięcy lub krócej na żądanie' }
+      ],
+      clauses: [
+        {
+          num: '01',
+          id: 'controller',
+          title: 'Kto przetwarza dane',
+          paragraphs: [
+            'Stronę films.dominikphotofficial.lt prowadzi Dominik Šuškevič na Litwie.',
+            'W sprawach prywatności napisz na info@dominikphotofficial.lt.'
+          ]
+        },
+        {
+          num: '02',
+          id: 'collected-data',
+          title: 'Jakie dane są zbierane',
+          paragraphs: [
+            'Stronę możesz przeglądać bez konta. Dane zapisywane są tylko po wysłaniu formularza kontaktowego.',
+            'Statystyki (Google Analytics przez GTM z Consent Mode v2) pozostają wyłączone bez Twojej zgody.'
+          ],
+          bullets: [
+            'Imię oraz kraj lub miasto.',
+            'Rola, temat, preferowany kanał kontaktu i e-mail lub profil.',
+            'Wiadomość oraz opcjonalny załącznik (.pdf, .doc, .docx, .txt do 25 MB).'
+          ]
+        },
+        {
+          num: '03',
+          id: 'purpose-basis',
+          title: 'Cel użycia',
+          paragraphs: [
+            'Dane służą wyłącznie do odpowiedzi na wiadomość albo rozmowy o projekcie.'
+          ]
+        }
+      ],
+      ctaHeading: 'Pytania o prywatność?',
+      ctaBody: 'Napisz na info@dominikphotofficial.lt albo skorzystaj z formularza.',
+      ctaPrimary: 'Kontakt',
+      ctaSecondary: 'Regulamin'
+    },
+    termsPage: {
+      kicker: 'Regulamin',
+      title: 'Regulamin',
+      lead: 'Podstawowe zasady korzystania ze strony films.dominikphotofficial.lt.',
+      updatedLabel: 'Aktualizacja',
+      updatedValue: '2026',
+      jurisdictionLabel: 'Jurysdykcja',
+      jurisdictionValue: 'Litwa',
+      indexTitle: 'Spis treści',
+      switchLabel: 'Polityka prywatności',
+      sideTitle: 'Pytania',
+      sideDesc: 'Napisz przed ponownym publikowaniem filmów, kadrów lub plakatów.',
+      sideCta: 'Kontakt',
+      summary: [
+        { label: 'Operator', value: 'Dominik Šuškevič' },
+        { label: 'Treści', value: 'Filmy, kadry i plakaty' },
+        { label: 'Nadesłane scenariusze', value: 'Autor zachowuje 100% praw' },
+        { label: 'Kontakt', value: 'info@dominikphotofficial.lt' }
+      ],
+      clauses: [
+        {
+          num: '01',
+          id: 'use',
+          title: 'Prawa autorskie',
+          paragraphs: [
+            'Filmy, kadry i plakaty należą do Dominika Šuškeviča, chyba że wskazano inaczej.',
+            'Linki możesz udostępniać bez ograniczeń, ale nie publikuj plików ponownie bez zgody.'
+          ]
+        },
+        {
+          num: '02',
+          id: 'submissions',
+          title: 'Scenariusze i pomysły',
+          paragraphs: [
+            'Przesłanie scenariusza lub pomysłu nie przenosi praw. Właścicielem pozostaje autor.'
+          ]
+        }
+      ],
+      ctaHeading: 'Potrzebujesz kadru lub plakatu?',
+      ctaBody: 'Napisz krótką wiadomość, a odpowiem.',
+      ctaPrimary: 'Kontakt',
+      ctaSecondary: 'Polityka prywatności'
+    },
+    linksPage: {
+      title: 'Linki — Dominik Šuškevič',
+      description: 'Krótkie filmy z Litwy i najnowsze linki.',
+      handle: '@films.dominikphotofficial.lt',
+      bio: 'Krótkie filmy z Litwy.',
+      seeAllFilms: 'Zobacz wszystkie filmy',
+      postsLabel: 'Linki'
+    },
+    collectionPage: {
+      backToLinks: 'Wróć do linków',
+      watchCta: 'Strona filmu'
     }
   }
 };

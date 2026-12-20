@@ -3,17 +3,23 @@
     "id": "winter",
     "date": "2026-05-10",
     "title": {
-      "en": "Feel the winter",
-      "lt": "Pajusk žiemą"
+      "en": "Winter series",
+      "lt": "Serija „Winter“",
+      "fr": "Série Winter",
+      "pl": "Seria Winter"
     },
     "subtitle": {
-      "en": "4 short films from Lithuania. Pick your winter.",
-      "lt": "4 trumpi filmai iš Lietuvos. Išsirink savo žiemą."
+      "en": "Four short films from Lithuania (2025).",
+      "lt": "Keturi trumpi filmai iš Lietuvos (2025).",
+      "fr": "Quatre courts métrages de Lituanie (2025).",
+      "pl": "Cztery krótkie filmy z Litwy (2025)."
     },
     "cover": "/assets/instagram/winter.jpg",
     "target": {
       "en": "/en/winter/",
-      "lt": "/lt/ziema/"
+      "lt": "/lt/ziema/",
+      "fr": "/fr/hiver/",
+      "pl": "/pl/zima/"
     },
     "visible": true
   },
@@ -22,16 +28,22 @@
     "date": "2026-05-05",
     "title": {
       "en": "Frozen Time: What If",
-      "lt": "Frozen Time: What If"
+      "lt": "Frozen Time: What If",
+      "fr": "Frozen Time: What If",
+      "pl": "Frozen Time: What If"
     },
     "subtitle": {
-      "en": "1st place at FEST 2026. Watch the film.",
-      "lt": "1 vieta FEST 2026 festivalyje. Žiūrėti filmą."
+      "en": "What if winter never ended.",
+      "lt": "Kas, jei žiema niekada nesibaigtų.",
+      "fr": "Et si l’hiver ne finissait jamais.",
+      "pl": "A gdyby zima nigdy się nie skończyła."
     },
     "cover": "/assets/instagram/frozen-time.jpg",
     "target": {
       "en": "/en/filmography/frozen-time-what-if",
-      "lt": "/lt/filmografija/frozen-time-what-if"
+      "lt": "/lt/filmografija/frozen-time-what-if",
+      "fr": "/fr/filmographie/frozen-time-what-if",
+      "pl": "/pl/filmografia/frozen-time-what-if"
     },
     "visible": true
   },
@@ -39,17 +51,23 @@
     "id": "open-call",
     "date": "2026-05-01",
     "title": {
-      "en": "Wanna make a film together?",
-      "lt": "Norėtum kartu sukurti filmą?"
+      "en": "Work together",
+      "lt": "Bendradarbiavimas",
+      "fr": "Travailler ensemble",
+      "pl": "Współpraca"
     },
     "subtitle": {
-      "en": "Looking for people to team up with. Fill out the form.",
-      "lt": "Ieškau žmonių bendriems projektams. Užpildyk formą."
+      "en": "Send a message about a short film or project.",
+      "lt": "Parašyk dėl trumpo filmo ar projekto.",
+      "fr": "Écrivez-moi pour un court métrage ou un projet.",
+      "pl": "Napisz w sprawie krótkiego filmu lub projektu."
     },
     "cover": "/assets/instagram/open-call.jpg",
     "target": {
       "en": "/en/contact",
-      "lt": "/lt/kontaktai"
+      "lt": "/lt/kontaktai",
+      "fr": "/fr/contact",
+      "pl": "/pl/kontakt"
     },
     "visible": true
   }

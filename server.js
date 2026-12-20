@@ -12,7 +12,7 @@ import {
   mergeCmsProjects,
   findFilmBySlug
 } from './catalog.js';
-import { routePath } from './i18n.js';
+import { SUPPORTED_LANGS, normalizeLang, routePath } from './i18n.js';
 import {
   renderHomePage,
   renderFilmographyPage,
@@ -23,7 +23,8 @@ import {
   renderLegalPage,
   render404Page,
   renderLinksPage,
-  renderCollectionPage
+  renderCollectionPage,
+  renderSitemapPage
 } from './render.js';
 
 const __filename = fileURLToPath(import.meta.url);
@@ -489,7 +490,7 @@ app.post('/api/submit-proposal', (req, res) => {
       status: 'new',
       unread: true,
       notes: '',
-      lang: body.lang === 'lt' ? 'lt' : 'en',
+      lang: normalizeLang(body.lang),
       fileName: body.fileName ? String(body.fileName).slice(0, 255) : null,
       fileSizeBytes: typeof body.fileSizeBytes === 'number' ? body.fileSizeBytes : null,
       fileMimeType: body.fileMimeType ? String(body.fileMimeType).slice(0, 120) : null,
@@ -535,7 +536,7 @@ app.all('/api/admin/*', (req, res) => {
 });
 
 // ==========================================================================
-// Dynamic Sitemap (Auto-includes all published CMS films in EN & LT)
+// Dynamic Sitemap (4 languages: EN / LT / FR / PL with hreflang alternates)
 // ==========================================================================
 app.get('/sitemap.xml', async (req, res) => {
   const { films } = await getLiveCmsState();
@@ -548,6 +549,7 @@ app.get('/sitemap.xml', async (req, res) => {
     { key: 'awards', priority: '0.75', freq: 'monthly' },
     { key: 'collaboration', priority: '0.75', freq: 'monthly' },
     { key: 'contact', priority: '0.85', freq: 'weekly' },
+    { key: 'sitemap', priority: '0.5', freq: 'monthly' },
     { key: 'privacy', priority: '0.4', freq: 'monthly' },
     { key: 'terms', priority: '0.4', freq: 'monthly' }
   ];
@@ -560,15 +562,20 @@ app.get('/sitemap.xml', async (req, res) => {
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&apos;');
 
+  const hreflangLinks = (pageKey, slug = '') => {
+    const enUrl = `${SITE_URL}${routePath('en', pageKey, slug)}`;
+    const links = SUPPORTED_LANGS.map((code) => `    <xhtml:link rel="alternate" hreflang="${code}" href="${SITE_URL}${routePath(code, pageKey, slug)}"/>`);
+    links.push(`    <xhtml:link rel="alternate" hreflang="x-default" href="${enUrl}"/>`);
+    return links.join('\n');
+  };
+
   staticPairs.forEach(({ key, priority, freq }) => {
-    const enUrl = `${SITE_URL}${routePath('en', key)}`;
-    const ltUrl = `${SITE_URL}${routePath('lt', key)}`;
-    [enUrl, ltUrl].forEach((loc) => {
+    const altXml = hreflangLinks(key);
+    SUPPORTED_LANGS.forEach((code) => {
+      const loc = `${SITE_URL}${routePath(code, key)}`;
       urls.push(`  <url>
     <loc>${loc}</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="${enUrl}"/>
-    <xhtml:link rel="alternate" hreflang="lt" href="${ltUrl}"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="${enUrl}"/>
+${altXml}
     <changefreq>${freq}</changefreq>
     <priority>${priority}</priority>
   </url>`);
@@ -576,17 +583,14 @@ app.get('/sitemap.xml', async (req, res) => {
   });
 
   films.forEach((film) => {
-    const enUrl = `${SITE_URL}${routePath('en', 'film', film.slug)}`;
-    const ltUrl = `${SITE_URL}${routePath('lt', 'film', film.slug)}`;
     const prio = film.slug === 'frozen-time-what-if' ? '0.9' : '0.8';
     const thumb = film.slug === 'frozen-time-what-if'
       ? `${SITE_URL}/assets/og/frozen-time-what-if-og.jpg`
       : (film.poster?.primary?.startsWith('http') ? film.poster.primary : `${SITE_URL}${film.poster?.primary || '/assets/og/dp-films-og-default.jpg'}`);
-    [
-      { loc: enUrl, lang: 'en' },
-      { loc: ltUrl, lang: 'lt' }
-    ].forEach(({ loc, lang }) => {
-      const desc = film.logline?.[lang] || film.story?.[lang] || `${film.title} (${film.year}) — ${film.primaryRole?.[lang] || 'Short film'} by Dominik Šuškevič`;
+    const altXml = hreflangLinks('film', film.slug);
+    SUPPORTED_LANGS.forEach((lang) => {
+      const loc = `${SITE_URL}${routePath(lang, 'film', film.slug)}`;
+      const desc = film.tagline?.[lang] || film.story?.[lang] || `${film.title} (${film.year}) — ${film.primaryRole?.[lang] || 'Short film'} by Dominik Šuškevič`;
       const videoTag = film.youtubeId
         ? `\n    <video:video>
       <video:thumbnail_loc>${escapeXml(thumb)}</video:thumbnail_loc>
@@ -598,9 +602,7 @@ app.get('/sitemap.xml', async (req, res) => {
         : '';
       urls.push(`  <url>
     <loc>${loc}</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="${enUrl}"/>
-    <xhtml:link rel="alternate" hreflang="lt" href="${ltUrl}"/>
-    <xhtml:link rel="alternate" hreflang="x-default" href="${enUrl}"/>
+${altXml}
     <changefreq>monthly</changefreq>
     <priority>${prio}</priority>${videoTag}
   </url>`);
@@ -611,112 +613,8 @@ app.get('/sitemap.xml', async (req, res) => {
 });
 
 // ==========================================================================
-// SSR Bilingual Routes (Swiss Kinetic Index) + Static Assets
+// SSR 4-Language Routes (EN / LT / FR / PL) + Static Assets
 // ==========================================================================
-
-app.get(['/', '/index.html'], async (req, res) => {
-  const { films, projects, profile } = await getLiveCmsState();
-  res.type('html').send(renderHomePage('en', films, profile, projects));
-});
-
-app.get(['/en', '/en/', '/en/index.html'], async (req, res) => {
-  const { films, projects, profile } = await getLiveCmsState();
-  res.type('html').send(renderHomePage('en', films, profile, projects));
-});
-app.get(['/lt', '/lt/', '/lt/index.html'], async (req, res) => {
-  const { films, projects, profile } = await getLiveCmsState();
-  res.type('html').send(renderHomePage('lt', films, profile, projects));
-});
-
-app.get(['/en/filmography', '/en/filmography/'], async (req, res) => {
-  const { films, profile } = await getLiveCmsState();
-  res.type('html').send(renderFilmographyPage('en', String(req.query.role || 'all'), films, profile, String(req.query.year || 'all'), String(req.query.genre || 'all')));
-});
-app.get(['/lt/filmografija', '/lt/filmografija/'], async (req, res) => {
-  const { films, profile } = await getLiveCmsState();
-  res.type('html').send(renderFilmographyPage('lt', String(req.query.role || 'all'), films, profile, String(req.query.year || 'all'), String(req.query.genre || 'all')));
-});
-
-app.get('/en/filmography/:slug', async (req, res) => {
-  const { films, profile } = await getLiveCmsState();
-  const film = findFilmBySlug(req.params.slug, films);
-  if (!film) return res.status(404).type('html').send(render404Page('en', profile));
-  if (req.params.slug !== film.slug) {
-    return res.redirect(301, `/en/filmography/${film.slug}`);
-  }
-  return res.type('html').send(renderFilmDetailPage('en', film, films, profile));
-});
-app.get('/lt/filmografija/:slug', async (req, res) => {
-  const { films, profile } = await getLiveCmsState();
-  const film = findFilmBySlug(req.params.slug, films);
-  if (!film) return res.status(404).type('html').send(render404Page('lt', profile));
-  if (req.params.slug !== film.slug) {
-    return res.redirect(301, `/lt/filmografija/${film.slug}`);
-  }
-  return res.type('html').send(renderFilmDetailPage('lt', film, films, profile));
-});
-
-app.get(['/en/projects', '/en/projects/'], async (req, res) => {
-  const { projects, profile } = await getLiveCmsState();
-  res.type('html').send(renderProjectsPage('en', profile, projects));
-});
-app.get(['/lt/projektai', '/lt/projektai/'], async (req, res) => {
-  const { projects, profile } = await getLiveCmsState();
-  res.type('html').send(renderProjectsPage('lt', profile, projects));
-});
-
-app.get(['/en/about', '/en/about/'], async (req, res) => {
-  const { profile } = await getLiveCmsState();
-  res.type('html').send(renderAboutPage('en', profile, 'about'));
-});
-app.get(['/en/awards', '/en/awards/'], async (req, res) => {
-  const { profile } = await getLiveCmsState();
-  res.type('html').send(renderAboutPage('en', profile, 'awards'));
-});
-app.get(['/en/collaboration', '/en/collaboration/'], async (req, res) => {
-  const { profile } = await getLiveCmsState();
-  res.type('html').send(renderAboutPage('en', profile, 'collaboration'));
-});
-app.get(['/lt/apie', '/lt/apie/'], async (req, res) => {
-  const { profile } = await getLiveCmsState();
-  res.type('html').send(renderAboutPage('lt', profile, 'about'));
-});
-app.get(['/lt/apdovanojimai', '/lt/apdovanojimai/'], async (req, res) => {
-  const { profile } = await getLiveCmsState();
-  res.type('html').send(renderAboutPage('lt', profile, 'awards'));
-});
-app.get(['/lt/bendradarbiavimas', '/lt/bendradarbiavimas/'], async (req, res) => {
-  const { profile } = await getLiveCmsState();
-  res.type('html').send(renderAboutPage('lt', profile, 'collaboration'));
-});
-
-app.get(['/en/contact', '/en/contact/', '/en/submit', '/en/submit/'], async (req, res) => {
-  const { profile } = await getLiveCmsState();
-  res.type('html').send(renderContactPage('en', profile));
-});
-app.get(['/lt/kontaktai', '/lt/kontaktai/', '/lt/pateikti', '/lt/pateikti/'], async (req, res) => {
-  const { profile } = await getLiveCmsState();
-  res.type('html').send(renderContactPage('lt', profile));
-});
-
-app.get(['/en/privacy', '/en/privacy/'], async (req, res) => {
-  const { profile } = await getLiveCmsState();
-  res.type('html').send(renderLegalPage('en', 'privacy', profile));
-});
-app.get(['/lt/privatumas', '/lt/privatumas/'], async (req, res) => {
-  const { profile } = await getLiveCmsState();
-  res.type('html').send(renderLegalPage('lt', 'privacy', profile));
-});
-app.get(['/en/terms', '/en/terms/'], async (req, res) => {
-  const { profile } = await getLiveCmsState();
-  res.type('html').send(renderLegalPage('en', 'terms', profile));
-});
-app.get(['/lt/salygos', '/lt/salygos/'], async (req, res) => {
-  const { profile } = await getLiveCmsState();
-  res.type('html').send(renderLegalPage('lt', 'terms', profile));
-});
-
-// Instagram Link in Bio (/links -> 301 /en/links/) & Reusable Collections (/en/winter/ | /lt/ziema/)
 function readJsonDataFile(filename, fallback) {
   try {
     const raw = fs.readFileSync(path.join(DATA_DIR, filename), 'utf-8');
@@ -727,35 +625,98 @@ function readJsonDataFile(filename, fallback) {
   }
 }
 
+app.get(['/', '/index.html'], async (req, res) => {
+  const { films, projects, profile } = await getLiveCmsState();
+  res.type('html').send(renderHomePage('en', films, profile, projects));
+});
+
+const LANG_ROUTE_MAP = [
+  { code: 'en', film: '/en/filmography', proj: '/en/projects', about: '/en/about', awards: '/en/awards', collab: '/en/collaboration', contact: ['/en/contact', '/en/contact/', '/en/submit', '/en/submit/'], privacy: '/en/privacy', terms: '/en/terms', links: '/en/links', winter: '/en/winter', sitemap: '/en/sitemap' },
+  { code: 'lt', film: '/lt/filmografija', proj: '/lt/projektai', about: '/lt/apie', awards: '/lt/apdovanojimai', collab: '/lt/bendradarbiavimas', contact: ['/lt/kontaktai', '/lt/kontaktai/', '/lt/pateikti', '/lt/pateikti/'], privacy: '/lt/privatumas', terms: '/lt/salygos', links: '/lt/nuorodos', winter: '/lt/ziema', sitemap: '/lt/svetaines-zemelapis' },
+  { code: 'fr', film: '/fr/filmographie', proj: '/fr/projets', about: '/fr/moi', awards: '/fr/recompenses', collab: '/fr/collaboration', contact: ['/fr/contact', '/fr/contact/'], privacy: '/fr/confidentialite', terms: '/fr/conditions', links: '/fr/liens', winter: '/fr/hiver', sitemap: '/fr/plan-du-site' },
+  { code: 'pl', film: '/pl/filmografia', proj: '/pl/projekty', about: '/pl/ja', awards: '/pl/wyroznienia', collab: '/pl/wspolpraca', contact: ['/pl/kontakt', '/pl/kontakt/'], privacy: '/pl/prywatnosc', terms: '/pl/regulamin', links: '/pl/linki', winter: '/pl/zima', sitemap: '/pl/mapa-strony' }
+];
+
+LANG_ROUTE_MAP.forEach((r) => {
+  app.get([`/${r.code}`, `/${r.code}/`, `/${r.code}/index.html`], async (req, res) => {
+    const { films, projects, profile } = await getLiveCmsState();
+    res.type('html').send(renderHomePage(r.code, films, profile, projects));
+  });
+
+  app.get([r.film, `${r.film}/`], async (req, res) => {
+    const { films, profile } = await getLiveCmsState();
+    res.type('html').send(renderFilmographyPage(r.code, String(req.query.role || 'all'), films, profile, String(req.query.year || 'all'), String(req.query.genre || 'all')));
+  });
+
+  app.get(`${r.film}/:slug`, async (req, res) => {
+    const { films, profile } = await getLiveCmsState();
+    const film = findFilmBySlug(req.params.slug, films);
+    if (!film) return res.status(404).type('html').send(render404Page(r.code, profile));
+    if (req.params.slug !== film.slug) {
+      return res.redirect(301, `${r.film}/${film.slug}`);
+    }
+    return res.type('html').send(renderFilmDetailPage(r.code, film, films, profile));
+  });
+
+  app.get([r.proj, `${r.proj}/`], async (req, res) => {
+    const { projects, profile } = await getLiveCmsState();
+    res.type('html').send(renderProjectsPage(r.code, profile, projects));
+  });
+
+  app.get([r.about, `${r.about}/`], async (req, res) => {
+    const { profile } = await getLiveCmsState();
+    res.type('html').send(renderAboutPage(r.code, profile, 'about'));
+  });
+
+  app.get([r.awards, `${r.awards}/`], async (req, res) => {
+    const { profile } = await getLiveCmsState();
+    res.type('html').send(renderAboutPage(r.code, profile, 'awards'));
+  });
+
+  app.get([r.collab, `${r.collab}/`], async (req, res) => {
+    const { profile } = await getLiveCmsState();
+    res.type('html').send(renderAboutPage(r.code, profile, 'collaboration'));
+  });
+
+  app.get(r.contact, async (req, res) => {
+    const { profile } = await getLiveCmsState();
+    res.type('html').send(renderContactPage(r.code, profile));
+  });
+
+  app.get([r.privacy, `${r.privacy}/`], async (req, res) => {
+    const { profile } = await getLiveCmsState();
+    res.type('html').send(renderLegalPage(r.code, 'privacy', profile));
+  });
+
+  app.get([r.terms, `${r.terms}/`], async (req, res) => {
+    const { profile } = await getLiveCmsState();
+    res.type('html').send(renderLegalPage(r.code, 'terms', profile));
+  });
+
+  app.get([r.links, `${r.links}/`], async (req, res) => {
+    const { profile } = await getLiveCmsState();
+    const posts = readJsonDataFile('instagram-posts.json', []);
+    res.type('html').send(renderLinksPage(r.code, posts, profile));
+  });
+
+  app.get([r.winter, `${r.winter}/`], async (req, res) => {
+    const { films, profile } = await getLiveCmsState();
+    const collections = readJsonDataFile('collections.json', []);
+    const winterCol = collections.find((c) => c.id === 'winter');
+    if (!winterCol) return res.status(404).type('html').send(render404Page(r.code, profile));
+    return res.type('html').send(renderCollectionPage(r.code, winterCol, films, profile));
+  });
+
+  app.get([r.sitemap, `${r.sitemap}/`], async (req, res) => {
+    const { films, profile } = await getLiveCmsState();
+    res.type('html').send(renderSitemapPage(r.code, films, profile));
+  });
+});
+
 app.get(['/links', '/links/'], (req, res) => {
   const qIndex = req.originalUrl.indexOf('?');
   const qs = qIndex >= 0 ? req.originalUrl.slice(qIndex) : '';
   res.redirect(301, `/en/links/${qs}`);
-});
-app.get(['/en/links', '/en/links/'], async (req, res) => {
-  const { profile } = await getLiveCmsState();
-  const posts = readJsonDataFile('instagram-posts.json', []);
-  res.type('html').send(renderLinksPage('en', posts, profile));
-});
-app.get(['/lt/nuorodos', '/lt/nuorodos/'], async (req, res) => {
-  const { profile } = await getLiveCmsState();
-  const posts = readJsonDataFile('instagram-posts.json', []);
-  res.type('html').send(renderLinksPage('lt', posts, profile));
-});
-
-app.get(['/en/winter', '/en/winter/'], async (req, res) => {
-  const { films, profile } = await getLiveCmsState();
-  const collections = readJsonDataFile('collections.json', []);
-  const winterCol = collections.find((c) => c.id === 'winter');
-  if (!winterCol) return res.status(404).type('html').send(render404Page('en', profile));
-  return res.type('html').send(renderCollectionPage('en', winterCol, films, profile));
-});
-app.get(['/lt/ziema', '/lt/ziema/'], async (req, res) => {
-  const { films, profile } = await getLiveCmsState();
-  const collections = readJsonDataFile('collections.json', []);
-  const winterCol = collections.find((c) => c.id === 'winter');
-  if (!winterCol) return res.status(404).type('html').send(render404Page('lt', profile));
-  return res.type('html').send(renderCollectionPage('lt', winterCol, films, profile));
 });
 
 // Legacy .html & shorthand redirects
@@ -858,10 +819,11 @@ app.use('/assets/media', express.static(path.join(__dirname, 'assets', 'media'),
 app.use('/assets', express.static(path.join(__dirname, 'assets'), { maxAge: '7d', etag: true }));
 app.use(express.static(__dirname, { index: false, maxAge: '1h', etag: true }));
 
-// Branded 404 handler
+// Branded 404 handler (detects EN / LT / FR / PL prefix)
 app.use(async (req, res) => {
-  const isLt = req.path.startsWith('/lt');
-  res.status(404).type('html').send(render404Page(isLt ? 'lt' : 'en'));
+  const firstSeg = (req.path.split('/')[1] || '').toLowerCase();
+  const errLang = SUPPORTED_LANGS.includes(firstSeg) ? firstSeg : 'en';
+  res.status(404).type('html').send(render404Page(errLang));
 });
 
 app.listen(PORT, HOST, () => {
