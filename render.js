@@ -646,8 +646,8 @@ export function renderShell({
   ${preloadImage ? `<link rel="preload" as="image" href="${escapeHtml(preloadImage)}" fetchpriority="high">` : ''}
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/archivo-latin-800-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/archivo-latin-400-normal.woff2" crossorigin>
-  <link rel="preload" as="style" href="/style.css?v=20261220a">
-  <link rel="stylesheet" href="/style.css?v=20261220a">
+  <link rel="preload" as="style" href="/style.css?v=20261220b">
+  <link rel="stylesheet" href="/style.css?v=20261220b">
   ${jsonLd ? `<script type="application/ld+json">${safeJsonLd(jsonLd)}</script>` : ''}
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -688,7 +688,7 @@ export function renderShell({
   </main>
   ${renderFooter(safeLang, pageKey, slug, queryStr, profile)}
   ${renderCookieConsent(safeLang)}
-  <script type="module" src="/script.js?v=20261220a"></script>
+  <script type="module" src="/script.js?v=20261220b"></script>
 </body>
 </html>`;
 }
@@ -855,13 +855,14 @@ export function renderHomePage(lang, catalog = FILMS, profile = null, projects =
                     </button>
                   </div>
                   <div class="filmo-mobile-drawer">
-                    <a href="${escapeHtml(filmHref)}" class="frame-box ratio-wide" style="display:block; margin-bottom:14px;">
+                    <a href="${escapeHtml(filmHref)}" class="frame-box ratio-wide filmo-drawer-poster">
                       ${renderResilientImg(film.poster.primary, film.poster.fallback, displayTitle, 'loading="lazy" width="1280" height="720"')}
                     </a>
-                    ${filmNote ? `<p style="margin: 0 0 16px; font-size: 16px; line-height: 1.55; color: var(--muted);">${escapeHtml(filmNote)}</p>` : ''}
-                    <div class="preview-actions" style="margin-top: 0;">
+                    ${filmNote ? `<p class="filmo-drawer-note">${escapeHtml(filmNote)}</p>` : ''}
+                    <div class="film-action-group">
                       <a href="${escapeHtml(filmHref)}" class="btn-swiss"><span>${escapeHtml(t.homeSelected.openPage)}</span>${svgIcon('arrow-right')}</a>
                       ${watchAttr ? `<button type="button" class="btn-mono-outline" ${watchAttr} data-film-title="${escapeHtml(displayTitle)}">${svgIcon('play')}<span>${escapeHtml(t.homeSelected.watchBtn)}</span></button>` : ''}
+                      ${film.youtubeId ? `<a href="https://www.youtube.com/watch?v=${encodeURIComponent(film.youtubeId)}" target="_blank" rel="noopener" class="btn-tertiary-link"><span>${escapeHtml(t.filmDetail.openExternal)}</span>${svgIcon('arrow-up-right')}</a>` : (film.vimeoId ? `<a href="https://vimeo.com/${encodeURIComponent(film.vimeoId)}" target="_blank" rel="noopener" class="btn-tertiary-link"><span>Vimeo</span>${svgIcon('arrow-up-right')}</a>` : '')}
                     </div>
                   </div>
                 </li>
@@ -1238,7 +1239,7 @@ export function renderFilmographyPage(lang, activeRole = 'all', catalog = FILMS,
                     <span class="filmo-list-meta tabular">${escapeHtml(film.location[lang])} · ${escapeHtml(film.year)}</span>
                   </span>
                 </a>
-                <div class="filmo-list-actions">
+                <div class="filmo-list-actions film-action-group--list">
                   ${albumHref ? `<a href="${escapeHtml(albumHref)}" target="_blank" rel="noopener" class="photo-album-btn photo-album-btn--compact" data-photo-album-slug="${escapeHtml(film.slug)}" data-photo-album-lang="${escapeHtml(lang)}"><span>${escapeHtml(COPY[lang].filmDetail.photoAlbumLabel)}</span>${svgIcon('arrow-up-right')}</a>` : ''}
                   ${watchAttr ? `<button type="button" class="filmo-list-play" ${watchAttr} data-film-title="${escapeHtml(displayTitle)}" aria-label="${escapeHtml(COPY[lang].filmDetail.playPrompt)} — ${escapeHtml(displayTitle)}">${svgIcon('play')}<span>${escapeHtml(COPY[lang].homeSelected.watchBtn)}</span></button>` : ''}
                 </div>
@@ -1399,17 +1400,29 @@ export function renderFilmDetailPage(lang, film, catalog = FILMS, profile = null
             </span>
           </button>
         </div>
-        ${albumUrl ? `
-          <div class="player-below-actions">
-            <a href="${escapeHtml(albumUrl)}"
-               target="_blank"
-               rel="noopener"
-               class="photo-album-btn"
-               data-photo-album-slug="${escapeHtml(film.slug)}"
-               data-photo-album-lang="${escapeHtml(lang)}">
-              <span>${escapeHtml(t.photoAlbumLabel)}</span>
-              ${svgIcon('arrow-up-right')}
-            </a>
+        ${(watchAttr || watchExternalUrl || albumUrl) ? `
+          <div class="player-below-actions film-action-group film-action-group--detail">
+            ${watchAttr ? `<button type="button" class="btn-swiss" ${watchAttr} data-film-title="${escapeHtml(displayTitle)}">${svgIcon('play')}<span>${escapeHtml(t.playPrompt)}</span></button>` : ''}
+            ${albumUrl ? `
+              <a href="${escapeHtml(albumUrl)}"
+                 target="_blank"
+                 rel="noopener"
+                 class="photo-album-btn"
+                 data-photo-album-slug="${escapeHtml(film.slug)}"
+                 data-photo-album-lang="${escapeHtml(lang)}">
+                <span>${escapeHtml(t.photoAlbumLabel)}</span>
+                ${svgIcon('arrow-up-right')}
+              </a>
+            ` : ''}
+            ${watchExternalUrl ? `
+              <a href="${escapeHtml(watchExternalUrl)}"
+                 target="_blank"
+                 rel="noopener"
+                 class="btn-tertiary-link">
+                <span>${escapeHtml(film.youtubeId ? t.openExternal : 'Vimeo')}</span>
+                ${svgIcon('arrow-up-right')}
+              </a>
+            ` : ''}
           </div>
         ` : ''}
       </div>

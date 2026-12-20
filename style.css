@@ -968,17 +968,13 @@ body.theme-light .brand-mark-img {
   line-height: 1;
   white-space: nowrap;
   flex-shrink: 0;
+  border-radius: 0;
   background-color: var(--light);
   color: var(--dark);
   border: 1px solid var(--light);
-  transition: background-color 200ms var(--ease-swiss), color 200ms var(--ease-swiss), border-color 200ms var(--ease-swiss);
-}
-
-.btn-swiss:hover,
-.btn-cinema-primary:hover {
-  background-color: #FFFFFF;
-  border-color: #FFFFFF;
-  color: var(--dark);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: transform 160ms var(--ease-swiss), opacity 160ms var(--ease-swiss), background-color 180ms var(--ease-swiss), color 180ms var(--ease-swiss), border-color 180ms var(--ease-swiss), filter 160ms var(--ease-swiss);
 }
 
 .btn-swiss-outline,
@@ -991,6 +987,7 @@ body.theme-light .brand-mark-img {
   min-height: 50px;
   padding: 15px 24px;
   border: 1px solid rgba(241, 240, 235, 0.55);
+  border-radius: 0;
   background-color: transparent;
   color: var(--light);
   font-family: var(--font-sans);
@@ -1000,15 +997,79 @@ body.theme-light .brand-mark-img {
   line-height: 1;
   white-space: nowrap;
   flex-shrink: 0;
-  transition: background-color 200ms var(--ease-swiss), color 200ms var(--ease-swiss), border-color 200ms var(--ease-swiss);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: transform 160ms var(--ease-swiss), opacity 160ms var(--ease-swiss), background-color 180ms var(--ease-swiss), color 180ms var(--ease-swiss), border-color 180ms var(--ease-swiss), filter 160ms var(--ease-swiss);
 }
 
-.btn-swiss-outline:hover,
-.btn-mono-outline:hover,
-.btn-cinema-ghost:hover {
-  background-color: var(--light);
-  color: var(--dark);
-  border-color: var(--light);
+.btn-tertiary-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  min-height: 48px;
+  padding: 12px 18px;
+  border: 1px solid rgba(241, 240, 235, 0.24);
+  border-radius: 0;
+  background-color: transparent;
+  color: rgba(241, 240, 235, 0.88);
+  font-family: var(--font-mono);
+  font-size: 12px;
+  font-weight: 500;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  line-height: 1;
+  white-space: nowrap;
+  text-decoration: none;
+  flex-shrink: 0;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: transform 160ms var(--ease-swiss), opacity 160ms var(--ease-swiss), background-color 180ms var(--ease-swiss), color 180ms var(--ease-swiss), border-color 180ms var(--ease-swiss), filter 160ms var(--ease-swiss);
+}
+
+.btn-tertiary-link .icon-svg {
+  width: 14px;
+  height: 14px;
+  flex-shrink: 0;
+  color: #8CC7BF;
+  transition: transform 180ms var(--ease-swiss);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .btn-swiss:hover,
+  .btn-cinema-primary:hover {
+    background-color: #FFFFFF;
+    border-color: #FFFFFF;
+    color: var(--dark);
+  }
+  .btn-swiss-outline:hover,
+  .btn-mono-outline:hover,
+  .btn-cinema-ghost:hover {
+    background-color: var(--light);
+    color: var(--dark);
+    border-color: var(--light);
+  }
+  .btn-tertiary-link:hover {
+    border-color: #8CC7BF;
+    color: var(--light);
+    background-color: rgba(17, 57, 57, 0.55);
+  }
+  .btn-tertiary-link:hover .icon-svg {
+    transform: translate(2px, -2px);
+  }
+}
+
+.btn-swiss:active,
+.btn-cinema-primary:active,
+.btn-swiss-outline:active,
+.btn-mono-outline:active,
+.btn-cinema-ghost:active,
+.btn-tertiary-link:active,
+.filmo-row-play-inline:active,
+.filmo-list-play:active,
+.photo-album-btn:active {
+  transform: scale(0.97);
+  filter: brightness(0.92);
 }
 
 .btn-cinema-ghost {
@@ -1021,8 +1082,10 @@ body.theme-light .brand-mark-img {
   .btn-swiss-outline,
   .btn-mono-outline,
   .btn-cinema-primary,
-  .btn-cinema-ghost {
+  .btn-cinema-ghost,
+  .btn-tertiary-link {
     width: 100%;
+    min-height: 48px;
   }
 }
 
@@ -1628,14 +1691,18 @@ html.js-anim [data-reveal-heading].is-in .reveal-rise {
   text-transform: uppercase;
   white-space: nowrap;
   flex-shrink: 0;
-  transition: background-color 180ms var(--ease-swiss), color 180ms var(--ease-swiss), border-color 180ms var(--ease-swiss);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: transform 160ms var(--ease-swiss), background-color 180ms var(--ease-swiss), color 180ms var(--ease-swiss), border-color 180ms var(--ease-swiss), filter 160ms var(--ease-swiss);
 }
 
-.filmo-row-play-inline:hover,
-.filmo-list-play:hover {
-  background-color: var(--light);
-  border-color: var(--light);
-  color: var(--dark);
+@media (hover: hover) and (pointer: fine) {
+  .filmo-row-play-inline:hover,
+  .filmo-list-play:hover {
+    background-color: var(--light);
+    border-color: var(--light);
+    color: var(--dark);
+  }
 }
 
 .filmo-mobile-hint {
@@ -1815,8 +1882,10 @@ html.js-anim [data-reveal-heading].is-in .reveal-rise {
   transition: transform 420ms var(--ease-swiss);
 }
 
-.project-piece:hover .frame-box img {
-  transform: scale(1.035);
+@media (hover: hover) and (pointer: fine) {
+  .project-piece:hover .frame-box img {
+    transform: scale(1.035);
+  }
 }
 
 .project-figcaption {
@@ -3325,8 +3394,10 @@ html.js-anim [data-reveal-heading].is-in .reveal-rise {
   transition: background-color 180ms ease;
 }
 
-.player-poster-btn:hover .player-play-overlay {
-  background-color: rgba(17, 57, 57, 0.5);
+@media (hover: hover) and (pointer: fine) {
+  .player-poster-btn:hover .player-play-overlay {
+    background-color: rgba(17, 57, 57, 0.5);
+  }
 }
 
 .player-play-label {
@@ -3857,6 +3928,7 @@ textarea.field-input {
 .admin-main {
   padding-block: clamp(28px, 4vw, 48px);
   min-height: calc(100vh - 140px);
+  min-height: calc(100dvh - 140px);
 }
 
 .admin-auth-card {
@@ -5553,9 +5625,13 @@ body.is-theater-mode .player-frame {
   letter-spacing: 0.08em;
   text-transform: uppercase;
   text-decoration: none;
-  transition: background-color 260ms cubic-bezier(0.22, 1, 0.36, 1),
-              border-color 260ms cubic-bezier(0.22, 1, 0.36, 1),
-              color 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: transform 160ms cubic-bezier(0.22, 1, 0.36, 1),
+              background-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+              color 200ms cubic-bezier(0.22, 1, 0.36, 1),
+              filter 160ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .photo-album-btn .icon-svg {
@@ -5563,19 +5639,28 @@ body.is-theater-mode .player-frame {
   height: 15px;
   flex-shrink: 0;
   color: #8CC7BF;
-  transition: transform 260ms cubic-bezier(0.22, 1, 0.36, 1);
+  transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.photo-album-btn:hover,
 .photo-album-btn:focus-visible {
   background: var(--accent, #113939);
   border-color: #8CC7BF;
   color: var(--light);
 }
 
-.photo-album-btn:hover .icon-svg,
 .photo-album-btn:focus-visible .icon-svg {
   transform: translate(2px, -2px);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .photo-album-btn:hover {
+    background: var(--accent, #113939);
+    border-color: #8CC7BF;
+    color: var(--light);
+  }
+  .photo-album-btn:hover .icon-svg {
+    transform: translate(2px, -2px);
+  }
 }
 
 .photo-album-btn--compact {
@@ -5807,6 +5892,210 @@ body.is-theater-mode .player-frame {
   }
 }
 
+/* ==========================================================================
+   Unified Film Action Group & Mobile Swipe Carousel Polish (<= 920px / <= 640px)
+   Desktop (> 920px) stays completely untouched.
+   ========================================================================== */
+.film-action-group {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px;
+  margin: 0;
+}
+
+.film-action-group--detail {
+  padding-top: 20px;
+}
+
+.filmo-drawer-poster {
+  display: block;
+  width: 100%;
+  margin: 0;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: manipulation;
+  transition: transform 180ms var(--ease-swiss), opacity 180ms var(--ease-swiss);
+}
+
+.filmo-drawer-poster:active {
+  transform: scale(0.985);
+}
+
+.filmo-drawer-note {
+  margin: 0;
+  font-size: 14px;
+  line-height: 1.5;
+  color: var(--muted);
+}
+
+@media (max-width: 920px) {
+  /* Horizontal scroll-snap carousel for Selected Works on phones/tablets */
+  #home-filmo-index.filmo-index-list {
+    display: flex;
+    flex-direction: row;
+    overflow-x: auto;
+    overflow-y: hidden;
+    scroll-snap-type: x mandatory;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+    gap: 16px;
+    border-bottom: 0;
+    padding: 4px 2px 16px;
+    margin: 0;
+    scrollbar-width: thin;
+  }
+
+  #home-filmo-index .filmo-row {
+    flex: 0 0 min(86vw, 340px);
+    min-width: 0;
+    scroll-snap-align: start;
+    display: flex;
+    flex-direction: column;
+    background-color: #161919;
+    border: 1px solid var(--line-dark);
+    padding: 16px;
+    overflow: visible;
+    opacity: 1 !important;
+  }
+
+  #home-filmo-index .filmo-row::before {
+    display: none;
+  }
+
+  #home-filmo-index .filmo-row.is-active {
+    border-color: #8CC7BF;
+  }
+
+  #home-filmo-index .filmo-row-head {
+    margin: 0 0 12px;
+  }
+
+  #home-filmo-index .filmo-row-btn {
+    padding: 0;
+    gap: 10px;
+    align-items: baseline;
+    min-height: 44px;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+  }
+
+  #home-filmo-index .filmo-row-num {
+    width: auto;
+    color: #8CC7BF;
+  }
+
+  #home-filmo-index .filmo-row-title {
+    font-size: clamp(20px, 5.4vw, 24px);
+    line-height: 1.18;
+    letter-spacing: -0.025em;
+    color: var(--light);
+    transform: none !important;
+  }
+
+  #home-filmo-index .filmo-row-sub {
+    margin-top: 6px;
+    font-size: 13px;
+    line-height: 1.4;
+    letter-spacing: 0.05em;
+  }
+
+  #home-filmo-index .filmo-row-mobile-ind {
+    display: none;
+  }
+
+  #home-filmo-index .filmo-mobile-drawer {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-direction: column;
+    flex: 1 1 auto;
+    gap: 12px;
+    padding: 0;
+    margin: 0;
+  }
+
+  #home-filmo-index .film-action-group {
+    margin-top: auto;
+    padding-top: 4px;
+  }
+
+  /* Ensure mobile scroll-focus doesn't dim visible horizontal carousel cards */
+  #home-filmo-index.has-scroll-focus .filmo-row.is-in {
+    opacity: 1;
+  }
+}
+
+@media (max-width: 640px) {
+  .film-action-group,
+  .player-below-actions.film-action-group--detail,
+  .filmo-list-actions.film-action-group--list {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+    width: 100%;
+    margin: 0;
+    position: relative;
+    z-index: 2;
+  }
+
+  .player-below-actions.film-action-group--detail {
+    padding: 16px 0 0;
+  }
+
+  .filmo-list-actions.film-action-group--list {
+    padding: 0 8px 18px 8px;
+  }
+
+  .film-action-group > a,
+  .film-action-group > button,
+  .filmo-list-actions.film-action-group--list > a,
+  .filmo-list-actions.film-action-group--list > button {
+    width: 100%;
+    min-height: 48px;
+    margin: 0;
+    border-radius: 0;
+    padding: 12px 18px;
+    font-size: 14px;
+    font-weight: 600;
+    line-height: 1.2;
+    justify-content: center;
+    box-sizing: border-box;
+    white-space: nowrap;
+  }
+
+  .filmo-list-actions.film-action-group--list .photo-album-btn--compact {
+    min-height: 48px;
+    font-size: 12px;
+    font-weight: 600;
+    letter-spacing: 0.06em;
+  }
+
+  .filmo-list-actions.film-action-group--list .filmo-list-play {
+    margin: 0;
+    align-self: stretch;
+  }
+
+  .player-stage {
+    padding-bottom: max(40px, env(safe-area-inset-bottom));
+  }
+
+  .site-footer {
+    padding-bottom: max(28px, env(safe-area-inset-bottom));
+  }
+}
+
+@media (max-width: 480px) {
+  .player-play-label {
+    padding: 12px 18px;
+    font-size: 12px;
+    letter-spacing: 0.1em;
+    gap: 8px;
+  }
+}
+
 /* Reduced Motion Respect */
 @media (prefers-reduced-motion: reduce) {
   html {
@@ -5848,7 +6137,13 @@ body.is-theater-mode .player-frame {
     display: none;
   }
   .filmo-list-table.has-scroll-focus .filmo-list-item .filmo-list-thumb,
-  .filmo-list-table.has-scroll-focus .filmo-list-item.is-scroll-active .filmo-list-title {
+  .filmo-list-table.has-scroll-focus .filmo-list-item.is-scroll-active .filmo-list-title,
+  .btn-swiss:active,
+  .btn-mono-outline:active,
+  .btn-tertiary-link:active,
+  .filmo-list-play:active,
+  .photo-album-btn:active,
+  .filmo-drawer-poster:active {
     transform: none !important;
     box-shadow: none !important;
   }

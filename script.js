@@ -2272,7 +2272,7 @@ function initScrollFocusList() {
           intersecting.delete(entry.target);
         }
       });
-      if (!pointerLocked) {
+      if (!pointerLocked && !(isHomeList && window.innerWidth <= 920)) {
         pickClosestToCenter();
       }
     }, {
@@ -2321,9 +2321,30 @@ function initScrollFocusList() {
       });
     }
 
+    const isMobileHomeCarousel = () => isHomeList && window.innerWidth <= 920;
+
+    const pickClosestCarouselCard = () => {
+      const visible = getVisibleItems();
+      if (!visible.length) return;
+      const listRect = list.getBoundingClientRect();
+      const targetLeft = listRect.left + 16;
+      let best = visible[0];
+      let bestDist = Infinity;
+      visible.forEach((el) => {
+        const rect = el.getBoundingClientRect();
+        const dist = Math.abs(rect.left - targetLeft);
+        if (dist < bestDist) {
+          bestDist = dist;
+          best = el;
+        }
+      });
+      setActive(best, { syncHomePreview: false });
+    };
+
     // Resume scroll-based focus seamlessly when user actively scrolls
     let scrollTick = false;
     window.addEventListener('scroll', () => {
+      if (isMobileHomeCarousel()) return;
       pointerLocked = false;
       if (!scrollTick) {
         scrollTick = true;
@@ -2333,6 +2354,20 @@ function initScrollFocusList() {
         });
       }
     }, { passive: true });
+
+    if (isHomeList) {
+      let carouselTick = false;
+      list.addEventListener('scroll', () => {
+        if (!isMobileHomeCarousel()) return;
+        if (!carouselTick) {
+          carouselTick = true;
+          window.requestAnimationFrame(() => {
+            carouselTick = false;
+            pickClosestCarouselCard();
+          });
+        }
+      }, { passive: true });
+    }
   });
 
   window.__DP_REFRESH_SCROLL_FOCUS__ = () => {
