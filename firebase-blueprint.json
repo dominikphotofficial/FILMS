@@ -17,7 +17,7 @@
         "status": { "type": "string", "enum": ["new", "reviewing", "shortlisted", "accepted", "rejected"] },
         "unread": { "type": "boolean" },
         "notes": { "type": "string", "maxLength": 5000 },
-        "lang": { "type": "string", "enum": ["en", "lt"] },
+        "lang": { "type": "string", "enum": ["en", "lt", "fr", "pl"] },
         "fileName": { "type": "string", "maxLength": 255 },
         "fileSizeBytes": { "type": "number" },
         "fileMimeType": { "type": "string", "maxLength": 120 },
@@ -25,7 +25,7 @@
         "fileUrl": { "type": "string", "maxLength": 2000 },
         "createdAt": { "type": "string" }
       },
-      "required": ["name", "handle", "message", "contact"]
+      "required": ["name", "handle", "message", "contact", "createdAt"]
     },
     "MailTrigger": {
       "title": "Trigger Email Message",
@@ -50,7 +50,7 @@
         "applicantMessage": { "type": "string", "maxLength": 8000 },
         "fileName": { "type": "string", "maxLength": 255 },
         "storagePath": { "type": "string", "maxLength": 500 },
-        "lang": { "type": "string", "enum": ["en", "lt"] },
+        "lang": { "type": "string", "enum": ["en", "lt", "fr", "pl"] },
         "message": { "type": "object" },
         "createdAt": { "type": "string" }
       },

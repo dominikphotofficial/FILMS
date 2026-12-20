@@ -40,7 +40,7 @@ service cloud.firestore {
     }
 
     function isValidSubmission(data) {
-      return data.keys().hasAll(['name', 'handle', 'contact', 'message'])
+      return data.keys().hasAll(['name', 'handle', 'contact', 'message', 'createdAt'])
           && data.keys().hasOnly([
             'name', 'country', 'role', 'category', 'type',
             'contactType', 'handle', 'contact', 'message',
@@ -58,15 +58,15 @@ service cloud.firestore {
           && (!('type' in data) || (data.type is string && data.type.size() <= 80))
           && (!('contactType' in data) || (data.contactType is string && data.contactType.size() <= 40))
           && (!('status' in data) || data.status == 'new')
-          && (!('unread' in data) || data.unread is bool)
-          && (!('notes' in data) || (data.notes is string && data.notes.size() <= 5000))
-          && (!('lang' in data) || data.lang in ['en', 'lt'])
+          && (!('unread' in data) || data.unread == true)
+          && (!('notes' in data) || data.notes == '')
+          && (!('lang' in data) || data.lang in ['en', 'lt', 'fr', 'pl'])
           && (!('fileName' in data) || data.fileName == null || (data.fileName is string && data.fileName.size() <= 255))
           && (!('fileSizeBytes' in data) || data.fileSizeBytes == null || (data.fileSizeBytes is number && data.fileSizeBytes >= 0 && data.fileSizeBytes <= 26214400))
           && (!('fileMimeType' in data) || data.fileMimeType == null || (data.fileMimeType is string && data.fileMimeType.size() <= 120))
           && (!('storagePath' in data) || data.storagePath == null || (data.storagePath is string && data.storagePath.size() <= 500))
           && (!('fileUrl' in data) || data.fileUrl == null)
-          && (!('createdAt' in data) || data.createdAt == request.time);
+          && data.createdAt == request.time;
     }
 
     function isValidSubmissionAdminUpdate(data) {
@@ -131,7 +131,7 @@ service cloud.firestore {
           && (!('applicantHandle' in data) || (data.applicantHandle is string && data.applicantHandle.size() <= 200))
           && (!('fileName' in data) || data.fileName == null || (data.fileName is string && data.fileName.size() <= 255))
           && (!('storagePath' in data) || data.storagePath == null || (data.storagePath is string && data.storagePath.size() <= 500))
-          && (!('lang' in data) || data.lang in ['en', 'lt'])
+          && (!('lang' in data) || data.lang in ['en', 'lt', 'fr', 'pl'])
           && isValidMailMessagePayload(data.message)
           && (!('createdAt' in data) || data.createdAt == request.time);
     }
@@ -156,7 +156,7 @@ service cloud.firestore {
           && data.to[0] == getAfter(/databases/$(database)/documents/submissions/$(data.submissionId)).data.handle
           && data.applicantName is string && data.applicantName.size() > 0 && data.applicantName.size() <= 120
           && (!('proposalType' in data) || (data.proposalType is string && data.proposalType.size() <= 80))
-          && (!('lang' in data) || data.lang in ['en', 'lt'])
+          && (!('lang' in data) || data.lang in ['en', 'lt', 'fr', 'pl'])
           && isValidMailMessagePayload(data.message)
           && (!('createdAt' in data) || data.createdAt == request.time);
     }
@@ -173,7 +173,7 @@ service cloud.firestore {
           && (!('notificationKind' in data) || data.notificationKind in ['admin_alert', 'visitor_confirmation', 'admin_reply', 'password_reset'])
           && (!('submissionId' in data) || isValidId(data.submissionId))
           && (!('applicantName' in data) || (data.applicantName is string && data.applicantName.size() <= 120))
-          && (!('lang' in data) || data.lang in ['en', 'lt'])
+          && (!('lang' in data) || data.lang in ['en', 'lt', 'fr', 'pl'])
           && isValidMailMessagePayload(data.message);
     }
 

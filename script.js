@@ -81,7 +81,6 @@ const LANG_PATHS = {
 const FORM_I18N = {
   en: {
     notice: 'Notice',
-    diagnostics: 'Technical details',
     sendAnyway: 'Send anyway',
     retry: 'Retry',
     invalidFileType: 'Only .pdf, .doc, .docx, or .txt files are allowed.',
@@ -92,18 +91,13 @@ const FORM_I18N = {
     invalidEmail: 'Enter a valid email address.',
     consentRequired: 'Please accept the Privacy Notice to submit.',
     sending: 'Sending...',
-    successQueued: (name, role) => `Thank you, ${name}. Your message (${role}) was saved and queued for email delivery. I will reply within 48 hours.`,
-    successSavedNoMail: (name, id) => `Thank you, ${name}. Your message was saved (ID: ${id}), though email queuing was blocked by project rules.`,
-    successFallback: (name) => `Thank you, ${name}. Your message was saved to the server queue.`,
-    routeNote: (via, id, err) => `Route: ${via} · ID: ${id || 'n/a'}${err ? ` · Notice: ${err}` : ''}`,
-    errUpload: 'Could not upload your attached file. Remove the file and share a link in your message.',
+    successSent: (name) => `Thank you, ${name}. Your message has been sent. I will reply within 48 hours.`,
+    errUpload: (email) => `Could not upload the attached file. Remove it and share a link in your message, or write to ${email}.`,
     errOffline: 'You appear to be offline. Check your connection and retry.',
-    errPerm: (proj, email) => `Database rules on "${proj}" rejected this write. Please retry or email ${email}.`,
-    errGeneric: (stage, email) => `Could not send your message (${stage}). Please retry or email ${email}.`
+    errGeneric: (email) => `Could not send. Please write to ${email}.`
   },
   lt: {
     notice: 'Pranešimas',
-    diagnostics: 'Techninė informacija',
     sendAnyway: 'Siųsti vis tiek',
     retry: 'Bandyti dar kartą',
     invalidFileType: 'Leidžiami tik .pdf, .doc, .docx arba .txt failai.',
@@ -114,18 +108,13 @@ const FORM_I18N = {
     invalidEmail: 'Įveskite teisingą el. pašto adresą.',
     consentRequired: 'Patvirtinkite sutikimą su privatumo sąlygomis.',
     sending: 'Siunčiama...',
-    successQueued: (name, role) => `Ačiū, ${name}. Jūsų žinutė (${role}) išsaugota ir įtraukta į el. pašto eilę. Atsakysiu per 48 valandas.`,
-    successSavedNoMail: (name, id) => `Ačiū, ${name}. Žinutė išsaugota (ID: ${id}), tačiau el. laiško eilė nebuvo sukurta.`,
-    successFallback: (name) => `Ačiū, ${name}. Žinutė išsaugota serverio atsarginėje eilėje.`,
-    routeNote: (via, id, err) => `Maršrutas: ${via} · ID: ${id || 'nėra'}${err ? ` · Pastaba: ${err}` : ''}`,
-    errUpload: 'Nepavyko įkelti pridėto failo. Pašalinkite failą ir pasidalinkite nuoroda žinutėje.',
+    successSent: (name) => `Ačiū, ${name}. Jūsų žinutė išsiųsta. Atsakysiu per 48 valandas.`,
+    errUpload: (email) => `Nepavyko įkelti pridėto failo. Pašalinkite failą ir įdėkite nuorodą žinutėje arba rašykite ${email}.`,
     errOffline: 'Nėra interneto ryšio. Patikrinkite ryšį ir spauskite „Bandyti dar kartą“.',
-    errPerm: (proj, email) => `Duomenų bazės taisyklės projekte „${proj}“ atmetė įrašymą. Rašykite ${email}.`,
-    errGeneric: (stage, email) => `Nepavyko išsiųsti žinutės (${stage}). Bandykite dar kartą arba rašykite ${email}.`
+    errGeneric: (email) => `Nepavyko išsiųsti. Rašykite į ${email}.`
   },
   fr: {
     notice: 'Avis',
-    diagnostics: 'Détails techniques',
     sendAnyway: 'Envoyer quand même',
     retry: 'Réessayer',
     invalidFileType: 'Seuls les fichiers .pdf, .doc, .docx ou .txt sont acceptés.',
@@ -136,18 +125,13 @@ const FORM_I18N = {
     invalidEmail: 'Saisissez une adresse e-mail valide.',
     consentRequired: 'Veuillez accepter la notice de confidentialité.',
     sending: 'Envoi...',
-    successQueued: (name, role) => `Merci, ${name}. Votre message (${role}) est enregistré et mis en file d’envoi. Je vous répondrai sous 48 heures.`,
-    successSavedNoMail: (name, id) => `Merci, ${name}. Votre message est enregistré (ID : ${id}), mais l’envoi d’e-mail est bloqué par les règles du projet.`,
-    successFallback: (name) => `Merci, ${name}. Votre message a été enregistré dans la file de secours du serveur.`,
-    routeNote: (via, id, err) => `Voie : ${via} · ID : ${id || 'n/a'}${err ? ` · Remarque : ${err}` : ''}`,
-    errUpload: 'Impossible de téléverser le fichier joint. Retirez-le et partagez un lien dans votre message.',
+    successSent: (name) => `Merci, ${name}. Votre message a bien été envoyé. Je vous répondrai sous 48 heures.`,
+    errUpload: (email) => `Impossible de téléverser le fichier joint. Retirez-le et partagez un lien dans votre message, ou écrivez à ${email}.`,
     errOffline: 'Vous semblez hors ligne. Vérifiez votre connexion et réessayez.',
-    errPerm: (proj, email) => `Les règles de la base « ${proj} » ont refusé l’écriture. Écrivez à ${email}.`,
-    errGeneric: (stage, email) => `Impossible d’envoyer votre message (${stage}). Réessayez ou écrivez à ${email}.`
+    errGeneric: (email) => `Envoi impossible. Écrivez à ${email}.`
   },
   pl: {
     notice: 'Uwaga',
-    diagnostics: 'Szczegóły techniczne',
     sendAnyway: 'Wyślij mimo to',
     retry: 'Spróbuj ponownie',
     invalidFileType: 'Dozwolone są tylko pliki .pdf, .doc, .docx lub .txt.',
@@ -158,14 +142,10 @@ const FORM_I18N = {
     invalidEmail: 'Podaj poprawny adres e-mail.',
     consentRequired: 'Zaakceptuj informację o prywatności.',
     sending: 'Wysyłanie...',
-    successQueued: (name, role) => `Dziękuję, ${name}. Wiadomość (${role}) została zapisana i dodana do kolejki e-mail. Odpowiem w ciągu 48 godzin.`,
-    successSavedNoMail: (name, id) => `Dziękuję, ${name}. Wiadomość została zapisana (ID: ${id}), jednak kolejka e-mail została zablokowana przez reguły projektu.`,
-    successFallback: (name) => `Dziękuję, ${name}. Wiadomość została zapisana w kolejce zapasowej serwera.`,
-    routeNote: (via, id, err) => `Trasa: ${via} · ID: ${id || 'brak'}${err ? ` · Uwaga: ${err}` : ''}`,
-    errUpload: 'Nie udało się przesłać załącznika. Usuń plik i wklej link w wiadomości.',
+    successSent: (name) => `Dziękuję, ${name}. Twoja wiadomość została wysłana. Odpowiem w ciągu 48 godzin.`,
+    errUpload: (email) => `Nie udało się przesłać załącznika. Usuń plik i wklej link w wiadomości lub napisz na ${email}.`,
     errOffline: 'Brak połączenia z internetem. Sprawdź sieć i spróbuj ponownie.',
-    errPerm: (proj, email) => `Reguły bazy danych „${proj}” odrzuciły zapis. Napisz na ${email}.`,
-    errGeneric: (stage, email) => `Nie udało się wysłać wiadomości (${stage}). Spróbuj ponownie lub napisz na ${email}.`
+    errGeneric: (email) => `Nie udało się wysłać. Napisz na ${email}.`
   }
 };
 const fText = FORM_I18N[currentLang] || FORM_I18N.en;
@@ -799,7 +779,6 @@ function initSubmissionForm() {
   const alertBox = document.getElementById('form-alert-box');
   const successCard = document.getElementById('form-success-card');
   const successDesc = document.getElementById('form-success-desc');
-  const successDiag = document.getElementById('form-success-diag');
   const resetBtn = document.getElementById('btn-reset-form');
   const fileInput = document.getElementById('input-file');
   const fileDropZone = document.getElementById('file-drop-zone');
@@ -809,11 +788,10 @@ function initSubmissionForm() {
   const progressBox = document.getElementById('upload-progress-box');
   const progressBar = document.getElementById('upload-progress-bar');
 
+  const MIN_SUBMIT_MS = 3000;
+  let formLoadedAt = Date.now();
   let currentFile = null;
   let bypassCooldownOnce = false;
-
-  const urlParams = new URLSearchParams(window.location.search);
-  const diagMode = urlParams.get('diag') === '1' || urlParams.get('test') === '1';
 
   const fieldErrorPairs = [
     ['input-name', 'err-name'],
@@ -860,10 +838,7 @@ function initSubmissionForm() {
       successCard.classList.remove('visible');
       successCard.style.display = 'none';
     }
-    if (successDiag) {
-      successDiag.style.display = 'none';
-      successDiag.textContent = '';
-    }
+    formLoadedAt = Date.now();
     form.style.display = 'flex';
   };
 
@@ -872,17 +847,6 @@ function initSubmissionForm() {
     resetFormView();
   });
 
-  if (diagMode) {
-    const nameEl = form.elements['name'];
-    const countryEl = form.elements['country'];
-    const handleEl = form.elements['handle'];
-    const msgEl = form.elements['message'];
-    if (nameEl && !nameEl.value) nameEl.value = '[TEST] Diagnostic Applicant';
-    if (countryEl && !countryEl.value) countryEl.value = 'Lithuania';
-    if (handleEl && !handleEl.value) handleEl.value = 'test-diag@dominikphotofficial.lt';
-    if (msgEl && !msgEl.value) msgEl.value = '[TEST] End-to-end diagnostic proposal check.';
-  }
-
   const clearAlert = () => {
     if (alertBox) {
       alertBox.style.display = 'none';
@@ -890,21 +854,14 @@ function initSubmissionForm() {
     }
   };
 
-  const showAlert = (msg, { canRetry = false, allowBypassCooldown = false, diagDetail = null } = {}) => {
+  const showAlert = (msg, { canRetry = false, allowBypassCooldown = false } = {}) => {
     if (!alertBox) return;
-    const diagHtml = diagDetail
-      ? `<details style="margin-top:10px;padding-top:8px;border-top:1px solid rgba(241,240,235,0.25);">
-           <summary class="t-mono" style="cursor:pointer;font-size:0.75rem;">${escapeHtml(fText.diagnostics)}</summary>
-           <pre style="margin:8px 0 0;font-family:var(--font-mono);font-size:0.72rem;white-space:pre-wrap;word-break:break-word;">${escapeHtml(JSON.stringify(diagDetail, null, 2))}</pre>
-         </details>`
-      : '';
 
     alertBox.innerHTML = `
       <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:12px;flex-wrap:wrap;">
         <div style="flex:1;min-width:220px;">
           <strong>${escapeHtml(fText.notice)}</strong>
           <div style="margin-top:4px;">${escapeHtml(msg)}</div>
-          ${diagHtml}
         </div>
         ${(canRetry || allowBypassCooldown) ? `
           <div style="display:flex;gap:8px;flex-wrap:wrap;">
@@ -993,9 +950,13 @@ function initSubmissionForm() {
     clearFieldErrors();
 
     const honeypot = form.elements['website_hp']?.value;
-    if (honeypot) {
+    const submittedTooFast = (Date.now() - formLoadedAt) < MIN_SUBMIT_MS;
+    if (honeypot || submittedTooFast) {
       form.style.display = 'none';
-      if (successCard) successCard.classList.add('visible');
+      if (successCard) {
+        successCard.classList.add('visible');
+        successCard.style.display = 'flex';
+      }
       return;
     }
 
@@ -1009,10 +970,9 @@ function initSubmissionForm() {
     const contactLine = `${contactType}: ${handle}`.slice(0, 250);
     const consent = Boolean(form.elements['consent']?.checked);
 
-    const isTestSubmission = diagMode || /^\[test\]/i.test(name) || /^\[test\]/i.test(message);
     const lastSubmit = localStorage.getItem('dp_last_submit_ts');
     const now = Date.now();
-    if (!bypassCooldownOnce && !isTestSubmission && lastSubmit && now - parseInt(lastSubmit, 10) < 15000) {
+    if (!bypassCooldownOnce && lastSubmit && now - parseInt(lastSubmit, 10) < 15000) {
       const waitSec = Math.ceil((15000 - (now - parseInt(lastSubmit, 10))) / 1000);
       showAlert(fText.cooldown(waitSec), { allowBypassCooldown: true });
       return;
@@ -1064,8 +1024,7 @@ function initSubmissionForm() {
       stage: 'init',
       storageError: null,
       batchError: null,
-      submissionOnlyError: null,
-      apiFallbackStatus: null
+      submissionOnlyError: null
     };
 
     try {
@@ -1160,13 +1119,9 @@ function initSubmissionForm() {
       };
 
       let saved = false;
-      let savedVia = '';
-      let emailQueued = false;
-      let savedSubId = '';
 
       if (db) {
         const subRef = doc(collection(db, FIRESTORE_COLLECTION));
-        savedSubId = subRef.id;
 
         const replyToAddress = (contactType === 'Email' && handle) ? handle : NOTIFICATION_EMAIL;
         const adminMsg = buildAdminNotificationMail({
@@ -1245,12 +1200,10 @@ function initSubmissionForm() {
 
           await batch.commit();
           saved = true;
-          savedVia = wantsVisitorMail ? 'firestore-batch-dual-mail' : 'firestore-batch';
-          emailQueued = true;
         } catch (fsErr) {
           diagTrace.batchError = `${fsErr?.code || 'error'}: ${fsErr?.message || String(fsErr)}`;
 
-          // Stage 1B: If dual-mail failed on older deployed rules, try submission + admin notification only
+          // Stage 1B: Retry submission + admin notification only
           if (wantsVisitorMail) {
             try {
               diagTrace.stage = 'firestore-batch-admin-only';
@@ -1261,15 +1214,13 @@ function initSubmissionForm() {
               fallbackBatch.set(doc(collection(db, 'mail')), legacyAdminPayload);
               await fallbackBatch.commit();
               saved = true;
-              savedVia = 'firestore-batch-admin-only';
-              emailQueued = true;
             } catch {
-              // Proceed to Stage 2 standalone submission
+              // Proceed to standalone submission write
             }
           }
 
           if (!saved) {
-            console.warn('[DP FILMS] Firestore atomic batch failed, retrying standalone submission write:', diagTrace.batchError);
+            console.warn('[Contact] Atomic batch failed, retrying standalone submission write:', diagTrace.batchError);
             diagTrace.stage = 'firestore-submission-only';
             try {
               await setDoc(subRef, {
@@ -1277,68 +1228,22 @@ function initSubmissionForm() {
                 createdAt: serverTimestamp()
               });
               saved = true;
-              savedVia = 'firestore-submission-only';
-              emailQueued = false;
             } catch (subOnlyErr) {
               diagTrace.submissionOnlyError = `${subOnlyErr?.code || 'error'}: ${subOnlyErr?.message || String(subOnlyErr)}`;
-              console.error('[DP FILMS] Standalone Firestore submission write failed:', diagTrace.submissionOnlyError);
+              console.error('[Contact] Standalone submission write failed:', diagTrace.submissionOnlyError);
             }
           }
         }
       }
 
-      // Stage 3: Emergency Local Server Fallback (/api/submit-proposal)
       if (!saved) {
-        diagTrace.stage = 'api-fallback';
-        try {
-          const apiRes = await fetch('/api/submit-proposal', {
-            method: 'POST',
-            headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-              ...submissionDoc,
-              emailNotificationQueued: false,
-              firestoreError: diagTrace.submissionOnlyError || diagTrace.batchError,
-              mailError: diagTrace.batchError,
-              storageError: diagTrace.storageError,
-              diagnosticStage: diagTrace.stage
-            })
-          });
-          diagTrace.apiFallbackStatus = apiRes.status;
-          const ct = apiRes.headers.get('content-type') || '';
-          if (apiRes.ok && ct.includes('application/json')) {
-            const resJson = await apiRes.json().catch(() => null);
-            if (resJson && (resJson.ok || resJson.id)) {
-              saved = true;
-              savedVia = 'server-fallback';
-              savedSubId = resJson.id || '';
-            }
-          } else {
-            diagTrace.apiFallbackNote = `Static host / non-JSON response (HTTP ${apiRes.status}) — public submission requires active Firestore rules on "${firebaseConfig.projectId}".`;
-          }
-        } catch (apiErr) {
-          diagTrace.apiFallbackNote = apiErr?.message || 'Fallback endpoint unreachable';
-        }
-      }
-
-      if (!saved) {
-        throw Object.assign(new Error('Could not complete submission across Firestore or fallback server.'), { diagTrace });
+        throw Object.assign(new Error('SUBMISSION_FAILED'), { diagTrace });
       }
 
       localStorage.setItem('dp_last_submit_ts', String(Date.now()));
       form.style.display = 'none';
       if (successDesc) {
-        if (emailQueued) {
-          successDesc.textContent = fText.successQueued(name, role);
-        } else if (savedVia === 'firestore-submission-only') {
-          successDesc.textContent = fText.successSavedNoMail(name, savedSubId);
-        } else {
-          successDesc.textContent = fText.successFallback(name);
-        }
-      }
-
-      if (successDiag && (!emailQueued || diagMode)) {
-        successDiag.style.display = 'block';
-        successDiag.textContent = fText.routeNote(savedVia, savedSubId, diagTrace.batchError);
+        successDesc.textContent = fText.successSent(name);
       }
 
       if (successCard) {
@@ -1348,19 +1253,17 @@ function initSubmissionForm() {
     } catch (err) {
       const msg = err?.message || '';
       const detail = err?.diagTrace || diagTrace;
-      const permDenied = [detail.batchError, detail.submissionOnlyError, detail.storageError]
-        .some((v) => String(v || '').toLowerCase().includes('permission') || String(v || '').toLowerCase().includes('unauthorized'));
+      console.error('[Contact] Submission error:', { error: msg, ...detail });
+
       let readable;
       if (msg === 'ATTACHMENT_UPLOAD_FAILED' || msg === 'STORAGE_UNAVAILABLE') {
-        readable = fText.errUpload;
+        readable = fText.errUpload(NOTIFICATION_EMAIL);
       } else if (!navigator.onLine || msg.includes('offline')) {
         readable = fText.errOffline;
-      } else if (permDenied) {
-        readable = fText.errPerm(firebaseConfig.projectId, NOTIFICATION_EMAIL);
       } else {
-        readable = fText.errGeneric(detail.stage, NOTIFICATION_EMAIL);
+        readable = fText.errGeneric(NOTIFICATION_EMAIL);
       }
-      showAlert(readable, { canRetry: true, diagDetail: detail });
+      showAlert(readable, { canRetry: true });
     } finally {
       if (submitBtn) {
         submitBtn.disabled = false;

@@ -168,11 +168,14 @@ function evaluateMirrorRule(tc, context = { atomicSubmissions: new Set(['sub_1']
         'fileName', 'fileSizeBytes', 'fileMimeType', 'storagePath', 'fileUrl', 'createdAt'
       ]);
       const keys = Object.keys(payload);
-      if (!['name', 'handle', 'contact', 'message'].every((k) => keys.includes(k))) return 'PERMISSION_DENIED';
+      if (!['name', 'handle', 'contact', 'message', 'createdAt'].every((k) => keys.includes(k))) return 'PERMISSION_DENIED';
       if (!keys.every((k) => allowed.has(k))) return 'PERMISSION_DENIED';
       if (payload.status && payload.status !== 'new') return 'PERMISSION_DENIED';
+      if ('unread' in payload && payload.unread !== true) return 'PERMISSION_DENIED';
+      if ('notes' in payload && payload.notes !== '') return 'PERMISSION_DENIED';
+      if ('lang' in payload && !['en', 'lt', 'fr', 'pl'].includes(payload.lang)) return 'PERMISSION_DENIED';
       if (typeof payload.message !== 'string' || payload.message.length > 8000) return 'PERMISSION_DENIED';
-      if (payload.createdAt && payload.createdAt !== '__SERVER_TIME__') return 'PERMISSION_DENIED';
+      if (payload.createdAt !== '__SERVER_TIME__') return 'PERMISSION_DENIED';
       return 'ALLOW';
     }
     return isAdmin(auth, context.lockedUid) ? 'ALLOW' : 'PERMISSION_DENIED';
@@ -314,5 +317,101 @@ if (isMain) {
     'Unauthenticated users cannot create services/projects'
   );
 
-  console.log(`All ${DIRTY_DOZEN_CASES.length} adversarial payloads + 5 role/UID/service invariants verified.`);
+  assert.equal(
+    evaluateMirrorRule({
+      auth: null,
+      op: 'create',
+      collection: 'submissions',
+      id: 'sub_valid_fr',
+      payload: {
+        name: 'Camille',
+        handle: 'camille@example.fr',
+        contact: 'Email: camille@example.fr',
+        message: 'Bonjour',
+        status: 'new',
+        unread: true,
+        notes: '',
+        lang: 'fr',
+        createdAt: '__SERVER_TIME__'
+      }
+    }),
+    'ALLOW',
+    'Valid FR public submission must succeed'
+  );
+  assert.equal(
+    evaluateMirrorRule({
+      auth: null,
+      op: 'create',
+      collection: 'submissions',
+      id: 'sub_valid_pl',
+      payload: {
+        name: 'Marek',
+        handle: 'marek@example.pl',
+        contact: 'Email: marek@example.pl',
+        message: 'Cześć',
+        status: 'new',
+        unread: true,
+        notes: '',
+        lang: 'pl',
+        createdAt: '__SERVER_TIME__'
+      }
+    }),
+    'ALLOW',
+    'Valid PL public submission must succeed'
+  );
+  assert.equal(
+    evaluateMirrorRule({
+      auth: null,
+      op: 'create',
+      collection: 'submissions',
+      id: 'sub_bad_lang',
+      payload: {
+        name: 'Test',
+        handle: 'test@example.com',
+        contact: 'Email: test@example.com',
+        message: 'Hello',
+        lang: 'ru',
+        createdAt: '__SERVER_TIME__'
+      }
+    }),
+    'PERMISSION_DENIED',
+    'Unsupported lang must be denied'
+  );
+  assert.equal(
+    evaluateMirrorRule({
+      auth: null,
+      op: 'create',
+      collection: 'submissions',
+      id: 'sub_missing_ts',
+      payload: {
+        name: 'Test',
+        handle: 'test@example.com',
+        contact: 'Email: test@example.com',
+        message: 'Hello'
+      }
+    }),
+    'PERMISSION_DENIED',
+    'Submission missing server timestamp must be denied'
+  );
+  assert.equal(
+    evaluateMirrorRule({
+      auth: null,
+      op: 'create',
+      collection: 'submissions',
+      id: 'sub_forged_notes',
+      payload: {
+        name: 'Test',
+        handle: 'test@example.com',
+        contact: 'Email: test@example.com',
+        message: 'Hello',
+        notes: 'admin-injected',
+        unread: false,
+        createdAt: '__SERVER_TIME__'
+      }
+    }),
+    'PERMISSION_DENIED',
+    'Submission with forged notes or unread=false must be denied'
+  );
+
+  console.log(`All ${DIRTY_DOZEN_CASES.length} adversarial payloads + 10 role/UID/lang/service invariants verified.`);
 }
