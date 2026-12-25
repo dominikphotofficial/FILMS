@@ -39,10 +39,19 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=4">
   <link rel="manifest" href="/site.webmanifest?v=4">
   
+  <script>
+    (function (d, w) {
+      if ('CSSViewTransitionRule' in w) d.classList.add('has-vt');
+      if (!('IntersectionObserver' in w) || w.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      d.classList.add('js-anim');
+      setTimeout(function () { if (!w.__DP_BOOTED__) d.classList.remove('js-anim'); }, 4000);
+    })(document.documentElement, window);
+  </script>
+  <link rel="modulepreload" href="/script.js?v=4">
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/archivo-latin-800-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/archivo-latin-400-normal.woff2" crossorigin>
-  <link rel="preload" as="style" href="/style.css?v=4">
-  <link rel="stylesheet" href="/style.css?v=4">
+  <link rel="preload" as="style" href="/style.css?v=5">
+  <link rel="stylesheet" href="/style.css?v=5">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"ItemList","name":"Filmografija","numberOfItems":11,"itemListElement":[{"@type":"ListItem","position":1,"url":"https://films.dominikphotofficial.lt/lt/filmografija/frozen-time-what-if","name":"Frozen Time: What If"},{"@type":"ListItem","position":2,"url":"https://films.dominikphotofficial.lt/lt/filmografija/winter-cirkliskis-2025","name":"Winter | Cirkliškis"},{"@type":"ListItem","position":3,"url":"https://films.dominikphotofficial.lt/lt/filmografija/winter-sventa-2025","name":"Winter | Šventa"},{"@type":"ListItem","position":4,"url":"https://films.dominikphotofficial.lt/lt/filmografija/winter-kauno-marios-2025","name":"Winter | Kauno Marios"},{"@type":"ListItem","position":5,"url":"https://films.dominikphotofficial.lt/lt/filmografija/winter-forest-2025","name":"Winter | Forest"},{"@type":"ListItem","position":6,"url":"https://films.dominikphotofficial.lt/lt/filmografija/the-village-kaimas-2024","name":"The Village (Kaimas)"},{"@type":"ListItem","position":7,"url":"https://films.dominikphotofficial.lt/lt/filmografija/mikio-kelione-2024","name":"Mikio Kelionė"},{"@type":"ListItem","position":8,"url":"https://films.dominikphotofficial.lt/lt/filmografija/nature-video-2024","name":"Nature Video"},{"@type":"ListItem","position":9,"url":"https://films.dominikphotofficial.lt/lt/filmografija/exit-2024","name":"EXIT"},{"@type":"ListItem","position":10,"url":"https://films.dominikphotofficial.lt/lt/filmografija/cirkliskis-2024","name":"Cirkliškis"},{"@type":"ListItem","position":11,"url":"https://films.dominikphotofficial.lt/lt/filmografija/ruduo-prie-gimnazijos-2024","name":"Ruduo Prie Gimnazijos"}]},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dominik Šuškevič","item":"https://films.dominikphotofficial.lt/lt"},{"@type":"ListItem","position":2,"name":"Filmografija","item":"https://films.dominikphotofficial.lt/lt/filmografija"}]}]}</script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -167,7 +176,7 @@
         <div class="filmo-filter-bar" role="group" aria-label="Sritis">
           <div class="filmo-filter-group">
             <span class="filmo-filter-label t-mono">Sritis</span>
-            <div class="filmo-filter-btns">
+            <div class="filmo-filter-btns" id="filmo-role-filters">
               
                 <button type="button" class="filter-btn is-active" data-role="all" aria-pressed="true">
                   Visi
@@ -189,7 +198,7 @@
           </div>
           <div class="filmo-filter-group">
             <span class="filmo-filter-label t-mono">Metai</span>
-            <div class="filmo-filter-btns">
+            <div class="filmo-filter-btns" id="filmo-year-filters">
               
                 <button type="button" class="filter-btn is-active" data-year="all" aria-pressed="true">
                   Visi metai
@@ -211,7 +220,7 @@
           </div>
           <div class="filmo-filter-group">
             <span class="filmo-filter-label t-mono">Tipas</span>
-            <div class="filmo-filter-btns">
+            <div class="filmo-filter-btns" id="filmo-genre-filters">
               
                 <button type="button" class="filter-btn is-active" data-genre="all" aria-pressed="true">
                   Visi tipai
@@ -588,7 +597,7 @@
 
           <div class="filmo-hover-preview" id="filmo-hover-preview" aria-hidden="true">
             <div class="frame-box ratio-wide">
-              <img id="filmo-hover-img" src="" alt="" decoding="async" referrerpolicy="no-referrer">
+              <img id="filmo-hover-img" alt="" decoding="async" referrerpolicy="no-referrer">
             </div>
             <div class="filmo-hover-caption t-mono" id="filmo-hover-caption"></div>
           </div>
@@ -710,6 +719,6 @@
                 aria-controls="cookie-prefs-panel">Pasirinkti</button>
       </div>
     </aside>
-  <script type="module" src="/script.js?v=3"></script>
+  <script type="module" src="/script.js?v=4"></script>
 </body>
 </html>
