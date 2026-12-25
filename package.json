@@ -7,7 +7,7 @@
     "start": "node server.js",
     "build": "node scripts/build-static.mjs",
     "build:static": "node scripts/build-static.mjs",
-    "lint": "node -c server.js firebase-config.js script.js mail-templates.js catalog.js i18n.js render.js scripts/build-static.mjs",
+    "lint": "node -c server.js firebase-config.js script.js admin.js mail-templates.js catalog.js i18n.js render.js scripts/build-static.mjs",
     "test": "npx eslint firestore.rules && node --experimental-strip-types firestore.rules.test.ts"
   },
   "dependencies": {
