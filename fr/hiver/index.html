@@ -39,10 +39,19 @@
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=4">
   <link rel="manifest" href="/site.webmanifest?v=4">
   <link rel="preload" as="image" href="https://i.ytimg.com/vi/auGtquFMqBg/maxresdefault.jpg" fetchpriority="high">
+  <script>
+    (function (d, w) {
+      if ('CSSViewTransitionRule' in w) d.classList.add('has-vt');
+      if (!('IntersectionObserver' in w) || w.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      d.classList.add('js-anim');
+      setTimeout(function () { if (!w.__DP_BOOTED__) d.classList.remove('js-anim'); }, 4000);
+    })(document.documentElement, window);
+  </script>
+  <link rel="modulepreload" href="/script.js?v=4">
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/archivo-latin-800-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/archivo-latin-400-normal.woff2" crossorigin>
-  <link rel="preload" as="style" href="/style.css?v=4">
-  <link rel="stylesheet" href="/style.css?v=4">
+  <link rel="preload" as="style" href="/style.css?v=5">
+  <link rel="stylesheet" href="/style.css?v=5">
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","@id":"https://films.dominikphotofficial.lt/fr/hiver/#collection","url":"https://films.dominikphotofficial.lt/fr/hiver/","name":"Hiver — 4 courts métrages de Lituanie | Dominik Šuškevič","description":"Quatre courts métrages tournés en Lituanie durant l’hiver 2025.","inLanguage":"fr","isPartOf":{"@id":"https://films.dominikphotofficial.lt/#website"},"mainEntity":{"@type":"ItemList","numberOfItems":4,"itemListElement":[{"@type":"ListItem","position":1,"url":"https://films.dominikphotofficial.lt/fr/filmographie/winter-forest-2025","name":"Winter | Forest"},{"@type":"ListItem","position":2,"url":"https://films.dominikphotofficial.lt/fr/filmographie/winter-kauno-marios-2025","name":"Winter | Kauno Marios"},{"@type":"ListItem","position":3,"url":"https://films.dominikphotofficial.lt/fr/filmographie/winter-sventa-2025","name":"Winter | Šventa"},{"@type":"ListItem","position":4,"url":"https://films.dominikphotofficial.lt/fr/filmographie/winter-cirkliskis-2025","name":"Winter | Cirkliškis"}]}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dominik Šuškevič","item":"https://films.dominikphotofficial.lt/fr"},{"@type":"ListItem","position":2,"name":"Hiver","item":"https://films.dominikphotofficial.lt/fr/hiver/"}]}]}</script>
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -434,6 +443,6 @@
                 aria-controls="cookie-prefs-panel">Personnaliser</button>
       </div>
     </aside>
-  <script type="module" src="/script.js?v=3"></script>
+  <script type="module" src="/script.js?v=4"></script>
 </body>
 </html>

@@ -629,10 +629,19 @@ export function renderShell({
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=4">
   <link rel="manifest" href="/site.webmanifest?v=4">
   ${preloadImage ? `<link rel="preload" as="image" href="${escapeHtml(preloadImage)}" fetchpriority="high">` : ''}
+  <script>
+    (function (d, w) {
+      if ('CSSViewTransitionRule' in w) d.classList.add('has-vt');
+      if (!('IntersectionObserver' in w) || w.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      d.classList.add('js-anim');
+      setTimeout(function () { if (!w.__DP_BOOTED__) d.classList.remove('js-anim'); }, 4000);
+    })(document.documentElement, window);
+  </script>
+  <link rel="modulepreload" href="/script.js?v=4">
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/archivo-latin-800-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/archivo-latin-400-normal.woff2" crossorigin>
-  <link rel="preload" as="style" href="/style.css?v=4">
-  <link rel="stylesheet" href="/style.css?v=4">${arabicFontLinks}
+  <link rel="preload" as="style" href="/style.css?v=5">
+  <link rel="stylesheet" href="/style.css?v=5">${arabicFontLinks}
   ${jsonLd ? `<script type="application/ld+json">${safeJsonLd(jsonLd)}</script>` : ''}
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -673,7 +682,7 @@ export function renderShell({
   </main>
   ${renderFooter(safeLang, pageKey, slug, queryStr, profile)}
   ${renderCookieConsent(safeLang)}
-  <script type="module" src="/script.js?v=3"></script>
+  <script type="module" src="/script.js?v=4"></script>
 </body>
 </html>`;
 }
@@ -1041,7 +1050,7 @@ export function renderFilmographyPage(lang, activeRole = 'all', catalog = FILMS,
         <div class="filmo-filter-bar" role="group" aria-label="${escapeHtml(t.filterRoleLabel)}">
           <div class="filmo-filter-group">
             <span class="filmo-filter-label t-mono">${escapeHtml(t.filterRoleLabel)}</span>
-            <div class="filmo-filter-btns">
+            <div class="filmo-filter-btns" id="filmo-role-filters">
               ${t.filters.map((f) => `
                 <button type="button" class="filter-btn ${safeRole === f.key ? 'is-active' : ''}" data-role="${escapeHtml(f.key)}" aria-pressed="${safeRole === f.key ? 'true' : 'false'}">
                   ${escapeHtml(f.label)}
@@ -1051,7 +1060,7 @@ export function renderFilmographyPage(lang, activeRole = 'all', catalog = FILMS,
           </div>
           <div class="filmo-filter-group">
             <span class="filmo-filter-label t-mono">${escapeHtml(t.filterYearLabel)}</span>
-            <div class="filmo-filter-btns">
+            <div class="filmo-filter-btns" id="filmo-year-filters">
               ${t.yearFilters.map((f) => `
                 <button type="button" class="filter-btn ${safeYear === f.key ? 'is-active' : ''}" data-year="${escapeHtml(f.key)}" aria-pressed="${safeYear === f.key ? 'true' : 'false'}">
                   ${escapeHtml(f.label)}
@@ -1061,7 +1070,7 @@ export function renderFilmographyPage(lang, activeRole = 'all', catalog = FILMS,
           </div>
           <div class="filmo-filter-group">
             <span class="filmo-filter-label t-mono">${escapeHtml(t.filterGenreLabel)}</span>
-            <div class="filmo-filter-btns">
+            <div class="filmo-filter-btns" id="filmo-genre-filters">
               ${t.genreFilters.map((f) => `
                 <button type="button" class="filter-btn ${safeGenre === f.key ? 'is-active' : ''}" data-genre="${escapeHtml(f.key)}" aria-pressed="${safeGenre === f.key ? 'true' : 'false'}">
                   ${escapeHtml(f.label)}
@@ -1112,7 +1121,7 @@ export function renderFilmographyPage(lang, activeRole = 'all', catalog = FILMS,
 
           <div class="filmo-hover-preview" id="filmo-hover-preview" aria-hidden="true">
             <div class="frame-box ratio-wide">
-              <img id="filmo-hover-img" src="" alt="" decoding="async" referrerpolicy="no-referrer">
+              <img id="filmo-hover-img" alt="" decoding="async" referrerpolicy="no-referrer">
             </div>
             <div class="filmo-hover-caption t-mono" id="filmo-hover-caption"></div>
           </div>
@@ -1350,16 +1359,15 @@ export function renderFilmDetailPage(lang, film, catalog = FILMS, profile = null
     </section>
 
     <section class="next-work-strip">
-      <div class="wrap next-prev-grid">
-        <a href="${escapeHtml(routePath(safeLang, 'film', prevFilm.slug))}" class="next-prev-cell">
-          <span class="next-work-label">${svgIcon('arrow-left')}<span>${escapeHtml(t.prevWork)}</span></span>
-          <span class="next-prev-title">${escapeHtml(filmDisplayTitle(prevFilm, safeLang))}</span>
-        </a>
-        <a href="${escapeHtml(routePath(safeLang, 'film', nextFilm.slug))}" class="next-prev-cell next-prev-cell--right">
-          <span class="next-work-label"><span>${escapeHtml(t.nextWork)}</span>${svgIcon('arrow-right')}</span>
-          <span class="next-prev-title">${escapeHtml(filmDisplayTitle(nextFilm, safeLang))}</span>
-        </a>
-      </div>
+      <nav class="wrap film-prev-next-nav" aria-label="${escapeHtml(t.relatedHeading)}">
+        ${[[prevFilm, t.prevWork, 'arrow-left'], [nextFilm, t.nextWork, 'arrow-right']].map(([navFilm, label, icon]) => `
+        <a href="${escapeHtml(routePath(safeLang, 'film', navFilm.slug))}" class="film-nav-row">
+          <span class="film-nav-row-inner">
+            <span class="film-nav-dir" style="display:inline-flex;align-items:center;gap:8px;">${icon === 'arrow-left' ? svgIcon(icon) : ''}<span>${escapeHtml(label)}</span>${icon === 'arrow-right' ? svgIcon(icon) : ''}</span>
+            <span class="film-nav-title">${escapeHtml(filmDisplayTitle(navFilm, safeLang))}</span>
+          </span>
+        </a>`).join('')}
+      </nav>
     </section>
   `;
 

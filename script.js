@@ -2,26 +2,6 @@
 // DP FILMS — Swiss Kinetic Index Client Controller + Firebase Live CMS & Mail
 // ==========================================================================
 
-import { initializeApp, getApps, getApp } from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-app.js';
-import {
-  initializeFirestore,
-  getFirestore,
-  collection,
-  doc,
-  getDoc,
-  getDocFromServer,
-  getDocs,
-  query,
-  where,
-  setDoc,
-  writeBatch,
-  serverTimestamp
-} from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-firestore.js';
-import {
-  getStorage,
-  ref,
-  uploadBytesResumable
-} from 'https://www.gstatic.com/firebasejs/11.4.0/firebase-storage.js';
 import {
   firebaseConfig,
   FIRESTORE_COLLECTION,
@@ -180,51 +160,61 @@ const FORM_I18N = {
 };
 const fText = FORM_I18N[currentLang] || FORM_I18N.en;
 
-let app = null;
+// Firebase loads on demand, after the interface is already interactive. If the SDK
+// is slow or unreachable, menus, filters, animations and the player still work.
+const FIREBASE_SDK = 'https://www.gstatic.com/firebasejs/11.4.0';
+const FIREBASE_LOAD_TIMEOUT_MS = 20000;
+
 let db = null;
 let storage = null;
+let collection;
+let doc;
+let getDoc;
+let getDocs;
+let query;
+let where;
+let setDoc;
+let writeBatch;
+let serverTimestamp;
+let ref;
+let uploadBytesResumable;
+let firebaseLoad = null;
 
-try {
+async function loadFirebase() {
+  const [appSdk, firestoreSdk, storageSdk] = await Promise.all([
+    import(`${FIREBASE_SDK}/firebase-app.js`),
+    import(`${FIREBASE_SDK}/firebase-firestore.js`),
+    import(`${FIREBASE_SDK}/firebase-storage.js`)
+  ]);
+  ({ collection, doc, getDoc, getDocs, query, where, setDoc, writeBatch, serverTimestamp } = firestoreSdk);
+  ({ ref, uploadBytesResumable } = storageSdk);
+
   const dbId = firebaseConfig.firestoreDatabaseId || '(default)';
-  app = getApps().length ? getApp() : initializeApp(firebaseConfig);
+  const app = appSdk.getApps().length ? appSdk.getApp() : appSdk.initializeApp(firebaseConfig);
   try {
-    db = initializeFirestore(app, { experimentalForceLongPolling: true }, dbId);
+    db = firestoreSdk.initializeFirestore(app, { experimentalForceLongPolling: true }, dbId);
   } catch {
-    db = dbId !== '(default)' ? getFirestore(app, dbId) : getFirestore(app);
+    db = dbId !== '(default)' ? firestoreSdk.getFirestore(app, dbId) : firestoreSdk.getFirestore(app);
   }
-  storage = getStorage(app);
+  storage = storageSdk.getStorage(app);
+}
 
-  (async function testConnection() {
-    try {
-      await getDocFromServer(doc(db, 'test', 'connection'));
-      window.__DP_FIREBASE_STATUS__ = { ok: true, transport: 'firestore-sdk', projectId: firebaseConfig.projectId, databaseId: dbId };
-    } catch (error) {
-      const msg = error instanceof Error ? error.message : String(error);
-      if (navigator.onLine !== false && msg.includes('the client is offline')) {
-        try {
-          const restUrl = `https://firestore.googleapis.com/v1/projects/${encodeURIComponent(firebaseConfig.projectId)}/databases/${encodeURIComponent(dbId)}/documents/test/connection?key=${encodeURIComponent(firebaseConfig.apiKey)}`;
-          const probe = await fetch(restUrl, { method: 'GET' });
-          if (probe.ok || probe.status === 404) {
-            window.__DP_FIREBASE_STATUS__ = { ok: true, transport: 'rest-verified', projectId: firebaseConfig.projectId, databaseId: dbId };
-            return;
-          }
-        } catch {
-          // Fall through to status record
-        }
-        console.error('[Site] Please check your Firebase configuration.');
-      }
-      window.__DP_FIREBASE_STATUS__ = {
-        ok: false,
-        code: error?.code || 'unknown',
-        message: msg,
-        projectId: firebaseConfig.projectId,
-        databaseId: dbId
-      };
-    }
-  })();
-} catch (err) {
-  console.error('[Site] Firebase init error:', err);
-  window.__DP_FIREBASE_STATUS__ = { ok: false, code: 'init-error', message: err?.message || String(err) };
+// Never rejects: callers check `db` / `storage`, so forms keep their own error messages.
+function ensureFirebase() {
+  if (db) return Promise.resolve();
+  if (!firebaseLoad) {
+    let timer;
+    const timeout = new Promise((_, reject) => {
+      timer = window.setTimeout(() => reject(new Error('Firebase SDK timeout')), FIREBASE_LOAD_TIMEOUT_MS);
+    });
+    firebaseLoad = Promise.race([loadFirebase(), timeout])
+      .catch((err) => {
+        console.error('[Site] Firebase init error:', err);
+        firebaseLoad = null;
+      })
+      .finally(() => window.clearTimeout(timer));
+  }
+  return firebaseLoad;
 }
 
 function escapeHtml(str) {
@@ -362,6 +352,38 @@ function initHomeFilmographyIndex() {
   const previewExt = document.getElementById('pinned-preview-ext');
   const viewingPrefix = previewNum?.textContent?.split('·')[0]?.trim() || LANG_PATHS.selectedPrefix[currentLang] || 'Selected';
 
+  // Cross-dissolve between posters: the outgoing frame stays on screen until the next
+  // one is decoded, so quick hovering never shows an empty or stale image.
+  let wantedPoster = previewImg?.getAttribute('src') || '';
+  const showPreviewPoster = (poster, fallback, title) => {
+    if (!previewImg || !poster || poster === wantedPoster) return;
+    wantedPoster = poster;
+
+    const next = new Image();
+    next.referrerPolicy = 'no-referrer';
+    next.src = poster;
+    next.decode().catch(() => {}).then(() => {
+      if (wantedPoster !== poster) return;
+      const box = previewImg.parentElement;
+      box?.querySelectorAll('.preview-img-ghost').forEach((el) => el.remove());
+      if (box && !prefersReducedMotion() && previewImg.naturalWidth > 0) {
+        const ghost = previewImg.cloneNode(false);
+        ghost.removeAttribute('id');
+        ghost.removeAttribute('onerror');
+        ghost.setAttribute('aria-hidden', 'true');
+        ghost.alt = '';
+        ghost.className = 'preview-img-layer preview-img-ghost';
+        ghost.addEventListener('animationend', () => ghost.remove(), { once: true });
+        previewImg.after(ghost);
+      }
+      box?.classList.remove('is-broken');
+      previewImg.dataset.fbApplied = '';
+      previewImg.dataset.fallback = fallback;
+      previewImg.setAttribute('src', poster);
+      previewImg.setAttribute('alt', title);
+    });
+  };
+
   const activateRow = (row) => {
     if (!row) return;
     rows.forEach((r) => {
@@ -411,21 +433,7 @@ function initHomeFilmographyIndex() {
       }
     }
 
-    if (previewImg && poster && previewImg.getAttribute('src') !== poster) {
-      previewImg.dataset.fbApplied = '';
-      previewImg.dataset.fallback = fallback;
-      if (!prefersReducedMotion()) {
-        previewImg.classList.add('is-transitioning');
-        setTimeout(() => {
-          previewImg.setAttribute('src', poster);
-          previewImg.setAttribute('alt', title);
-          previewImg.classList.remove('is-transitioning');
-        }, 90);
-      } else {
-        previewImg.setAttribute('src', poster);
-        previewImg.setAttribute('alt', title);
-      }
-    }
+    showPreviewPoster(poster, fallback, title);
   };
 
   window.__DP_ACTIVATE_HOME_ROW__ = activateRow;
@@ -542,8 +550,33 @@ function initFilmographyControls() {
     });
   };
 
+  // Rows that stay glide to their new place, rows that arrive fade in
+  const animateFilterChange = (previousTops) => {
+    items.forEach((item) => {
+      if (item.hidden || !item.classList.contains('is-in')) return;
+      const rect = item.getBoundingClientRect();
+      if (rect.bottom < 0 || rect.top > window.innerHeight) return;
+      const before = previousTops.get(item);
+      const timing = { duration: 460, easing: 'cubic-bezier(0.16, 1, 0.3, 1)' };
+      if (before === undefined) {
+        item.animate([{ opacity: 0, transform: 'translateY(14px)' }, {}], timing);
+      } else if (Math.abs(before - rect.top) > 1) {
+        const shift = Math.max(-window.innerHeight, Math.min(window.innerHeight, before - rect.top));
+        item.animate([{ transform: `translateY(${shift}px)` }, { transform: 'none' }], timing);
+      }
+    });
+  };
+
   const applyFilters = (updateHistory = true) => {
     let visibleCount = 0;
+    const previousTops = new Map();
+    const animate = updateHistory && !prefersReducedMotion() && typeof listView.animate === 'function';
+    if (animate) {
+      items.forEach((item) => {
+        item.getAnimations().forEach((a) => { if (!(a instanceof CSSTransition)) a.cancel(); });
+        if (!item.hidden) previousTops.set(item, item.getBoundingClientRect().top);
+      });
+    }
 
     roleBtns.forEach((btn) => {
       const active = btn.dataset.role === state.role;
@@ -572,6 +605,7 @@ function initFilmographyControls() {
     });
 
     if (emptyState) emptyState.hidden = visibleCount > 0;
+    if (animate) animateFilterChange(previousTops);
     if (visibleCount === 0 && hoverBox) {
       hoverBox.classList.remove('is-visible');
     }
@@ -1058,6 +1092,7 @@ function initSubmissionForm() {
     };
 
     try {
+      await ensureFirebase();
       let fileName = null;
       let fileSizeBytes = null;
       let storagePath = null;
@@ -1928,6 +1963,7 @@ function initMultiStepApplicationForm() {
     }
 
     try {
+      await ensureFirebase();
       let fileName = null;
       let fileSizeBytes = null;
       let storagePath = null;
@@ -2292,6 +2328,7 @@ function hydrateLiveProjects(rawDocs) {
 }
 
 async function hydrateFromFirestore() {
+  await ensureFirebase();
   if (!db) return;
   const pageKey = document.body?.dataset?.page || '';
 
@@ -2700,29 +2737,82 @@ function initScrollReveals() {
   };
 
   window.__DP_SWEEP_REVEALS__ = sweepVisible;
-  window.addEventListener('scroll', sweepVisible, { passive: true });
-  window.addEventListener('resize', sweepVisible, { passive: true });
+  let sweepQueued = false;
+  const queueSweep = () => {
+    if (sweepQueued || !pending.size) return;
+    sweepQueued = true;
+    window.requestAnimationFrame(() => {
+      sweepQueued = false;
+      sweepVisible();
+    });
+  };
+  window.addEventListener('scroll', queueSweep, { passive: true });
+  window.addEventListener('resize', queueSweep, { passive: true });
   window.requestAnimationFrame(sweepVisible);
+}
+
+// --------------------------------------------------------------------------
+// 9B. Pause endless ambient motion (glow, sheen, slow zoom) while off screen
+// --------------------------------------------------------------------------
+function initAmbientMotion() {
+  if (prefersReducedMotion() || typeof IntersectionObserver === 'undefined') return;
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      entry.target.classList.toggle('is-ambient-paused', !entry.isIntersecting);
+    });
+  }, { rootMargin: '120px 0px' });
+  new Set(Array.from(document.querySelectorAll('main .glow, main .sheen, .hero-backdrop-motion'))
+    .map((el) => el.closest('section') || el.parentElement))
+    .forEach((el) => io.observe(el));
 }
 
 // --------------------------------------------------------------------------
 // 10. Dark Route Transitions (Opacity over --dark, Reduced-Motion Safe)
 // --------------------------------------------------------------------------
+const FILM_MORPH_NAME = 'film-poster';
+
 function navigateWithFade(href) {
   if (!href) return;
-  if (prefersReducedMotion()) {
+  // Browsers with cross-document view transitions dissolve natively (see @view-transition in CSS)
+  if (prefersReducedMotion() || document.documentElement.classList.contains('has-vt')) {
     window.location.assign(href);
     return;
   }
   document.body.classList.add('is-leaving');
   window.setTimeout(() => {
     window.location.assign(href);
-  }, 220);
+  }, 160);
+}
+
+// Name the clicked film's still, so it grows into the player on the film page
+function markFilmMorph(link, url) {
+  if (!document.documentElement.classList.contains('has-vt')) return;
+  const base = LANG_PATHS.filmBase[currentLang];
+  const slug = url.pathname.startsWith(base) ? url.pathname.slice(base.length).replace(/\/+$/, '') : '';
+  const player = document.getElementById('film-player-frame');
+  if (player) player.style.viewTransitionName = 'none';
+  if (!slug) return;
+  const scope = link.closest('.filmo-sticky-stage, .filmo-list-item, .filmo-row, .related-work-card');
+  let still = scope?.querySelector('.frame-box, .filmo-list-thumb');
+  if (!still?.offsetParent && scope?.classList.contains('filmo-row')) {
+    still = document.getElementById('pinned-preview-img-link');
+  }
+  if (!still?.offsetParent) return;
+  const rect = still.getBoundingClientRect();
+  if (rect.bottom <= 0 || rect.top >= window.innerHeight) return;
+  still.style.viewTransitionName = FILM_MORPH_NAME;
+}
+
+function clearFilmMorph() {
+  document.querySelectorAll('[style*="view-transition-name"]').forEach((el) => {
+    el.style.viewTransitionName = '';
+  });
 }
 
 function initPageTransitions() {
   window.addEventListener('pageshow', () => {
     document.body.classList.remove('is-leaving');
+    clearFilmMorph();
   });
 
   document.addEventListener('click', (e) => {
@@ -2746,6 +2836,8 @@ function initPageTransitions() {
     if (url.pathname === '/admin.html' || window.location.pathname === '/admin.html') return;
 
     e.preventDefault();
+    clearFilmMorph();
+    markFilmMorph(link, url);
     navigateWithFade(url.href);
   });
 }
@@ -3143,10 +3235,12 @@ function initScrollFocusList() {
 // Boot
 // --------------------------------------------------------------------------
 function bootSiteControllers() {
+  window.__DP_BOOTED__ = true;
   initLangLinkSync();
   initLangPreference();
   initSmartHeader();
   initScrollReveals();
+  initAmbientMotion();
   initPageTransitions();
   initMobileOverlayMenu();
   initHomeFilmographyIndex();
@@ -3159,7 +3253,10 @@ function bootSiteControllers() {
   initLinksAnalytics();
   initSubmissionForm();
   initMultiStepApplicationForm();
-  hydrateFromFirestore();
+
+  // Live CMS sync is an enhancement: wait until the page itself has finished loading
+  if (document.readyState === 'complete') hydrateFromFirestore();
+  else window.addEventListener('load', () => hydrateFromFirestore(), { once: true });
 }
 
 if (document.readyState === 'loading') {
