@@ -683,8 +683,8 @@ export function renderShell({
   </script>
   <link rel="modulepreload" href="/script.js?v=5">
   ${preloadFonts.map((f) => `<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/${f}.woff2" crossorigin>`).join('\n  ')}
-  <link rel="preload" as="style" href="/style.css?v=6">
-  <link rel="stylesheet" href="/style.css?v=6">
+  <link rel="preload" as="style" href="/style.css?v=7">
+  <link rel="stylesheet" href="/style.css?v=7">
   ${jsonLd ? `<script type="application/ld+json">${safeJsonLd(jsonLd)}</script>` : ''}
   <script>
     window.dataLayer = window.dataLayer || [];
