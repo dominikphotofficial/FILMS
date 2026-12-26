@@ -46,14 +46,14 @@ const LANG_PATHS = {
     lt: 'Atidaryti YouTube',
     fr: 'Ouvrir sur YouTube',
     pl: 'Otwórz na YouTube',
-    ar: 'افتح على يوتيوب'
+    ar: 'شاهد على يوتيوب'
   },
   openVimeo: {
     en: 'Open on Vimeo',
     lt: 'Atidaryti Vimeo',
     fr: 'Ouvrir sur Vimeo',
     pl: 'Otwórz na Vimeo',
-    ar: 'افتح على فيميو'
+    ar: 'شاهد على فيميو'
   },
   closeLabel: {
     en: 'Close',
@@ -152,8 +152,8 @@ const FORM_I18N = {
     invalidEmail: 'يرجى إدخال بريد إلكتروني صحيح.',
     consentRequired: 'يرجى الموافقة على إشعار الخصوصية للمتابعة.',
     sending: 'جارٍ الإرسال...',
-    successSent: (name) => `شكراً لك، ${name}. تم إرسال رسالتك بنجاح. سأرد عليك خلال 48 ساعة.`,
-    errUpload: (email) => `تعذّر رفع الملف المرفق. قم بإزالته وشارك رابطاً في رسالتك، أو راسلنا على ${email}.`,
+    successSent: (name) => `شكرًا لك، ${name}. تم إرسال رسالتك بنجاح. سأرد عليك خلال 48 ساعة.`,
+    errUpload: (email) => `تعذّر رفع الملف المرفق. قم بإزالته وشارك رابطًا في رسالتك، أو راسلنا على ${email}.`,
     errOffline: 'يبدو أنك غير متصل بالإنترنت. تحقق من الاتصال وأعد المحاولة.',
     errGeneric: (email) => `تعذّر الإرسال الآن. يرجى مراسلتنا على ${email}.`
   }
@@ -2350,7 +2350,8 @@ async function hydrateFromFirestore() {
 
     if (brand?.logoUrl) {
       const safeLogo = safeExternalHref(brand.logoUrl);
-      if (safeLogo) {
+      const isDefaultLogo = safeLogo.split('?')[0] === '/assets/dp-films-logo.png';
+      if (safeLogo && !isDefaultLogo) {
         document.querySelectorAll('[data-brand-logo]').forEach((img) => {
           img.setAttribute('src', safeLogo);
         });

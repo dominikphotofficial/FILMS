@@ -20,6 +20,8 @@ export function youtubeCover(youtubeId) {
 
 export const CREATOR = {
   name: 'Dominik Šuškevič',
+  nameLocalized: { ar: 'دومينيك شوشكيفيتش' },
+  portfolioUrl: 'https://dominikphotofficial.lt/',
   email: 'info@dominikphotofficial.lt',
   instagramHandle: '@dominikphotofficial',
   instagramUrl: 'https://www.instagram.com/dominikphotofficial',
@@ -80,7 +82,7 @@ const LOC_CIRKLISKIS = {
   lt: 'Cirkliškis, Lietuva',
   fr: 'Cirkliškis, Lituanie',
   pl: 'Cirkliškis, Litwa',
-  ar: 'Cirkliškis، ليتوانيا'
+  ar: 'تسيركليشكيس، ليتوانيا'
 };
 
 const LOC_KAUNAS = {
@@ -104,7 +106,7 @@ export const FILMS = [
       lt: 'Cirkliškio dvaras, Lietuva',
       fr: 'Manoir de Cirkliškis, Lituanie',
       pl: 'Dwór w Cirkliškis, Litwa',
-      ar: 'قصر Cirkliškis، ليتوانيا'
+      ar: 'قصر تسيركليشكيس، ليتوانيا'
     },
     runtime: {
       en: '3 min',
@@ -126,7 +128,7 @@ export const FILMS = [
       lt: 'Kas, jei žiema niekada nesibaigtų.',
       fr: 'Et si l’hiver ne finissait jamais.',
       pl: 'A gdyby zima nigdy się nie skończyła.',
-      ar: 'ماذا لو لم ينتهِ الشتاء أبدًا.'
+      ar: 'ماذا لو لم ينتهِ الشتاء أبدًا؟'
     },
     youtubeId: 'bcLq-VXBpzI',
     imdbId: 'tt42315532',
@@ -152,7 +154,7 @@ export const FILMS = [
       lt: '1 vieta, studentų kategorija — 6-asis „Ąžuolyno“ tarptautinis mokinių kino festivalis (FEST 2026), Kaunas International Gymnasium',
       fr: '1re place, catégorie étudiante — 6e festival international du film étudiant Ąžuolynas (FEST 2026), Kaunas International Gymnasium',
       pl: '1. miejsce, kategoria studencka — 6. Międzynarodowy Studencki Festiwal Filmowy Ąžuolynas (FEST 2026), Kaunas International Gymnasium',
-      ar: 'المركز الأول، فئة الطلاب — مهرجان Ąžuolynas الدولي السادس لأفلام الطلاب (FEST 2026)، Kaunas International Gymnasium'
+      ar: 'المركز الأول، فئة الطلاب — المهرجان الدولي السادس لأفلام الطلاب «أجوليناس» (Ąžuolynas FEST 2026)، Kaunas International Gymnasium'
     },
     poster: youtubeCover('bcLq-VXBpzI'),
     verticalPoster: {
@@ -173,7 +175,8 @@ export const FILMS = [
           en: 'Cirkliškis Manor',
           lt: 'Cirkliškio dvaras',
           fr: 'Manoir de Cirkliškis',
-          pl: 'Dwór w Cirkliškis'
+          pl: 'Dwór w Cirkliškis',
+          ar: 'قصر تسيركليشكيس'
         }
       },
       {
@@ -186,7 +189,8 @@ export const FILMS = [
           en: 'Festival poster · 2026',
           lt: 'Festivalio plakatas · 2026',
           fr: 'Affiche de festival · 2026',
-          pl: 'Plakat festiwalowy · 2026'
+          pl: 'Plakat festiwalowy · 2026',
+          ar: 'ملصق المهرجان · 2026'
         }
       },
       {
@@ -199,7 +203,8 @@ export const FILMS = [
           en: 'Frozen Time: What If — Frame',
           lt: 'Frozen Time: What If — Kadras',
           fr: 'Frozen Time: What If — Image',
-          pl: 'Frozen Time: What If — Kadr'
+          pl: 'Frozen Time: What If — Kadr',
+          ar: 'لقطة من فيلم Frozen Time: What If'
         }
       }
     ]
@@ -222,7 +227,7 @@ export const FILMS = [
       lt: 'Nufilmuota Cirkliškyje, kur gyvena dalis mano šeimos. Tos pačios vietos medžiaga vėliau tapo filmo „Frozen Time: What If“ dalimi.',
       fr: 'Tourné à Cirkliškis, où vit une partie de ma famille. Des images du même lieu ont ensuite servi dans Frozen Time: What If.',
       pl: 'Nakręcone w Cirkliškis, gdzie mieszka część mojej rodziny. Materiał z tego samego miejsca trafił później do filmu Frozen Time: What If.',
-      ar: 'صُوّر في Cirkliškis حيث يعيش جزء من عائلتي. وقد استُخدمت لقطات من نفس الموقع لاحقًا في فيلم Frozen Time: What If.'
+      ar: 'صُوّر في تسيركليشكيس (Cirkliškis) حيث يعيش جزء من عائلتي. ولاحقًا أصبحت لقطات من المكان نفسه جزءًا من فيلم Frozen Time: What If.'
     },
     photoAlbum: {
       lt: 'https://dominikphotofficial.lt/albums/winter-cirkliskis/',
@@ -236,7 +241,7 @@ export const FILMS = [
       lt: 'Atskira žiemos nuotraukų serija iš Cirkliškio, fotografuota kitą dieną (ne kadrai iš šio filmo).',
       fr: 'Série photo d’hiver distincte réalisée à Cirkliškis un autre jour (ce ne sont pas des images du film).',
       pl: 'Osobna zimowa seria zdjęć z Cirkliškis wykonana innego dnia (to nie są kadry z filmu).',
-      ar: 'سلسلة صور شتوية مستقلة من Cirkliškis التُقطت في يوم آخر (ليست لقطات من الفيلم).'
+      ar: 'سلسلة صور شتوية مستقلة من تسيركليشكيس، التُقطت في يوم آخر (وليست لقطات من الفيلم).'
     },
     poster: youtubeCover('UHx5LrClink'),
     logline: { en: '', lt: '', fr: '', pl: '', ar: '' },
@@ -254,7 +259,7 @@ export const FILMS = [
       lt: 'Šventa, Lietuva',
       fr: 'Šventa, Lituanie',
       pl: 'Šventa, Litwa',
-      ar: 'Šventa، ليتوانيا'
+      ar: 'شفينتا، ليتوانيا'
     },
     genre: GENRE_STUDY,
     genreKey: 'visual-study',
@@ -267,7 +272,7 @@ export const FILMS = [
       lt: 'Nufilmuota Šventoje, kur užaugau ir kur gyvena mano seneliai.',
       fr: 'Tourné à Šventa, où j’ai grandi et où vivent mes grands-parents.',
       pl: 'Nakręcone w miejscowości Šventa, gdzie dorastałem i gdzie mieszkają moi dziadkowie.',
-      ar: 'صُوّر في Šventa حيث نشأت وحيث يعيش أجدادي.'
+      ar: 'صُوّر في شفينتا (Šventa)، حيث نشأتُ وحيث يعيش جدّي وجدّتي.'
     },
     photoAlbum: {
       lt: 'https://dominikphotofficial.lt/albums/winter-sventa/',
@@ -281,7 +286,7 @@ export const FILMS = [
       lt: 'Atskira žiemos nuotraukų serija iš Šventos, fotografuota kitą dieną (ne kadrai iš šio filmo).',
       fr: 'Série photo d’hiver distincte réalisée à Šventa un autre jour (ce ne sont pas des images du film).',
       pl: 'Osobna zimowa seria zdjęć z Šventy wykonana innego dnia (to nie są kadry z filmu).',
-      ar: 'سلسلة صور شتوية مستقلة من Šventa التُقطت في يوم آخر (ليست لقطات من الفيلم).'
+      ar: 'سلسلة صور شتوية مستقلة من شفينتا، التُقطت في يوم آخر (وليست لقطات من الفيلم).'
     },
     poster: youtubeCover('XRJbHKVramA'),
     logline: { en: '', lt: '', fr: '', pl: '' },
@@ -299,7 +304,7 @@ export const FILMS = [
       lt: 'Kauno marios, Lietuva',
       fr: 'Kauno Marios, Lituanie',
       pl: 'Zalew Kowieński (Kauno Marios), Litwa',
-      ar: 'Kauno Marios، ليتوانيا'
+      ar: 'بحيرة كاوناس (Kauno Marios)، ليتوانيا'
     },
     genre: GENRE_STUDY,
     genreKey: 'visual-study',
@@ -479,9 +484,9 @@ export const CREATIVE_PROJECTS = [
     description: {
       en: 'Portraits, automotive shoots, events, TFP collaborations, and video commissions.',
       lt: 'Portretų, automobilių ir renginių fotosesijos, TFP ir video užsakymai.',
-      fr: 'Portraits, shootings automobiles, événements, collaborations TFP et commandes vidéo.',
+      fr: 'Portraits, photo automobile, événements, collaborations TFP et commandes vidéo.',
       pl: 'Sesje portretowe, motoryzacyjne, eventowe, współpraca TFP i zlecenia wideo.',
-      ar: 'جلسات بورتريه وتصوير سيارات وفعاليات وتعاون TFP ومشاريع فيديو تجارية.'
+      ar: 'تصوير بورتريه وسيارات وفعاليات، وتعاون بنظام TFP، وطلبات فيديو.'
     },
     image: {
       primary: 'https://portfolio.dominikphotofficial.lt/assets/paslaugos-02.webp',
@@ -515,7 +520,7 @@ export const CREATIVE_PROJECTS = [
       lt: 'Filmo „Frozen Time: What If“ festivalio plakatas.',
       fr: 'Affiche de festival pour Frozen Time: What If.',
       pl: 'Plakat festiwalowy filmu Frozen Time: What If.',
-      ar: 'ملصق المهرجان لفيلم Frozen Time: What If.'
+      ar: 'الملصق المهرجاني لفيلم Frozen Time: What If.'
     },
     image: {
       mediaKey: 'frozen-time-poster',
@@ -549,7 +554,7 @@ export const DISCIPLINES = [
       lt: 'Trumpi filmai vietose, kurias pažįstu Lietuvoje.',
       fr: 'Courts métrages tournés dans des lieux que je connais en Lituanie.',
       pl: 'Krótkie filmy kręcone w miejscach na Litwie, które znam.',
-      ar: 'أفلام قصيرة تُصوّر في أماكن حقيقية أعرفها في ليتوانيا.'
+      ar: 'أفلام قصيرة أصوّرها في أماكن حقيقية أعرفها في ليتوانيا.'
     }
   },
   {
@@ -567,14 +572,14 @@ export const DISCIPLINES = [
       lt: 'KAMERA · ŠVIESA',
       fr: 'CAMÉRA · LUMIÈRE',
       pl: 'KAMERA · ŚWIATŁO',
-      ar: 'كاميرا · ضوء'
+      ar: 'الكاميرا · الضوء'
     },
     summary: {
       en: 'Framing and camera work for short films and visual studies.',
       lt: 'Kadravimas ir filmavimas trumpiems filmams bei vaizdo etiudams.',
       fr: 'Cadrage et prise de vue pour courts métrages et études visuelles.',
       pl: 'Kadrowanie i zdjęcia do filmów krótkometrażowych oraz etiud wizualnych.',
-      ar: 'تأطير وتصوير للأفلام القصيرة والدراسات البصرية.'
+      ar: 'تكوين الكادر والتصوير للأفلام القصيرة والدراسات البصرية.'
     }
   },
   {
@@ -592,14 +597,14 @@ export const DISCIPLINES = [
       lt: 'RITMAS · STRUKTŪRA',
       fr: 'RYTHME · STRUCTURE',
       pl: 'RYTM · STRUKTURA',
-      ar: 'إيقاع · بناء'
+      ar: 'القطع · الإيقاع'
     },
     summary: {
       en: 'Cutting footage into short, quiet edits focused on pace and sound.',
       lt: 'Medžiagos montavimas į trumpus kūrinius su dėmesiu ritmui ir garsui.',
       fr: 'Assemblage des images en montages courts attentifs au rythme et au son.',
       pl: 'Składanie ujęć w krótkie formy skupione na rytmie i dźwięku.',
-      ar: 'تحرير اللقطات في أعمال قصيرة هادئة تركّز على الإيقاع والصوت.'
+      ar: 'توليف اللقطات في أعمال قصيرة هادئة تعتني بالإيقاع والصوت.'
     }
   }
 ];
@@ -620,14 +625,14 @@ export const AWARDS_LEDGER = [
       lt: '1 vieta, studentų kategorija — 6-asis „Ąžuolyno“ tarptautinis mokinių kino festivalis (FEST 2026), Kaunas International Gymnasium (2026 m. balandžio 30 d.)',
       fr: '1re place, catégorie étudiante — 6e festival international du film étudiant Ąžuolynas (FEST 2026), Kaunas International Gymnasium (30 avril 2026)',
       pl: '1. miejsce, kategoria studencka — 6. Międzynarodowy Studencki Festiwal Filmowy Ąžuolynas (FEST 2026), Kaunas International Gymnasium (30 kwietnia 2026)',
-      ar: 'المركز الأول، فئة الطلاب — مهرجان Ąžuolynas الدولي السادس لأفلام الطلاب (FEST 2026)، Kaunas International Gymnasium (30 أبريل 2026)'
+      ar: 'المركز الأول، فئة الطلاب — المهرجان الدولي السادس لأفلام الطلاب «أجوليناس» (Ąžuolynas FEST 2026)، Kaunas International Gymnasium (30 أبريل 2026)'
     },
     festival: {
       en: '6th Ąžuolynas International Student Film Festival (FEST 2026)',
       lt: '6-asis „Ąžuolyno“ tarptautinis mokinių kino festivalis (FEST 2026)',
       fr: '6e festival international du film étudiant Ąžuolynas (FEST 2026)',
       pl: '6. Międzynarodowy Studencki Festiwal Filmowy Ąžuolynas (FEST 2026)',
-      ar: 'مهرجان Ąžuolynas الدولي السادس لأفلام الطلاب (FEST 2026)'
+      ar: 'المهرجان الدولي السادس لأفلام الطلاب «أجوليناس» (Ąžuolynas FEST 2026)'
     },
     festivalUrl: CREATOR.festivalUrl
   }
@@ -641,14 +646,14 @@ export const CREATIVE_TIMELINE = [
       lt: 'Pirmieji trumpi filmai',
       fr: 'Premières vidéos courtes',
       pl: 'Pierwsze krótkie filmy',
-      ar: 'أولى الفيديوهات القصيرة'
+      ar: 'أولى مقاطع الفيديو القصيرة'
     },
     detail: {
       en: 'Started filming short videos in Lithuania: The Village (Kaimas), Mikio Kelionė, Nature Video, EXIT, Cirkliškis, and Ruduo Prie Gimnazijos.',
       lt: 'Pradėjau filmuoti trumpus vaizdo darbus Lietuvoje: „The Village (Kaimas)“, „Mikio Kelionė“, „Nature Video“, „EXIT“, „Cirkliškis“ ir „Ruduo Prie Gimnazijos“.',
       fr: 'Débuts en Lituanie avec The Village (Kaimas), Mikio Kelionė, Nature Video, EXIT, Cirkliškis et Ruduo Prie Gimnazijos.',
       pl: 'Pierwsze krótkie filmy na Litwie: The Village (Kaimas), Mikio Kelionė, Nature Video, EXIT, Cirkliškis i Ruduo Prie Gimnazijos.',
-      ar: 'بداية تصوير الفيديوهات القصيرة في ليتوانيا: The Village (Kaimas) وMikio Kelionė وNature Video وEXIT وCirkliškis وRuduo Prie Gimnazijos.'
+      ar: 'بدأت تصوير مقاطع فيديو قصيرة في ليتوانيا: The Village (Kaimas) وMikio Kelionė وNature Video وEXIT وCirkliškis وRuduo Prie Gimnazijos.'
     }
   },
   {
@@ -665,7 +670,7 @@ export const CREATIVE_TIMELINE = [
       lt: 'Nufilmavau keturis trumpus žiemos etiudus Cirkliškyje, Šventoje, prie Kauno marių ir Lietuvos miškuose.',
       fr: 'Quatre courtes études d’hiver tournées à Cirkliškis, Šventa, Kauno Marios et dans les forêts de Lituanie.',
       pl: 'Cztery krótkie zimowe etiudy nakręcone w Cirkliškis, Švencie, nad Zalewem Kowieńskim i w litewskich lasach.',
-      ar: 'تصوير أربع دراسات شتوية قصيرة في Cirkliškis وŠventa وKauno Marios وغابات ليتوانيا.'
+      ar: 'صوّرت أربع دراسات بصرية شتوية قصيرة في تسيركليشكيس وشفينتا وعند بحيرة كاوناس وفي غابات ليتوانيا.'
     }
   },
   {
@@ -682,7 +687,7 @@ export const CREATIVE_TIMELINE = [
       lt: 'Išleidau filmą „Frozen Time: What If“ (3 min., Cirkliškio dvaras).',
       fr: 'Sortie de Frozen Time: What If (3 min, Manoir de Cirkliškis).',
       pl: 'Premiera filmu Frozen Time: What If (3 min, Dwór w Cirkliškis).',
-      ar: 'إصدار فيلم Frozen Time: What If (3 دقائق، قصر Cirkliškis).'
+      ar: 'أصدرت فيلم Frozen Time: What If (3 دقائق، قصر تسيركليشكيس).'
     }
   }
 ];

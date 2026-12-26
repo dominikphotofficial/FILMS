@@ -7,7 +7,7 @@
 export const COLLAB_ROLES = [
   { key: 'sound', label: { en: 'Sound designer', lt: 'Garso režisierius', fr: 'Designer sonore', pl: 'Realizator dźwięku', ar: 'مصمم صوت' } },
   { key: 'screenwriter', label: { en: 'Screenwriter', lt: 'Scenarijaus autorius', fr: 'Scénariste', pl: 'Scenarzysta', ar: 'كاتب سيناريو' } },
-  { key: 'cinematographer', label: { en: 'Cinematographer', lt: 'Operatorius', fr: 'Chef opérateur', pl: 'Operator kamery', ar: 'مدير تصوير' } },
+  { key: 'cinematographer', label: { en: 'Cinematographer', lt: 'Operatorius', fr: 'Chef opérateur', pl: 'Operator obrazu', ar: 'مدير تصوير' } },
   { key: 'editor', label: { en: 'Video editor', lt: 'Vaizdo montuotojas', fr: 'Monteur vidéo', pl: 'Montażysta wideo', ar: 'مونتير فيديو' } },
   { key: 'actor', label: { en: 'Actor / Performer', lt: 'Aktorius', fr: 'Acteur / Interprète', pl: 'Aktor / Wykonawca', ar: 'ممثل / مؤدٍّ' } },
   { key: 'composer', label: { en: 'Composer & musician', lt: 'Kompozitorius ir muzikantas', fr: 'Compositeur et musicien', pl: 'Kompozytor i muzyk', ar: 'ملحن وموسيقي' } },
@@ -20,7 +20,7 @@ export const COLLAB_FORMATS = [
   { value: 'remote', label: { en: 'Remote collaboration', lt: 'Nuotolinis bendradarbiavimas', fr: 'Collaboration à distance', pl: 'Współpraca zdalna', ar: 'تعاون عن بُعد' } },
   { value: 'lithuania_onset', label: { en: 'On-set in Lithuania', lt: 'Filmavimo aikštelėje Lietuvoje', fr: 'Sur le tournage en Lituanie', pl: 'Na planie na Litwie', ar: 'في موقع التصوير في ليتوانيا' } },
   { value: 'hybrid', label: { en: 'Hybrid (remote + on-set)', lt: 'Hibridinis (nuotolinis + aikštelėje)', fr: 'Hybride (distance + tournage)', pl: 'Hybrydowy (zdalnie + na planie)', ar: 'هجين (عن بُعد وفي الموقع)' } },
-  { value: 'open', label: { en: 'Open to discussing', lt: 'Atviras aptarimui', fr: 'Ouvert à la discussion', pl: 'Otwarty na rozmowę', ar: 'منفتح للمناقشة' } }
+  { value: 'open', label: { en: 'Open to discussing', lt: 'Atviras aptarimui', fr: 'Ouvert à la discussion', pl: 'Otwarty na rozmowę', ar: 'قابل للنقاش' } }
 ];
 
 export const PROJECT_TYPES = [
@@ -28,11 +28,11 @@ export const PROJECT_TYPES = [
   { value: 'documentary', label: { en: 'Documentary', lt: 'Dokumentinis filmas', fr: 'Documentaire', pl: 'Film dokumentalny', ar: 'فيلم وثائقي' } },
   { value: 'fiction', label: { en: 'Fiction', lt: 'Vaidybinis kinas', fr: 'Fiction', pl: 'Film fabularny', ar: 'فيلم روائي' } },
   { value: 'experimental', label: { en: 'Experimental film', lt: 'Eksperimentinis filmas', fr: 'Film expérimental', pl: 'Film eksperymentalny', ar: 'فيلم تجريبي' } },
-  { value: 'other', label: { en: 'Other format', lt: 'Kitas formatas', fr: 'Autre format', pl: 'Inny format', ar: 'صيغة أخرى' } }
+  { value: 'other', label: { en: 'Other format', lt: 'Kitas formatas', fr: 'Autre format', pl: 'Inny format', ar: 'شكل آخر' } }
 ];
 
 export const PROJECT_STAGES = [
-  { value: 'concept', label: { en: 'Early idea / concept', lt: 'Pradinė idėja / konceptas', fr: 'Idée initiale / concept', pl: 'Wczesny pomysł / koncepcja', ar: 'فكرة أولية / مفهوم' } },
+  { value: 'concept', label: { en: 'Early idea / concept', lt: 'Pradinė idėja / konceptas', fr: 'Idée initiale / concept', pl: 'Wczesny pomysł / koncepcja', ar: 'فكرة أولية / تصوّر' } },
   { value: 'treatment', label: { en: 'Treatment / outline', lt: 'Siužeto planas / metmenys', fr: 'Traitement / synopsis détaillé', pl: 'Zarys / konspekt', ar: 'معالجة / مخطط مبدئي' } },
   { value: 'draft_script', label: { en: 'Draft screenplay', lt: 'Scenarijaus juodraštis', fr: 'Première version du scénario', pl: 'Pierwsza wersja scenariusza', ar: 'مسودة سيناريو' } },
   { value: 'ready_to_plan', label: { en: 'Ready to plan production', lt: 'Paruošta planuoti filmavimą', fr: 'Prêt à préparer le tournage', pl: 'Gotowe do planowania zdjęć', ar: 'جاهز لتخطيط الإنتاج' } }
@@ -246,7 +246,7 @@ export const COLLAB_COPY = {
       lead: 'Nepriklausoma kino kūryba, paremta nuoširdžiu susidomėjimu, abipuse pagarba ir aiškiu rašytiniu susitarimu prieš pradedant darbus.',
       pillarsTitle: 'Trys veiklos sritys',
       pillars: [
-        { num: 'A', title: 'Kino gamyba', desc: 'Asmeniniai Dominik Šuškevič trumpametražiai filmai, vaizdo etiudai, režisūra, kinematografija ir montažas.' },
+        { num: 'A', title: 'Kino gamyba', desc: 'Autoriniai trumpametražiai filmai ir vaizdo etiudai: režisūra, kinematografija ir montažas – Dominik Šuškevič.' },
         { num: 'B', title: 'Kūrybinis bendradarbiavimas', desc: 'Savanoriškas dalyvavimas nepriklausomuose projektuose garso kūrėjams, scenaristams, aktoriams, montuotojams ir komandai.' },
         { num: 'C', title: 'Originalios idėjos', desc: 'Originalių istorijų ar dokumentinių projektų vystymas kartu, gerbiant autoriaus teises.' }
       ],
@@ -254,10 +254,10 @@ export const COLLAB_COPY = {
       chooseLead: 'Užpildykite formą, kuri atitinka tai, kaip norite prisidėti.',
       voluntaryBadge: 'Savanoriška · Nemokama paraiška',
       voluntaryNotice: 'Paraiškos pateikimas yra visiškai nemokamas. Tai nėra darbo pasiūlymas, garantuotas apmokėjimas ar įsipareigojimas priimti bei nufilmuoti projektą. Bet koks išlaidų kompensavimas ar atlygis aptariamas tik raštu.',
-      agreementsTitle: 'Sutarimas prieš pradedant projektą',
+      agreementsTitle: 'Dėl ko susitariame prieš projektą',
       agreements: [
         { num: '01', title: 'Atsakomybės', desc: 'Aiški apimtis, užduotys, grafikas ir realūs lūkesčiai.' },
-        { num: '02', title: 'Autorių įrašymas titruose', desc: 'Sutartas vardas pradžios arba pabaigos titruose ir festivalių paraiškose.' },
+        { num: '02', title: 'Vardas titruose', desc: 'Sutartas vardas pradžios arba pabaigos titruose ir festivalių paraiškose.' },
         { num: '03', title: 'Autorių teisės', desc: 'Autoriai išlaiko teises į savo scenarijus, muziką ir originalią medžiagą, jei nesutarta kitaip raštu.' },
         { num: '04', title: 'Naudojimas ir platinimas', desc: 'Leidimai portfolio, YouTube, festivaliams ir galimam komerciniam naudojimui.' },
         { num: '05', title: 'Išlaidos ir atlygis', desc: 'Aiškiai nurodoma, ar projektas savanoriškas, ar padengiamos išlaidos, ar sutariamas atlygis.' },
@@ -400,7 +400,7 @@ export const COLLAB_COPY = {
     homeSection: {
       kicker: 'Collaboration cinématographique',
       headingTop: 'Collaboration',
-      headingBottom: 'Cinéma',
+      headingBottom: 'cinéma',
       intro: 'Dominik Photo Official Films développe des courts métrages indépendants et des projets audiovisuels créatifs. Ce n’est ni un site d’offres d’emploi ni une agence de recrutement — c’est un espace ouvert à celles et ceux qui veulent créer des films ensemble.',
       hubLink: 'Comment fonctionne la collaboration',
       joinCard: {
@@ -420,7 +420,7 @@ export const COLLAB_COPY = {
     },
     hubPage: {
       kicker: 'Collaboration créative bénévole',
-      heading: 'Collaboration',
+      heading: 'Collaboration cinéma',
       lead: 'Du cinéma indépendant fondé sur une passion sincère, le respect mutuel et un accord écrit avant toute production.',
       pillarsTitle: 'Trois axes de travail',
       pillars: [
@@ -446,7 +446,7 @@ export const COLLAB_COPY = {
       authenticityTitle: 'Authenticité et originalité',
       authenticityBody: 'Les outils d’IA peuvent aider pour l’orthographe, la traduction ou l’organisation. Votre candidature doit toutefois refléter une vraie personne, des compétences réelles, une motivation sincère et une vision originale.',
       commercialTitle: 'Services photo et vidéo commerciaux',
-      commercialBody: 'Les portraits, événements, shootings auto et commandes vidéo sont traités séparément de la collaboration bénévole.',
+      commercialBody: 'Les portraits, événements, photo automobile et commandes vidéo sont traités séparément de la collaboration bénévole.',
       commercialCta: 'Voir les services commerciaux',
       contactHint: 'Une question générale rapide ?',
       contactCta: 'Ouvrir le contact général'
@@ -578,7 +578,7 @@ export const COLLAB_COPY = {
     homeSection: {
       kicker: 'Współpraca filmowa',
       headingTop: 'Współpraca',
-      headingBottom: 'Filmowa',
+      headingBottom: 'filmowa',
       intro: 'Dominik Photo Official Films rozwija niezależne krótkie filmy i projekty audiowizualne. To nie jest portal pracy ani agencja rekrutacyjna — to otwarta przestrzeń dla osób, które chcą wspólnie tworzyć kino.',
       hubLink: 'Jak działa współpraca',
       joinCard: {
@@ -603,7 +603,7 @@ export const COLLAB_COPY = {
       pillarsTitle: 'Trzy obszary działania',
       pillars: [
         { num: 'A', title: 'Produkcja filmowa', desc: 'Osobiste krótkie filmy, etiudy wizualne, reżyseria, zdjęcia i montaż Dominika Šuškeviča.' },
-        { num: 'B', title: 'Współpraca twórcza', desc: 'Dobrowolny udział przy niezależnych produkcjach dla dźwiękowców, scenarzystów, aktorów, montażystów i ekipy.' },
+        { num: 'B', title: 'Współpraca twórcza', desc: 'Dobrowolny udział w niezależnych produkcjach dla dźwiękowców, scenarzystów, aktorów, montażystów i ekipy.' },
         { num: 'C', title: 'Oryginalne pomysły', desc: 'Wspólne rozwijanie historii i dokumentów z pełnym poszanowaniem praw autorskich.' }
       ],
       chooseTitle: 'Wybierz ścieżkę',
@@ -613,14 +613,14 @@ export const COLLAB_COPY = {
       agreementsTitle: 'Ustalane przed rozpoczęciem projektu',
       agreements: [
         { num: '01', title: 'Zakres obowiązków', desc: 'Jasne zadania, harmonogram i realistyczne oczekiwania.' },
-        { num: '02', title: 'Wpis w napisach', desc: 'Uzgodnione kredyty w napisach filmu oraz zgłoszeniach festiwalowych.' },
+        { num: '02', title: 'Nazwisko w napisach', desc: 'Uzgodnione imię i nazwisko w napisach filmu oraz w zgłoszeniach festiwalowych.' },
         { num: '03', title: 'Prawa autorskie', desc: 'Autorzy zachowują prawa do swoich scenariuszy, muzyki i materiałów, chyba że strony ustalą inaczej na piśmie.' },
         { num: '04', title: 'Wykorzystanie i dystrybucja', desc: 'Zgody na portfolio, YouTube, festiwale i ewentualną dystrybucję.' },
-        { num: '05', title: 'Koszty i wynagrodzenie', desc: 'Jasna informacja, czy projekt jest wolontariacki, zwraca koszty czy obejmuje ustalone wynagrodzenie.' },
+        { num: '05', title: 'Koszty i wynagrodzenie', desc: 'Jasna informacja, czy projekt jest dobrowolny, obejmuje zwrot kosztów czy ustalone wynagrodzenie.' },
         { num: '06', title: 'Wzajemny szacunek', desc: 'Otwarta komunikacja w razie zmiany dostępności lub kierunku prac.' }
       ],
       safeguardingTitle: 'Wiek i ochrona niepełnoletnich',
-      safeguardingBody: 'Osoby poniżej 18. roku życia mogą uczestniczyć wyłącznie za wyraźną wiedzą i zgodą rodzica lub opiekuna prawnego przed jakimkolwiek spotkaniem czy nagraniem.',
+      safeguardingBody: 'Osoby poniżej 18. roku życia mogą uczestniczyć wyłącznie za wiedzą i wyraźną zgodą rodzica lub opiekuna prawnego przed jakimkolwiek spotkaniem czy nagraniem.',
       authenticityTitle: 'Autentyczność i oryginalność',
       authenticityBody: 'Możesz korzystać z narzędzi AI do poprawy pisowni, tłumaczenia lub porządkowania notatek. Zgłoszenie musi jednak reprezentować prawdziwą osobę, realne umiejętności, szczerą motywację i oryginalną wizję.',
       commercialTitle: 'Komercyjne usługi foto i wideo',
@@ -757,18 +757,18 @@ export const COLLAB_COPY = {
       kicker: 'التعاون السينمائي',
       headingTop: 'التعاون',
       headingBottom: 'السينمائي',
-      intro: 'تطوّر Dominik Photo Official Films أفلامًا قصيرة مستقلة ومشاريع سمعية بصرية إبداعية. هذا الموقع ليس منصة وظائف أو وكالة توظيف، بل مساحة مفتوحة للتواصل مع أشخاص يرغبون بصدق في صناعة الأفلام معًا.',
+      intro: 'تعمل Dominik Photo Official Films على أفلام قصيرة مستقلة ومشاريع سمعية بصرية إبداعية. هذه ليست منصة وظائف ولا وكالة توظيف، بل مساحة مفتوحة لكل من يرغب بصدق في أن نصنع الأفلام معًا.',
       hubLink: 'كيف يعمل التعاون',
       joinCard: {
         num: '01',
         title: 'الانضمام إلى مشروع فيلم',
-        desc: 'أرغب في المساهمة بمهاراتي بشكل تطوعي في مشروع فيلم مستقل.',
-        cta: 'التقدّم للانضمام'
+        desc: 'أرغب في التطوّع بمهاراتي في مشروع فيلم مستقل.',
+        cta: 'قدّم طلب الانضمام'
       },
       ideaCard: {
         num: '02',
-        title: 'تقديم فكرتي',
-        desc: 'لدي قصة أصلية أو سيناريو أو مفهوم أود مناقشته وربما تطويره معًا.',
+        title: 'أقدّم فكرتي',
+        desc: 'لديّ قصة أصلية أو سيناريو أو فكرة أودّ مناقشتها، وربما نطوّرها معًا.',
         cta: 'شارك فكرتك'
       },
       servicesNote: 'هل تبحث عن خدمات تصوير فوتوغرافي أو فيديو مدفوعة؟',
@@ -777,39 +777,39 @@ export const COLLAB_COPY = {
     hubPage: {
       kicker: 'تعاون إبداعي تطوعي',
       heading: 'التعاون السينمائي',
-      lead: 'صناعة أفلام مستقلة قائمة على الاهتمام الحقيقي، والاحترام المتبادل، واتفاق واضح مكتوب قبل بدء أي إنتاج.',
+      lead: 'سينما مستقلة تقوم على شغف حقيقي واحترام متبادل واتفاق مكتوب وواضح قبل بدء أي إنتاج.',
       pillarsTitle: 'ثلاثة مجالات عمل',
       pillars: [
-        { num: 'أ', title: 'إنتاج الأفلام', desc: 'أفلام قصيرة شخصية ودراسات بصرية وإخراج وتصوير ومونتاج بواسطة Dominik Šuškevič.' },
+        { num: 'أ', title: 'إنتاج الأفلام', desc: 'أفلام قصيرة شخصية ودراسات بصرية، إخراجًا وتصويرًا ومونتاجًا: دومينيك شوشكيفيتش.' },
         { num: 'ب', title: 'التعاون الإبداعي', desc: 'مشاركة تطوعية في مشاريع مستقلة لمصممي الصوت والكتّاب والممثلين والمونتيرين والملحنين وطاقم العمل.' },
         { num: 'ج', title: 'الأفكار الأصلية', desc: 'تطوير قصص أصلية أو أفلام وثائقية معًا مع الاحترام الكامل لحقوق كل مؤلف.' }
       ],
       chooseTitle: 'اختر المسار المناسب لك',
-      chooseLead: 'استخدم نموذج التقديم الذي يناسب طريقة مشاركتك.',
+      chooseLead: 'اختر النموذج الذي يناسب طريقة مشاركتك.',
       voluntaryBadge: 'تطوعي · التقديم مجاني',
       voluntaryNotice: 'التقديم مجاني تمامًا ولا يُعد توظيفًا أو عملًا مدفوعًا أو ضمانًا للقبول أو الإنتاج. أي تعويض مالي أو تغطية مصاريف يُناقَش ويُتفق عليه كتابيًا فقط.',
       agreementsTitle: 'ما يتم الاتفاق عليه قبل بدء أي مشروع',
       agreements: [
         { num: '01', title: 'المسؤوليات', desc: 'نطاق عمل واضح ومهام وجدول زمني وتوقعات واقعية.' },
-        { num: '02', title: 'الاعتمادات والأسماء', desc: 'إدراج واضح للاسم في تترات الفيلم ومشاركات المهرجانات.' },
+        { num: '02', title: 'ذكر الأسماء', desc: 'ذكر واضح للاسم في شارة الفيلم وعند التقديم إلى المهرجانات.' },
         { num: '03', title: 'حقوق النشر والملكية الفكرية', desc: 'يحتفظ المؤلفون بملكية نصوصهم وموسيقاهم وأعمالهم الأصلية ما لم يُتفق على غير ذلك كتابيًا.' },
-        { num: '04', title: 'الاستخدام والتوزيع', desc: 'أذونات العرض في ملف الأعمال ويوتيوب والمهرجانات وأي استخدام تجاري محتمل.' },
+        { num: '04', title: 'الاستخدام والتوزيع', desc: 'أذونات العرض ضمن ملف الأعمال وعلى يوتيوب وفي المهرجانات، وأي استخدام تجاري محتمل.' },
         { num: '05', title: 'المصاريف والتعويض', desc: 'توضيح صريح إن كان المشروع تطوعيًا بالكامل أو يغطي المصاريف أو يتضمن تعويضًا متفقًا عليه.' },
-        { num: '06', title: 'الانسحاب والاحترام', desc: 'تواصل شفاف وآلية واضحة إذا تغيّر التفرّغ أو اتجاه المشروع.' }
+        { num: '06', title: 'الانسحاب والاحترام', desc: 'تواصل صريح وآلية واضحة إذا تغيّرت ظروف أحد المشاركين أو وجهة المشروع.' }
       ],
       safeguardingTitle: 'العمر وحماية القاصرين',
-      safeguardingBody: 'يمكن للمشاركين دون سن 18 عامًا المشاركة فقط بمشاركة وموافقة صريحة من أحد الوالدين أو الوصي القانوني قبل أي اجتماع أو تصوير أو اتفاق.',
+      safeguardingBody: 'لا يمكن لمن هم دون 18 عامًا المشاركة إلا بحضور أحد الوالدين أو الوصي القانوني وموافقته الصريحة قبل أي لقاء أو تصوير أو اتفاق.',
       authenticityTitle: 'الأصالة والصدق الإبداعي',
       authenticityBody: 'يمكنك استخدام أدوات الذكاء الاصطناعي للمساعدة في التدقيق اللغوي أو الترجمة أو تنظيم الأفكار. لكن يجب أن تعبّر الطلبات عن أشخاص حقيقيين ومهارات فعلية ودافع صادق ورؤية أصلية.',
       commercialTitle: 'خدمات التصوير والفيديو التجارية',
       commercialBody: 'جلسات البورتريه والفعاليات وتصوير السيارات ومشاريع الفيديو التجارية مستقلة تمامًا عن التعاون السينمائي التطوعي.',
-      commercialCta: 'فتح الخدمات التجارية',
+      commercialCta: 'عرض الخدمات التجارية',
       contactHint: 'هل لديك سؤال عام سريع؟',
       contactCta: 'افتح صفحة التواصل العام'
     },
     wizard: {
       backToHub: 'العودة إلى التعاون',
-      cancelExit: 'إلغاء وخروج',
+      cancelExit: 'الإلغاء والخروج',
       stepLabel: (cur, total) => `الخطوة ${cur} من ${total}`,
       next: 'متابعة',
       back: 'رجوع',
@@ -817,7 +817,7 @@ export const COLLAB_COPY = {
       submit: 'إرسال الطلب',
       submitting: 'جارٍ الإرسال...',
       reviewHint: 'يرجى مراجعة طلبك بعناية قبل الإرسال. يمكنك تعديل أي قسم.',
-      draftRestored: 'تمت استعادة المسودة المحفوظة من علامة التبويب هذه.',
+      draftRestored: 'استُعيدت مسودتك المحفوظة في علامة التبويب هذه.',
       clearDraft: 'مسح المسودة',
       optional: 'اختياري',
       requiredMark: '*',
@@ -827,7 +827,7 @@ export const COLLAB_COPY = {
       confirmHub: 'صفحة التعاون',
       errStepRequired: 'يرجى إكمال الحقول المطلوبة قبل المتابعة.',
       errEmail: 'يرجى إدخال بريد إلكتروني صحيح.',
-      errUrl: 'يرجى إدخال رابط صحيح يبدأ بـ https:// أو @اسم_المستخدم.',
+      errUrl: 'يرجى إدخال رابط صحيح يبدأ بـ https:// أو اسم مستخدم يبدأ بـ @.',
       errSelectRole: 'يرجى اختيار دور إبداعي واحد على الأقل.',
       errGuardianConsent: 'يرجى تأكيد علم وموافقة ولي الأمر أو الوصي القانوني.',
       errVoluntaryAck: 'يرجى تأكيد فهم طبيعة التعاون التطوعي.',
@@ -840,7 +840,7 @@ export const COLLAB_COPY = {
       fileInvalid: 'يُسمح فقط بملفات .pdf أو .doc أو .docx أو .txt.',
       fileEmpty: 'الملف المحدد فارغ. يرجى اختيار مستند صالح.',
       fileTooBig: 'يتجاوز الملف حد 25 ميجابايت. يرجى مشاركة رابط بدلًا من ذلك.',
-      dropzone: 'انقر أو أسقط ملفًا اختياريًا (.pdf, .doc, .docx, .txt، بحد أقصى 25 ميجابايت)',
+      dropzone: 'اضغط لاختيار ملف اختياري أو أفلته هنا (.pdf, .doc, .docx, .txt، بحد أقصى 25 ميجابايت)',
       removeFileAria: 'إزالة الملف المرفق',
       yes: 'نعم',
       no: 'لا'
@@ -850,13 +850,13 @@ export const COLLAB_COPY = {
       kicker: 'طلب تقديم · النموذج أ',
       heading: 'الانضمام إلى مشروع فيلم',
       lead: 'تقدّم للمساهمة بمهاراتك في مشاريع أفلام قصيرة مستقلة. تعاون إبداعي تطوعي — التقديم مجاني ودون التزامات حتى يتم الاتفاق كتابيًا.',
-      steps: ['عنك', 'المهارات', 'الدافع', 'التفضيلات', 'المراجعة'],
+      steps: ['نبذة عنك', 'المهارات', 'الدافع', 'التفضيلات', 'المراجعة'],
       fields: {
         name: 'الاسم الكامل',
         namePh: 'اسمك الكامل',
         email: 'البريد الإلكتروني',
         emailPh: 'you@example.com',
-        location: 'الدولة والمدينة',
+        location: 'البلد والمدينة',
         locationPh: 'مثال: كاوناس، ليتوانيا',
         portfolio: 'رابط إنستغرام أو ملف الأعمال (اختياري)',
         portfolioPh: 'https://... أو @handle',
@@ -877,26 +877,26 @@ export const COLLAB_COPY = {
         availability: 'أوقات التفرّغ',
         availabilityPh: 'مثال: عطلات نهاية الأسبوع، المساء، صيف 2026، عن بُعد...',
         additionalInfo: 'معلومات إضافية (اختياري)',
-        additionalInfoPh: 'أي أسئلة أو ملاحظات حول الموقع أو الإتاحة.',
+        additionalInfoPh: 'أي أسئلة أو ملاحظات عن مكان إقامتك أو أوقات تفرّغك.',
         voluntaryAck: 'أفهم أن هذا تعاون إبداعي مستقل وتطوعي — التقديم مجاني ودون ضمان للقبول أو الأجر أو الإنتاج ما لم يُتفق على ذلك كتابيًا.'
       },
-      privacyPrefix: 'أوافق على معالجة البيانات وفقًا لـ',
+      privacyPrefix: 'أوافق على معالجة بياناتي بموجب',
       privacyAnd: 'و',
       successTitle: 'تم استلام طلبك',
       successBody: (name) => `شكرًا لك، ${name}. تم استلام طلبك للانضمام إلى مشروع فيلم. أراجع كل طلب شخصيًا وسأرد عبر البريد الإلكتروني.`
     },
     ideaForm: {
-      pageTitle: 'تقديم فكرتي',
+      pageTitle: 'قدّم فكرتك السينمائية',
       kicker: 'طلب تقديم · النموذج ب',
-      heading: 'تقديم فكرتك الخاصة',
-      lead: 'هل لديك قصة أصلية أو سيناريو أو فكرة وثائقية؟ شارك الرؤية الأساسية دون التخلي عن حقوقك أو إرسال مواد سرية.',
-      steps: ['عنك', 'معلومات المشروع', 'الرؤية الإبداعية', 'التوقعات', 'المراجعة'],
+      heading: 'قدّم فكرتك',
+      lead: 'هل لديك قصة أصلية أو سيناريو أو فكرة وثائقية؟ شاركني جوهر الفكرة دون التنازل عن حقوقك ودون إرسال مواد سرية.',
+      steps: ['نبذة عنك', 'معلومات المشروع', 'الرؤية الإبداعية', 'التوقعات', 'المراجعة'],
       fields: {
         name: 'الاسم الكامل',
         namePh: 'اسمك الكامل',
         email: 'البريد الإلكتروني',
         emailPh: 'you@example.com',
-        location: 'الدولة والمدينة',
+        location: 'البلد والمدينة',
         locationPh: 'مثال: فيلنيوس، ليتوانيا',
         projectTitle: 'عنوان مبدئي للمشروع (اختياري)',
         projectTitlePh: 'مثال: قصة شتاء بلا عنوان',
@@ -908,7 +908,7 @@ export const COLLAB_COPY = {
         synopsisPh: 'لخّص الفكرة الأساسية أو القصة في بضع جمل.',
         storyMeaning: 'ما الذي يجعل هذه القصة ذات معنى لك؟',
         storyMeaningPh: 'لماذا يهمك هذا الموضوع أو الشعور؟',
-        whyBringToLife: 'لماذا ترغب في تنفيذها الآن؟',
+        whyBringToLife: 'لماذا ترغب في تحويلها إلى فيلم؟',
         whyBringToLifePh: 'ما الذي تأمل أن يشعر به الجمهور؟',
         collaborationSeeking: 'ما نوع التعاون الذي تبحث عنه؟',
         collaborationSeekingPh: 'مثال: إخراج مشترك، تصوير، مونتاج، صوت، تطوير مشترك...',
@@ -922,7 +922,7 @@ export const COLLAB_COPY = {
         ipNoticeBody: 'إرسال فكرة أو مستند اختياري لا ينقل الملكية أو حقوق النشر أو الملكية الفكرية. لا تتغير الحقوق إلا باتفاق كتابي صريح بين الطرفين.',
         ipAck: 'أفهم أن إرسال هذه الفكرة لا ينقل حقوق النشر أو الملكية الفكرية ما لم يُتفق على ذلك كتابيًا.'
       },
-      privacyPrefix: 'أوافق على معالجة البيانات وفقًا لـ',
+      privacyPrefix: 'أوافق على معالجة بياناتي بموجب',
       privacyAnd: 'و',
       successTitle: 'تم استلام فكرتك',
       successBody: (name) => `شكرًا لك، ${name}. وصلت فكرتك بأمان. تبقى جميع حقوق النشر ملكًا لك بالكامل. سأراجعها وأرد عليك عبر البريد الإلكتروني.`
