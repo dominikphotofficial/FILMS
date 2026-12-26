@@ -195,6 +195,7 @@ export const COPY = {
     filmDetail: {
       backLink: 'Filmography',
       playPrompt: 'Watch film',
+      playVideo: 'Watch video',
       playShort: 'Watch film',
       openExternal: 'Open on YouTube',
       openVimeo: 'Open on Vimeo',
@@ -595,6 +596,7 @@ export const COPY = {
     filmDetail: {
       backLink: 'Filmografija',
       playPrompt: 'Žiūrėti filmą',
+      playVideo: 'Žiūrėti vaizdo įrašą',
       playShort: 'Žiūrėti filmą',
       openExternal: 'Atidaryti YouTube',
       openVimeo: 'Atidaryti Vimeo',
@@ -995,6 +997,7 @@ export const COPY = {
     filmDetail: {
       backLink: 'Filmographie',
       playPrompt: 'Voir le film',
+      playVideo: 'Voir la vidéo',
       playShort: 'Voir le film',
       openExternal: 'Ouvrir sur YouTube',
       openVimeo: 'Ouvrir sur Vimeo',
@@ -1395,6 +1398,7 @@ export const COPY = {
     filmDetail: {
       backLink: 'Filmografia',
       playPrompt: 'Obejrzyj film',
+      playVideo: 'Obejrzyj wideo',
       playShort: 'Obejrzyj film',
       openExternal: 'Otwórz na YouTube',
       openVimeo: 'Otwórz na Vimeo',
@@ -1795,6 +1799,7 @@ export const COPY = {
     filmDetail: {
       backLink: 'الأفلام',
       playPrompt: 'شاهد الفيلم',
+      playVideo: 'شاهد الفيديو',
       playShort: 'شاهد الفيلم',
       openExternal: 'شاهد على يوتيوب',
       openVimeo: 'شاهد على فيميو',

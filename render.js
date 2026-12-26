@@ -13,6 +13,7 @@ import {
   CREATIVE_PROJECTS,
   DISCIPLINES,
   AWARDS_LEDGER,
+  YOUTUBE_PUBLISHED,
   CREATIVE_TIMELINE,
   filmDisplayTitle
 } from './catalog.js';
@@ -226,7 +227,7 @@ function buildMovieNode(film, lang) {
       name: film.title,
       description: desc || `${film.title} (${film.year})`,
       thumbnailUrl: ogImg,
-      uploadDate: uploadIso,
+      uploadDate: YOUTUBE_PUBLISHED[film.youtubeId] || uploadIso,
       contentUrl: `https://www.youtube.com/watch?v=${film.youtubeId}`,
       embedUrl: `https://www.youtube-nocookie.com/embed/${film.youtubeId}`
     };
@@ -1522,6 +1523,7 @@ export function renderAboutPage(lang, profile = null, subPageKey = 'about') {
       renderShell,
       svgIcon,
       escapeHtml,
+      renderResilientImg,
       buildWebsiteAndPersonNodes,
       buildBreadcrumbNode
     });

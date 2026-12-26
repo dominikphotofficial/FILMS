@@ -1,5 +1,32 @@
 [
   {
+    "id": "open-call-discovery",
+    "date": "2026-11-19",
+    "title": {
+      "en": "New video: join my next film",
+      "lt": "Naujas video: prisijunkite prie filmo",
+      "fr": "Nouvelle vidéo : rejoignez mon prochain film",
+      "pl": "Nowe wideo: dołącz do mojego filmu",
+      "ar": "فيديو جديد: شارك في فيلمي القادم"
+    },
+    "subtitle": {
+      "en": "Looking for actors, screenwriters, and musicians.",
+      "lt": "Ieškau aktorių, scenaristų ir muzikantų.",
+      "fr": "Je cherche des acteurs, des scénaristes et des musiciens.",
+      "pl": "Szukam aktorów, scenarzystów i muzyków.",
+      "ar": "أبحث عن ممثلين وكتّاب سيناريو وموسيقيين."
+    },
+    "cover": "/assets/instagram/open-call-discovery.jpg",
+    "target": {
+      "en": "/en/collaboration#open-call",
+      "lt": "/lt/bendradarbiavimas#open-call",
+      "fr": "/fr/collaboration#open-call",
+      "pl": "/pl/wspolpraca#open-call",
+      "ar": "/ar/collaboration#open-call"
+    },
+    "visible": true
+  },
+  {
     "id": "winter",
     "date": "2026-05-10",
     "title": {

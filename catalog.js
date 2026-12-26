@@ -37,6 +37,53 @@ export const CREATOR = {
   }
 };
 
+// Real publication times from the YouTube channel feeds (used in structured data).
+export const YOUTUBE_PUBLISHED = {
+  'z0aMH7mMBqw': '2026-11-19T21:21:11+00:00',
+  'bcLq-VXBpzI': '2026-03-08T15:11:14+00:00',
+  'UHx5LrClink': '2026-01-02T08:28:33+00:00',
+  'XRJbHKVramA': '2025-12-30T21:25:44+00:00',
+  'z02gKOaMJxw': '2025-11-30T07:26:02+00:00',
+  'auGtquFMqBg': '2025-11-29T20:55:29+00:00',
+  'VIl8znMZYEA': '2025-08-06T10:38:59+00:00',
+  'qbA6W_XckMI': '2025-08-04T21:28:40+00:00',
+  '779CwbrvWpA': '2025-08-04T18:13:44+00:00',
+  'U9eYg2HCX08': '2025-08-04T16:52:11+00:00',
+  'buw2uCYHTfA': '2025-08-04T14:17:52+00:00'
+};
+
+// Current open call, shown on the Collaboration page. Set to null when the call closes.
+export const OPEN_CALL = {
+  id: 'open-call-discovery',
+  youtubeId: 'z0aMH7mMBqw',
+  videoLang: 'ru',
+  poster: {
+    primary: '/assets/media/open-call-discovery-1280.webp',
+    fallback: '/assets/media/open-call-discovery-1280.jpg'
+  },
+  title: {
+    en: 'Open call: Discovery',
+    lt: 'Kviečiu į komandą: „Atradimai“',
+    fr: 'Appel à participation : Découverte',
+    pl: 'Zapraszam do ekipy: „Odkrycie”',
+    ar: 'دعوة للمشاركة: «اكتشاف»'
+  },
+  body: {
+    en: 'I am starting a new short film for the Lithuanian film festival Aurora, on the theme “Discovery”. I am looking for actors, screenwriters, camera operators, set assistants, composers, and musicians.',
+    lt: 'Pradedu naują trumpą filmą Lietuvos kino festivaliui „Aurora“, tema „Atradimai“. Ieškau aktorių, scenaristų, operatorių, pagalbininkų filmavimo aikštelėje, kompozitorių ir muzikantų.',
+    fr: 'Je commence un nouveau court métrage pour le festival lituanien Aurora, sur le thème « Découverte ». Je cherche des acteurs, des scénaristes, des opérateurs, des assistants de plateau, des compositeurs et des musiciens.',
+    pl: 'Zaczynam nowy krótki film na litewski festiwal filmowy Aurora, na temat „Odkrycie”. Szukam aktorów, scenarzystów, operatorów, pomocników na planie, kompozytorów i muzyków.',
+    ar: 'أبدأ العمل على فيلم قصير جديد لمهرجان «أورورا» (Aurora) السينمائي الليتواني حول موضوع «اكتشاف». أبحث عن ممثلين وكتّاب سيناريو ومصوّرين ومساعدين في موقع التصوير وملحنين وموسيقيين.'
+  },
+  langNote: {
+    en: 'The video is in Russian.',
+    lt: 'Vaizdo įrašas rusų kalba.',
+    fr: 'La vidéo est en russe.',
+    pl: 'Film jest w języku rosyjskim.',
+    ar: 'الفيديو باللغة الروسية.'
+  }
+};
+
 export const HERO_STILL = {
   ...youtubeCover('bcLq-VXBpzI'),
   slug: 'frozen-time-what-if',
