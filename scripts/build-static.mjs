@@ -43,7 +43,7 @@ function renderRedirectPage(targetPath, title) {
   <link rel="icon" href="/favicon.ico?v=4" sizes="any">
   <link rel="icon" type="image/png" sizes="192x192" href="/assets/icon-192.png?v=4">
   <link rel="apple-touch-icon" sizes="180x180" href="/assets/apple-touch-icon.png?v=4">
-  <link rel="stylesheet" href="/style.css?v=5">
+  <link rel="stylesheet" href="/style.css?v=6">
 </head>
 <body class="theme-dark">
   <main class="wrap" style="padding-block: 64px;">
@@ -232,7 +232,7 @@ FILMS.forEach((film) => {
       <video:thumbnail_loc>${escapeXml(thumb)}</video:thumbnail_loc>
       <video:title>${escapeXml(film.title)}</video:title>
       <video:description>${escapeXml(desc)}</video:description>
-      <video:player_loc>https://www.youtube.com/watch?v=${encodeURIComponent(film.youtubeId)}</video:player_loc>
+      <video:player_loc>https://www.youtube.com/embed/${encodeURIComponent(film.youtubeId)}</video:player_loc>
       <video:family_friendly>yes</video:family_friendly>
     </video:video>`
       : '';

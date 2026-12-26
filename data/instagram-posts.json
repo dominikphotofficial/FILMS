@@ -41,7 +41,7 @@
       "lt": "Kas, jei žiema niekada nesibaigtų.",
       "fr": "Et si l’hiver ne finissait jamais.",
       "pl": "A gdyby zima nigdy się nie skończyła.",
-      "ar": "ماذا لو لم ينتهِ الشتاء أبدًا."
+      "ar": "ماذا لو لم ينتهِ الشتاء أبدًا؟"
     },
     "cover": "/assets/instagram/frozen-time.jpg",
     "target": {
@@ -59,7 +59,7 @@
     "title": {
       "en": "Film Collaboration",
       "lt": "Kino bendradarbiavimas",
-      "fr": "Collaboration Cinéma",
+      "fr": "Collaboration cinéma",
       "pl": "Współpraca filmowa",
       "ar": "التعاون السينمائي"
     },
@@ -68,7 +68,7 @@
       "lt": "Prisijunkite prie projekto arba pasiūlykite idėją.",
       "fr": "Rejoignez un projet ou proposez une idée originale.",
       "pl": "Dołącz do projektu lub zgłoś własny pomysł.",
-      "ar": "انضم إلى مشروع فيلم أو شارك فكرتك الأصلية."
+      "ar": "انضمّ إلى مشروع فيلم أو شاركني فكرتك."
     },
     "cover": "/assets/instagram/open-call.jpg",
     "target": {

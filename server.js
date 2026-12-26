@@ -689,7 +689,7 @@ ${altXml}
       <video:thumbnail_loc>${escapeXml(thumb)}</video:thumbnail_loc>
       <video:title>${escapeXml(film.title)}</video:title>
       <video:description>${escapeXml(desc)}</video:description>
-      <video:player_loc>https://www.youtube.com/watch?v=${encodeURIComponent(film.youtubeId)}</video:player_loc>
+      <video:player_loc>https://www.youtube.com/embed/${encodeURIComponent(film.youtubeId)}</video:player_loc>
       <video:family_friendly>yes</video:family_friendly>
     </video:video>`
         : '';

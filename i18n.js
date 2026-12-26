@@ -22,7 +22,7 @@ export function isRtlLang(lang) {
 }
 
 export const ROUTE_SEGMENTS = {
-  home: { en: '/en', lt: '/lt', fr: '/fr', pl: '/pl', ar: '/ar' },
+  home: { en: '/en/', lt: '/lt/', fr: '/fr/', pl: '/pl/', ar: '/ar/' },
   filmography: { en: '/en/filmography', lt: '/lt/filmografija', fr: '/fr/filmographie', pl: '/pl/filmografia', ar: '/ar/filmography' },
   projects: { en: '/en/projects', lt: '/lt/projektai', fr: '/fr/projets', pl: '/pl/projekty', ar: '/ar/projects' },
   about: { en: '/en/about', lt: '/lt/apie', fr: '/fr/moi', pl: '/pl/ja', ar: '/ar/about' },
@@ -332,7 +332,7 @@ export const COPY = {
     },
     sitemapPage: {
       heading: 'Sitemap',
-      lead: 'All pages available in English, Lithuanian, French, and Polish.',
+      lead: 'All pages available in English, Lithuanian, French, Polish, and Arabic.',
       sections: {
         main: 'Pages',
         films: 'Films',
@@ -477,7 +477,7 @@ export const COPY = {
     },
     mailto: {
       subject: 'Žinutė iš films.dominikphotofficial.lt',
-      body: 'Sveiki, Dominik,\n\nRašau dėl:\n'
+      body: 'Sveiki, Dominikai,\n\nRašau dėl:\n'
     },
     hero: {
       words: ['Erdvė.', 'Šviesa.', 'Emocija.'],
@@ -489,7 +489,7 @@ export const COPY = {
       headlineLead: 'Erdvė.',
       headlineTail: 'Šviesa. Emocija.',
       headline: 'Erdvė. Šviesa. Emocija.',
-      substatement: 'Dominik Šuškevič trumpi filmai, nufilmuoti Lietuvoje 2024–2026 m.',
+      substatement: 'Trumpi filmai, nufilmuoti Lietuvoje 2024–2026 m. Autorius – Dominik Šuškevič.',
       ctaPrimary: 'Atidaryti Frozen Time',
       ctaSecondary: 'Visi filmai',
       figCaption: 'Frozen Time: What If',
@@ -533,7 +533,7 @@ export const COPY = {
       applyCta: 'Kontaktai'
     },
     footer: {
-      headline: 'Norėtum kartu sukurti trumpą filmą?',
+      headline: 'Norite kartu sukurti trumpą filmą?',
       cta: 'Kontaktai',
       links: {
         recognition: 'Įvertinimai',
@@ -653,7 +653,7 @@ export const COPY = {
         kicker: 'KORTELĖ · 01',
         role: 'Režisierius · Operatorius · Montuotojas',
         location: 'Lietuva',
-        hint: 'Temti · Apversti',
+        hint: 'Tempti · Apversti',
         backHint: 'Grįžti',
         focusLabel: 'Sritys',
         focusValue: 'Režisūra · Kinematografija · Montažas',
@@ -732,7 +732,7 @@ export const COPY = {
     },
     sitemapPage: {
       heading: 'Svetainės žemėlapis',
-      lead: 'Visi puslapiai anglų, lietuvių, prancūzų ir lenkų kalbomis.',
+      lead: 'Visi puslapiai anglų, lietuvių, prancūzų, lenkų ir arabų kalbomis.',
       sections: {
         main: 'Puslapiai',
         films: 'Filmai',
@@ -921,7 +921,7 @@ export const COPY = {
     homeAbout: {
       kicker: 'Moi',
       heading: 'Dominik Šuškevič',
-      bio: 'Je suis Dominik Šuškevič, réalisateur et photographe en Lituanie. J’ai commencé à tourner de courtes vidéos en 2024 et sorti Frozen Time: What If en 2026.',
+      bio: 'Je suis Dominik Šuškevič, réalisateur et photographe en Lituanie. J’ai commencé à tourner de courtes vidéos en 2024 et j’ai sorti Frozen Time: What If en 2026.',
       readProfile: 'En savoir plus'
     },
     homeDisciplines: {
@@ -1030,7 +1030,7 @@ export const COPY = {
       lead: 'Services photographiques et affiche du film Frozen Time: What If.',
       photoBannerTitle: 'Réserver une séance photo ou vidéo',
       photoBannerHeading: 'Services photo et vidéo',
-      photoBannerDesc: 'Portraits, shootings automobiles, événements, TFP et commandes vidéo sur dominikphotofficial.lt/services.html.',
+      photoBannerDesc: 'Portraits, photo automobile, événements, TFP et commandes vidéo sur dominikphotofficial.lt/services.html.',
       photoBannerServicesCta: 'Voir les services'
     },
     aboutPage: {
@@ -1132,7 +1132,7 @@ export const COPY = {
     },
     sitemapPage: {
       heading: 'Plan du site',
-      lead: 'Toutes les pages en anglais, lituanien, français et polonais.',
+      lead: 'Toutes les pages en anglais, lituanien, français, polonais et arabe.',
       sections: {
         main: 'Pages',
         films: 'Films',
@@ -1277,7 +1277,7 @@ export const COPY = {
     },
     mailto: {
       subject: 'Wiadomość z films.dominikphotofficial.lt',
-      body: 'Cześć Dominik,\n\nPiszę w sprawie:\n'
+      body: 'Cześć, Dominiku,\n\nPiszę w sprawie:\n'
     },
     hero: {
       words: ['Przestrzeń.', 'Światło.', 'Emocje.'],
@@ -1532,7 +1532,7 @@ export const COPY = {
     },
     sitemapPage: {
       heading: 'Mapa strony',
-      lead: 'Wszystkie strony po angielsku, litewsku, francusku i polsku.',
+      lead: 'Wszystkie strony po angielsku, litewsku, francusku, polsku i arabsku.',
       sections: {
         main: 'Strony',
         films: 'Filmy',
@@ -1680,20 +1680,20 @@ export const COPY = {
       body: 'مرحبًا دومينيك،\n\nأكتب إليك بخصوص:\n'
     },
     hero: {
-      words: ['المساحة.', 'الضوء.', 'المشاعر.'],
-      trio: 'المساحة. الضوء. المشاعر.',
-      trioSpaced: 'المساحة · الضوء · المشاعر',
+      words: ['المكان.', 'الضوء.', 'المشاعر.'],
+      trio: 'المكان. الضوء. المشاعر.',
+      trioSpaced: 'المكان · الضوء · المشاعر',
       roleLine: 'مخرج · مدير تصوير · مونتير',
       practiceLine: 'ليتوانيا · 2024–2026',
       filmsUnit: '11 فيلمًا قصيرًا · 2024–2026',
-      headlineLead: 'المساحة.',
+      headlineLead: 'المكان.',
       headlineTail: 'الضوء. المشاعر.',
-      headline: 'المساحة. الضوء. المشاعر.',
-      substatement: 'أفلام قصيرة من إخراج Dominik Šuškevič صُوّرت في ليتوانيا بين عامي 2024 و2026.',
-      ctaPrimary: 'افتح Frozen Time',
+      headline: 'المكان. الضوء. المشاعر.',
+      substatement: 'أفلام قصيرة للمخرج دومينيك شوشكيفيتش، صُوّرت في ليتوانيا بين عامي 2024 و2026.',
+      ctaPrimary: 'شاهد Frozen Time',
       ctaSecondary: 'كل الأفلام',
       figCaption: 'Frozen Time: What If',
-      figMeta: '2026 · قصر Cirkliškis'
+      figMeta: '2026 · قصر تسيركليشكيس'
     },
     homeSelected: {
       kicker: 'أفلام مختارة',
@@ -1701,12 +1701,12 @@ export const COPY = {
       headingBottom: 'مختارة',
       heading: 'أعمال مختارة',
       allWorksLink: 'استعراض كل الأفلام',
-      mobileTapHint: 'اسحب لتصفّح الأفلام أو اضغط على عنوان.',
+      mobileTapHint: 'اسحب لتصفّح الأفلام أو اضغط على عنوان الفيلم.',
       roleLabel: 'الدور',
       locationYearLabel: 'المكان · السنة',
       openPage: 'صفحة الفيلم',
       watchBtn: 'شاهد الفيلم',
-      openYoutube: 'افتح على YouTube',
+      openYoutube: 'شاهد على يوتيوب',
       yearCol: 'السنة',
       emptyHint: 'اختر فيلمًا لفتح صفحته.'
     },
@@ -1715,14 +1715,14 @@ export const COPY = {
       headingTop: 'المشاريع',
       headingBottom: 'والخدمات',
       heading: 'المشاريع والخدمات',
-      ratioNote: 'خدمات التصوير الفوتوغرافي وملصق مهرجان فيلم Frozen Time.',
+      ratioNote: 'خدمات التصوير الفوتوغرافي والملصق المهرجاني لفيلم Frozen Time.',
       allProjectsLink: 'كل المشاريع والخدمات'
     },
     homeAbout: {
-      kicker: 'عنّي',
+      kicker: 'نبذة عني',
       heading: 'Dominik Šuškevič',
-      bio: 'أنا Dominik Šuškevič، صانع أفلام ومصور فوتوغرافي مقيم في ليتوانيا. بدأت صناعة الأفلام القصيرة عام 2024 وأصدرت فيلم Frozen Time: What If عام 2026.',
-      readProfile: 'المزيد عني'
+      bio: 'أنا دومينيك شوشكيفيتش (Dominik Šuškevič)، صانع أفلام ومصوّر فوتوغرافي مقيم في ليتوانيا. بدأت تصوير مقاطع قصيرة عام 2024، وأصدرت فيلم Frozen Time: What If عام 2026.',
+      readProfile: 'اقرأ المزيد عني'
     },
     homeDisciplines: {
       kicker: 'المجالات',
@@ -1733,21 +1733,21 @@ export const COPY = {
       applyCta: 'تواصل'
     },
     footer: {
-      headline: 'هل ترغب في التعاون على فيلم قصير؟',
+      headline: 'هل ترغب في أن نصنع فيلمًا قصيرًا معًا؟',
       cta: 'تواصل',
       links: {
         recognition: 'الجوائز',
         sitemap: 'خريطة الموقع',
         privacy: 'الخصوصية',
         terms: 'الشروط',
-        cookies: 'ملفات الارتباط'
+        cookies: 'ملفات تعريف الارتباط'
       }
     },
     cookies: {
       regionLabel: 'إعدادات ملفات تعريف الارتباط',
       kicker: 'الخصوصية',
-      title: 'إعدادات ملفات الارتباط',
-      summary: 'التخزين الأساسي يحافظ على عمل الموقع. تبقى التحليلات الاختيارية متوقفة ما لم تقم بتفعيلها.',
+      title: 'إعدادات ملفات تعريف الارتباط',
+      summary: 'التخزين الأساسي ضروري لعمل الموقع. أما أدوات التحليل الاختيارية فتبقى متوقفة ما لم تفعّلها.',
       privacyLink: 'سياسة الخصوصية',
       acceptAll: 'قبول الكل',
       rejectAll: 'الأساسية فقط',
@@ -1756,7 +1756,7 @@ export const COPY = {
       close: 'إغلاق',
       essentialTitle: 'الأساسية',
       essentialStatus: 'مفعّلة دائمًا',
-      essentialDesc: 'تحفظ اختيارك لملفات الارتباط واللغة المختارة في متصفحك.',
+      essentialDesc: 'تحفظ في متصفحك اختيارك لملفات تعريف الارتباط واللغة.',
       analyticsTitle: 'التحليلات',
       analyticsDesc: 'تساعد في إحصاء زيارات الصفحات عبر Google Analytics (وضع الموافقة v2).',
       analyticsToggleAria: 'السماح بملفات تعريف الارتباط للتحليلات'
@@ -1765,7 +1765,7 @@ export const COPY = {
       kicker: 'الأرشيف · 2024–2026',
       heading: 'الأفلام',
       lead: 'أفلام قصيرة ودراسات بصرية أُنجزت في ليتوانيا بين عامي 2024 و2026.',
-      winterIntro: 'Winter مجموعة من أربعة أفلام قصيرة صُوّرت في مواقع مختلفة من ليتوانيا عام 2025.',
+      winterIntro: '«Winter» سلسلة من أربعة أفلام قصيرة صُوّرت في أماكن مختلفة من ليتوانيا عام 2025.',
       filterAll: 'الكل',
       filterRoleLabel: 'التخصص',
       filterYearLabel: 'السنة',
@@ -1788,16 +1788,16 @@ export const COPY = {
         { key: 'visual-study', label: 'دراسة بصرية' }
       ],
       resetFilters: 'عرض الكل',
-      emptyTitle: 'لا توجد أفلام تطابق هذه الفلاتر.',
-      emptyBody: 'أعد ضبط الفلاتر لعرض جميع الأفلام.',
+      emptyTitle: 'لا توجد أفلام مطابقة لخيارات التصفية.',
+      emptyBody: 'أعد ضبط خيارات التصفية لعرض جميع الأفلام.',
       emptyCta: 'تواصل'
     },
     filmDetail: {
       backLink: 'الأفلام',
       playPrompt: 'شاهد الفيلم',
       playShort: 'شاهد الفيلم',
-      openExternal: 'افتح على YouTube',
-      openVimeo: 'افتح على Vimeo',
+      openExternal: 'شاهد على يوتيوب',
+      openVimeo: 'شاهد على فيميو',
       storyHeading: 'عن الفيلم',
       creditsHeading: 'التفاصيل',
       stillsHeading: 'لقطات',
@@ -1805,7 +1805,7 @@ export const COPY = {
       awardPrefix: 'التكريم',
       awardLinks: {
         imdb: 'IMDb (tt42315532)',
-        youtube: 'افتح على YouTube',
+        youtube: 'شاهد على يوتيوب',
         festival: 'صفحة FEST 2026'
       },
       festivalLink: 'صفحة FEST 2026',
@@ -1828,52 +1828,52 @@ export const COPY = {
       kicker: 'المشاريع والخدمات',
       heading: 'المشاريع والخدمات',
       lead: 'خدمات التصوير الفوتوغرافي وملصق فيلم Frozen Time: What If.',
-      photoBannerTitle: 'احجز تصويرًا فوتوغرافيًا أو فيديو',
+      photoBannerTitle: 'احجز جلسة تصوير فوتوغرافي أو فيديو',
       photoBannerHeading: 'خدمات التصوير الفوتوغرافي والفيديو',
-      photoBannerDesc: 'جلسات بورتريه وسيارات وفعاليات وتعاون TFP وطلبات فيديو عبر dominikphotofficial.lt/services.html.',
-      photoBannerServicesCta: 'فتح الخدمات'
+      photoBannerDesc: 'تصوير بورتريه وسيارات وفعاليات، وتعاون بنظام TFP، وطلبات فيديو عبر dominikphotofficial.lt/services.html.',
+      photoBannerServicesCta: 'عرض الخدمات'
     },
     aboutPage: {
       kicker: 'ليتوانيا · 2024–2026',
       heading: 'Dominik Šuškevič',
-      lead: 'صانع أفلام ومصور فوتوغرافي مقيم في ليتوانيا.',
-      greeting: 'مرحبًا، أنا Dominik Šuškevič.',
+      lead: 'صانع أفلام ومصوّر فوتوغرافي مقيم في ليتوانيا.',
+      greeting: 'مرحبًا، أنا دومينيك شوشكيفيتش.',
       paragraphs: [
-        'أعيش في ليتوانيا وأصنع أفلامًا قصيرة، معظمها في أماكن أعرفها جيدًا: Šventa وCirkliškis وKaunas.',
-        'بدأت تصوير الفيديوهات القصيرة عام 2024. وفي عام 2025 أعددت أربع دراسات شتوية قصيرة ضمن سلسلة Winter. وفي عام 2026 أنجزت Frozen Time: What If، وهو فيلم دراما قصير مدته 3 دقائق صُوّر في قصر Cirkliškis.',
-        'إلى جانب أفلامي الشخصية القصيرة، أعمل على مشاريع التصوير الفوتوغرافي والفيديو. يتركز عملي على الإخراج والتصوير السينمائي والمونتاج.'
+        'أعيش في ليتوانيا وأصنع أفلامًا قصيرة، معظمها في أماكن أعرفها جيدًا: شفينتا (Šventa) وتسيركليشكيس (Cirkliškis) وكاوناس (Kaunas).',
+        'بدأت تصوير مقاطع الفيديو القصيرة عام 2024. وفي عام 2025 جمعت أربع دراسات بصرية شتوية في سلسلة «Winter». وفي عام 2026 أنجزت Frozen Time: What If، وهو فيلم درامي قصير مدته 3 دقائق صُوّر في قصر تسيركليشكيس.',
+        'إلى جانب أفلامي الشخصية، أنفّذ طلبات التصوير الفوتوغرافي والفيديو. وينصبّ تركيزي على الإخراج والتصوير السينمائي والمونتاج.'
       ],
       disciplinesTitle: 'ماذا أفعل',
       timelineTitle: 'المسار الزمني',
       awardsTitle: 'الجوائز والتكريم',
-      awardsLead: 'تكريمات مهرجانية مؤكدة.',
+      awardsLead: 'جوائز موثّقة من مهرجانات سينمائية.',
       collabTitle: 'التعاون السينمائي',
       servicesLinkLabel: 'خدمات التصوير والفيديو التجارية',
       badge: {
         kicker: 'PASS · 01',
         role: 'مخرج · مدير تصوير · مونتير',
         location: 'ليتوانيا',
-        hint: 'اسحب · اضغط للقلب',
+        hint: 'اسحب · اضغط لقلب البطاقة',
         backHint: 'اضغط للعودة',
         focusLabel: 'التركيز',
         focusValue: 'الإخراج · التصوير · المونتاج',
         emailLabel: 'البريد',
         domainLabel: 'الموقع',
-        frontAria: 'بطاقة Dominik Šuškevič، الوجه الأمامي. اسحب للتحريك أو اضغط للقلب.',
-        backAria: 'بطاقة Dominik Šuškevič، الوجه الخلفي. اضغط للعودة.'
+        frontAria: 'بطاقة دومينيك شوشكيفيتش، الوجه الأمامي. اسحب لتحريكها أو اضغط لقلبها.',
+        backAria: 'بطاقة دومينيك شوشكيفيتش، الوجه الخلفي. اضغط للعودة.'
       },
       guarantees: [
         { num: '01', title: 'حقوق المؤلف', desc: 'يحتفظ كتّاب السيناريو والملحنون بملكية كاملة لأعمالهم الأصلية.' },
-        { num: '02', title: 'الاسم في التترات', desc: 'إدراج كامل للاسم في تترات البداية والنهاية لكل عرض عام.' },
-        { num: '03', title: 'اتفاق مكتوب', desc: 'يُتفق على النطاق والجدول والمخرجات كتابيًا قبل التصوير.' },
-        { num: '04', title: 'نسخ لملف الأعمال', desc: 'تُشارك ملفات الفيديو النهائية واللقطات لاستخدامك الشخصي في ملف أعمالك.' }
+        { num: '02', title: 'ذكر الاسم في الشارة', desc: 'يُذكر اسمك كاملًا في شارتي البداية والنهاية عند كل عرض عام.' },
+        { num: '03', title: 'اتفاق مكتوب', desc: 'يُتفق كتابيًا على نطاق العمل والجدول الزمني والمواد النهائية قبل التصوير.' },
+        { num: '04', title: 'نسخ لملف أعمالك', desc: 'تحصل على ملفات الفيديو النهائية واللقطات لاستخدامها في ملف أعمالك.' }
       ]
     },
     contactPage: {
       kicker: 'تواصل',
       heading: 'تواصل',
-      lead: 'راسلني بخصوص الاستفسارات العامة أو مشاريع التصوير والفيديو في ليتوانيا. أرد خلال 48 ساعة.',
-      channelsTitle: 'روابط مباشرة',
+      lead: 'راسلني للتعاون في فيلم قصير أو بشأن سيناريو أو لطلب تصوير في ليتوانيا. أردّ خلال 48 ساعة.',
+      channelsTitle: 'تواصل مباشر',
       formTitle: 'أرسل رسالة',
       emailLabel: 'البريد الإلكتروني',
       servicesLabel: 'الخدمات',
@@ -1901,7 +1901,7 @@ export const COPY = {
       labels: {
         name: 'الاسم الكامل *',
         namePh: 'اسمك',
-        country: 'الدولة / المدينة *',
+        country: 'البلد / المدينة *',
         countryPh: 'مثال: ليتوانيا، بولندا، فرنسا',
         role: 'الدور *',
         type: 'الموضوع *',
@@ -1911,17 +1911,17 @@ export const COPY = {
         message: 'الرسالة *',
         messagePh: 'اكتب فكرتك أو سؤالك أو رابط أعمالك...',
         file: 'مرفق (.pdf, .doc, .docx, .txt، بحد أقصى 25 ميجابايت)',
-        dropzone: 'انقر أو أسقط ملفًا هنا',
-        consentPrefix: 'أوافق على معالجة البيانات وفقًا لـ',
+        dropzone: 'اضغط لاختيار ملف أو أفلته هنا',
+        consentPrefix: 'أوافق على معالجة بياناتي بموجب',
         consentAnd: 'و',
         submit: 'إرسال الرسالة',
         successTitle: 'تم إرسال الرسالة',
-        successBody: 'شكرًا لتواصلك. وصلت رسالتك وسأرد عبر البريد الإلكتروني أو الوسيلة التي اخترتها.',
+        successBody: 'شكرًا لتواصلك. وصلتني رسالتك، وسأردّ عبر البريد الإلكتروني أو الوسيلة التي اخترتها.',
         sendAnother: 'إرسال رسالة أخرى'
       },
       validation: {
         requiredName: 'يرجى إدخال اسمك.',
-        requiredCountry: 'يرجى إدخال دولتك أو مدينتك.',
+        requiredCountry: 'يرجى إدخال بلدك أو مدينتك.',
         requiredHandle: 'يرجى إدخال بريدك الإلكتروني أو اسم المستخدم.',
         requiredMessage: 'يرجى كتابة رسالة قصيرة.',
         requiredConsent: 'يرجى الموافقة على سياسة الخصوصية والشروط.',
@@ -1942,7 +1942,7 @@ export const COPY = {
     notFound: {
       kicker: '404',
       heading: 'هذه الصفحة غير موجودة.',
-      body: 'قد يكون الرابط قديمًا أو تم نقله.',
+      body: 'ربما يكون الرابط قديمًا أو نُقلت الصفحة.',
       cta: 'العودة إلى الرئيسية'
     },
     privacyPage: {
@@ -1952,7 +1952,7 @@ export const COPY = {
       updatedLabel: 'آخر تحديث',
       updatedValue: '2026',
       jurisdictionLabel: 'الاختصاص القانوني',
-      jurisdictionValue: 'ليتوانيا (GDPR الأوروبي)',
+      jurisdictionValue: 'ليتوانيا (اللائحة الأوروبية العامة لحماية البيانات GDPR)',
       indexTitle: 'المحتويات',
       switchLabel: 'شروط الاستخدام',
       sideTitle: 'طلبات البيانات',
@@ -1977,13 +1977,13 @@ export const COPY = {
         {
           num: '02',
           id: 'collected-data',
-          title: 'ما البيانات التي نجمعها',
+          title: 'البيانات التي نجمعها',
           paragraphs: [
             'يمكنك تصفح جميع الصفحات دون حساب. لا تُحفظ أي بيانات إلا إذا أرسلت نموذج التواصل أو طلب التعاون.',
             'تبقى التحليلات الاختيارية (Google Analytics عبر GTM مع وضع الموافقة v2) متوقفة ما لم توافق عليها.'
           ],
           bullets: [
-            'الاسم والبريد الإلكتروني والدولة والمدينة.',
+            'الاسم والبريد الإلكتروني والبلد والمدينة.',
             'الأدوار الإبداعية والمهارات وتفاصيل الطلب أو فكرة المشروع.',
             'المرفقات الاختيارية (.pdf, .doc, .docx, .txt حتى 25 ميجابايت).'
           ]
@@ -1991,7 +1991,7 @@ export const COPY = {
         {
           num: '03',
           id: 'purpose-basis',
-          title: 'لماذا نستخدمها',
+          title: 'سبب استخدامها',
           paragraphs: [
             'تُستخدم المعلومات فقط للرد على رسالتك أو مراجعة طلب التعاون أو مناقشة مشروع فيلم أو خدمة.'
           ]
@@ -2018,7 +2018,7 @@ export const COPY = {
       summary: [
         { label: 'المشغّل', value: 'Dominik Šuškevič' },
         { label: 'المحتوى', value: 'أفلام ولقطات وملصقات' },
-        { label: 'النصوص المقدّمة', value: 'يحتفظ المؤلف بملكية 100%' },
+        { label: 'النصوص المقدّمة', value: 'تبقى ملكيتها للمؤلف بنسبة 100%' },
         { label: 'التواصل', value: 'info@dominikphotofficial.lt' }
       ],
       clauses: [
@@ -2041,7 +2041,7 @@ export const COPY = {
         }
       ],
       ctaHeading: 'تحتاج إذنًا لاستخدام لقطة أو ملصق؟',
-      ctaBody: 'أرسل ملاحظة قصيرة وسأرد عليك.',
+      ctaBody: 'أرسل لي رسالة قصيرة وسأردّ عليك.',
       ctaPrimary: 'تواصل',
       ctaSecondary: 'سياسة الخصوصية'
     },

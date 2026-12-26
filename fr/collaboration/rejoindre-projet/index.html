@@ -47,12 +47,12 @@
       setTimeout(function () { if (!w.__DP_BOOTED__) d.classList.remove('js-anim'); }, 4000);
     })(document.documentElement, window);
   </script>
-  <link rel="modulepreload" href="/script.js?v=4">
+  <link rel="modulepreload" href="/script.js?v=5">
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/archivo-latin-800-normal.woff2" crossorigin>
   <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/archivo-latin-400-normal.woff2" crossorigin>
-  <link rel="preload" as="style" href="/style.css?v=5">
-  <link rel="stylesheet" href="/style.css?v=5">
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dominik Šuškevič","item":"https://films.dominikphotofficial.lt/fr"},{"@type":"ListItem","position":2,"name":"Collaboration","item":"https://films.dominikphotofficial.lt/fr/collaboration"},{"@type":"ListItem","position":3,"name":"Rejoindre un projet de film","item":"https://films.dominikphotofficial.lt/fr/collaboration/rejoindre-projet"}]}]}</script>
+  <link rel="preload" as="style" href="/style.css?v=6">
+  <link rel="stylesheet" href="/style.css?v=6">
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Dominik Šuškevič","item":"https://films.dominikphotofficial.lt/fr/"},{"@type":"ListItem","position":2,"name":"Collaboration cinéma","item":"https://films.dominikphotofficial.lt/fr/collaboration"},{"@type":"ListItem","position":3,"name":"Rejoindre un projet de film","item":"https://films.dominikphotofficial.lt/fr/collaboration/rejoindre-projet"}]}]}</script>
   <script>
     window.dataLayer = window.dataLayer || [];
     function gtag(){dataLayer.push(arguments);}
@@ -88,7 +88,8 @@
   <a href="#main-content" class="skip-link">Aller au contenu principal</a>
   <header class="site-header site-header--dark " id="site-header">
       <div class="header-cinema-inner">
-        <a href="/fr" class="brand-wordmark" aria-label="Dominik Šuškevič — Accueil">
+        <a href="/fr/" class="brand-wordmark" aria-label="Dominik Šuškevič — Accueil">
+          <img src="/assets/icon-192.png?v=4" data-brand-logo alt="" class="brand-mark-img" width="28" height="28">
           <span>Dominik Šuškevič</span>
         </a>
 
@@ -110,7 +111,8 @@
       <div class="glow g2" aria-hidden="true"></div>
 
       <div class="nav-overlay-top">
-        <a href="/fr" class="brand-wordmark" aria-label="Dominik Šuškevič">
+        <a href="/fr/" class="brand-wordmark" aria-label="Dominik Šuškevič">
+          <img src="/assets/icon-192.png?v=4" data-brand-logo alt="" class="brand-mark-img" width="28" height="28">
           <span>Dominik Šuškevič</span>
         </a>
         <button type="button" class="mobile-menu-trigger is-open" id="mobile-menu-close" aria-label="Fermer">
@@ -165,7 +167,7 @@
     <section class="page-hero theme-dark">
       <div class="glow g1" aria-hidden="true"></div>
       <div class="wrap page-hero-inner">
-        <a href="/fr/collaboration" class="film-back-link"><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg><span>Retour à la collaboration</span></a>
+        <a href="/fr/collaboration" class="film-back-link"><svg class="icon-svg icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg><span>Retour à la collaboration</span></a>
         <span class="sec-kicker" style="margin-top: 18px; display: inline-block;">Candidature · Formulaire A</span>
         <h1 class="page-hero-h1" style="margin-top: 10px;"><span class="line l1"><span class="hero-title-rise">Rejoindre un projet de film</span></span></h1>
         <p class="band-intro-copy" style="margin-top: 16px;">Candidatez pour contribuer bénévolement à des courts métrages indépendants. Gratuit et sans engagement avant un accord écrit.</p>
@@ -418,12 +420,12 @@
 
             <div class="wizard-nav">
               <div class="wizard-nav-left">
-                <button type="button" id="btn-wizard-back" class="btn-mono-outline" hidden><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg><span>Retour</span></button>
+                <button type="button" id="btn-wizard-back" class="btn-mono-outline" hidden><svg class="icon-svg icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg><span>Retour</span></button>
                 <a href="/fr/collaboration" class="wizard-cancel-link">Annuler et quitter</a>
               </div>
               <div class="wizard-nav-right">
-                <button type="button" id="btn-wizard-next" class="btn-swiss"><span>Continuer</span><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
-                <button type="submit" id="btn-wizard-submit" class="btn-swiss" hidden><span>Envoyer la candidature</span><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+                <button type="button" id="btn-wizard-next" class="btn-swiss"><span>Continuer</span><svg class="icon-svg icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
+                <button type="submit" id="btn-wizard-submit" class="btn-swiss" hidden><span>Envoyer la candidature</span><svg class="icon-svg icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></button>
               </div>
             </div>
           </form>
@@ -434,7 +436,7 @@
       <h2 class="t-h2" style="color: var(--light); margin: 12px 0 0;">Candidature reçue</h2>
       <p id="wizard-confirm-desc" style="margin: 14px 0 0; color: var(--light); max-width: 68ch; line-height: 1.6;"></p>
       <div class="film-action-group" style="margin-top: 28px;">
-        <a href="/fr" class="btn-swiss"><span>Retour à l’accueil</span><svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
+        <a href="/fr/" class="btn-swiss"><span>Retour à l’accueil</span><svg class="icon-svg icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg></a>
         <a href="/fr/filmographie" class="btn-swiss-outline"><span>Voir la filmographie</span></a>
         <a href="/fr/collaboration" class="btn-mono-outline"><span>Espace collaboration</span></a>
       </div>
@@ -456,7 +458,8 @@
 
         <div class="footer-bottom">
           <div class="footer-meta-line">
-            <span>© 2026 Dominik Šuškevič</span>
+            <a href="/fr/" class="footer-brand-lockup" aria-label="DP FILMS — Accueil"><img src="/assets/icon-192.png?v=4" data-brand-logo alt="" class="footer-brand-logo" width="28" height="28" loading="lazy"></a>
+            <span dir="ltr">© 2026 Dominik Šuškevič</span>
             <span class="footer-dot" aria-hidden="true">·</span>
             <a href="/fr/collaboration">Collaboration</a>
             <span class="footer-dot" aria-hidden="true">·</span>
@@ -549,6 +552,6 @@
                 aria-controls="cookie-prefs-panel">Personnaliser</button>
       </div>
     </aside>
-  <script type="module" src="/script.js?v=4"></script>
+  <script type="module" src="/script.js?v=5"></script>
 </body>
 </html>

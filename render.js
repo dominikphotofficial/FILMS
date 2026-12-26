@@ -1,5 +1,5 @@
 // ==========================================================================
-// Dominik Šuškevič — 4-Language SSR / SSG HTML Renderer (EN / LT / FR / PL)
+// Dominik Šuškevič — 5-Language SSR / SSG HTML Renderer (EN / LT / FR / PL / AR)
 // Plain, direct, human. Page-first film navigation + inline click-to-play.
 // Zero brand lines, zero cinema mode, zero following badges, zero invented copy.
 // ==========================================================================
@@ -51,9 +51,9 @@ function svgIcon(name) {
     case 'play':
       return '<svg class="icon-svg" viewBox="0 0 24 24" aria-hidden="true"><polygon points="6,4 20,12 6,20" fill="currentColor"/></svg>';
     case 'arrow-right':
-      return '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>';
+      return '<svg class="icon-svg icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>';
     case 'arrow-left':
-      return '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg>';
+      return '<svg class="icon-svg icon-arrow" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M19 12H5"/><path d="m11 6-6 6 6 6"/></svg>';
     case 'arrow-up-right':
       return '<svg class="icon-svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>';
     case 'close':
@@ -94,6 +94,36 @@ function resolveFilmOgImage(film) {
   return toAbsoluteMediaUrl(poster || '/assets/og/dp-films-og-default.jpg');
 }
 
+// Arabic readers search for the name in Arabic script; every other language keeps the original spelling.
+function localizeCreatorName(text, lang) {
+  const localName = CREATOR.nameLocalized?.[lang];
+  return localName ? String(text || '').replace(CREATOR.name, localName) : text;
+}
+
+function clipDescription(text, max = 160) {
+  const clean = String(text || '').replace(/\s+/g, ' ').trim();
+  if (clean.length <= max) return clean;
+  return `${clean.slice(0, max - 1).replace(/\s+\S*$/, '').replace(/[\s.,،;:·—–-]+$/, '')}…`;
+}
+
+// Builds the search snippet from catalog facts only: tagline or story, author, place, role, award.
+function buildFilmDescription(film, lang) {
+  const safeLang = normalizeLang(lang);
+  const lead = film.story?.[safeLang] || film.tagline?.[safeLang] || '';
+  if (lead.length > 90) return clipDescription(lead);
+  const place = film.location?.[safeLang] || film.location?.en || '';
+  const role = film.primaryRole?.[safeLang] || film.primaryRole?.en || '';
+  const facts = {
+    en: `Short film by Dominik Šuškevič (${film.year}). Location: ${place}.`,
+    lt: `Trumpas filmas (${film.year}). Autorius – Dominik Šuškevič. Vieta: ${place}.`,
+    fr: `Court métrage de Dominik Šuškevič (${film.year}). Lieu : ${place}.`,
+    pl: `Krótki film Dominika Šuškeviča (${film.year}). Miejsce: ${place}.`,
+    ar: `فيلم قصير لـ${CREATOR.nameLocalized.ar} (Dominik Šuškevič)، ${film.year}. المكان: ${place}.`
+  }[safeLang];
+  const award = film.award?.[safeLang] ? `${film.award[safeLang].split(' — ')[0]}.` : `${role}.`;
+  return clipDescription([lead || `${filmDisplayTitle(film, safeLang)}.`, facts, award].join(' '));
+}
+
 function buildWebsiteAndPersonNodes(lang, profile = null) {
   const safeLang = normalizeLang(lang);
   const contactEmail = profile?.publicContactEmail || CREATOR.email;
@@ -112,13 +142,23 @@ function buildWebsiteAndPersonNodes(lang, profile = null) {
       url: SITE_URL,
       name: profile?.name || CREATOR.name,
       inLanguage: SUPPORTED_LANGS,
+      alternateName: 'DP FILMS',
       author: { '@id': `${SITE_URL}/#person` },
-      publisher: { '@id': `${SITE_URL}/#person` }
+      publisher: { '@id': `${SITE_URL}/#organization` }
+    },
+    {
+      '@type': 'Organization',
+      '@id': `${SITE_URL}/#organization`,
+      name: 'DP FILMS',
+      url: SITE_URL,
+      logo: `${SITE_URL}/assets/icon-512.png`,
+      founder: { '@id': `${SITE_URL}/#person` }
     },
     {
       '@type': 'Person',
       '@id': `${SITE_URL}/#person`,
       name: profile?.name || CREATOR.name,
+      alternateName: ['Dominik Suskevic', CREATOR.nameLocalized.ar],
       url: `${SITE_URL}${routePath(safeLang, 'about')}`,
       image: portraitAbs,
       email: contactEmail,
@@ -127,8 +167,7 @@ function buildWebsiteAndPersonNodes(lang, profile = null) {
       sameAs: [
         CREATOR.instagramUrl,
         CREATOR.telegramUrl,
-        CREATOR.servicesUrl,
-        CREATOR.imdbUrl
+        CREATOR.portfolioUrl
       ]
     }
   ];
@@ -141,7 +180,7 @@ function buildMovieNode(film, lang) {
   const uploadIso = /^\d{4}\.\d{2}\.\d{2}$/.test(String(film.date || ''))
     ? String(film.date).replace(/\./g, '-')
     : (/^\d{4}-\d{2}$/.test(String(film.date || '')) ? `${film.date}-01` : `${film.year}-01-01`);
-  const desc = film.story?.[safeLang] || film.tagline?.[safeLang] || '';
+  const desc = buildFilmDescription(film, safeLang);
 
   const movie = {
     '@type': 'Movie',
@@ -150,7 +189,6 @@ function buildMovieNode(film, lang) {
     url: filmUrl,
     dateCreated: uploadIso,
     image: ogImg,
-    inLanguage: safeLang,
     genre: film.genre?.[safeLang] || film.genre?.en || 'Short Film',
     director: { '@id': `${SITE_URL}/#person`, '@type': 'Person', name: CREATOR.name },
     contentLocation: {
@@ -190,8 +228,7 @@ function buildMovieNode(film, lang) {
       thumbnailUrl: ogImg,
       uploadDate: uploadIso,
       contentUrl: `https://www.youtube.com/watch?v=${film.youtubeId}`,
-      embedUrl: `https://www.youtube-nocookie.com/embed/${film.youtubeId}`,
-      inLanguage: safeLang
+      embedUrl: `https://www.youtube-nocookie.com/embed/${film.youtubeId}`
     };
   }
   return movie;
@@ -281,7 +318,7 @@ function renderAboutBadge(lang, profile = null) {
               <div class="lanyard-face lanyard-face--front">
                 <div class="lanyard-slot" aria-hidden="true"></div>
                 <div class="lanyard-card-head">
-                  <span class="lanyard-pass-code">${escapeHtml(displayName)}</span>
+                  <img src="/assets/icon-192.png?v=4" data-brand-logo alt="" class="lanyard-brand-logo" width="28" height="28" draggable="false">
                   <span class="lanyard-pass-code">${escapeHtml(b.kicker)}</span>
                 </div>
                 <div class="lanyard-portrait">
@@ -379,6 +416,7 @@ function renderHeader(lang, pageKey, slug = '', queryStr = '', profile = null) {
     <header class="site-header site-header--dark ${isHome ? 'site-header--hero-overlay' : ''}" id="site-header">
       <div class="header-cinema-inner">
         <a href="${escapeHtml(homeUrl)}" class="brand-wordmark" aria-label="${escapeHtml(displayName)} — ${escapeHtml(t.home)}">
+          <img src="/assets/icon-192.png?v=4" data-brand-logo alt="" class="brand-mark-img" width="28" height="28">
           <span>${escapeHtml(displayName)}</span>
         </a>
 
@@ -404,6 +442,7 @@ function renderHeader(lang, pageKey, slug = '', queryStr = '', profile = null) {
 
       <div class="nav-overlay-top">
         <a href="${escapeHtml(homeUrl)}" class="brand-wordmark" aria-label="${escapeHtml(displayName)}">
+          <img src="/assets/icon-192.png?v=4" data-brand-logo alt="" class="brand-mark-img" width="28" height="28">
           <span>${escapeHtml(displayName)}</span>
         </a>
         <button type="button" class="mobile-menu-trigger is-open" id="mobile-menu-close" aria-label="${escapeHtml(t.closeBtn)}">
@@ -459,7 +498,8 @@ function renderFooter(lang, pageKey, slug = '', queryStr = '', profile = null) {
 
         <div class="footer-bottom">
           <div class="footer-meta-line">
-            <span>© 2026 Dominik Šuškevič</span>
+            <a href="${escapeHtml(routePath(safeLang, 'home'))}" class="footer-brand-lockup" aria-label="DP FILMS — ${escapeHtml(COPY[safeLang].nav.home)}"><img src="/assets/icon-192.png?v=4" data-brand-logo alt="" class="footer-brand-logo" width="28" height="28" loading="lazy"></a>
+            <span dir="ltr">© 2026 Dominik Šuškevič</span>
             <span class="footer-dot" aria-hidden="true">·</span>
             <a href="${escapeHtml(routePath(safeLang, 'collaboration'))}">${escapeHtml(COLLAB_COPY[safeLang]?.navCollab || 'Collaboration')}</a>
             <span class="footer-dot" aria-hidden="true">·</span>
@@ -579,21 +619,24 @@ export function renderShell({
 }) {
   const safeLang = normalizeLang(lang);
   const t = COPY[safeLang];
+  title = localizeCreatorName(title, safeLang);
+  ogImageAlt = localizeCreatorName(ogImageAlt, safeLang);
   const is404 = pageKey === '404';
   const canonicalPath = is404 ? '' : `${routePath(safeLang, pageKey, slug)}${queryStr}`;
   const canonicalUrl = canonicalPath ? `${SITE_URL}${canonicalPath}` : '';
   const previewOg = toAbsoluteMediaUrl(ogImage);
   const altLinks = SUPPORTED_LANGS.map((code) => {
-    const href = is404 ? `${SITE_URL}/${code}` : `${SITE_URL}${routePath(code, pageKey, slug)}`;
+    const href = `${SITE_URL}${routePath(code, is404 ? 'home' : pageKey, slug)}`;
     return `<link rel="alternate" hreflang="${code}" href="${escapeHtml(href)}">`;
   }).join('\n  ');
-  const xDefaultHref = is404 ? `${SITE_URL}/en` : `${SITE_URL}${routePath('en', pageKey, slug)}`;
+  const xDefaultHref = `${SITE_URL}${routePath('en', is404 ? 'home' : pageKey, slug)}`;
   const altLocales = SUPPORTED_LANGS.filter((c) => c !== safeLang).map((c) => `<meta property="og:locale:alternate" content="${COPY[c].locale}">`).join('\n  ');
 
   const isRtl = isRtlLang(safeLang);
-  const arabicFontLinks = isRtl
-    ? `\n  <link rel="preconnect" href="https://fonts.googleapis.com">\n  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>\n  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700&display=swap">`
-    : '';
+  // Arabic pages set body text and headings in the self-hosted Plex Arabic instead of Archivo 400.
+  const preloadFonts = isRtl
+    ? ['ibm-plex-sans-arabic-arabic-700-normal', 'ibm-plex-sans-arabic-arabic-400-normal', 'archivo-latin-800-normal']
+    : ['archivo-latin-800-normal', 'archivo-latin-400-normal'];
 
   return `<!DOCTYPE html>
 <html lang="${safeLang}" dir="${isRtl ? 'rtl' : 'ltr'}">
@@ -637,11 +680,10 @@ export function renderShell({
       setTimeout(function () { if (!w.__DP_BOOTED__) d.classList.remove('js-anim'); }, 4000);
     })(document.documentElement, window);
   </script>
-  <link rel="modulepreload" href="/script.js?v=4">
-  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/archivo-latin-800-normal.woff2" crossorigin>
-  <link rel="preload" as="font" type="font/woff2" href="/assets/fonts/archivo-latin-400-normal.woff2" crossorigin>
-  <link rel="preload" as="style" href="/style.css?v=5">
-  <link rel="stylesheet" href="/style.css?v=5">${arabicFontLinks}
+  <link rel="modulepreload" href="/script.js?v=5">
+  ${preloadFonts.map((f) => `<link rel="preload" as="font" type="font/woff2" href="/assets/fonts/${f}.woff2" crossorigin>`).join('\n  ')}
+  <link rel="preload" as="style" href="/style.css?v=6">
+  <link rel="stylesheet" href="/style.css?v=6">
   ${jsonLd ? `<script type="application/ld+json">${safeJsonLd(jsonLd)}</script>` : ''}
   <script>
     window.dataLayer = window.dataLayer || [];
@@ -682,7 +724,7 @@ export function renderShell({
   </main>
   ${renderFooter(safeLang, pageKey, slug, queryStr, profile)}
   ${renderCookieConsent(safeLang)}
-  <script type="module" src="/script.js?v=4"></script>
+  <script type="module" src="/script.js?v=5"></script>
 </body>
 </html>`;
 }
@@ -959,18 +1001,18 @@ export function renderHomePage(lang, catalog = FILMS, profile = null, projects =
   const homeCollabHtml = renderHomeCollabSection(safeLang, { svgIcon, escapeHtml });
 
   const titles = {
-    en: 'Dominik Šuškevič — Space. Light. Emotion.',
-    lt: 'Dominik Šuškevič — Erdvė. Šviesa. Emocija.',
-    fr: 'Dominik Šuškevič — Espace. Lumière. Émotion.',
-    pl: 'Dominik Šuškevič — Przestrzeń. Światło. Emocje.',
-    ar: 'Dominik Šuškevič — المساحة. الضوء. المشاعر.'
+    en: 'Dominik Šuškevič — Short Films from Lithuania',
+    lt: 'Dominik Šuškevič — trumpi filmai iš Lietuvos',
+    fr: 'Dominik Šuškevič — Courts métrages de Lituanie',
+    pl: 'Dominik Šuškevič — krótkie filmy z Litwy',
+    ar: 'Dominik Šuškevič — أفلام قصيرة من ليتوانيا'
   };
   const descriptions = {
-    en: 'Short films and independent creative collaboration by Dominik Šuškevič in Lithuania (2024–2026).',
-    lt: 'Dominik Šuškevič trumpi filmai ir kūrybinis bendradarbiavimas Lietuvoje (2024–2026 m.).',
-    fr: 'Courts métrages et collaboration créative indépendante par Dominik Šuškevič en Lituanie (2024–2026).',
-    pl: 'Krótkie filmy i niezależna współpraca twórcza Dominika Šuškeviča na Litwie (2024–2026).',
-    ar: 'أفلام قصيرة وتعاون سينمائي إبداعي مستقل من Dominik Šuškevič في ليتوانيا (2024–2026).'
+    en: 'Short films by Dominik Šuškevič, director, cinematographer and editor in Lithuania. Watch Frozen Time: What If and the Winter series, or join a film project.',
+    lt: 'Režisierius, operatorius ir montuotojas Dominik Šuškevič. Trumpi filmai iš Lietuvos: „Frozen Time: What If“, serija „Winter“ ir kino bendradarbiavimas.',
+    fr: 'Courts métrages de Dominik Šuškevič, réalisateur, chef opérateur et monteur en Lituanie : Frozen Time: What If, la série Winter et des collaborations.',
+    pl: 'Krótkie filmy Dominika Šuškeviča, reżysera, operatora i montażysty z Litwy. Zobacz Frozen Time: What If i serię Winter albo dołącz do projektu filmowego.',
+    ar: 'أفلام قصيرة للمخرج ومدير التصوير دومينيك شوشكيفيتش (Dominik Šuškevič) من ليتوانيا: Frozen Time: What If وسلسلة Winter، مع فرصة للمشاركة في مشروع فيلم.'
   };
 
   return renderShell({
@@ -1144,7 +1186,7 @@ export function renderFilmographyPage(lang, activeRole = 'all', catalog = FILMS,
     pageKey: 'filmography',
     queryStr,
     title: pageTitle,
-    description: t.lead,
+    description: clipDescription(`${t.lead} ${t.winterIntro}`),
     ogImage: '/assets/og/dp-films-og-default.jpg',
     jsonLd: filmographyJsonLd,
     profile,
@@ -1173,7 +1215,7 @@ export function renderFilmDetailPage(lang, film, catalog = FILMS, profile = null
   const albumUrl = film.photoAlbum?.[safeLang] || '';
   const albumNote = film.photoAlbumNote?.[safeLang] || '';
 
-  const metaDescription = (taglineText || storyText || `${displayTitle} (${film.year}) — ${film.location?.[safeLang] || ''}`).slice(0, 160);
+  const metaDescription = buildFilmDescription(film, safeLang);
 
   const relatedFilms = catalog
     .filter((f) => f.slug !== film.slug)
@@ -1452,7 +1494,7 @@ export function renderProjectsPage(lang, profile = null, projects = CREATIVE_PRO
     lang: safeLang,
     pageKey: 'projects',
     title: `${t.heading} — Dominik Šuškevič`,
-    description: t.lead,
+    description: clipDescription(`${t.lead} ${t.photoBannerDesc}`),
     ogImage: '/assets/og/dp-films-og-default.jpg',
     jsonLd: {
       '@context': 'https://schema.org',
@@ -1500,8 +1542,8 @@ export function renderAboutPage(lang, profile = null, subPageKey = 'about') {
     collaboration: `${t.collabTitle} — ${displayName}`
   };
   const descBySub = {
-    about: t.lead,
-    awards: t.awardsLead,
+    about: clipDescription(COPY[safeLang].homeAbout.bio),
+    awards: clipDescription(`${AWARDS_LEDGER[0].work}. ${AWARDS_LEDGER[0].award[safeLang]}`),
     collaboration: t.collabTitle
   };
 
@@ -2102,8 +2144,11 @@ export function renderLinksPage(lang = 'en', posts = [], profile = null) {
     <section class="ig-links-hero theme-dark">
       <div class="wrap ig-links-hero-inner">
         <div class="ig-links-profile">
+          <div class="ig-links-logo-box">
+            <img src="/assets/icon-192.png?v=4" data-brand-logo alt="DP FILMS" class="ig-links-logo" width="52" height="52">
+          </div>
           <div class="ig-links-identity">
-            <h1 class="ig-links-handle">${escapeHtml(t.handle)}</h1>
+            <h1 class="ig-links-handle" dir="ltr">${escapeHtml(t.handle)}</h1>
             <p class="ig-links-bio">${escapeHtml(t.bio)}</p>
           </div>
         </div>
