@@ -4,7 +4,7 @@
 // Preserves the approved Swiss dark/light/accent design system (0px radius).
 // ==========================================================================
 
-import { SITE_URL, CREATOR } from './catalog.js';
+import { SITE_URL, CREATOR, OPEN_CALL, YOUTUBE_PUBLISHED } from './catalog.js';
 import {
   normalizeLang,
   routePath,
@@ -71,6 +71,52 @@ export function renderHomeCollabSection(lang, { svgIcon, escapeHtml }) {
   `;
 }
 
+function renderOpenCall(lang, { svgIcon, escapeHtml, renderResilientImg }) {
+  if (!OPEN_CALL) return '';
+  const t = COPY[lang].filmDetail;
+  const title = OPEN_CALL.title[lang];
+  return `
+    <section class="band theme-dark" id="open-call" aria-labelledby="open-call-heading">
+      <div class="wrap">
+        <div class="sec-head sec-head--ruled">
+          <h2 class="t-monumental-h2" id="open-call-heading" data-reveal-heading>
+            <span class="reveal-mask"><span class="reveal-rise">${escapeHtml(title)}</span></span>
+          </h2>
+        </div>
+        <div class="open-call-grid">
+          <div class="player-frame ratio-wide" id="film-player-frame"
+               data-inline-provider="youtube" data-inline-id="${escapeHtml(OPEN_CALL.youtubeId)}" data-inline-title="${escapeHtml(title)}">
+            <button type="button" class="player-poster-btn" data-inline-play-trigger aria-label="${escapeHtml(t.playPrompt)} — ${escapeHtml(title)}">
+              ${renderResilientImg(OPEN_CALL.poster.primary, OPEN_CALL.poster.fallback, title, 'width="1280" height="720"')}
+            </button>
+          </div>
+          <div class="open-call-copy">
+            <p class="band-intro-copy">${escapeHtml(OPEN_CALL.body[lang])}</p>
+            <p class="film-stage-synopsis film-stage-synopsis--muted">${escapeHtml(OPEN_CALL.langNote[lang])}</p>
+            <div class="player-below-actions film-action-group">
+              <a href="${escapeHtml(routePath(lang, 'collaborateJoin'))}" class="btn-swiss"><span>${escapeHtml(getCollab(lang).homeSection.joinCard.cta)}</span>${svgIcon('arrow-right')}</a>
+              <button type="button" class="btn-swiss-outline" data-inline-play-trigger>${svgIcon('play')}<span>${escapeHtml(COPY[lang].filmDetail.playVideo)}</span></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  `;
+}
+
+function buildOpenCallVideoNode(lang) {
+  if (!OPEN_CALL) return [];
+  return [{
+    '@type': 'VideoObject',
+    name: OPEN_CALL.title[lang],
+    description: OPEN_CALL.body[lang],
+    thumbnailUrl: `${SITE_URL}${OPEN_CALL.poster.fallback}`,
+    uploadDate: YOUTUBE_PUBLISHED[OPEN_CALL.youtubeId],
+    embedUrl: `https://www.youtube-nocookie.com/embed/${OPEN_CALL.youtubeId}`,
+    inLanguage: OPEN_CALL.videoLang
+  }];
+}
+
 export function renderCollaborationHubPage(lang, profile, helpers) {
   const { renderShell, svgIcon, escapeHtml, buildWebsiteAndPersonNodes, buildBreadcrumbNode } = helpers;
   const safeLang = normalizeLang(lang);
@@ -92,6 +138,8 @@ export function renderCollaborationHubPage(lang, profile, helpers) {
         <p class="band-intro-copy" style="margin-top: 20px;">${escapeHtml(h.lead)}</p>
       </div>
     </section>
+
+    ${renderOpenCall(safeLang, helpers)}
 
     <section class="band theme-accent" id="choose-collaboration-path">
       <div class="wrap">
@@ -207,6 +255,7 @@ export function renderCollaborationHubPage(lang, profile, helpers) {
       '@context': 'https://schema.org',
       '@graph': [
         ...buildWebsiteAndPersonNodes(safeLang, profile),
+        ...buildOpenCallVideoNode(safeLang),
         buildBreadcrumbNode([
           { name: displayName, url: `${SITE_URL}${routePath(safeLang, 'home')}` },
           { name: h.heading, url: pageUrl }
